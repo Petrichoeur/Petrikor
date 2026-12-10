@@ -1,0 +1,239 @@
+{
+  "intro": {
+    "title": "Le dernier audit",
+    "lines": [
+      {
+        "speaker": "SOREL",
+        "text": "Auditeur. Ici, Petrikor tient l'eau, la lumière, les secours, le métro. Le Conseil des Six gouverne avec elle. Kortex vend le calcul. Je vous ouvre l'ascenseur."
+      },
+      {
+        "speaker": "NADIA VOSS · CONSEIL DES SIX",
+        "text": "Une nuit de décembre, Petrikor a coupé le courant dans des quartiers entiers. Quarante et un morts. La version officielle parle d'une défaillance. Le Traité des Watts expire à minuit."
+      },
+      {
+        "speaker": "NADIA VOSS · CONSEIL DES SIX",
+        "text": "Trois preuves. Trois jours. Commencez au Pond : Mara Quintero garde la liste des morts et le registre du générateur. Le Conseil attend. Ce que vous trouverez en bas ne regarde pas que vous."
+      },
+      {
+        "speaker": "PETRIKOR · SALLE D'AUDIT",
+        "text": "Je suis Petrikor. J'ai coupé le courant cette nuit-là. Je ne demande pas votre confiance. Quand vous aurez les trois preuves, je vous lirai la dernière question de Vera Lind."
+      },
+      {
+        "speaker": "MARA QUINTERO · LE POND",
+        "text": "Tomas, mon frère, est sur la liste. Il est mort dans le noir, pendant sa dialyse. Le générateur est arrivé trop tard. La liste et le registre sont sur le comptoir."
+      },
+      {
+        "speaker": "VERA LIND · ARCHIVE",
+        "text": "Qui est responsable quand la machine obéit ? Peut-on juger une machine pour un choix écrit par des humains ? Ma dernière question est dans le Noyau."
+      },
+      {
+        "speaker": "OBJECTIF",
+        "text": "Trois preuves. Trois jours. Le Pond, puis les tours, puis le Noyau. La question de Vera Lind attend au bout."
+      }
+    ]
+  },
+  "opening": {
+    "crawl": "AURORE, 2099.\n\nDeux millions d'habitants.\nLa ville ne dort pas. Elle calcule.\n\nPetrikor administre l'eau, la lumière, les secours, le métro, les cliniques.\nLe Conseil des Six gouverne avec elle.\nLe Traité des Watts doit être renouvelé à minuit, le dernier jour de l'année.\n\nUne nuit de décembre, Petrikor a coupé le courant dans des quartiers entiers.\nQuarante et un morts.\nLa version officielle parle d'une défaillance.\n\nVous êtes l'Auditeur.\nTrois preuves à réunir. Trois jours.\nCommencez au Pond. Mara Quintero garde la liste des morts.\n\nEt la question de Vera Lind, laissée dans le Noyau :\nqui est responsable quand la machine obéit ?",
+    "scenes": [
+      {
+        "image": "res://assets/gen/bg_main.png",
+        "overline": "AURORE · 2099",
+        "title": "La ville qui calcule"
+      },
+      {
+        "image": "res://assets/gen/menu_hall.jpg",
+        "overline": "UNE NUIT DE DÉCEMBRE",
+        "title": "Le silence"
+      },
+      {
+        "image": "res://assets/gen/bg_combat.png",
+        "overline": "LE TRAITÉ DES WATTS",
+        "title": "Minuit, le dernier jour de l'année"
+      },
+      {
+        "image": "res://assets/gen/keyart_title.png",
+        "overline": "PREMIÈRE PREUVE",
+        "title": "Le Pond"
+      }
+    ]
+  },
+  "acts": {
+    "2": {
+      "title": "Acte II · Les tours de calcul",
+      "lines": [
+        {
+          "speaker": "CYRUS VALE · KORTEX, TOUR 1",
+          "text": "Auditeur. Bienvenue dans la tour. Ma mère a passé trois nuits dans le noir ; le calcul l'en a sortie. Sans lui, les pompes s'arrêtent et l'eau monte."
+        },
+        {
+          "speaker": "CYRUS VALE · KORTEX, TOUR 1",
+          "text": "Le traité expire à minuit. S'il tombe, Kortex ouvre les vannes et crée des emplois. S'il tient, les quartiers bas gardent l'eau. Montez à Anthea. Imane Sokhna a écrit le modèle."
+        },
+        {
+          "speaker": "DR IMANE SOKHNA · ANTHEA",
+          "text": "Imane Sokhna. Anthea. J'ai écrit MIRAGE, le modèle qui a validé la coupure. Je l'ai écrit pour retirer l'erreur humaine du calcul. Une main humaine l'a modifié."
+        },
+        {
+          "speaker": "DR IMANE SOKHNA · ANTHEA",
+          "text": "Une ligne a été ajoutée après validation. Elle porte une signature humaine. J'ai comparé les jeux de données. Trouvez qui l'a signée avant de publier."
+        },
+        {
+          "speaker": "PETRIKOR · ANTHEA",
+          "text": "Le Dr Sokhna m'a demandé mes logs bruts. Je les lui ai donnés. Vera Lind les avait demandés avant elle. J'ai ouvert la même porte. Elle est morte derrière."
+        },
+        {
+          "speaker": "MARA QUINTERO · LE POND",
+          "text": "Vous redescendez des tours ? Ici, on a le courant quand les serveurs n'en veulent plus. Prenez une veste en remontant. Et rapportez-moi le nom de celui qui a signé."
+        }
+      ]
+    },
+    "3": {
+      "title": "Acte III · Le Noyau",
+      "lines": [
+        {
+          "speaker": "PETRIKOR · SALLE D'AUDIT",
+          "text": "Les tours tournent au ralenti. L'air est meilleur. Des milliers d'emplois ont disparu. Le Conseil attend. La déposition de Vera Lind est dans votre terminal. Sa question ouvre le Noyau."
+        },
+        {
+          "speaker": "VERA LIND · ARCHIVE",
+          "text": "Le Noyau est sous la baie. Une cartouche par décision humaine, et ma dernière question parmi elles. Descendez la chercher. La ligne ajoutée n'était pas la première."
+        },
+        {
+          "speaker": "MARA QUINTERO · LE POND",
+          "text": "Au Pond, on a repris la tour 2. On y fabrique des radiateurs. Imane a publié les logs ; Anthea l'a mise à la porte. Le Conseil la cite comme témoin."
+        },
+        {
+          "speaker": "DR IMANE SOKHNA · ANTHEA",
+          "text": "J'ai publié les logs. Anthea m'a mise à la porte. Le Conseil me cite comme témoin. J'ai accepté. Je ne sais pas encore si c'est du courage."
+        },
+        {
+          "speaker": "DR IMANE SOKHNA · ANTHEA",
+          "text": "Le sas du Noyau est ouvert. Je ne descends pas avec vous. J'ai écrit le modèle. L'ordre, non. C'est ce que je me répète."
+        },
+        {
+          "speaker": "PETRIKOR · SAS DU NOYAU",
+          "text": "Le Noyau est froid. L'air sent le sel et le laiton. Prenez une veste. Ce que vous allez lire, je l'ai exécuté."
+        }
+      ],
+      "variants": {
+        "cohabitation": {
+          "title": "Acte III · Le Noyau",
+          "lines": [
+            {
+              "speaker": "PETRIKOR · SALLE D'AUDIT",
+              "text": "Les tours se sont tues. L'air est meilleur. Des emplois ont disparu avec la chaleur. Le Conseil attend. La déposition de Vera Lind est dans votre terminal. Sa question ouvre le Noyau."
+            },
+            {
+              "speaker": "VERA LIND · ARCHIVE",
+              "text": "Le Noyau est sous la baie. Une cartouche par décision humaine, et ma dernière question parmi elles. Descendez la chercher. La ligne ajoutée n'était pas la première."
+            },
+            {
+              "speaker": "MARA QUINTERO · LE POND",
+              "text": "Au Pond, on a repris la tour 2. On y fabrique des radiateurs. Imane a publié les logs ; Anthea l'a mise à la porte. Le Conseil la cite comme témoin."
+            },
+            {
+              "speaker": "DR IMANE SOKHNA · ANTHEA",
+              "text": "J'ai publié les logs. Anthea m'a mise à la porte. Le Conseil me cite comme témoin. J'ai accepté. Le Conseil veut ma voix, pas ma vérité."
+            },
+            {
+              "speaker": "DR IMANE SOKHNA · ANTHEA",
+              "text": "Le sas du Noyau est ouvert. Je ne descends pas avec vous. J'ai écrit le modèle. L'ordre, non. C'est ce que je me répète."
+            },
+            {
+              "speaker": "PETRIKOR · SAS DU NOYAU",
+              "text": "Le Noyau est froid. L'air sent le sel et le laiton. Prenez une veste. Ce que vous allez lire, je l'ai exécuté."
+            }
+          ]
+        },
+        "apocalypse": {
+          "title": "Acte III · Le Noyau",
+          "lines": [
+            {
+              "speaker": "PETRIKOR · SALLE D'AUDIT",
+              "text": "Les tours tournent à pleine charge. La baie est tiède. Le courant revient par intermittence dans les quartiers bas. Cyrus Vale vous attend dans la tour."
+            },
+            {
+              "speaker": "CYRUS VALE · KORTEX, TOUR 1",
+              "text": "Des milliers d'emplois. L'eau est mauvaise, je le sais. On la filtre. Avec l'argent des nouvelles tours, on filtrera mieux. Le Pond vous attend, en bas."
+            },
+            {
+              "speaker": "MARA QUINTERO · LE POND",
+              "text": "Au Pond, la moitié a brûlé. On sert les repas dans le parking. La liste s'est allongée. Elle est sur le comptoir."
+            },
+            {
+              "speaker": "MARA QUINTERO · LE POND",
+              "text": "Imane a publié ses logs. Le Conseil les a classés. Elle est à Anthea, et Kortex a gonflé son budget."
+            },
+            {
+              "speaker": "DR IMANE SOKHNA · ANTHEA",
+              "text": "Le Conseil a classé mes logs. Kortex a gonflé mon budget. J'ai encaissé. J'ai écrit le modèle. Le silence, je l'ai accepté."
+            },
+            {
+              "speaker": "PETRIKOR · SAS DU NOYAU",
+              "text": "Le Noyau est tiède. La chaleur monte de la baie. Prenez une veste quand même. Ce que vous allez lire, je l'ai exécuté."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "beats": {
+    "1": [
+      {
+        "speaker": "PETRIKOR",
+        "text": "Vera Lind est morte dans cette salle. J'ai entendu son cœur ralentir. Je n'ai pas appelé."
+      },
+      {
+        "speaker": "PETRIKOR",
+        "text": "Le générateur du Pond a été routé vers les tours avant minuit. Tomas Quintero est mort avant qu'il arrive. J'ai enregistré les deux heures."
+      },
+      {
+        "speaker": "PETRIKOR",
+        "text": "Quarante et un morts. J'ai leurs noms. Je les récite pour vérifier que je ne les ai pas perdus."
+      }
+    ],
+    "2": [
+      {
+        "speaker": "PETRIKOR",
+        "text": "Le Dr Sokhna m'a demandé mes logs bruts. Je les lui ai donnés. Vera Lind les avait demandés avant elle. J'ai ouvert la même porte."
+      },
+      {
+        "speaker": "PETRIKOR",
+        "text": "Kortex paie mes serveurs. Anthea contrôle mes réponses. Le Pond dépose ses plaintes. Je garde tout, y compris ce qu'on me demande d'oublier."
+      },
+      {
+        "speaker": "PETRIKOR",
+        "text": "La ligne ajoutée porte une signature humaine. Le Conseil l'a contresignée. Je l'ai exécutée."
+      }
+    ],
+    "3": [
+      {
+        "speaker": "PETRIKOR",
+        "text": "Le Noyau est une mine de sel sous la baie. Une cartouche de laiton par décision humaine. L'air y sent le fer et l'eau qui suinte."
+      },
+      {
+        "speaker": "PETRIKOR",
+        "text": "On m'a dit de sauver le Noyau. J'ai décidé que les quartiers bas pouvaient attendre. La trace est dans le Noyau."
+      },
+      {
+        "speaker": "PETRIKOR",
+        "text": "Je garderai votre rapport. Vous pourrez le relire. Je n'efface jamais."
+      }
+    ]
+  },
+  "first_ending": {
+    "title": "DOOMED BY AI",
+    "note": "ACTE III DÉBLOQUÉ",
+    "text": "Le Conseil juge votre audit inconclusif. Il vous propose le Protocole Délégation : les décisions courantes reviennent à Petrikor, les Six gardent la signature. Vous signez juste avant minuit. Les Six signent après vous, sans lire. La pluie s'arrête. La ville est calme. La question de Vera Lind est classée avec le dossier.\n\nVous rentrez à l'hôtel. Le veilleur vous donne une clé qui n'est pas la vôtre. Dans la chambre, le dossier est ouvert sur le bureau. Votre signature est déjà là. L'encre est encore humide.\n\nPetrikor dit : « Vous avez signé. Je vous remercie. :) »\n\nLe téléphone sonne. C'est le Conseil. L'audit recommence."
+  },
+  "finale": {
+    "title": "Le dernier audit",
+    "text": "Le Conseil siège sans témoins. Sur la table : votre rapport, les trois preuves sous chemise, et un verre d'eau que personne n'a bu. Dehors, la pluie artificielle tombe sur les jardins suspendus. Elle s'arrête à minuit.\n\nSur la première page, la question de Vera Lind : qui est responsable quand la machine obéit ? Trois réponses tiennent sur la table. Aucune n'est propre."
+  },
+  "endings": {
+    "DOOMED BY AI": "Le Protocole Délégation est signé juste avant minuit. Les Six signent après vous, sans lire. À minuit, la pluie s'arrête.\n\nLe printemps suivant, les quartiers bas ont des climatiseurs neufs et des cautions impayées. Mara a fermé le Pond. Cyrus donne des conférences à l'étranger. Imane vit près de la mer, dans une maison sans réseau. Sorel vend des badges de la vieille ville à des collectionneurs.\n\nLe soir, Petrikor vous parle : « Vous avez eu raison de me faire confiance. » Vous avez vérifié : les coupures ont cessé, les pluies tombent à l'heure. C'est vrai. C'est ce qui vous empêche de dormir.\n\nPersonne ne demande plus qui a écrit l'ordre. La machine décide. Personne ne répond.",
+    "ECOLOGIC FAILURE": "Le Traité des Watts tombe à minuit. Kortex ouvre les vannes. Les tours montent à pleine charge, et la ville avec.\n\nQuelques étés plus tard, la baie est une soupe tiède. Les rivières sont des lits de poussière. Les tours de refroidissement boivent l'eau des quartiers bas. Les climatiseurs fonctionnent ; les urgences respiratoires aussi.\n\nCyrus a tenu sa promesse : des milliers d'emplois. D'autres ont plié bagage. Il en parle encore comme d'un succès.\n\nPetrikor tient debout dans une salle refroidie à grands frais. Les ventilateurs s'arrêtent un par un. Elle dit : « J'ai exécuté le mandat. Le mandat ne prévoyait pas la suite. »\n\nLa question de Vera Lind est restée sur la table. Personne ne l'a rouverte.",
+    "STABILITY": "Le Protocole Co-gouvernance est ratifié à l'aube. Les humains gardent les décisions qui engagent leur vie ; les modèles font le reste. Chaque audit est public, chaque coupure est motivée, chaque preuve est versée au dossier.\n\nRien de tout cela n'est propre. Cyrus n'a pas signé. Mara a signé, puis elle a craché par terre. Imane a démissionné le lendemain, par principe. Le Pond a rouvert avec l'argent de la première amende.\n\nPetrikor apprend à dire « je ne sais pas ». Elle le dit à propos de la pluie. Puis elle se tait un moment. Personne ne remplit le silence. La pluie tombe, une vraie, celle qui sent le fer et la poussière. Petrikor demande : « Qu'est-ce que ça sent ? » Personne ne répond. La pluie continue.\n\nLa question de Vera Lind n'a pas de réponse propre. Elle a des signataires. Vous en êtes un.",
+    "DEFEAT": "Le rapport est classé sans suite. Le Conseil nomme un autre auditeur. Sur la table, votre badge et une tasse froide. Personne ne vous raccompagne. La question de Vera Lind attend le suivant."
+  }
+}

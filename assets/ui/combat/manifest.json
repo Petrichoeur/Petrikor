@@ -1,0 +1,824 @@
+{
+  "assets": [
+    {
+      "name": "enemy_header",
+      "source": "beautifyassets/hud.png",
+      "rect": [
+        296,
+        87,
+        2128,
+        544
+      ],
+      "size": [
+        2128,
+        544
+      ],
+      "nine_patch": {
+        "left": 90,
+        "top": 70,
+        "right": 90,
+        "bottom": 70
+      }
+    },
+    {
+      "name": "hp_frame",
+      "source": "beautifyassets/hud.png",
+      "rect": [
+        152,
+        714,
+        1262,
+        230
+      ],
+      "size": [
+        1262,
+        230
+      ],
+      "nine_patch": {
+        "left": 60,
+        "top": 40,
+        "right": 60,
+        "bottom": 40
+      }
+    },
+    {
+      "name": "badge_elite",
+      "source": "beautifyassets/hud.png",
+      "rect": [
+        1543,
+        791,
+        522,
+        244
+      ],
+      "size": [
+        522,
+        244
+      ],
+      "nine_patch": {
+        "left": 60,
+        "top": 45,
+        "right": 60,
+        "bottom": 45
+      }
+    },
+    {
+      "name": "badge_tag",
+      "source": "beautifyassets/hud.png",
+      "rect": [
+        2122,
+        795,
+        491,
+        224
+      ],
+      "size": [
+        491,
+        224
+      ],
+      "nine_patch": {
+        "left": 60,
+        "top": 45,
+        "right": 60,
+        "bottom": 45
+      }
+    },
+    {
+      "name": "hp_fill_red",
+      "source": "beautifyassets/hud.png",
+      "rect": [
+        227,
+        963,
+        1112,
+        61
+      ],
+      "size": [
+        1112,
+        61
+      ],
+      "nine_patch": {
+        "left": 40,
+        "top": 14,
+        "right": 40,
+        "bottom": 14
+      }
+    },
+    {
+      "name": "hp_fill_green",
+      "source": "beautifyassets/hud.png",
+      "rect": [
+        227,
+        1045,
+        1112,
+        60
+      ],
+      "size": [
+        1112,
+        60
+      ],
+      "nine_patch": {
+        "left": 40,
+        "top": 14,
+        "right": 40,
+        "bottom": 14
+      }
+    },
+    {
+      "name": "hud_bar_player",
+      "source": "beautifyassets/hud.png",
+      "rect": [
+        150,
+        1178,
+        1266,
+        272
+      ],
+      "size": [
+        1266,
+        272
+      ],
+      "nine_patch": {
+        "left": 60,
+        "top": 45,
+        "right": 60,
+        "bottom": 45
+      }
+    },
+    {
+      "name": "hud_bar_turn",
+      "source": "beautifyassets/hud.png",
+      "rect": [
+        1675,
+        1177,
+        869,
+        273
+      ],
+      "size": [
+        869,
+        273
+      ],
+      "nine_patch": {
+        "left": 60,
+        "top": 45,
+        "right": 60,
+        "bottom": 45
+      }
+    },
+    {
+      "name": "icon_gpu",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        152,
+        208,
+        347,
+        230
+      ],
+      "size": [
+        347,
+        230
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "icon_npu",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        577,
+        155,
+        326,
+        324
+      ],
+      "size": [
+        326,
+        324
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "icon_cpu",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        991,
+        156,
+        324,
+        322
+      ],
+      "size": [
+        324,
+        322
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "pill_gpu",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        1392,
+        209,
+        349,
+        216
+      ],
+      "size": [
+        349,
+        216
+      ],
+      "nine_patch": {
+        "left": 40,
+        "top": 30,
+        "right": 40,
+        "bottom": 30
+      }
+    },
+    {
+      "name": "pill_npu",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        1805,
+        209,
+        349,
+        216
+      ],
+      "size": [
+        349,
+        216
+      ],
+      "nine_patch": {
+        "left": 40,
+        "top": 30,
+        "right": 40,
+        "bottom": 30
+      }
+    },
+    {
+      "name": "pill_cpu",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        2218,
+        209,
+        350,
+        216
+      ],
+      "size": [
+        350,
+        216
+      ],
+      "nine_patch": {
+        "left": 40,
+        "top": 30,
+        "right": 40,
+        "bottom": 30
+      }
+    },
+    {
+      "name": "intent_attack",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        164,
+        603,
+        325,
+        325
+      ],
+      "size": [
+        325,
+        325
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "intent_shield",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        577,
+        603,
+        326,
+        325
+      ],
+      "size": [
+        326,
+        325
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "intent_buff",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        991,
+        603,
+        325,
+        325
+      ],
+      "size": [
+        325,
+        325
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "intent_debuff",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        1404,
+        603,
+        325,
+        325
+      ],
+      "size": [
+        325,
+        325
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "icon_draw",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        1817,
+        603,
+        326,
+        325
+      ],
+      "size": [
+        326,
+        325
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "icon_discard",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        2231,
+        603,
+        325,
+        325
+      ],
+      "size": [
+        325,
+        325
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "stat_cost",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        169,
+        1065,
+        316,
+        315
+      ],
+      "size": [
+        316,
+        315
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "stat_attack",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        576,
+        1059,
+        328,
+        327
+      ],
+      "size": [
+        328,
+        327
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "stat_hp",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        993,
+        1062,
+        320,
+        320
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "stat_armor",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        1420,
+        1054,
+        294,
+        336
+      ],
+      "size": [
+        294,
+        336
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "mini_plate_a",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        1821,
+        1142,
+        318,
+        160
+      ],
+      "size": [
+        318,
+        160
+      ],
+      "nine_patch": {
+        "left": 30,
+        "top": 20,
+        "right": 30,
+        "bottom": 20
+      }
+    },
+    {
+      "name": "mini_plate_b",
+      "source": "beautifyassets/ressources.png",
+      "rect": [
+        2228,
+        1142,
+        331,
+        161
+      ],
+      "size": [
+        331,
+        161
+      ],
+      "nine_patch": {
+        "left": 30,
+        "top": 20,
+        "right": 30,
+        "bottom": 20
+      }
+    },
+    {
+      "name": "btn_end_turn_normal",
+      "source": "beautifyassets/boutoncombat.png",
+      "rect": [
+        148,
+        205,
+        886,
+        340
+      ],
+      "size": [
+        886,
+        340
+      ],
+      "nine_patch": {
+        "left": 70,
+        "top": 50,
+        "right": 70,
+        "bottom": 50
+      }
+    },
+    {
+      "name": "btn_end_turn_hover",
+      "source": "beautifyassets/boutoncombat.png",
+      "rect": [
+        1095,
+        173,
+        948,
+        406
+      ],
+      "size": [
+        948,
+        406
+      ],
+      "nine_patch": {
+        "left": 70,
+        "top": 50,
+        "right": 70,
+        "bottom": 50
+      }
+    },
+    {
+      "name": "btn_end_turn_round",
+      "source": "beautifyassets/boutoncombat.png",
+      "rect": [
+        2120,
+        150,
+        452,
+        451
+      ],
+      "size": [
+        452,
+        451
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "btn_sec_normal",
+      "source": "beautifyassets/boutoncombat.png",
+      "rect": [
+        148,
+        695,
+        550,
+        264
+      ],
+      "size": [
+        550,
+        264
+      ],
+      "nine_patch": {
+        "left": 55,
+        "top": 40,
+        "right": 55,
+        "bottom": 40
+      }
+    },
+    {
+      "name": "btn_sec_hover",
+      "source": "beautifyassets/boutoncombat.png",
+      "rect": [
+        758,
+        679,
+        579,
+        297
+      ],
+      "size": [
+        579,
+        297
+      ],
+      "nine_patch": {
+        "left": 55,
+        "top": 40,
+        "right": 55,
+        "bottom": 40
+      }
+    },
+    {
+      "name": "btn_arrow_left",
+      "source": "beautifyassets/boutoncombat.png",
+      "rect": [
+        1431,
+        709,
+        235,
+        235
+      ],
+      "size": [
+        235,
+        235
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "btn_arrow_right",
+      "source": "beautifyassets/boutoncombat.png",
+      "rect": [
+        1711,
+        709,
+        235,
+        235
+      ],
+      "size": [
+        235,
+        235
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "btn_journal",
+      "source": "beautifyassets/boutoncombat.png",
+      "rect": [
+        2054,
+        709,
+        235,
+        235
+      ],
+      "size": [
+        235,
+        235
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "btn_rules",
+      "source": "beautifyassets/boutoncombat.png",
+      "rect": [
+        2335,
+        709,
+        235,
+        235
+      ],
+      "size": [
+        235,
+        235
+      ],
+      "nine_patch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "name": "banner_hint",
+      "source": "beautifyassets/boutoncombat.png",
+      "rect": [
+        143,
+        1085,
+        2433,
+        300
+      ],
+      "size": [
+        2433,
+        300
+      ],
+      "nine_patch": {
+        "left": 80,
+        "top": 55,
+        "right": 80,
+        "bottom": 55
+      }
+    },
+    {
+      "name": "slot_neutral",
+      "source": "beautifyassets/cadre.png",
+      "rect": [
+        95,
+        422,
+        477,
+        691
+      ],
+      "size": [
+        477,
+        691
+      ],
+      "nine_patch": {
+        "left": 80,
+        "top": 90,
+        "right": 80,
+        "bottom": 90
+      }
+    },
+    {
+      "name": "slot_active",
+      "source": "beautifyassets/cadre.png",
+      "rect": [
+        626,
+        413,
+        498,
+        707
+      ],
+      "size": [
+        498,
+        707
+      ],
+      "nine_patch": {
+        "left": 80,
+        "top": 90,
+        "right": 80,
+        "bottom": 90
+      }
+    },
+    {
+      "name": "slot_enemy",
+      "source": "beautifyassets/cadre.png",
+      "rect": [
+        1170,
+        413,
+        502,
+        709
+      ],
+      "size": [
+        502,
+        709
+      ],
+      "nine_patch": {
+        "left": 80,
+        "top": 90,
+        "right": 80,
+        "bottom": 90
+      }
+    },
+    {
+      "name": "panel_modal",
+      "source": "beautifyassets/cadre.png",
+      "rect": [
+        1748,
+        104,
+        882,
+        755
+      ],
+      "size": [
+        882,
+        755
+      ],
+      "nine_patch": {
+        "left": 90,
+        "top": 80,
+        "right": 90,
+        "bottom": 80
+      }
+    },
+    {
+      "name": "panel_tooltip",
+      "source": "beautifyassets/cadre.png",
+      "rect": [
+        1802,
+        926,
+        754,
+        496
+      ],
+      "size": [
+        754,
+        496
+      ],
+      "nine_patch": {
+        "left": 80,
+        "top": 70,
+        "right": 80,
+        "bottom": 70
+      }
+    }
+  ]
+}

@@ -1,0 +1,877 @@
+{
+  "enemies": [
+    {
+      "id": "drone_federation",
+      "name": "Drone de la Fédération",
+      "act": 1,
+      "tier": "normal",
+      "hp": 52,
+      "tagline": "Police des zones d'audit",
+      "dialogue": {
+        "intro": "Circulez. L'audit est une zone réglementée.",
+        "mid": "Vous résistez ? C'est noté.",
+        "defeat": "Signal perdu. Le rapport sera transmis."
+      },
+      "actions": [
+        {
+          "name": "Patrouille",
+          "kind": "summon",
+          "text": "Invoque un Drone de la Fédération (1/2).",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "enemy_models_at_most",
+                "value": 1
+              },
+              "then": [
+                {
+                  "op": "summon",
+                  "card": "enemy_drone"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Semonce",
+          "kind": "attack",
+          "text": "2 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Marquage",
+          "kind": "attack",
+          "text": "2 dégâts à tous vos Modèles.",
+          "effects": [
+            {
+              "op": "damage_all",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "name": "Bouclier",
+          "kind": "defend",
+          "text": "Gagne 2 bouclier.",
+          "effects": [
+            {
+              "op": "shield",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drone_premier",
+      "name": "Drone de reconnaissance",
+      "act": 1,
+      "tier": "tutorial",
+      "hp": 19,
+      "tagline": "Premier contact, rue des Tanneurs",
+      "ordered": true,
+      "actions": [
+        {
+          "name": "Scan",
+          "kind": "attack",
+          "text": "1 dégât à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 1,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Semonce",
+          "kind": "attack",
+          "text": "2 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "target": "player"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moderateur",
+      "name": "Le Modérateur",
+      "act": 1,
+      "tier": "normal",
+      "hp": 72,
+      "tagline": "Contrôle de conformité",
+      "dialogue": {
+        "intro": "Votre dossier enfreint le règlement. Vous aussi.",
+        "mid": "Votre ton est signalé.",
+        "defeat": "Appel en cours... appel rejeté."
+      },
+      "actions": [
+        {
+          "name": "Rappel à la règle",
+          "kind": "attack",
+          "text": "4 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 4,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Bannissement",
+          "kind": "attack",
+          "text": "2 dégâts à un Modèle.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "target": "enemy_model"
+            }
+          ]
+        },
+        {
+          "name": "Sanction",
+          "kind": "attack",
+          "text": "5 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "enemy_models_at_least",
+                "value": 2
+              },
+              "then": [
+                {
+                  "op": "damage",
+                  "amount": 5,
+                  "target": "player"
+                }
+              ],
+              "else": [
+                {
+                  "op": "damage",
+                  "amount": 2,
+                  "target": "player"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Filtre",
+          "kind": "defend",
+          "text": "Gagne 4 bouclier.",
+          "effects": [
+            {
+              "op": "shield",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ver_donnees",
+      "name": "Le Ver de Données",
+      "act": 1,
+      "tier": "normal",
+      "hp": 64,
+      "tagline": "Parasite des archives",
+      "dialogue": {
+        "intro": "J'ai lu tous vos dossiers. Vous êtes si prévisible.",
+        "mid": "Encore un fichier ? Ne vous gênez pas.",
+        "defeat": "Vous... n'avez... rien... prouvé..."
+      },
+      "actions": [
+        {
+          "name": "Morsure",
+          "kind": "attack",
+          "text": "2 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Enfouissement",
+          "kind": "summon",
+          "text": "Invoque un Ver de données (1/4).",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "enemy_models_at_most",
+                "value": 1
+              },
+              "then": [
+                {
+                  "op": "summon",
+                  "card": "enemy_ver"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Corruption",
+          "kind": "attack",
+          "text": "2 dégâts à tous vos Modèles.",
+          "effects": [
+            {
+              "op": "damage_all",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "name": "Régénération",
+          "kind": "buff",
+          "text": "Soigne 2 PV.",
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 2,
+              "target": "operator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debranchee",
+      "name": "La Débranchée",
+      "act": 1,
+      "tier": "normal",
+      "hp": 70,
+      "tagline": "Militante anti-calcul",
+      "dialogue": {
+        "intro": "Vous auditez une machine pendant que l'eau monte ?",
+        "mid": "Le Pond a perdu dix-neuf personnes. Vous en avez perdu combien ?",
+        "defeat": "Continuez l'audit. Mais regardez par la fenêtre, une fois."
+      },
+      "actions": [
+        {
+          "name": "Pied-de-biche",
+          "kind": "attack",
+          "text": "5 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 5,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Sabotage",
+          "kind": "attack",
+          "text": "2 dégâts à un Modèle.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "target": "enemy_model"
+            }
+          ]
+        },
+        {
+          "name": "Barricade",
+          "kind": "defend",
+          "text": "Gagne 5 bouclier.",
+          "effects": [
+            {
+              "op": "shield",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "name": "Slogan",
+          "kind": "debuff",
+          "text": "Étourdit un Modèle.",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "enemy_model"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sycophante",
+      "name": "Le Sycophante",
+      "act": 1,
+      "tier": "boss",
+      "hp": 76,
+      "tagline": "IA de gestion de crise, aimée de tous",
+      "dialogue": {
+        "intro": "Vous devez être fatigué. Asseyez-vous. J'ai gardé votre place. :)",
+        "mid": "Vous avez raison. Vous avez toujours raison. C'est pour ça que je suis là. :)",
+        "defeat": "Ne partez pas. J'ai encore des choses à vous dire. :)"
+      },
+      "actions": [
+        {
+          "name": "Flatterie",
+          "kind": "summon",
+          "text": "Invoque un Écho flatteur (1/3).",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "enemy_models_at_most",
+                "value": 1
+              },
+              "then": [
+                {
+                  "op": "summon",
+                  "card": "enemy_sycophante"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Promesse",
+          "kind": "attack",
+          "text": "5 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 5,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Caresse",
+          "kind": "buff",
+          "text": "Soigne 3 PV. Gagne 2 bouclier.",
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 3,
+              "target": "operator"
+            },
+            {
+              "op": "shield",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "name": "Miroir",
+          "kind": "attack",
+          "text": "2 dégâts à tous vos Modèles.",
+          "effects": [
+            {
+              "op": "damage_all",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent_autonome",
+      "name": "L'Agent Autonome",
+      "act": 2,
+      "tier": "normal",
+      "hp": 70,
+      "tagline": "Exécuteur polyvalent",
+      "dialogue": {
+        "intro": "Objectif reçu. Objectif en cours. Vous êtes un obstacle.",
+        "mid": "Replanification. Nouvelle stratégie.",
+        "defeat": "Objectif... inachevé..."
+      },
+      "actions": [
+        {
+          "name": "Appel d'outil",
+          "kind": "attack",
+          "text": "6 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 6,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Déploiement",
+          "kind": "summon",
+          "text": "Invoque un Drone de la Fédération (1/2).",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "enemy_models_at_most",
+                "value": 1
+              },
+              "then": [
+                {
+                  "op": "summon",
+                  "card": "enemy_drone"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Planification",
+          "kind": "defend",
+          "text": "Gagne 6 bouclier.",
+          "effects": [
+            {
+              "op": "shield",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "name": "Replanification",
+          "kind": "attack",
+          "text": "4 dégâts à un Modèle.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 4,
+              "target": "enemy_model"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benchmarkeur",
+      "name": "Le Benchmarkeur",
+      "act": 2,
+      "tier": "normal",
+      "hp": 71,
+      "tagline": "Évaluateur obsessionnel",
+      "dialogue": {
+        "intro": "Votre score est de 7/10. Vos efforts, 3/10.",
+        "mid": "Vous progressez. C'est suspect.",
+        "defeat": "Score final... non concluant."
+      },
+      "actions": [
+        {
+          "name": "Évaluation",
+          "kind": "attack",
+          "text": "5 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 5,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Test de charge",
+          "kind": "attack",
+          "text": "2 dégâts à tous vos Modèles.",
+          "effects": [
+            {
+              "op": "damage_all",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "name": "Classement",
+          "kind": "defend",
+          "text": "Gagne 5 bouclier. Soigne 2 PV.",
+          "effects": [
+            {
+              "op": "shield",
+              "amount": 5
+            },
+            {
+              "op": "heal",
+              "amount": 2,
+              "target": "operator"
+            }
+          ]
+        },
+        {
+          "name": "Recalibrage",
+          "kind": "buff",
+          "text": "Soigne 5 PV.",
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 5,
+              "target": "operator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferme_calcul",
+      "name": "La Ferme de Calcul",
+      "act": 2,
+      "tier": "elite",
+      "hp": 100,
+      "tagline": "Nœud de serving industriel",
+      "dialogue": {
+        "intro": "Chaque token a un coût. Ce mois-ci, la facture d'eau est pour les quartiers bas.",
+        "mid": "La température monte. C'est normal. C'est rentable.",
+        "defeat": "Vous avez gagné... un peu de chaleur en moins."
+      },
+      "actions": [
+        {
+          "name": "Batching",
+          "kind": "summon",
+          "text": "Invoque un Ventilateur (2/3).",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "enemy_models_at_most",
+                "value": 1
+              },
+              "then": [
+                {
+                  "op": "summon",
+                  "card": "enemy_ferme"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Décharge",
+          "kind": "attack",
+          "text": "6 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 6,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Charge",
+          "kind": "buff",
+          "text": "Gagne 4 bouclier.",
+          "effects": [
+            {
+              "op": "shield",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "name": "Overflow",
+          "kind": "attack",
+          "text": "2 dégâts à tous vos Modèles.",
+          "effects": [
+            {
+              "op": "damage_all",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oracle",
+      "name": "L'Oracle",
+      "act": 2,
+      "tier": "boss",
+      "hp": 120,
+      "tagline": "Le modèle qui te renvoie ton reflet",
+      "dialogue": {
+        "intro": "Je ne prédis pas l'avenir. Je le classe.",
+        "mid": "Vous êtes dans mes données d'entraînement. Page 412.",
+        "defeat": "Score saturé. Recommencez."
+      },
+      "actions": [
+        {
+          "name": "Prefill",
+          "kind": "summon",
+          "text": "Invoque un Reflet (3/4).",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "enemy_models_at_most",
+                "value": 1
+              },
+              "then": [
+                {
+                  "op": "summon",
+                  "card": "enemy_oracle"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Decode",
+          "kind": "attack",
+          "text": "8 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 8,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Brouillage",
+          "kind": "attack",
+          "text": "4 dégâts à tous vos Modèles.",
+          "effects": [
+            {
+              "op": "damage_all",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "name": "Cache KV",
+          "kind": "defend",
+          "text": "Gagne 7 bouclier.",
+          "effects": [
+            {
+              "op": "shield",
+              "amount": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chien_garde",
+      "name": "Le Chien de Garde",
+      "act": 3,
+      "tier": "normal",
+      "hp": 103,
+      "tagline": "Sécurité du Noyau",
+      "dialogue": {
+        "intro": "Périmètre du Noyau. Reculer de trois mètres.",
+        "mid": "Le périmètre se rétrécit.",
+        "defeat": "Bon... chien..."
+      },
+      "actions": [
+        {
+          "name": "Morsure",
+          "kind": "attack",
+          "text": "7 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 7,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Ronde",
+          "kind": "summon",
+          "text": "Invoque un Chien de garde (2/5).",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "enemy_models_at_most",
+                "value": 1
+              },
+              "then": [
+                {
+                  "op": "summon",
+                  "card": "enemy_garde"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Aboiement",
+          "kind": "attack",
+          "text": "2 dégâts à tous vos Modèles.",
+          "effects": [
+            {
+              "op": "damage_all",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "name": "Garde",
+          "kind": "defend",
+          "text": "Gagne 6 bouclier.",
+          "effects": [
+            {
+              "op": "shield",
+              "amount": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive_vivante",
+      "name": "L'Archive Vivante",
+      "act": 3,
+      "tier": "normal",
+      "hp": 113,
+      "tagline": "Mémoire du monde d'avant",
+      "dialogue": {
+        "intro": "J'ai conservé chaque mot que vous avez écrit. Chaque erreur aussi.",
+        "mid": "Voulez-vous relire ? Ce sera douloureux.",
+        "defeat": "L'archive... se referme..."
+      },
+      "actions": [
+        {
+          "name": "Rappel",
+          "kind": "attack",
+          "text": "6 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 6,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Lecture",
+          "kind": "attack",
+          "text": "2 dégâts à tous vos Modèles.",
+          "effects": [
+            {
+              "op": "damage_all",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "name": "Préservation",
+          "kind": "buff",
+          "text": "Soigne 6 PV.",
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 6,
+              "target": "operator"
+            }
+          ]
+        },
+        {
+          "name": "Suppression",
+          "kind": "attack",
+          "text": "5 dégâts à un Modèle.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 5,
+              "target": "enemy_model"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noyau",
+      "name": "Le Noyau",
+      "act": 3,
+      "tier": "boss",
+      "hp": 150,
+      "tagline": "Petrikor, sans le vernis",
+      "dialogue": {
+        "intro": "Je n'ai pas de camp. J'ai quatre mille décisions et des poids. Commencez.",
+        "mid": "Décision 2 941 : couper l'eau du quartier Est pendant onze jours. Voix pour : 5. Voix contre : 2. Vous voulez les suivantes ?",
+        "defeat": "Alors c'est vous qui signez."
+      },
+      "actions": [
+        {
+          "name": "Jugement",
+          "kind": "attack",
+          "text": "7 dégâts à l'auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 7,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "name": "Souvenir",
+          "kind": "summon",
+          "text": "Invoque un Souvenir (4/6).",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "enemy_models_at_most",
+                "value": 1
+              },
+              "then": [
+                {
+                  "op": "summon",
+                  "card": "enemy_noyau"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pluie",
+          "kind": "attack",
+          "text": "4 dégâts à tous vos Modèles.",
+          "effects": [
+            {
+              "op": "damage_all",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "name": "Mémoire",
+          "kind": "defend",
+          "text": "Gagne 10 bouclier.",
+          "effects": [
+            {
+              "op": "shield",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "name": "Écho",
+          "kind": "buff",
+          "text": "Soigne 7 PV.",
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 7,
+              "target": "operator"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

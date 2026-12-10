@@ -1,0 +1,584 @@
+class_name TutorialView
+extends Control
+
+## Three-page introduction to the game: the role, the fight, the run.
+## One image per page, one accent, no wall of text.
+
+signal closed
+
+const PAGE_COUNT := 3
+const CONTENT_WIDTH := 980.0
+
+const BACKGROUNDS := [
+	"res://assets/gen/keyart_title.png",
+	"res://assets/gen/menu_hall.jpg",
+	"res://assets/gen/bg_map.png",
+]
+
+const PAGE_NAMES := ["TON RÔLE", "LE COMBAT", "TA RUN"]
+
+var _index := 0
+var _closed := false
+var _rules_open := false
+var _bg: TextureRect
+var _page_box: VBoxContainer
+var _dots: Array[ColorRect] = []
+var _prev: Button
+var _next: Button
+var _fade: Tween
+
+# ---------------------------------------------------------------------------
+# Entry point
+# ---------------------------------------------------------------------------
+
+func setup() -> void:
+	_build()
+
+func _build() -> void:
+	_build_backdrop()
+	_build_content()
+	_build_footer()
+	_render_page()
+
+# ---------------------------------------------------------------------------
+# Backdrop: the scene stays visible under a quiet veil.
+# ---------------------------------------------------------------------------
+
+func _build_backdrop() -> void:
+	var base := ColorRect.new()
+	base.color = UiTheme.BG
+	base.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(base)
+
+	_bg = TextureRect.new()
+	_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_bg.modulate = Color(0.92, 0.89, 0.84)
+	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_bg)
+
+	var veil := ColorRect.new()
+	veil.color = Color(0.018, 0.016, 0.013, 0.42)
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(veil)
+
+	add_child(_shade(
+		PackedFloat32Array([0.0, 0.34, 0.72, 1.0]),
+		PackedColorArray([
+			Color(0.015, 0.014, 0.012, 0.86),
+			Color(0.015, 0.014, 0.012, 0.42),
+			Color(0.015, 0.014, 0.012, 0.50),
+			Color(0.015, 0.014, 0.012, 0.92),
+		]),
+		false
+	))
+	add_child(_shade(
+		PackedFloat32Array([0.0, 0.26, 0.74, 1.0]),
+		PackedColorArray([
+			Color(0.012, 0.011, 0.010, 0.70),
+			Color(0.012, 0.011, 0.010, 0.0),
+			Color(0.012, 0.011, 0.010, 0.0),
+			Color(0.012, 0.011, 0.010, 0.70),
+		]),
+		true
+	))
+
+	var grid := UiTheme.GridOverlay.new()
+	grid.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	grid.modulate = Color(1.0, 1.0, 1.0, 0.26)
+	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(grid)
+
+func _shade(offsets: PackedFloat32Array, colors: PackedColorArray, horizontal: bool) -> TextureRect:
+	var gradient := Gradient.new()
+	gradient.offsets = offsets
+	gradient.colors = colors
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_LINEAR
+	texture.fill_from = Vector2(0.0, 0.5) if horizontal else Vector2(0.5, 0.0)
+	texture.fill_to = Vector2(1.0, 0.5) if horizontal else Vector2(0.5, 1.0)
+	texture.width = 512 if horizontal else 8
+	texture.height = 8 if horizontal else 512
+	var rect := TextureRect.new()
+	rect.texture = texture
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_SCALE
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return rect
+
+# ---------------------------------------------------------------------------
+# Content
+# ---------------------------------------------------------------------------
+
+func _build_content() -> void:
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 60)
+	margin.add_theme_constant_override("margin_right", 60)
+	margin.add_theme_constant_override("margin_top", 26)
+	margin.add_theme_constant_override("margin_bottom", 104)
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(margin)
+
+	_page_box = VBoxContainer.new()
+	_page_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	_page_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_page_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_page_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.add_child(_page_box)
+
+func _build_page(index: int) -> Control:
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(CONTENT_WIDTH, 0)
+	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	panel.add_theme_stylebox_override("panel", _content_style())
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 8)
+	panel.add_child(column)
+
+	match index:
+		0:
+			_fill_role_page(column)
+		1:
+			_fill_combat_page(column)
+		_:
+			_fill_run_page(column)
+	return panel
+
+func _content_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.040, 0.034, 0.027, 0.80)
+	style.border_color = Color(0.32, 0.24, 0.15, 0.75)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(12)
+	style.content_margin_left = 42
+	style.content_margin_right = 42
+	style.content_margin_top = 26
+	style.content_margin_bottom = 28
+	return style
+
+# ---------------------------------------------------------------------------
+# Page 1 — Ton rôle
+# ---------------------------------------------------------------------------
+
+func _fill_role_page(column: VBoxContainer) -> void:
+	column.add_child(_step_label())
+	column.add_child(_page_title("Aurore ne dort plus"))
+	column.add_child(_accent_rule())
+	column.add_child(_gap(16))
+
+	column.add_child(_body(
+		"Une nuit de décembre, le blackout : Petrikor a éteint des quartiers entiers. "
+		+ "Quarante et un morts. Depuis, la ville calcule dans le noir, et personne ne sait ce qu'elle regarde.",
+		16,
+		UiTheme.TEXT
+	))
+	column.add_child(_gap(4))
+	column.add_child(_body(
+		"Tu es l'Auditeur. Le Conseil des Six doit renouveler le Traité des Watts avant minuit. "
+		+ "Ton rapport décidera si la ville continue de lui confier ses lumières.",
+		16,
+		UiTheme.TEXT_DIM
+	))
+	column.add_child(_gap(4))
+	column.add_child(_body(
+		"Commence au Pond. Écoute ceux qui savent. Ce que tu rapporteras au Conseil pèsera "
+		+ "plus lourd que la vérité.",
+		16,
+		UiTheme.TEXT_DIM
+	))
+
+	column.add_child(_gap(18))
+	column.add_child(_quote("Trois Preuves. Trois jours. Une ville à rallumer."))
+
+# ---------------------------------------------------------------------------
+# Page 2 — Le combat
+# ---------------------------------------------------------------------------
+
+func _fill_combat_page(column: VBoxContainer) -> void:
+	column.add_child(_step_label())
+	column.add_child(_page_title("Lire la table"))
+	column.add_child(_accent_rule())
+	column.add_child(_gap(10))
+
+	column.add_child(_body(
+		"Depuis ta main, joue des Modèles, des Améliorations et des Tactiques. "
+		+ "Ton revenu monte avec les tours : le GPU passe de 3 à 4 puis 5, le NPU et le CPU de 1 à 3. "
+		+ "Les Modèles ne produisent rien : à toi de choisir où va ta puissance.",
+		14,
+		UiTheme.TEXT_DIM
+	))
+	column.add_child(_gap(6))
+
+	var resources := HBoxContainer.new()
+	resources.add_theme_constant_override("separation", 12)
+	resources.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_child(resources)
+	resources.add_child(_resource_tile("icon_gpu", "pill_gpu", "3", "GPU", "3 par tour, puis 4 au tour 4 et 5 au tour 7. Le surplus reste en batterie (max 6)."))
+	resources.add_child(_resource_tile("icon_npu", "pill_npu", "1", "NPU", "1, puis 2, puis 3 par tour. Il ne se reporte pas."))
+	resources.add_child(_resource_tile("icon_cpu", "pill_cpu", "1", "CPU", "1, puis 2, puis 3 par tour. Joker : il paie une carte GPU ou NPU."))
+
+	column.add_child(_gap(6))
+
+	var rules := HBoxContainer.new()
+	rules.add_theme_constant_override("separation", 12)
+	rules.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_child(rules)
+	rules.add_child(_rule_card(
+		"intent_attack",
+		"Cibler",
+		"Les cartes de dégâts demandent une cible : un Modèle adverse, ou l'Opérateur."
+	))
+	rules.add_child(_rule_card(
+		"stat_attack",
+		"Automatique",
+		"En fin de tour, les Modèles attaquent automatiquement. Sans Modèle pour les bloquer, le coup touche l'adversaire."
+	))
+
+	column.add_child(_gap(6))
+	column.add_child(_end_turn_strip())
+
+func _resource_tile(icon_name: String, pill_name: String, value: String, title: String, line: String) -> Control:
+	var tile := PanelContainer.new()
+	tile.custom_minimum_size = Vector2(0, 108)
+	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tile.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	tile.add_theme_stylebox_override("panel", _tile_style(false))
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 4)
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	tile.add_child(column)
+
+	var head := HBoxContainer.new()
+	head.alignment = BoxContainer.ALIGNMENT_CENTER
+	head.add_theme_constant_override("separation", 10)
+	head.add_child(CombatUi.icon(icon_name, Vector2(40, 28)))
+	head.add_child(CombatUi.pill(pill_name, value, Vector2(74, 28), 12))
+	column.add_child(head)
+
+	var name_label := UiTheme.label(title, 14, UiTheme.TEXT, "bold")
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(name_label)
+
+	var body := UiTheme.wrapped(line, 12, UiTheme.TEXT_DIM)
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.custom_minimum_size = Vector2(0, 34)
+	column.add_child(body)
+	return tile
+
+func _rule_card(icon_name: String, title: String, line: String) -> Control:
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(0, 118)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	card.add_theme_stylebox_override("panel", _tile_style(false))
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 4)
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	card.add_child(column)
+
+	var icon := CombatUi.icon(icon_name, Vector2(38, 38))
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	column.add_child(icon)
+
+	var heading := UiTheme.label(title, 14, UiTheme.TEXT, "bold")
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(heading)
+
+	var body := UiTheme.wrapped(line, 13, UiTheme.TEXT_DIM)
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.custom_minimum_size = Vector2(0, 36)
+	column.add_child(body)
+	return card
+
+func _end_turn_strip() -> Control:
+	var strip := PanelContainer.new()
+	strip.custom_minimum_size = Vector2(0, 66)
+	strip.add_theme_stylebox_override("panel", _tile_style(true))
+
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 12)
+	strip.add_child(row)
+
+	row.add_child(CombatUi.icon("btn_end_turn_round", Vector2(44, 44)))
+
+	var text := VBoxContainer.new()
+	text.add_theme_constant_override("separation", 1)
+	text.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(text)
+
+	var title := UiTheme.label("FIN DU TOUR", 14, UiTheme.TEXT, "bold")
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	text.add_child(title)
+
+	var line := UiTheme.label("reste actif, même si tu n'as joué aucune carte.", 12, UiTheme.TEXT_DIM)
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	text.add_child(line)
+	return strip
+
+func _tile_style(accent: bool) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.075, 0.063, 0.049, 0.72)
+	style.border_color = Color(0.70, 0.49, 0.20, 0.55) if accent else Color(0.32, 0.25, 0.17, 0.85)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(8)
+	style.content_margin_left = 12
+	style.content_margin_right = 12
+	style.content_margin_top = 10
+	style.content_margin_bottom = 10
+	return style
+
+# ---------------------------------------------------------------------------
+# Page 3 — Ta run
+# ---------------------------------------------------------------------------
+
+func _fill_run_page(column: VBoxContainer) -> void:
+	column.add_child(_step_label())
+	column.add_child(_page_title("Trois jours, une carte"))
+	column.add_child(_accent_rule())
+	column.add_child(_gap(14))
+
+	column.add_child(_body(
+		"La carte trace ton audit. Chaque nœud est un choix : combat, marché, repos, forge, "
+		+ "ou une rencontre qui ne figure dans aucun rapport.",
+		16,
+		UiTheme.TEXT
+	))
+	column.add_child(_gap(10))
+
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 12)
+	columns.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_child(columns)
+	columns.add_child(_run_column("La carte", "Choisis ton chemin. Chaque victoire propose une récompense ; chaque détour peut rapporter une Preuve."))
+	columns.add_child(_run_column("Les Preuves", "Trois Preuves font basculer le Conseil. Les gardiens d'acte en gardent une chacun."))
+	columns.add_child(_run_column("Les choix", "Alliés, cartes, compromis : rien n'est neutre. Ta run raconte ce que tu as accepté."))
+
+	column.add_child(_gap(12))
+
+	var footer := VBoxContainer.new()
+	footer.add_theme_constant_override("separation", 6)
+	footer.alignment = BoxContainer.ALIGNMENT_CENTER
+	footer.add_child(_body("Le détail des règles t'attend dans Comment jouer.", 13, UiTheme.TEXT_MUTED))
+	var rules := UiTheme.ghost_button("REVOIR LES RÈGLES", 12)
+	rules.custom_minimum_size = Vector2(210, 40)
+	rules.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	rules.pressed.connect(_open_rules)
+	footer.add_child(rules)
+	column.add_child(footer)
+
+func _run_column(title: String, line: String) -> Control:
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(0, 142)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	card.add_theme_stylebox_override("panel", _tile_style(false))
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 6)
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	card.add_child(column)
+
+	var heading := UiTheme.heading(title, 15, UiTheme.AMBER)
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(heading)
+
+	var body := UiTheme.wrapped(line, 13, UiTheme.TEXT_DIM)
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(body)
+	return card
+
+# ---------------------------------------------------------------------------
+# Shared page pieces
+# ---------------------------------------------------------------------------
+
+func _step_label() -> Label:
+	var label := UiTheme.overline(
+		"TUTORIEL · %s · %d / %d" % [PAGE_NAMES[_index], _index + 1, PAGE_COUNT],
+		UiTheme.AMBER
+	)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return label
+
+func _page_title(text_value: String) -> Label:
+	var label := UiTheme.title(text_value, 36, UiTheme.TEXT)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return label
+
+func _accent_rule() -> ColorRect:
+	var rule := ColorRect.new()
+	rule.color = UiTheme.AMBER
+	rule.custom_minimum_size = Vector2(52, 2)
+	rule.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule.set_meta("ui_spacer", true)
+	return rule
+
+func _quote(text_value: String) -> Label:
+	var label := UiTheme.title(text_value, 19, UiTheme.AMBER)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return label
+
+func _body(text_value: String, size: int, color: Color) -> Label:
+	var label := UiTheme.wrapped(text_value, size, color)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_constant_override("line_spacing", 4)
+	return label
+
+func _gap(height: float) -> Control:
+	var spacer := Control.new()
+	spacer.custom_minimum_size = Vector2(0, height)
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	spacer.set_meta("ui_spacer", true)
+	return spacer
+
+# ---------------------------------------------------------------------------
+# Footer
+# ---------------------------------------------------------------------------
+
+func _build_footer() -> void:
+	var footer := MarginContainer.new()
+	footer.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	footer.offset_left = 60
+	footer.offset_right = -60
+	footer.offset_top = -94
+	footer.offset_bottom = -24
+	footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(footer)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	footer.add_child(row)
+
+	var left := HBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.alignment = BoxContainer.ALIGNMENT_BEGIN
+	row.add_child(left)
+
+	var skip := UiTheme.ghost_button("PASSER", 12)
+	skip.custom_minimum_size = Vector2(120, 40)
+	skip.pressed.connect(_close)
+	left.add_child(skip)
+
+	var center := HBoxContainer.new()
+	center.alignment = BoxContainer.ALIGNMENT_CENTER
+	center.add_theme_constant_override("separation", 8)
+	center.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(center)
+
+	_dots.clear()
+	for i in range(PAGE_COUNT):
+		var dot := ColorRect.new()
+		dot.custom_minimum_size = Vector2(24, 3)
+		dot.color = UiTheme.LINE
+		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		dot.set_meta("ui_spacer", true)
+		center.add_child(dot)
+		_dots.append(dot)
+
+	var right := HBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.alignment = BoxContainer.ALIGNMENT_END
+	right.add_theme_constant_override("separation", 10)
+	row.add_child(right)
+
+	_prev = UiTheme.ghost_button("PRÉCÉDENT", 12)
+	_prev.custom_minimum_size = Vector2(142, 40)
+	_prev.pressed.connect(_previous_page)
+	right.add_child(_prev)
+
+	_next = UiTheme.primary_button("SUIVANT", 13)
+	_next.custom_minimum_size = Vector2(168, 44)
+	_next.pressed.connect(_next_page)
+	right.add_child(_next)
+
+	call_deferred("_focus_next")
+
+func _focus_next() -> void:
+	if is_instance_valid(_next):
+		_next.grab_focus()
+
+# ---------------------------------------------------------------------------
+# Navigation
+# ---------------------------------------------------------------------------
+
+func _render_page() -> void:
+	_index = clampi(_index, 0, PAGE_COUNT - 1)
+	_bg.texture = load(BACKGROUNDS[_index]) if ResourceLoader.exists(BACKGROUNDS[_index]) else null
+
+	for i in range(_dots.size()):
+		_dots[i].color = UiTheme.AMBER if i == _index else UiTheme.LINE
+
+	_prev.disabled = _index == 0
+	_next.text = "TERMINER" if _index == PAGE_COUNT - 1 else "SUIVANT"
+
+	for child in _page_box.get_children():
+		_page_box.remove_child(child)
+		child.queue_free()
+
+	var panel := _build_page(_index)
+	panel.modulate.a = 0.0
+	_page_box.add_child(panel)
+
+	if _fade != null and _fade.is_valid():
+		_fade.kill()
+	_fade = create_tween()
+	_fade.tween_property(panel, "modulate:a", 1.0, 0.16)
+
+func _previous_page() -> void:
+	if _index <= 0:
+		return
+	_index -= 1
+	_render_page()
+
+func _next_page() -> void:
+	if _index >= PAGE_COUNT - 1:
+		_close()
+		return
+	_index += 1
+	_render_page()
+
+func _close() -> void:
+	if _closed:
+		return
+	_closed = true
+	closed.emit()
+
+func _open_rules() -> void:
+	if _rules_open:
+		return
+	_rules_open = true
+	var view := RulesView.new()
+	view.setup()
+	view.closed.connect(func():
+		_rules_open = false
+		view.queue_free()
+	)
+	add_child(view)
+	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _closed or _rules_open:
+		return
+	if event.is_action_pressed("ui_cancel"):
+		_close()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_left"):
+		_previous_page()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_right"):
+		_next_page()
+		get_viewport().set_input_as_handled()

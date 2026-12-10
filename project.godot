@@ -1,0 +1,36 @@
+; Engine configuration file.
+; Petrikor - a roguelike deckbuilder about the AI stack.
+; Godot 4.x, fully open-source toolchain.
+
+config_version=5
+
+[application]
+
+config/name="Petrikor"
+config/description="Audit the last AI of Aurore. Build your Stack, build your Rig, decide the future."
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation=1
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.949, 0.922, 0.867, 1)

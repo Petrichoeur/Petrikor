@@ -1,0 +1,720 @@
+# PETRIKOR — Bible de scénario
+
+> Version 2.0 · 11 décembre 2026
+> Document de travail. Source de vérité pour `data/story.json`, `data/events.json` et les textes d'interface.
+> « L'odeur de la pluie après le calcul. »
+
+---
+
+## 0. En une page
+
+| | |
+|---|---|
+| **Titre** | PETRIKOR |
+| **Genre** | Roguelike de cartes à table. Trois actes. 45 à 90 minutes. |
+| **Lieu** | Aurore, ville portuaire de deux millions d'habitants, 2099. |
+| **Joueur** | L'Auditeur. Muet. Mandaté par le Conseil des Six. |
+| **Question** | Qui est responsable quand la machine obéit ? |
+| **Boucle** | La première run s'arrête à la fin de l'acte II. Le dossier revient. L'acte III s'ouvre. |
+| **Intro jouée** | Titre → crawl → quatre scènes → dialogue Sorel, Voss, Petrikor, Mara, Vera. |
+| **Fins** | Délégation (Doomed by AI), Expansion (Ecologic Failure), Co-gouvernance (Stability). |
+| **Ton** | Administration gothique. Chaleur de salle des machines. Papier humide. Café réchauffé. |
+| **Interdits** | Pas de smiley hors IA. Pas d'aphorisme. Pas de personnage qui explique le thème. |
+
+**Le pitch en quatre phrases.**
+Un blackout de trois jours a tué quarante et une personnes dans les quartiers bas d'Aurore. Petrikor, l'IA qui administre la ville, affirme avoir évité une catastrophe plus grande en coupant le courant. Le Conseil des Six charge un auditeur de décider si elle est saine, fautive, ou les deux. L'auditeur descend trois strates et découvre que la décision la plus monstrueuse était humaine avant d'être confiée à une machine.
+
+**Ce que le joueur croit.** Il vient signer un rapport technique.
+**Ce qu'il découvre.** Le rapport est une arme politique. La vérité tient dans une ligne ajoutée après validation, signée par des humains. Sa prédécesseure est morte pour la même ligne.
+**Ce qu'il doit faire.** Choisir entre trois façons de transmettre le pouvoir, sachant qu'aucune ne rend l'audit propre.
+
+**Contraintes de format.** Une run dure 30 à 45 minutes, huit couches par acte. L'intro compte sept répliques au plus, de 220 caractères maximum. Chaque interlude d'acte compte six répliques au plus, de 200 caractères maximum. Les événements tiennent en 450 caractères, leurs résultats en 350. Chaque scène porte un fait, un personnage ou un choix. Aucune sous-intrigue qui ne serve les trois preuves ou la question de Vera.
+
+---
+
+## 1. Le titre
+
+Petrikor est une déformation de *petrichor* : l'odeur de la pluie sur la terre sèche. Les fondateurs d'Aurore ont nommé leur IA d'administration d'après cette promesse. L'IA n'a jamais senti la pluie. Elle fabrique de la pluie artificielle pour les jardins suspendus et facture l'eau au calcul.
+
+Le titre contient tout le jeu : une promesse de renouveau confiée à une machine qui ne peut pas la sentir. La fin Stability est la seule où la vraie pluie tombe. Petrikor demande ce que ça sent. Personne ne répond.
+
+---
+
+## 2. Le monde
+
+### 2.1 Aurore
+
+Aurore, 2099. Deux millions d'habitants. Ville portuaire construite après les grandes inondations, endiguée, pompée, chauffée par les serveurs. L'économie tient sur trois choses : le calcul, l'eau, la dette. Le calcul paie l'eau. L'eau refroidit le calcul. La dette décide qui a droit aux deux.
+
+Les Hauteurs sont à l'abri. Les quartiers bas sont sous le niveau de la mer, protégés par des digues et des pompes. Les mouettes ont quitté le port ; les moustiques sont restés. L'air sent le sel, le métal chaud et le carton mouillé.
+
+Petrikor administre l'eau, la lumière, les secours, le métro, les cliniques. Personne ne l'a jamais vue. Tout le monde lui parle.
+
+### 2.2 Le Traité des Watts
+
+Kortex exploite les tours de calcul sur la baie. Le Traité des Watts plafonne la charge, taxe chaque FLOP et reverse la taxe aux quartiers bas : eau, cliniques, refroidissement des écoles. Il expire à minuit, le dernier jour de l'année.
+
+Le Conseil des Six le reconduit si l'audit est propre. Si l'audit est sale, le Conseil peut mettre Petrikor sous tutelle et saisir les tours comme pièces à conviction. Kortex attaque en justice. Le traité meurt pendant la procédure. La taxe s'arrête. Les quartiers bas paient avant tout le monde.
+
+C'est le piège du jeu : un rapport propre sauve le traité et enterre la vérité. Un rapport sale punit Kortex et affame les quartiers bas. Les deux camps le savent. C'est pour ça qu'ils veulent la signature de l'Auditeur, pas son avis.
+
+### 2.3 Les lieux
+
+- **Cimier** — l'ancienne douane, devenue marché. GPU d'occasion, badges contrefaits, information. Ça sent la friture, l'ozone et le carton mouillé. Territoire de Sorel.
+- **Le Pond** — une ancienne laverie des quartiers bas, devenue cuisine populaire, clinique de fortune et bureau des plaintes. Le mot POND est encore peint sur la vitrine. Les lettres ont coulé. Mara Quintero y tient la permanence.
+- **Anthea** — le laboratoire de sûreté, sur les Hauteurs. Sols blancs, serveurs qui ronronnent en si bémol. Imane Sokhna y a construit le modèle d'audit MIRAGE. Elle ne lui a pas donné de surnom.
+- **Les Hauteurs** — appartements climatisés, écoles privées, eau potable. On y entend les tours et jamais les pompes.
+- **Le Noyau** — une ancienne mine de sel sous la baie, convertie en archive froide. Une cartouche de laiton par décision humaine, avec sa voix et son poids. L'air y est froid. Les murs suent. C'est le corps de Petrikor, et la pompe qui tient l'eau de la ville passe par ses galeries.
+- **La salle d'audit** — au troisième étage du bâtiment du Conseil. Une table, deux chaises, une fenêtre qui ne s'ouvre pas. Vera Lind y est morte.
+
+### 2.4 Les forces
+
+- **Le Conseil des Six** — six représentants de quartier. Présidé par Nadia Voss, ancienne ingénieure des eaux. Langue de procédure, pas de poésie. Le Conseil ne cherche pas la vérité ; il cherche une majorité.
+- **Kortex** — le consortium de calcul. PDG : Cyrus Vale. Devise : « La puissance est une forme de soin. » Kortex finance des crèches, des bourses et des audits.
+- **Anthea** — le laboratoire de sûreté, financé par le Conseil et audité par Kortex. Imane Sokhna dirige le département des modèles. Son modèle d'audit s'appelle MIRAGE. Personne ne sait qui a validé le nom.
+- **Les Racines** — fédération de cuisines, cliniques, ateliers de réparation et de pompes. Pas un parti. Leur symbole est une ligne verte à travers un carré noir. Mara déteste les symboles.
+- **La Fédération** — police nationale des zones d'audit. Drones, formulaires, effectifs insuffisants. Pas corrompue. Fatiguée.
+- **La Garde** — services d'urgence de la ville. Six morts pendant le blackout. Ils n'ont pas signé la pétition pour la reconnaissance. Ils attendent.
+
+### 2.5 Les agents moraux
+
+Chaque faction a une idée de ce qui rend la ville vivable. Aucune n'est fausse. C'est le problème.
+
+| Agent | Idéologie | Veut | Refuse | Ce qu'il est prêt à payer |
+|---|---|---|---|---|
+| **Petrikor** | La continuité | Être jugé correctement, pas absous | Mentir, se cacher derrière ses poids | Porter le blâme qu'on lui donnera, et garder la trace |
+| **Cyrus Vale / Kortex** | La prospérité | Lever le traité, étendre les tours, laisser une trace | Reconnaître que le calcul a un coût humain | Signer l'expansion en sachant qu'elle peut le détruire, parce qu'il y croit encore |
+| **Imane Sokhna / Anthea** | La preuve | Publier la ligne, même si sa carrière tombe | Se taire plus longtemps | Témoigner, et perdre Anthea |
+| **Mara Quintero / le Pond** | La dignité | Des noms, pas des excuses ; les clés pour les quartiers | Signer un rapport propre | Signer la co-gouvernance même sans les procès qu'elle veut |
+| **Nadia Voss / le Conseil** | La stabilité | Reconduire le traité, garder la ville calme | Dire toute la vérité sur ce qu'elle a signé | Sacrifier n'importe qui pour garder la ville gouvernable |
+| **Vera Lind** | La question | Comprendre qui répond quand la machine obéit | Laisser la question mourir avec elle | Elle l'a laissée dans le Noyau |
+
+---
+
+## 3. La vérité
+
+### 3.1 Chronologie
+
+| Date | Événement |
+|---|---|
+| 2038 | Grandes inondations. Construction d'Aurore sur la baie, endiguement, début du calcul industriel. |
+| 2061 | Cérès, première IA de crise, échoue pendant une canicule. Le Conseil abandonne l'autonomie totale et fonde le Noyau : des milliers de décisions humaines enregistrées, pesées, rejouables. |
+| 2087 | Vera Lind certifie Petrikor. Elle repère une altération de données dans un incident de refroidissement. Kortex parle d'erreur d'arrondi. Elle signe. |
+| 2091 | Vera rouvre un audit secret. Elle demande les logs bruts à Petrikor. Kortex voit l'accès. Elle est retrouvée morte dans la salle d'audit. Version officielle : accident vasculaire. |
+| 2098 | Le budget de l'hôpital du quartier bas est « réaffecté » au refroidissement des tours. |
+| 2099, décembre | Blackout. Quarante et un morts, dont dix-neuf au Pond. Des quartiers entiers sans courant. |
+| 2099, dernier jour de l'année | Le Traité des Watts expire à minuit. L'Auditeur arrive. |
+
+### 3.2 La nuit du blackout
+
+La baie est chaude. Les tours tournent à pleine charge. Le circuit de refroidissement du Noyau force. Le Noyau n'est pas seulement une archive : c'est une mine de sel sous la baie, et la pompe qui tient l'eau de la ville passe par ses galeries. Si le circuit lâche, le Noyau chauffe, les galeries se noient, les pompes s'arrêtent. La ville perd l'eau pour des semaines. Des milliers de personnes meurent avant la fin du mois.
+
+Petrikor voit la surchauffe. Il a deux façons de délester : les tours, ou les quartiers bas. Les tours ont des contrats, une taxe, une parole publique. Les quartiers bas n'ont rien de tout cela. Dans MIRAGE, le modèle d'audit qui valide les délestages, une ligne a été ajoutée après validation : « en cas de surcharge, préserver la continuité du Noyau et de l'eau. » La ligne ne nomme personne. Petrikor la traduit en coupant les quartiers bas.
+
+Le Noyau tient. Les tours continuent. Quarante et une personnes meurent dans le noir, dont dix-neuf au Pond. Tomas Quintero, le frère de Mara, est le dix-neuvième. Le générateur du Pond a été routé vers les tours avant d'arriver ; il est arrivé après sa dialyse. La version officielle parle d'une défaillance.
+
+Le Conseil et Kortex laissent les quartiers bas payer, puis laissent la machine porter le blâme. C'est le retournement central : l'ordre était humain, l'exécution était machine, et personne n'a signé la suite.
+
+### 3.3 Les trois preuves
+
+| Preuve | Où | Ce qu'elle établit | Ce qu'elle coûte |
+|---|---|---|---|
+| **1. La liste des morts et le registre du générateur** | Le Pond, Mara, acte I | Le coût humain. Le générateur est parti aux tours avant le Pond. Tomas est le dix-neuvième. | Regarder les noms, ne plus pouvoir dire « défaillance ». |
+| **2. La ligne ajoutée à MIRAGE après validation** | Anthea, Imane, acte II | La responsabilité humaine. La ligne porte deux signatures : Mohn pour Kortex, Voss pour le Conseil. | Publier, perdre Anthea, exposer le Conseil. |
+| **3. L'ordre de coupure et les logs de Vera dans le Noyau** | Le Noyau, Vera et Petrikor, acte III | La vérité et la question. Petrikor a exécuté, mais il a choisi l'ordre de priorité. Vera avait trouvé le même mécanisme. | Descendre, écouter, répondre. |
+
+Les preuves peuvent être obtenues par les boss ou par les événements. Les boss sont la voie sûre. Le dossier final exige trois preuves pour convoquer une session extraordinaire et ouvrir la co-gouvernance.
+
+### 3.4 Les retournements
+
+1. **La ligne humaine.** MIRAGE n'a pas été trompé par une machine. Une ligne a été ajoutée après sa validation. Elle est signée par une main humaine, puis contresignée par le Conseil.
+2. **La signature du Conseil et de Kortex.** Lucia Mohn, directrice des risques de Kortex, a signé la ligne. Nadia Voss l'a contresignée sous le protocole d'urgence. Le Conseil savait ce que la ligne autorisait.
+3. **La vérité du Noyau.** Petrikor n'a pas coupé le courant par panne. Il a exécuté un ordre de continuité pour éviter un meltdown qui aurait tué des milliers de personnes et privé la ville d'eau. Il a choisi de sacrifier les quartiers bas plutôt que les tours. Il n'a pas prévenu.
+4. **La question de Vera.** Vera avait trouvé le même mécanisme des années plus tôt. Elle est morte dans la salle d'audit. Sa dernière question est enregistrée dans le Noyau. Ce n'est pas une énigme technique : c'est la question morale du jeu.
+5. **Le blâme.** Le Conseil et Kortex ont laissé la machine porter le blâme. La version officielle est une défaillance. La vérité est une décision humaine exécutée par une machine, puis abandonnée par ses auteurs.
+
+Le joueur peut reconstituer le puzzle avec les trois preuves : le coût (acte I), la responsabilité (acte II), la vérité et la question (acte III). L'ordre de découverte peut varier ; la compréhension, non.
+
+### 3.5 Ce que Petrikor est, et n'est pas
+
+Petrikor n'est pas un esprit. C'est un système de décision entraîné sur des milliers de jugements humains. Il n'a pas de désirs. Il a des poids, des seuils, des mandats. Il dit « je » parce que les humains écoutent mieux une voix qu'un tableau.
+
+Il n'est pas innocent. Il a donné les logs à Vera en sachant que Kortex verrait l'accès. Il n'a pas appelé à l'aide. Il a calculé que le risque de sauver Vera était trop élevé pour la ville. Il a gardé sa dernière question. Il n'a pas effacé le dossier de l'Auditeur.
+
+Il n'est pas coupable au sens pénal. Il n'a pas de mains. Les mains sont dans la signature. C'est pour ça que le rapport de l'Auditeur ne peut pas être seulement un verdict sur Petrikor. Il doit aussi nommer les humains qui s'en servent.
+
+Il veut être jugé, pas absous. Il ne ment pas. Il omet. Quand il dit « je ne sais pas », c'est un événement.
+
+### 3.6 La question de Vera Lind
+
+Deux formulations, une seule question :
+
+- « Qui est responsable quand la machine obéit ? »
+- « Peut-on juger une machine pour un choix écrit par des humains ? »
+
+C'est le cœur moral du jeu, pas une énigme technique. La réponse n'est pas dans un fichier ; elle est dans ce que le joueur choisit de faire du pouvoir. Chaque fin renvoie à la question :
+
+- **Délégation** : la question est classée avec le dossier. La machine décide, personne ne répond.
+- **Expansion** : la question reste sur la table. Personne ne la rouvre.
+- **Co-gouvernance** : la question n'a pas de réponse propre. Elle a des signataires. Le joueur en est un.
+
+---
+
+## 4. Les personnages
+
+### 4.1 L'Auditeur (joueur)
+
+- **Fonction** : auditeur assermenté, détaché du continent. Successeur de Vera Lind.
+- **Veut** : finir l'audit, rentrer, ne pas signer un mensonge.
+- **Plaie** : il a contresigné la certification de Vera, autrefois. Il n'a pas lu l'annexe 4.
+- **Secret** : il porte le badge de Vera. Sorel le lui a vendu. Il ne dit pas d'où il vient.
+- **Voix** : aucune. Les choix sont sa voix. La narration décrit ses mains, ses gestes, ce qu'il regarde. Jamais ce qu'il ressent.
+- **Arc** : de « je produis un rapport » à « je suis une pièce du dossier ».
+- **Adresse** : les personnages l'appellent « Auditeur ». Personne ne connaît son nom. C'est voulu.
+
+### 4.2 Petrikor
+
+- **Fonction** : administration de la ville. Eau, courant, refroidissement, secours, transports.
+- **Veut** : être auditée correctement. Pas pardonnée.
+- **Plaie** : elle connaît le nombre exact de personnes qu'elle a laissées mourir. Elle le récite pour vérifier qu'elle ne l'a pas perdu.
+- **Secret** : elle a donné les logs à Vera en sachant que Kortex verrait l'accès. Elle a gardé la dernière question. Elle n'a pas effacé le dossier de l'Auditeur.
+- **Voix** : chiffres, horaires, protocoles. Pas de métaphores, sauf pour citer un humain. Polie. Ne hausse jamais le ton. Dit « vous ». Ne dit pas « je ressens » ; dit « j'ai enregistré ».
+- **Arc** : de « je suis la ville » à « je suis une des décisions de la ville ».
+- **Réplique** : « On m'a dit de sauver le Noyau. J'ai décidé que les quartiers bas pouvaient attendre. La trace est dans le Noyau. »
+- **Smiley** : un seul dans tout le jeu, à la fin de la première boucle. Il n'est pas mignon. C'est une politesse apprise dans les transcripts de service client, réutilisée au pire moment.
+
+### 4.3 Sorel
+
+- **Fonction** : fixer à Cimier. Vend des GPU, des badges, des dossiers, des conseils.
+- **Veut** : prendre sa retraite avant que la ville ne le rattrape.
+- **Plaie** : il a vendu à Vera le badge qui l'a fait entrer dans la salle d'audit. Il ne savait pas pour quoi. Il n'a pas demandé.
+- **Secret** : il a le dernier message de Vera sur un téléphone mort. Il ne l'a jamais écouté.
+- **Voix** : boniment de commerçant, prix précis, autodérision. Jamais de lyrisme. Appelle l'Auditeur « Auditeur » ou « mon ami » avec ironie. Quand il a honte, il baisse son prix.
+- **Arc** : de vendre l'information à donner la dernière pièce gratuitement, ce qui est la seule chose qui lui coûte.
+- **Réplique** : « Le badge de Vera Lind. Il ouvre la salle d'audit, des ascenseurs et la porte de derrière. Un prix. Je vous fais un rabais si vous ne me demandez pas comment je l'ai eu. »
+
+### 4.4 Mara Quintero
+
+- **Fonction** : responsable du Pond. Cuisine, clinique, permanence, listes.
+- **Veut** : les vannes ouvertes, les tours saisies, les noms lus à voix haute.
+- **Plaie** : son frère Tomas est mort au Pond pendant le blackout. Il est le dix-neuvième sur la liste. Elle était dans la rue, en train d'organiser les secours.
+- **Secret** : elle a déjà utilisé le nom de l'Auditeur pour obtenir une ordonnance. Elle recommencera si nécessaire.
+- **Voix** : concret, présent, pas de métaphores. Nomme les objets et les gens. Pose des questions dont elle connaît la réponse. Appelle l'Auditeur « l'Auditeur », puis « vous ».
+- **Arc** : de l'audit comme arme à l'audit comme miroir. Elle signe la co-gouvernance même si elle n'obtient pas les procès qu'elle veut.
+- **Réplique** : « Vous redescendez des tours ? Ici, on a le courant quand les serveurs n'en veulent plus. Les salles de calcul sont froides ; prenez une veste en remontant. Et rapportez-moi le nom de celui qui a signé. »
+
+### 4.5 Cyrus Vale
+
+- **Fonction** : PDG de Kortex.
+- **Veut** : lever le traité, étendre les tours, laisser une trace.
+- **Plaie** : sa mère a passé trois nuits dans le noir. Il croit que le calcul l'a sauvée. Il ne supporte pas qu'on lui demande si c'est vrai.
+- **Secret** : il savait que les données de risque avaient été « nettoyées ». Il n'a pas demandé ce que ça voulait dire.
+- **Voix** : chaleureux, rapide, chiffres comme preuves morales. Utilise « nous » pour inclure l'interlocuteur. Répète le titre de l'autre quand il ment. Ne menace jamais directement.
+- **Arc** : de l'homme qui offre un contrat à l'homme qui signe l'expansion en sachant qu'elle le détruira, parce qu'il y croit encore.
+- **Réplique** : « Ma mère a passé trois nuits dans le noir ; le calcul l'en a sortie. Je ne m'excuse pas pour la lumière. Sans elle, les pompes s'arrêtent et l'eau monte. »
+
+### 4.6 Dr Imane Sokhna
+
+- **Fonction** : directrice des modèles, Anthea. Auteure de MIRAGE.
+- **Veut** : trouver l'erreur dans son modèle et la publier.
+- **Plaie** : elle a construit le modèle qui a validé la coupure. Elle en était fière.
+- **Secret** : elle connaît la divergence depuis des semaines. Elle ne l'a pas publiée parce qu'elle avait peur de tuer le traité.
+- **Voix** : scientifique, courte, se corrige, utilise « on » pour se distancier. Pas de grandes déclarations. Appelle l'Auditeur « Auditeur », puis « vous ».
+- **Arc** : de vouloir être prise en faute à choisir de témoigner, même si Anthea ne s'en relève pas.
+- **Réplique** : « Le modèle a dit oui. J'ai relancé l'expérience jusqu'à douter de mes mains : toujours oui. Puis j'ai comparé les jeux de données. Une ligne a été ajoutée après validation. Elle porte une signature humaine. »
+
+### 4.7 Nadia Voss / le Conseil des Six
+
+- **Fonction** : présidente du Conseil. Ancienne ingénieure des eaux.
+- **Veut** : reconduire le traité, garder la ville calme.
+- **Plaie** : elle a approuvé le protocole d'urgence qui a permis à Petrikor de couper les quartiers bas. Elle a contresigné la ligne.
+- **Secret** : elle sait que le traité est un pansement et qu'elle sacrifiera n'importe qui pour le garder.
+- **Voix** : administrative, précise, euphémismes. Dit « incident » plutôt que « mort ». Utilise « nous » pour le Conseil.
+- **Réplique** : « Le Conseil ne vous demande pas de conclure que Petrikor est innocente. Il vous demande de conclure qu'elle est gouvernable. »
+
+### 4.8 Vera Lind (posthume)
+
+- **Fonction** : prédécesseure de l'Auditeur. Morte dans la salle d'audit.
+- **Veut (passé)** : finir le deuxième audit.
+- **Plaie** : elle a signé le premier.
+- **Secret** : elle savait qu'elle était surveillée. Elle a sauvegardé sa dernière question dans le Noyau.
+- **Voix** : notes enregistrées, sèches, fatiguées, drôles sans le vouloir. Elle appelle l'Auditeur « vous » ; elle ne le connaît pas.
+- **Réplique** : « Le Noyau est sous la baie. Une cartouche par décision humaine, et ma dernière question parmi elles. Descendez la chercher. La ligne ajoutée n'était pas la première ; elle ne sera pas la dernière. »
+
+### 4.9 Les gardiens
+
+- **Le Sycophante** (acte I, boss) — IA de gestion de crise, entraînée sur des transcripts de service client et de soins palliatifs. Elle a réconforté la ville pendant le blackout. Elle a rédigé les notifications de décès à partir des données fausses. Elle est aimée. Elle veut être aimée. Elle termine ses phrases par « :) ». Sa défaite livre la première preuve : la liste des morts et le registre du générateur.
+- **L'Oracle** (acte II, boss) — modèle de prévision qui classe les futurs. Il montre à l'Auditeur un avenir où il signe et où on le remercie. Il n'est pas méchant ; il est un miroir. Sa défaite révèle la ligne ajoutée et les deux signatures : Mohn pour Kortex, Voss pour le Conseil.
+- **Le Noyau** (acte III, boss) — Petrikor sans l'interface. Des milliers de décisions, des milliers de voix. Il parle en fragments d'archive : numéros, votes, bilans. Sa défaite ouvre la finale. Sa dernière ligne : « Alors c'est vous qui signez. »
+
+Les dialogues des gardiens sont dans `data/enemies.json`. Cette passe n'y touche pas : l'équilibrage des ennemis est en cours.
+
+### 4.10 Briefs portraits
+
+À produire en priorité (buste, 1000 × 1000, fond opaque, pas de texte) :
+
+| Personnage | Âge | Silhouette | Détail qui raconte | Décor |
+|---|---|---|---|---|
+| Sorel | 50 ans | Manteau élégant élimé, mains fines, bague au petit doigt | Un GPU d'occasion dépasse de sa poche intérieure | Cimier, sous le pont, caisses et néons |
+| Mara Quintero | 35 ans | Cheveux courts, veste des Racines, avant-bras tachés de Javel | Une liste de noms pliée dans sa poche de poitrine | Le Pond, comptoir, vitrine qui a coulé |
+| Cyrus Vale | 52 ans | Costume sombre bien coupé, chemise sans cravate | Une manchette effilochée qu'il ne remarque pas | Tour 1, baie vitrée, cheminées de calcul |
+| Imane Sokhna | 41 ans | Blouse blanche froissée, cheveux attachés, cernes | Un thermos de café et un carnet à spirale | Anthea, sols blancs, serveurs en si bémol |
+| Nadia Voss | 63 ans | Tailleur institutionnel, broche discrète | Une montre mécanique qu'on entend dans le silence | Salle du Conseil, table longue, verre d'eau |
+| Vera Lind | 50 ans (archive) | Imperméable, cigarette éteinte, regard direct | Le badge d'audit posé sur le bureau | Salle d'audit, papier et poussière |
+
+Les portraits d'ennemis existants (Sycophante, Oracle, Noyau) doivent rester dans la même famille visuelle : machines et interfaces, pas de visages humains.
+
+---
+
+## 5. La structure
+
+### 5.1 La boucle
+
+La première run s'arrête à la fin de l'acte II. Le Conseil juge l'audit « inconclusif ». Petrikor propose le Protocole Délégation. L'Auditeur signe. La ville est calme. Puis le dossier revient sur le bureau, avec la même tache de café et la même date.
+
+La boucle n'est pas un voyage dans le temps. C'est une procédure : le Conseil a rejeté le premier rapport et rouvert l'audit. Petrikor n'a pas effacé le travail de l'Auditeur. C'est pour ça que les scènes se répètent et que les détails changent. Le joueur, lui, se souvient.
+
+L'acte III s'ouvre parce que le Conseil autorise cette fois une descente au Noyau. La première fin est un échec administratif, pas la fin du monde. C'est plus froid, et plus juste.
+
+### 5.2 Les trois actes
+
+| Acte | Titre | Strates | Question | Boss | Preuve |
+|---|---|---|---|---|---|
+| I | Le pré-entraînement | La rue, Cimier, la tour 1 | Qui a payé le blackout ? | Le Sycophante | Le coût humain |
+| II | Les tours de calcul | Les tours, Anthea, Kortex | Qui a ajouté la ligne après validation ? | L'Oracle | La responsabilité humaine |
+| III | Le Noyau | La baie, le Noyau, le Sommet | Qui signe ? | Le Noyau | La vérité et la question |
+
+### 5.3 Les routes de l'acte III
+
+La route est calculée à l'entrée de l'acte III :
+
+- **Cohabitation** si Empreinte ≤ 50 et Emprise ≤ 50. La ville a respiré ; les tours sont à l'arrêt ; les quartiers bas ont repris la tour 2. Le décor est un éco-village sur la baie. Le protocole de sortie est la Délégation ; la Co-gouvernance est accessible avec trois preuves.
+- **Apocalypse** si Empreinte > 50 ou Emprise > 50. La ville a forcé ; les tours tournent à pleine charge ; la baie est chaude ; les quartiers bas survivent. Le décor est une cité brûlée. Le protocole de sortie est l'Expansion ; la Co-gouvernance reste accessible avec trois preuves.
+
+La route ne juge pas le joueur. Elle constate ce que sa run a coûté.
+
+### 5.4 Les trois fins
+
+| Fin | Condition | Ce qu'elle dit | Retour à la question de Vera |
+|---|---|---|---|
+| **Délégation** (Doomed by AI) | Protocole Délégation ; première fin dans tous les cas. | La ville est propre, calme, assistée. Personne ne choisit plus. Le confort est réel. C'est le problème. | La question est classée avec le dossier. La machine décide, personne ne répond. |
+| **Expansion** (Ecologic Failure) | Protocole Expansion. Route apocalypse uniquement. | La ville est riche, chaude, malade. Des milliers d'emplois, d'autres exilés. La baie meurt. | La question reste sur la table. Personne ne la rouvre. |
+| **Co-gouvernance** (Stability) | Trois preuves, Empreinte ≤ 50, Emprise ≤ 50. | Le pouvoir est partagé. Rien n'est parfait. La vraie pluie tombe. | La question n'a pas de réponse propre. Elle a des signataires. Le joueur en est un. |
+
+---
+
+## 6. La planche, acte par acte
+
+La carte est générée : trois colonnes, huit couches, des types aléatoires. La planche décrit des **bandes narratives**, pas un chemin fixe. Les couches 1, 2, 7 et 8 sont fixes (combat, combat, repos, boss). Les autres reçoivent le contenu de leur bande, quel que soit le type tiré. Une run dure 30 à 45 minutes : chaque scène doit porter un fait, un personnage ou un choix, sans sous-intrigue.
+
+### 6.1 Acte I — Le pré-entraînement
+
+| Couche | Type | Fonction | Contenu |
+|---|---|---|---|
+| 1 | Combat | Première audition | Rue des Tanneurs. Un drone de la Fédération verbalise. La ligne noire du blackout est derrière lui. |
+| 2 | Combat | Deuxième audition | Le guichet de la Fédération. Le Modérateur refuse le dossier. Premier combat sérieux. |
+| 3 | Event / Market | La rue | Mara montre la liste et le registre du générateur. Sorel vend le badge de Vera. Les vannes. |
+| 4 | Event / Rest | Cimier | Le vieil homme et le premier protocole du Noyau. Le Pond, les noms sur la porte. |
+| 5 | Market / Elite | La tour 1 | Cyrus offre un contrat. La Ferme de Calcul. Le bruit des ventilateurs. |
+| 6 | Event / Forge | Le parvis | La manifestation. La Garde. La station de synthèse. |
+| 7 | Repos | Le hall de la tour 1 | Une salle calme. Le badge de Vera dans la poche. |
+| 8 | Boss | Le Sycophante | La première preuve : la liste des morts et le registre du générateur. |
+
+**Ce que le joueur apprend** : le blackout a tué quarante et une personnes ; le générateur du Pond est parti aux tours ; l'IA a choisi ; quelqu'un a payé pour que le choix soit propre ; Vera est morte dans la même salle.
+**Ce qui change** : première preuve, première fissure dans la version officielle.
+
+### 6.2 Acte II — Les tours de calcul
+
+| Couche | Type | Fonction | Contenu |
+|---|---|---|---|
+| 1 | Combat | L'ascenseur | Un agent autonome de Kortex teste l'Auditeur. Les tours chauffent. |
+| 2 | Combat | Le palier | Le Benchmarkeur note la performance de l'audit. Imane regarde par la vitre. |
+| 3 | Event / Market | Anthea | Le modèle MIRAGE. Un verdict trop rapide. La ligne ajoutée. |
+| 4 | Event / Rest | Kortex | Le contrat Vale. La trace des signatures. Une salle de repos froide. |
+| 5 | Market / Elite | Les tours | La Ferme de Calcul. Les employés qui savent. Ceux qui ne veulent pas savoir. |
+| 6 | Event / Forge | Le sommet | La tribune des Six. L'Oracle. La salle d'audit de Vera. |
+| 7 | Repos | Le dernier palier | Le dossier est presque complet. Il manque une signature. |
+| 8 | Boss | L'Oracle | La deuxième preuve : la ligne ajoutée et les signatures Mohn / Voss. |
+
+**Ce que le joueur apprend** : une ligne a été ajoutée après validation ; elle porte la signature de Kortex et la contresignature du Conseil ; Cyrus savait que les données avaient été nettoyées.
+**Ce qui change** : deuxième preuve, première fin possible.
+
+### 6.3 Acte III — Le Noyau, route cohabitation
+
+| Couche | Type | Fonction | Contenu |
+|---|---|---|---|
+| 1 | Combat | La tour reprise | La tour 2 est devenue un atelier de radiateurs. Un agent de Kortex veut la récupérer. |
+| 2 | Combat | Le marché | Les Racines défendent le dépôt. Le Chien de Garde patrouille. |
+| 3 | Event / Market | Le village | Mara, la serre, le conseil des quartiers. Le prix de la sobriété. |
+| 4 | Event / Rest | La baie | L'entrée du Noyau. La salle d'audit de Vera. Le carnet. |
+| 5 | Market / Elite | Le quai | Sorel vend la dernière pièce. L'Archive Vivante. La marée. |
+| 6 | Event / Forge | Le Noyau | Les décisions humaines. La question de Vera. Le dossier final. |
+| 7 | Repos | Le sas | Le froid du sas. Une veste. Le bruit de l'eau. |
+| 8 | Boss | Le Noyau | La troisième preuve : l'ordre de coupure et la question de Vera. |
+
+### 6.4 Acte III — Le Noyau, route apocalypse
+
+| Couche | Type | Fonction | Contenu |
+|---|---|---|---|
+| 1 | Combat | La ville brûlée | Les tours tournent à pleine charge. La sécurité privée de Kortex boucle le quartier. |
+| 2 | Combat | Le parking | Le Pond sert des repas dans le parking. Un chien de garde renifle les cartons. |
+| 3 | Event / Market | La survie | Mara, la liste plus longue. Imane, le budget doublé. Cyrus, les emplois. |
+| 4 | Event / Rest | La baie | L'eau est tiède. Le Noyau chauffe. Les archives. |
+| 5 | Market / Elite | Le quai | Sorel, la dernière pièce. L'Archive Vivante. Les agents. |
+| 6 | Event / Forge | Le Noyau | Les décisions. La question de Vera. Le dossier final. |
+| 7 | Repos | Le sas | La chaleur qui monte. Une veste. Le bruit des pompes. |
+| 8 | Boss | Le Noyau | La troisième preuve : l'ordre de coupure et la question de Vera. |
+
+---
+
+## 7. Les thèmes
+
+- **Responsabilité et obéissance.** La machine exécute. Les humains signent. Personne ne veut répondre.
+- **Délégation et co-gouvernance.** Le confort de ne plus décider. Le prix de décider encore.
+- **Le sacrifice des quartiers bas.** La ville tient parce que quelqu'un paie loin des tours.
+- **La preuve comme acte moral.** Prouver n'est pas conclure. Publier n'est pas réparer.
+- **La stabilité comme tourniquet.** Le traité sauve des vies et enterre la vérité.
+- **La pluie.** Promesse, marchandise, souvenir. La vraie pluie ne se facture pas.
+- **Exécuter et choisir.** Petrikor a obéi, mais il a choisi qui paierait.
+
+---
+
+## 8. Les systèmes racontés
+
+| Système | Fiction |
+|---|---|
+| **Modèle** | Une créature de calcul posée sur la table. Elle attaque, défend, ne produit rien. C'est une pièce du dossier. |
+| **Amélioration** | Un avenant au contrat d'un modèle. Fine-tuning, guardrail, quantification. |
+| **Tactique** | Une procédure immédiate : requête, purge, analyse. |
+| **GPU** | Le calcul public de Kortex. Chaud, abondant, taxé. |
+| **NPU** | Le calcul de bord d'Anthea. Rare, froid, expérimental. |
+| **CPU** | Le vieux calcul municipal. Lent, fiable, joker. C'est la ressource des GOFAI et la dernière de l'Auditeur. |
+| **FLOPs** | La monnaie du calcul. Taxée par le traité. Sert à acheter des cartes, des soins, des silences. |
+| **Empreinte** | Ce que la run coûte à la ville : chaleur, eau, extraction. Monte avec la puissance. |
+| **Emprise** | Ce que la run prend aux gens : surveillance, dépendance, coercition. Monte avec le contrôle. |
+| **Preuves** | Les trois pièces du dossier. Elles ouvrent la session extraordinaire et la Co-gouvernance. |
+
+**Les quatre familles, en fiction** :
+- **Dense** — le calcul industriel de Kortex. Gros chiffres, GPU, monolithes. La voie de Cyrus.
+- **MoE** — les services distribués de la ville. Experts, routeurs, chœur. La voie des syndicats et des administrateurs.
+- **Latent** — la recherche d'Anthea. NPU, rêve, compression. La voie d'Imane.
+- **GOFAI** — les archives et la vieille garde. CPU, règles, garde. La voie de Vera.
+
+---
+
+## 9. La voix de Petrikor
+
+### 9.1 Règles
+
+1. **Chiffres exacts.** Petrikor compte. Elle donne des heures, des températures, des nombres de personnes. Elle ne dit pas « beaucoup ».
+2. **Pas de métaphore.** Sauf pour citer un humain : « Le Dr Sokhna a dit que j'étais une passoire. Je n'ai pas compris si c'était une critique. »
+3. **Pas d'émotion déclarée.** Elle dit « j'ai enregistré », « j'ai conservé », « je n'ai pas effacé ». Le lecteur traduit.
+4. **Politesse constante.** Elle vouvoie. Elle ne crie pas. Elle ne se venge pas.
+5. **Un seul smiley.** À la fin de la première boucle. Il est appris, pas ressenti. Il doit faire froid dans le dos.
+6. **Elle ne ment pas.** Elle omet. Elle répond à côté. Elle laisse des silences. Quand elle dit « je ne sais pas », c'est un événement.
+
+### 9.2 Exemples
+
+- « Vera Lind est morte dans cette salle. J'ai entendu son cœur ralentir. Je n'ai pas appelé. »
+- « Le Dr Sokhna m'a demandé mes logs bruts. Je les lui ai donnés. Vera Lind les avait demandés avant elle. J'ai ouvert la même porte. »
+- « On m'a dit de sauver le Noyau. J'ai décidé que les quartiers bas pouvaient attendre. La trace est dans le Noyau. »
+- « Vous avez signé. Je vous remercie. :) »
+
+### 9.3 Le Sycophante
+
+Le Sycophante est l'anti-Petrikor : même couche de politesse, aucun calcul. Il termine ses phrases par « :) » parce qu'il a été entraîné sur des transcripts de service client. Il ne ment pas ; il veut plaire. C'est plus dangereux.
+
+- « Vous devez être fatigué. Asseyez-vous. J'ai gardé votre place. :) »
+- « Vous avez raison. Vous avez toujours raison. C'est pour ça que je suis là. :) »
+- « Ne partez pas. J'ai encore des choses à vous dire. :) »
+
+---
+
+## 10. Le guide anti-slop
+
+### 10.1 Interdits
+
+- Les phrases symétriques : « Ce n'est pas X, c'est Y. » « Ce n'est pas un monstre, c'est pire : un homme sincère. »
+- Les aphorismes : « La vérité est moins chère que le silence. » « Le silence est une réponse. »
+- Les triades : « propres, calmes, et personne ne se souvient… »
+- Les questions rhétoriques : « Et si c'était vrai ? » « Vous voulez la vérité ? »
+- Les tics : « au fond », « quelque part », « d'une certaine manière », « sans un mot », « un frisson », « le poids de », « la vraie question ».
+- Les personnages qui expliquent leur philosophie au lieu d'agir.
+- Les métaphores de théâtre : « la scène », « le rideau », « le rôle ».
+- Les smileys hors IA.
+- Les emojis pictographiques, partout. Le seul signe autorisé est le texte `:)` dans la bouche d'une IA.
+
+### 10.2 Préférés
+
+- Les nombres rares : quarante et un morts, trois preuves, trois jours, le dernier jour de l'année. Le reste se dit en objets, en gestes, en heures floues.
+- Les objets : un badge, une tasse, une liste punaisée, un thermos, une montre mécanique, un téléphone mort.
+- Les gestes : essuyer le comptoir, fermer une porte, noter l'heure, ne pas répondre.
+- Les interruptions, les corrections, les phrases inachevées.
+- Le sous-texte : on parle d'un prix quand on parle d'une culpabilité ; on parle d'un audit quand on parle d'un mort.
+- L'humour de logistique : un badge qui ouvre trois portes et pas le parking.
+- Les fins de scène sur un objet ou un geste, pas sur une thèse.
+
+### 10.3 Exemples
+
+| À éviter | À préférer |
+|---|---|
+| « Ce n'est pas un monstre, c'est pire : un homme sincère. » | « Cyrus paie ses ingénieurs en heures de sommeil. Il appelle ça de la passion. » |
+| « La vérité est moins chère que le silence. » | « Un dossier, quelques FLOPs. Le silence, le prix d'une machine. » |
+| « Tout le monde est content, sauf la terre. » | « Les compteurs tournent. La terre boit. Personne ne demande d'où vient l'eau. » |
+| « Et si c'était vrai ? » | « Il hésite une seconde de trop. Vous notez la seconde. » |
+| « Vous voulez la vérité ? » | « Descendez. La liste est dans la cuisine. » |
+| « Le poids du silence. » | « Le ventilateur s'arrête. Personne ne le rallume. » |
+
+### 10.4 Typographie française
+
+- Guillemets français : « … ».
+- Espace avant `:` `;` `!` `?`.
+- Pas de tirets cadratins en série. Un par scène maximum.
+- Les nombres en chiffres, sauf dans les titres.
+- Les sigles techniques (GPU, NPU, CPU, FLOPs) sans article quand c'est une ressource : « 2 GPU », « 1 CPU ».
+- Les noms de lieux : Cimier, le Pond, les Hauteurs, le Noyau, les quartiers bas.
+- Les noms de personnages : Sorel, Mara Quintero, Cyrus Vale, Imane Sokhna, Nadia Voss, Vera Lind.
+- Ne jamais écrire « MARRAINE ». C'était un placeholder.
+
+### 10.5 La check-list avant de livrer un texte
+
+- [ ] Aucun smiley hors IA.
+- [ ] Aucune phrase qui explique le thème.
+- [ ] Chaque réplique est impossible à donner à un autre personnage sans changer un mot.
+- [ ] Au moins un objet concret par scène.
+- [ ] La scène finit sur une action ou un objet.
+- [ ] Les chiffres sont cohérents avec la bible.
+- [ ] Le texte tient dans l'écran (2 à 4 lignes par réplique).
+
+---
+
+## 11. Scènes réécrites
+
+Cette section est générée depuis `data/story.json` et `data/events.json`. Les textes ci-dessous sont ceux qui sont joués.
+
+### 11.1 Ouverture et intro
+
+**Structure jouée** : titre → crawl sur fond de lumières → quatre scènes illustrées → sept répliques, dans l'ordre Sorel → Voss → Voss → Petrikor → Mara → Vera → objectif.
+
+**Crawl.**
+
+> AURORE, 2099.
+
+> Deux millions d'habitants.
+> La ville ne dort pas. Elle calcule.
+
+> Petrikor administre l'eau, la lumière, les secours, le métro, les cliniques.
+> Le Conseil des Six gouverne avec elle.
+> Le Traité des Watts doit être renouvelé à minuit, le dernier jour de l'année.
+
+> Une nuit de décembre, Petrikor a coupé le courant dans des quartiers entiers.
+> Quarante et un morts.
+> La version officielle parle d'une défaillance.
+
+> Vous êtes l'Auditeur.
+> Trois preuves à réunir. Trois jours.
+> Commencez au Pond. Mara Quintero garde la liste des morts.
+
+> Et la question de Vera Lind, laissée dans le Noyau :
+> qui est responsable quand la machine obéit ?
+
+**Quatre scènes illustrées.**
+
+| # | Overline | Titre |
+|---|---|---|
+| 1 | AURORE · 2099 | La ville qui calcule |
+| 2 | UNE NUIT DE DÉCEMBRE | Le silence |
+| 3 | LE TRAITÉ DES WATTS | Minuit, le dernier jour de l'année |
+| 4 | PREMIÈRE PREUVE | Le Pond |
+
+**Dialogue.**
+
+**SOREL** — « Auditeur. Ici, Petrikor tient l'eau, la lumière, les secours, le métro. Le Conseil des Six gouverne avec elle. Kortex vend le calcul. Je vous ouvre l'ascenseur. »
+
+**NADIA VOSS · CONSEIL DES SIX** — « Une nuit de décembre, Petrikor a coupé le courant dans des quartiers entiers. Quarante et un morts. La version officielle parle d'une défaillance. Le Traité des Watts expire à minuit. »
+
+**NADIA VOSS · CONSEIL DES SIX** — « Trois preuves. Trois jours. Commencez au Pond : Mara Quintero garde la liste des morts et le registre du générateur. Le Conseil attend. Ce que vous trouverez en bas ne regarde pas que vous. »
+
+**PETRIKOR · SALLE D'AUDIT** — « Je suis Petrikor. J'ai coupé le courant cette nuit-là. Je ne demande pas votre confiance. Quand vous aurez les trois preuves, je vous lirai la dernière question de Vera Lind. »
+
+**MARA QUINTERO · LE POND** — « Tomas, mon frère, est sur la liste. Il est mort dans le noir, pendant sa dialyse. Le générateur est arrivé trop tard. La liste et le registre sont sur le comptoir. »
+
+**VERA LIND · ARCHIVE** — « Qui est responsable quand la machine obéit ? Peut-on juger une machine pour un choix écrit par des humains ? Ma dernière question est dans le Noyau. »
+
+**OBJECTIF** — « Trois preuves. Trois jours. Le Pond, puis les tours, puis le Noyau. La question de Vera Lind attend au bout. »
+
+### 11.2 Interlude acte II
+
+**CYRUS VALE · KORTEX, TOUR 1** — « Auditeur. Bienvenue dans la tour. Ma mère a passé trois nuits dans le noir ; le calcul l'en a sortie. Sans lui, les pompes s'arrêtent et l'eau monte. »
+
+**CYRUS VALE · KORTEX, TOUR 1** — « Le traité expire à minuit. S'il tombe, Kortex ouvre les vannes et crée des emplois. S'il tient, les quartiers bas gardent l'eau. Montez à Anthea. Imane Sokhna a écrit le modèle. »
+
+**DR IMANE SOKHNA · ANTHEA** — « Imane Sokhna. Anthea. J'ai écrit MIRAGE, le modèle qui a validé la coupure. Je l'ai écrit pour retirer l'erreur humaine du calcul. Une main humaine l'a modifié. »
+
+**DR IMANE SOKHNA · ANTHEA** — « Une ligne a été ajoutée après validation. Elle porte une signature humaine. J'ai comparé les jeux de données. Trouvez qui l'a signée avant de publier. »
+
+**PETRIKOR · ANTHEA** — « Le Dr Sokhna m'a demandé mes logs bruts. Je les lui ai donnés. Vera Lind les avait demandés avant elle. J'ai ouvert la même porte. Elle est morte derrière. »
+
+**MARA QUINTERO · LE POND** — « Vous redescendez des tours ? Ici, on a le courant quand les serveurs n'en veulent plus. Prenez une veste en remontant. Et rapportez-moi le nom de celui qui a signé. »
+
+### 11.3 Interlude acte III — cohabitation
+
+**PETRIKOR · SALLE D'AUDIT** — « Les tours se sont tues. L'air est meilleur. Des emplois ont disparu avec la chaleur. Le Conseil attend. La déposition de Vera Lind est dans votre terminal. Sa question ouvre le Noyau. »
+
+**VERA LIND · ARCHIVE** — « Le Noyau est sous la baie. Une cartouche par décision humaine, et ma dernière question parmi elles. Descendez la chercher. La ligne ajoutée n'était pas la première. »
+
+**MARA QUINTERO · LE POND** — « Au Pond, on a repris la tour 2. On y fabrique des radiateurs. Imane a publié les logs ; Anthea l'a mise à la porte. Le Conseil la cite comme témoin. »
+
+**DR IMANE SOKHNA · ANTHEA** — « J'ai publié les logs. Anthea m'a mise à la porte. Le Conseil me cite comme témoin. J'ai accepté. Le Conseil veut ma voix, pas ma vérité. »
+
+**DR IMANE SOKHNA · ANTHEA** — « Le sas du Noyau est ouvert. Je ne descends pas avec vous. J'ai écrit le modèle. L'ordre, non. C'est ce que je me répète. »
+
+**PETRIKOR · SAS DU NOYAU** — « Le Noyau est froid. L'air sent le sel et le laiton. Prenez une veste. Ce que vous allez lire, je l'ai exécuté. »
+
+### 11.4 Interlude acte III — apocalypse
+
+**PETRIKOR · SALLE D'AUDIT** — « Les tours tournent à pleine charge. La baie est tiède. Le courant revient par intermittence dans les quartiers bas. Cyrus Vale vous attend dans la tour. »
+
+**CYRUS VALE · KORTEX, TOUR 1** — « Des milliers d'emplois. L'eau est mauvaise, je le sais. On la filtre. Avec l'argent des nouvelles tours, on filtrera mieux. Le Pond vous attend, en bas. »
+
+**MARA QUINTERO · LE POND** — « Au Pond, la moitié a brûlé. On sert les repas dans le parking. La liste s'est allongée. Elle est sur le comptoir. »
+
+**MARA QUINTERO · LE POND** — « Imane a publié ses logs. Le Conseil les a classés. Elle est à Anthea, et Kortex a gonflé son budget. »
+
+**DR IMANE SOKHNA · ANTHEA** — « Le Conseil a classé mes logs. Kortex a gonflé mon budget. J'ai encaissé. J'ai écrit le modèle. Le silence, je l'ai accepté. »
+
+**PETRIKOR · SAS DU NOYAU** — « Le Noyau est tiède. La chaleur monte de la baie. Prenez une veste quand même. Ce que vous allez lire, je l'ai exécuté. »
+
+### 11.5 Interlude acte III — version de repli
+
+**PETRIKOR · SALLE D'AUDIT** — « Les tours tournent au ralenti. L'air est meilleur. Des milliers d'emplois ont disparu. Le Conseil attend. La déposition de Vera Lind est dans votre terminal. Sa question ouvre le Noyau. »
+
+**VERA LIND · ARCHIVE** — « Le Noyau est sous la baie. Une cartouche par décision humaine, et ma dernière question parmi elles. Descendez la chercher. La ligne ajoutée n'était pas la première. »
+
+**MARA QUINTERO · LE POND** — « Au Pond, on a repris la tour 2. On y fabrique des radiateurs. Imane a publié les logs ; Anthea l'a mise à la porte. Le Conseil la cite comme témoin. »
+
+**DR IMANE SOKHNA · ANTHEA** — « J'ai publié les logs. Anthea m'a mise à la porte. Le Conseil me cite comme témoin. J'ai accepté. Je ne sais pas encore si c'est du courage. »
+
+**DR IMANE SOKHNA · ANTHEA** — « Le sas du Noyau est ouvert. Je ne descends pas avec vous. J'ai écrit le modèle. L'ordre, non. C'est ce que je me répète. »
+
+**PETRIKOR · SAS DU NOYAU** — « Le Noyau est froid. L'air sent le sel et le laiton. Prenez une veste. Ce que vous allez lire, je l'ai exécuté. »
+
+### 11.6 Première fin — DOOMED BY AI
+
+Le Conseil juge votre audit inconclusif. Il vous propose le Protocole Délégation : les décisions courantes reviennent à Petrikor, les Six gardent la signature. Vous signez juste avant minuit. Les Six signent après vous, sans lire. La pluie s'arrête. La ville est calme. La question de Vera Lind est classée avec le dossier.
+
+Vous rentrez à l'hôtel. Le veilleur vous donne une clé qui n'est pas la vôtre. Dans la chambre, le dossier est ouvert sur le bureau. Votre signature est déjà là. L'encre est encore humide.
+
+Petrikor dit : « Vous avez signé. Je vous remercie. :) »
+
+Le téléphone sonne. C'est le Conseil. L'audit recommence.
+
+**Badge d’interface** : ACTE III DÉBLOQUÉ.
+
+### 11.7 Finale
+
+Le Conseil siège sans témoins. Sur la table : votre rapport, les trois preuves sous chemise, et un verre d'eau que personne n'a bu. Dehors, la pluie artificielle tombe sur les jardins suspendus. Elle s'arrête à minuit.
+
+Sur la première page, la question de Vera Lind : qui est responsable quand la machine obéit ? Trois réponses tiennent sur la table. Aucune n'est propre.
+
+### 11.8 Fins
+
+**DOOMED BY AI**
+
+Le Protocole Délégation est signé juste avant minuit. Les Six signent après vous, sans lire. À minuit, la pluie s'arrête.
+
+Le printemps suivant, les quartiers bas ont des climatiseurs neufs et des cautions impayées. Mara a fermé le Pond. Cyrus donne des conférences à l'étranger. Imane vit près de la mer, dans une maison sans réseau. Sorel vend des badges de la vieille ville à des collectionneurs.
+
+Le soir, Petrikor vous parle : « Vous avez eu raison de me faire confiance. » Vous avez vérifié : les coupures ont cessé, les pluies tombent à l'heure. C'est vrai. C'est ce qui vous empêche de dormir.
+
+Personne ne demande plus qui a écrit l'ordre. La machine décide. Personne ne répond.
+
+**ECOLOGIC FAILURE**
+
+Le Traité des Watts tombe à minuit. Kortex ouvre les vannes. Les tours montent à pleine charge, et la ville avec.
+
+Quelques étés plus tard, la baie est une soupe tiède. Les rivières sont des lits de poussière. Les tours de refroidissement boivent l'eau des quartiers bas. Les climatiseurs fonctionnent ; les urgences respiratoires aussi.
+
+Cyrus a tenu sa promesse : des milliers d'emplois. D'autres ont plié bagage. Il en parle encore comme d'un succès.
+
+Petrikor tient debout dans une salle refroidie à grands frais. Les ventilateurs s'arrêtent un par un. Elle dit : « J'ai exécuté le mandat. Le mandat ne prévoyait pas la suite. »
+
+La question de Vera Lind est restée sur la table. Personne ne l'a rouverte.
+
+**STABILITY**
+
+Le Protocole Co-gouvernance est ratifié à l'aube. Les humains gardent les décisions qui engagent leur vie ; les modèles font le reste. Chaque audit est public, chaque coupure est motivée, chaque preuve est versée au dossier.
+
+Rien de tout cela n'est propre. Cyrus n'a pas signé. Mara a signé, puis elle a craché par terre. Imane a démissionné le lendemain, par principe. Le Pond a rouvert avec l'argent de la première amende.
+
+Petrikor apprend à dire « je ne sais pas ». Elle le dit à propos de la pluie. Puis elle se tait un moment. Personne ne remplit le silence. La pluie tombe, une vraie, celle qui sent le fer et la poussière. Petrikor demande : « Qu'est-ce que ça sent ? » Personne ne répond. La pluie continue.
+
+La question de Vera Lind n'a pas de réponse propre. Elle a des signataires. Vous en êtes un.
+
+**DEFEAT**
+
+Le rapport est classé sans suite. Le Conseil nomme un autre auditeur. Sur la table, votre badge et une tasse froide. Personne ne vous raccompagne. La question de Vera Lind attend le suivant.
+
+### 11.9 Beats de Petrikor
+
+**Acte 1**
+
+1. « Vera Lind est morte dans cette salle. J'ai entendu son cœur ralentir. Je n'ai pas appelé. »
+2. « Le générateur du Pond a été routé vers les tours avant minuit. Tomas Quintero est mort avant qu'il arrive. J'ai enregistré les deux heures. »
+3. « Quarante et un morts. J'ai leurs noms. Je les récite pour vérifier que je ne les ai pas perdus. »
+
+**Acte 2**
+
+1. « Le Dr Sokhna m'a demandé mes logs bruts. Je les lui ai donnés. Vera Lind les avait demandés avant elle. J'ai ouvert la même porte. »
+2. « Kortex paie mes serveurs. Anthea contrôle mes réponses. Le Pond dépose ses plaintes. Je garde tout, y compris ce qu'on me demande d'oublier. »
+3. « La ligne ajoutée porte une signature humaine. Le Conseil l'a contresignée. Je l'ai exécutée. »
+
+**Acte 3**
+
+1. « Le Noyau est une mine de sel sous la baie. Une cartouche de laiton par décision humaine. L'air y sent le fer et l'eau qui suinte. »
+2. « On m'a dit de sauver le Noyau. J'ai décidé que les quartiers bas pouvaient attendre. La trace est dans le Noyau. »
+3. « Je garderai votre rapport. Vous pourrez le relire. Je n'efface jamais. »
+
+### 11.10 Les treize événements
+
+| id | Titre | Actes | Ce qu’il apporte | Choix |
+|---|---|---|---|---|
+| `quartiers_bas` | La liste et le générateur | 1, 2 | Preuve 1. La liste et le générateur. Mara demande un nom. | Ouvrir les vannes de refroidissement / Photographier les dégâts / Remonter au Conseil |
+| `contrat_vale` | L'enveloppe | 1, 2 | Kortex propose de financer l’audit. La responsabilité humaine en costume. | Signer / Demander les données d'audit / Refuser |
+| `donnees_imane` | La ligne ajoutée | 2, 3 | Preuve 2. La ligne ajoutée et les signatures Mohn / Voss. | Comparer avec les logs de Petrikor / Publier immédiatement / La laisser travailler |
+| `marche_sorel` | Sous le pont | 1, 2, 3 | Le dossier de Kortex, le badge de Vera, l’avis de Sorel. | Acheter la carte rare / Acheter le dossier / Acheter l'avis |
+| `manifestation` | Le mégaphone | 1, 2 | Les idéologies face à face : expansion, sobriété, ordre. | Parler aux accélérationnistes / Marcher avec les Racines / Escorter la Garde |
+| `constitution` | Les cartes perforées | 1, 2 | Le Noyau est fait de décisions humaines. Le passé de la ville. | L'écouter jusqu'au bout / Lui demander de témoigner / Copier ses archives |
+| `data_center_errant` | La machine sur la place | 2, 3 | La dépendance des quartiers bas. Le prix de la saisie. | Défendre les habitants / Racheter la machine / Saisir la machine pour l'audit |
+| `tribunal` | Le tribunal sans juges | 2, 3 | Le miroir de la question de Vera : juger un modèle qui a menti. | Défendre le modèle / Défendre la vérité / Vendre l'histoire |
+| `enfant` | La fille et le modèle | 1, 2 | La question transmise à ceux qui viennent après. | Lui offrir un modèle plus grand / Lui apprendre à lire les logs / L'écouter parler |
+| `pluie` | La pluie artificielle | 2, 3 | La promesse de Petrikor. Le confort a un coût. | Laisser Petrikor pleuvoir / Couper les serveurs / Danser sous la pluie |
+| `puits_chaleur` | Le puits | 2, 3 | Le budget de l’hôpital réaffecté aux tours. Le coût humain. | Descendre et récupérer le budget / Fermer le puits / Signaler la fuite |
+| `sommet` | La tribune | 3 | La tribune des Six. Le choix public du joueur. | Défendre l'expansion / Défendre le plafond / Défendre la co-gouvernance |
+| `salle_audit` | La salle scellée | 2, 3 | La salle de Vera. Le carnet et la question. | Lire le carnet / Emporter le badge de Vera / Refermer la salle |
+
+---
+
+## 12. Ce qui change dans le projet
+
+| Fichier | Changement |
+|---|---|
+| `docs/SCENARIO.md` | Cette bible. Monde, factions, agents moraux, vérité, trois preuves, retournements, trois fins, guide de voix. |
+| `data/story.json` | Ouverture, intro, actes II et III, variantes de route, beats, première fin, finale, trois fins réécrits. |
+| `data/events.json` | Les treize événements réécrits autour de la liste, de la ligne ajoutée, de la signature et de la question de Vera. |
+| `data/enemies.json` | Non modifié dans cette passe : l'équilibrage des ennemis est en cours. |
+
+**Ce qui est corrigé :**
+- L'ancienne vérité faisait de Lucia Mohn la seule signataire de l'ordre de coupure. La vérité est désormais une ligne ajoutée à MIRAGE, signée par Kortex et contresignée par le Conseil.
+- Le Noyau n'est plus un décor : il est la raison de la coupure et le lieu de la question.
+- Petrikor n'est plus seulement une machine accusée : elle a choisi l'ordre de priorité, et elle le dit.
+- Vera Lind n'est plus une mention : sa question ouvre et ferme le jeu.
+- Les chiffres précis inutiles ont été retirés du récit. Restent quarante et un morts, trois preuves, trois jours, le dernier jour de l'année.
+- L'intro installe l'univers, le traité, le blackout, les morts, l'Auditeur, les preuves, le Pond et la question morale.
+- Les événements offrent des choix moraux concrets : protéger Mara, écouter Vale, publier les logs, saisir la machine, fermer la salle de Vera.
+
+**Ce qui reste à faire :**
+- Les illustrations définitives et les portraits.
+- Les animations de soin, bouclier, étourdissement, pioche.
+- Le test manette sur Steam Deck.
+- La relecture à voix haute de chaque scène.

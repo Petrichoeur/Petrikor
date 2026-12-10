@@ -1,0 +1,11 @@
+# Godot cache and generated imports
+.godot/
+*.tmp
+*.log
+.DS_Store
+
+# Local captures / work in progress (the curated docs/progress is kept)
+/tmp/
+/tests/CardPreview.tscn
+/tests/card_preview.gd
+/tests/card_preview.gd.uid

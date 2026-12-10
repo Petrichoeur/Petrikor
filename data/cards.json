@@ -1,0 +1,2019 @@
+{
+  "cards": [
+    {
+      "id": "sonde",
+      "name": "Sonde locale",
+      "type": "model",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "serveur",
+      "name": "Serveur de calcul",
+      "type": "model",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "relais",
+      "name": "Relais NPU",
+      "type": "model",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 1,
+      "health": 4,
+      "text": "À l'arrivée : gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "sentinelle",
+      "name": "Sentinelle",
+      "type": "model",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 4,
+      "keywords": [
+        "garde"
+      ],
+      "text": "Garde."
+    },
+    {
+      "id": "noeud",
+      "name": "Nœud d'inférence",
+      "type": "model",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 2,
+      "health": 5,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "automate",
+      "name": "Automate de secours",
+      "type": "model",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 5,
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "text": "À l'arrivée : gagne 2 bouclier."
+    },
+    {
+      "id": "requete",
+      "name": "Requête",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "text": "3 dégâts à un Modèle ennemi ou à l'adversaire.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "enemy_model_or_operator"
+        }
+      ]
+    },
+    {
+      "id": "cache",
+      "name": "Cache",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "text": "Gagne 4 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "id": "analyse",
+      "name": "Analyse",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "text": "Pioche 2 cartes.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "purge",
+      "name": "Purge",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "rare",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "text": "Détruit un Modèle ennemi.",
+      "effects": [
+        {
+          "op": "destroy",
+          "target": "enemy_model"
+        }
+      ]
+    },
+    {
+      "id": "recrutement",
+      "name": "Recrutement",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "text": "Invoque deux Sondes locales.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "sonde",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "rafale",
+      "name": "Rafale",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "text": "5 dégâts à l'adversaire.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 5,
+          "target": "operator"
+        }
+      ]
+    },
+    {
+      "id": "balayage",
+      "name": "Balayage",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "rare",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "text": "3 dégâts à tous les Modèles ennemis.",
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "surcharge",
+      "name": "Surcharge",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "text": "+3 ATQ à un Modèle allié.",
+      "effects": [
+        {
+          "op": "buff",
+          "attack": 3,
+          "target": "friendly_model"
+        }
+      ]
+    },
+    {
+      "id": "fine_tuning",
+      "name": "Fine-tuning",
+      "type": "upgrade",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "stat_bonus": {
+        "attack": 2,
+        "health": 1
+      },
+      "text": "Attache : +2 ATQ, +1 VIE."
+    },
+    {
+      "id": "guardrail",
+      "name": "Guardrail",
+      "type": "upgrade",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "stat_bonus": {
+        "health": 3
+      },
+      "keywords": [
+        "garde"
+      ],
+      "text": "Attache : +3 VIE et Garde."
+    },
+    {
+      "id": "quantization",
+      "name": "Quantization",
+      "type": "upgrade",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 1
+      },
+      "stat_bonus": {
+        "attack": 1,
+        "health": 2
+      },
+      "text": "Attache : +1 ATQ, +2 VIE."
+    },
+    {
+      "id": "rag",
+      "name": "RAG",
+      "type": "upgrade",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "stat_bonus": {
+        "attack": 1,
+        "health": 2
+      },
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Attache : +1 ATQ, +2 VIE. Pioche 1."
+    },
+    {
+      "id": "distillation",
+      "name": "Distillation",
+      "type": "upgrade",
+      "family": "neutral",
+      "rarity": "rare",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "stat_bonus": {
+        "attack": 3
+      },
+      "text": "Attache : +3 ATQ."
+    },
+    {
+      "id": "dense_scaler",
+      "name": "Scaler",
+      "type": "model",
+      "family": "dense",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 1,
+          "target": "enemy_model"
+        }
+      ]
+    },
+    {
+      "id": "dense_marteau",
+      "name": "Le Marteau",
+      "type": "model",
+      "family": "dense",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 3,
+      "health": 3,
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 1
+        }
+      ],
+      "text": "À l'arrivée : 1 dégât à tous les Modèles ennemis."
+    },
+    {
+      "id": "dense_forge",
+      "name": "La Forge",
+      "type": "model",
+      "family": "dense",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 4,
+      "text": "À l'arrivée : +1 ATQ à tous tes Modèles.",
+      "effects": [
+        {
+          "op": "buff",
+          "attack": 1,
+          "target": "all_friendly_models"
+        }
+      ]
+    },
+    {
+      "id": "dense_frontier",
+      "name": "Le Frontière",
+      "type": "model",
+      "family": "dense",
+      "rarity": "rare",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 5,
+      "health": 6,
+      "keywords": [
+        "garde"
+      ],
+      "text": "Garde."
+    },
+    {
+      "id": "dense_monolithe",
+      "name": "Le Monolithe",
+      "type": "model",
+      "family": "dense",
+      "rarity": "rare",
+      "cost": {
+        "resource": "gpu",
+        "amount": 6
+      },
+      "attack": 7,
+      "health": 7,
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 2
+        }
+      ],
+      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis."
+    },
+    {
+      "id": "dense_rupture",
+      "name": "Rupture",
+      "type": "tactic",
+      "family": "dense",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "text": "6 dégâts à un Modèle ennemi. 2 dégâts à l'adversaire.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "enemy_model"
+        },
+        {
+          "op": "damage",
+          "amount": 2,
+          "target": "operator"
+        }
+      ]
+    },
+    {
+      "id": "moe_routeur",
+      "name": "Le Routeur",
+      "type": "model",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "text": "À l'arrivée : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "moe_choeur",
+      "name": "Le Chœur",
+      "type": "model",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "moe_gate",
+      "name": "Le Gate",
+      "type": "model",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 5,
+      "keywords": [
+        "garde"
+      ],
+      "text": "Garde."
+    },
+    {
+      "id": "moe_experts",
+      "name": "Les Experts",
+      "type": "model",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "moe_bascule",
+      "name": "Bascule",
+      "type": "upgrade",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "stat_bonus": {
+        "attack": 2,
+        "health": 1
+      },
+      "text": "Attache : +2 ATQ, +1 VIE."
+    },
+    {
+      "id": "moe_redistribution",
+      "name": "Redistribution",
+      "type": "tactic",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "text": "Pioche 1 carte. Gagne 1 CPU.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "resource",
+          "resource": "cpu",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "latent_embeddeur",
+      "name": "L'Embeddeur",
+      "type": "model",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "text": "À l'arrivée : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "latent_reveur",
+      "name": "Le Rêveur",
+      "type": "model",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "latent_compresseur",
+      "name": "Le Compresseur",
+      "type": "model",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 3,
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "À l'arrivée : pioche 1 carte."
+    },
+    {
+      "id": "latent_generatif",
+      "name": "Le Génératif",
+      "type": "model",
+      "family": "latent",
+      "rarity": "rare",
+      "cost": {
+        "resource": "npu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 5,
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 2,
+          "target": "enemy_model"
+        }
+      ],
+      "text": "À l'arrivée : 2 dégâts à un Modèle ennemi."
+    },
+    {
+      "id": "latent_decodage",
+      "name": "Décodage",
+      "type": "tactic",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 2
+      },
+      "text": "6 dégâts à un Modèle ennemi.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "enemy_model"
+        }
+      ]
+    },
+    {
+      "id": "latent_brouillard",
+      "name": "Brouillard",
+      "type": "tactic",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 1
+      },
+      "text": "Étourdit un Modèle ennemi : il ne peut plus attaquer.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        }
+      ]
+    },
+    {
+      "id": "latent_echange",
+      "name": "Échange latent",
+      "type": "tactic",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "text": "Pioche 2 cartes. Gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "gofai_symbolique",
+      "name": "Le Symbolique",
+      "type": "model",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "keywords": [
+        "garde"
+      ],
+      "text": "Garde."
+    },
+    {
+      "id": "gofai_solveur",
+      "name": "Le Solveur",
+      "type": "model",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "À l'arrivée : pioche 1 carte."
+    },
+    {
+      "id": "gofai_arbre",
+      "name": "L'Arbre",
+      "type": "model",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "gofai_base",
+      "name": "La Base",
+      "type": "model",
+      "family": "gofai",
+      "rarity": "rare",
+      "cost": {
+        "resource": "cpu",
+        "amount": 2
+      },
+      "attack": 3,
+      "health": 4,
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "text": "À l'arrivée : gagne 2 bouclier."
+    },
+    {
+      "id": "gofai_contre",
+      "name": "Contre-exemple",
+      "type": "tactic",
+      "family": "gofai",
+      "rarity": "rare",
+      "cost": {
+        "resource": "cpu",
+        "amount": 2
+      },
+      "text": "Étourdit tous les Modèles ennemis. Gagne 3 bouclier.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "all_enemy_models"
+        },
+        {
+          "op": "shield",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "gofai_plan",
+      "name": "Plan",
+      "type": "tactic",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 1
+      },
+      "text": "Pioche 1 carte. Gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "gofai_fusion",
+      "name": "Fusion",
+      "type": "upgrade",
+      "family": "gofai",
+      "rarity": "rare",
+      "cost": {
+        "resource": "cpu",
+        "amount": 2
+      },
+      "stat_bonus": {
+        "attack": 2,
+        "health": 3
+      },
+      "text": "Attache : +2 ATQ, +3 VIE."
+    },
+    {
+      "id": "enemy_drone",
+      "name": "Drone de la Fédération",
+      "type": "model",
+      "family": "enemy",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 0
+      },
+      "attack": 1,
+      "health": 2,
+      "text": "Un drone de surveillance."
+    },
+    {
+      "id": "enemy_ver",
+      "name": "Ver de données",
+      "type": "model",
+      "family": "enemy",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 0
+      },
+      "attack": 1,
+      "health": 4,
+      "text": "Un parasite d'archive."
+    },
+    {
+      "id": "enemy_ferme",
+      "name": "Ventilateur",
+      "type": "model",
+      "family": "enemy",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 0
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "Un module de refroidissement."
+    },
+    {
+      "id": "enemy_sycophante",
+      "name": "Écho flatteur",
+      "type": "model",
+      "family": "enemy",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 0
+      },
+      "attack": 1,
+      "health": 3,
+      "text": "Un reflet complaisant."
+    },
+    {
+      "id": "enemy_oracle",
+      "name": "Reflet",
+      "type": "model",
+      "family": "enemy",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 0
+      },
+      "attack": 3,
+      "health": 4,
+      "text": "Votre propre image, inversée."
+    },
+    {
+      "id": "enemy_noyau",
+      "name": "Souvenir",
+      "type": "model",
+      "family": "enemy",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 0
+      },
+      "attack": 4,
+      "health": 6,
+      "text": "Un fragment du Noyau."
+    },
+    {
+      "id": "enemy_garde",
+      "name": "Chien de garde",
+      "type": "model",
+      "family": "enemy",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 0
+      },
+      "attack": 2,
+      "health": 5,
+      "keywords": [
+        "garde"
+      ],
+      "text": "Garde."
+    },
+    {
+      "id": "n_parefeu",
+      "name": "Pare-feu",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "text": "Gagne 7 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 7
+        }
+      ]
+    },
+    {
+      "id": "n_sonde_avancee",
+      "name": "Sonde avancée",
+      "type": "model",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "n_calculateur",
+      "name": "Calculateur",
+      "type": "model",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "n_relais_double",
+      "name": "Relais double",
+      "type": "model",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 1,
+      "health": 4,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "n_contre_mesure",
+      "name": "Contre-mesure",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "text": "Étourdit un Modèle ennemi. Pioche 1.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "n_blindage",
+      "name": "Blindage",
+      "type": "upgrade",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "stat_bonus": {
+        "attack": 1,
+        "health": 4
+      },
+      "text": "Attache : +1 ATQ, +4 VIE."
+    },
+    {
+      "id": "n_verrou",
+      "name": "Verrou",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "text": "Étourdit un Modèle ennemi.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        }
+      ]
+    },
+    {
+      "id": "n_recuperation",
+      "name": "Récupération",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "text": "Gagne 4 bouclier. Pioche 1.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 4
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "n_collecteur",
+      "name": "Collecteur",
+      "type": "model",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "n_essaim",
+      "name": "Essaim",
+      "type": "tactic",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "text": "Invoque trois Sondes locales.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "sonde",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "n_forteresse",
+      "name": "Forteresse",
+      "type": "model",
+      "family": "neutral",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 3,
+      "health": 7,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "d_fournaise",
+      "name": "Fournaise",
+      "type": "model",
+      "family": "dense",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 4,
+      "text": "À l'arrivée : 1 dégât à tous les Modèles ennemis.",
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "d_belier",
+      "name": "Bélier",
+      "type": "model",
+      "family": "dense",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 4,
+      "health": 3,
+      "text": "À l'arrivée : +1 ATQ à tous tes Modèles.",
+      "effects": [
+        {
+          "op": "buff",
+          "attack": 1,
+          "target": "all_friendly_models"
+        }
+      ]
+    },
+    {
+      "id": "d_titan",
+      "name": "Titan",
+      "type": "model",
+      "family": "dense",
+      "rarity": "rare",
+      "cost": {
+        "resource": "gpu",
+        "amount": 6
+      },
+      "attack": 7,
+      "health": 7,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "d_charge",
+      "name": "Charge",
+      "type": "tactic",
+      "family": "dense",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "text": "+2 ATQ à tous tes Modèles.",
+      "effects": [
+        {
+          "op": "buff",
+          "attack": 2,
+          "target": "all_friendly_models"
+        }
+      ]
+    },
+    {
+      "id": "d_deflagration",
+      "name": "Déflagration",
+      "type": "tactic",
+      "family": "dense",
+      "rarity": "rare",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "text": "4 dégâts à tous les Modèles ennemis.",
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "id": "d_blindage_lourd",
+      "name": "Blindage lourd",
+      "type": "upgrade",
+      "family": "dense",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "stat_bonus": {
+        "attack": 0,
+        "health": 5
+      },
+      "text": "Attache : +5 VIE."
+    },
+    {
+      "id": "d_fureur",
+      "name": "Fureur",
+      "type": "upgrade",
+      "family": "dense",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "stat_bonus": {
+        "attack": 3,
+        "health": -1
+      },
+      "text": "Attache : +3 ATQ, -1 VIE."
+    },
+    {
+      "id": "d_pression",
+      "name": "Pression",
+      "type": "tactic",
+      "family": "dense",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "text": "3 dégâts à l'adversaire. Pioche 1.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "operator"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "d_reacteur",
+      "name": "Réacteur",
+      "type": "model",
+      "family": "dense",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 3,
+      "health": 3,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "d_broie",
+      "name": "Broyeur",
+      "type": "model",
+      "family": "dense",
+      "rarity": "rare",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 5,
+      "health": 5,
+      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis.",
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "d_impact",
+      "name": "Impact",
+      "type": "tactic",
+      "family": "dense",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "text": "3 dégâts à un Modèle ennemi. +1 ATQ à tous tes Modèles.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "enemy_model"
+        },
+        {
+          "op": "buff",
+          "attack": 1,
+          "target": "all_friendly_models"
+        }
+      ]
+    },
+    {
+      "id": "m_expert_code",
+      "name": "Expert Code",
+      "type": "model",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "text": "À l'arrivée : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "m_expert_memoire",
+      "name": "Expert Mémoire",
+      "type": "model",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "text": "À l'arrivée : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "m_portail",
+      "name": "Portail",
+      "type": "model",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 4,
+      "text": "À l'arrivée : gagne 1 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "m_routage",
+      "name": "Routage",
+      "type": "tactic",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "text": "Gagne 1 NPU.",
+      "effects": [
+        {
+          "op": "resource",
+          "resource": "npu",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "m_consensus",
+      "name": "Consensus",
+      "type": "tactic",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 2
+      },
+      "text": "Pioche 2 cartes. Gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "m_jury",
+      "name": "Jury",
+      "type": "upgrade",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "stat_bonus": {
+        "attack": 1,
+        "health": 3
+      },
+      "text": "Attache : +1 ATQ, +3 VIE."
+    },
+    {
+      "id": "m_arbitre",
+      "name": "Arbitre",
+      "type": "model",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "m_echangeur",
+      "name": "Échangeur",
+      "type": "model",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 4,
+      "health": 4,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "m_division",
+      "name": "Division",
+      "type": "tactic",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "text": "Invoque deux Routeurs.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "moe_routeur",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "m_fusion_experts",
+      "name": "Fusion d'experts",
+      "type": "tactic",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "text": "+2 ATQ à tous tes Modèles. Pioche 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "attack": 2,
+          "target": "all_friendly_models"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "m_sonde_experte",
+      "name": "Sonde experte",
+      "type": "model",
+      "family": "moe",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "text": "À l'arrivée : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "l_espace",
+      "name": "Espace latent",
+      "type": "model",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 3
+      },
+      "attack": 2,
+      "health": 5,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "l_interpolation",
+      "name": "Interpolation",
+      "type": "tactic",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 2
+      },
+      "text": "Pioche 3 cartes.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "l_compression",
+      "name": "Compression",
+      "type": "upgrade",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 1
+      },
+      "stat_bonus": {
+        "attack": 0,
+        "health": 4
+      },
+      "text": "Attache : +4 VIE."
+    },
+    {
+      "id": "l_reve_lucide",
+      "name": "Rêve lucide",
+      "type": "tactic",
+      "family": "latent",
+      "rarity": "rare",
+      "cost": {
+        "resource": "npu",
+        "amount": 3
+      },
+      "text": "Étourdit tous les Modèles ennemis. Pioche 1.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "all_enemy_models"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "l_noeud",
+      "name": "Nœud latent",
+      "type": "model",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "text": "À l'arrivée : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "l_projection",
+      "name": "Projection",
+      "type": "tactic",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 1
+      },
+      "text": "2 dégâts à un Modèle ennemi. Pioche 1.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 2,
+          "target": "enemy_model"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "l_memoire",
+      "name": "Mémoire associative",
+      "type": "upgrade",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 2
+      },
+      "stat_bonus": {
+        "attack": 1,
+        "health": 1
+      },
+      "text": "Attache : +1 ATQ, +1 VIE. Pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "l_onde",
+      "name": "Onde",
+      "type": "tactic",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 2
+      },
+      "text": "3 dégâts à tous les Modèles ennemis.",
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "l_condenseur",
+      "name": "Condenseur",
+      "type": "model",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 5,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "l_filtre",
+      "name": "Filtre",
+      "type": "tactic",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "text": "Gagne 3 bouclier. Pioche 1.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "l_songe",
+      "name": "Songe",
+      "type": "model",
+      "family": "latent",
+      "rarity": "common",
+      "cost": {
+        "resource": "npu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "g_heuristique",
+      "name": "Heuristique",
+      "type": "model",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "text": "À l'arrivée : gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "g_arbre_decision",
+      "name": "Arbre de décision",
+      "type": "tactic",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 1
+      },
+      "text": "Pioche 1. Gagne 3 bouclier.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "shield",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "g_minimax",
+      "name": "Minimax",
+      "type": "tactic",
+      "family": "gofai",
+      "rarity": "rare",
+      "cost": {
+        "resource": "cpu",
+        "amount": 2
+      },
+      "text": "Détruit un Modèle ennemi.",
+      "effects": [
+        {
+          "op": "destroy",
+          "target": "enemy_model"
+        }
+      ]
+    },
+    {
+      "id": "g_base_regles",
+      "name": "Base de règles",
+      "type": "upgrade",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 2
+      },
+      "stat_bonus": {
+        "attack": 1,
+        "health": 3
+      },
+      "text": "Attache : +1 ATQ, +3 VIE."
+    },
+    {
+      "id": "g_planificateur",
+      "name": "Planificateur",
+      "type": "model",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "g_procureur",
+      "name": "Procureur",
+      "type": "model",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "g_analyse_formelle",
+      "name": "Analyse formelle",
+      "type": "tactic",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 2
+      },
+      "text": "Pioche 2 cartes. Gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "g_automate",
+      "name": "Automate",
+      "type": "model",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 3
+      },
+      "attack": 2,
+      "health": 5,
+      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis.",
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "g_garde_statique",
+      "name": "Garde statique",
+      "type": "upgrade",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 1
+      },
+      "stat_bonus": {
+        "attack": 0,
+        "health": 3
+      },
+      "text": "Attache : +3 VIE et Garde.",
+      "keywords": [
+        "garde"
+      ]
+    },
+    {
+      "id": "g_contradiction",
+      "name": "Contradiction",
+      "type": "tactic",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 1
+      },
+      "text": "Étourdit un Modèle ennemi. Gagne 1 bouclier.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        },
+        {
+          "op": "shield",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "g_memoire_fer",
+      "name": "Mémoire de fer",
+      "type": "model",
+      "family": "gofai",
+      "rarity": "common",
+      "cost": {
+        "resource": "cpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

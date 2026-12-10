@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/vfx_effect.gd" id="1_vfx"]
+
+[node name="VfxEffect" type="Control"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 256.0
+offset_bottom = 256.0
+mouse_filter = 2
+z_index = 200
+script = ExtResource("1_vfx")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(128, 128)

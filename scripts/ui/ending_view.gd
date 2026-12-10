@@ -1,0 +1,83 @@
+class_name EndingView
+extends Control
+
+signal restart
+signal menu
+
+## Only the defeat is local: the three story endings live in data/story.json.
+const EPILOGUES := {
+	"DEFEAT": "Le rapport est classé sans suite. Le Conseil nomme un autre auditeur. Sur la table, votre badge et une tasse froide. Personne ne vous raccompagne.",
+}
+
+const COLORS := {
+	"DOOMED BY AI": "b98cff",
+	"ECOLOGIC FAILURE": "ffb454",
+	"STABILITY": "8bd98c",
+	"DEFEAT": "ff6b7a",
+}
+
+const LABELS := {
+	"DOOMED BY AI": "Doomed by AI",
+	"ECOLOGIC FAILURE": "Ecologic Failure",
+	"STABILITY": "Stability",
+	"DEFEAT": "Audit compromis",
+}
+
+func setup(ending: String, run: RunState, epilogue_text: String = "", note: String = "") -> void:
+	_build(ending, run, epilogue_text, note)
+
+func _build(ending: String, run: RunState, epilogue_text: String = "", note: String = "") -> void:
+	UiTheme.clear(self)
+	add_child(UiTheme.background("res://assets/gen/bg_main.png"))
+
+	var color := Color(str(COLORS.get(ending, "6fd6c9")))
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(center)
+	var frame := PanelContainer.new()
+	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(UiTheme.SURFACE, UiTheme.LINE, 1, 12))
+	frame.custom_minimum_size = Vector2(860, 0)
+	center.add_child(frame)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 14)
+	frame.add_child(column)
+
+	column.add_child(UiTheme.overline("Fin d'audit", UiTheme.TEXT_MUTED))
+	column.add_child(UiTheme.title(str(LABELS.get(ending, ending)), 42))
+	var rule := ColorRect.new()
+	rule.color = color
+	rule.custom_minimum_size = Vector2(64, 3)
+	column.add_child(rule)
+
+	if not note.is_empty():
+		var note_badge := UiTheme.badge(note, color, 10)
+		note_badge.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		column.add_child(note_badge)
+
+	var body := epilogue_text if not epilogue_text.is_empty() else str(EPILOGUES.get(ending, "L'audit se termine sans conclusion."))
+	var epilogue := UiTheme.wrapped(body, 16, UiTheme.TEXT, 800)
+	epilogue.custom_minimum_size = Vector2(800, 0)
+	column.add_child(epilogue)
+	column.add_child(UiTheme.divider())
+
+	if run != null:
+		var stats := HBoxContainer.new()
+		stats.add_theme_constant_override("separation", 8)
+		stats.add_child(UiTheme.badge(run.family_label(), UiTheme.CYAN))
+		stats.add_child(UiTheme.badge("Empreinte %d" % run.empreinte, UiTheme.AMBER))
+		stats.add_child(UiTheme.badge("Emprise %d" % run.emprise, UiTheme.PURPLE))
+		stats.add_child(UiTheme.badge("Preuves %d / 3" % run.proofs, UiTheme.GOLD))
+		stats.add_child(UiTheme.badge("Couche %d" % run.floor_index, UiTheme.TEXT_DIM))
+		column.add_child(stats)
+
+	var buttons := HBoxContainer.new()
+	buttons.add_theme_constant_override("separation", 10)
+	column.add_child(buttons)
+	var restart_button := UiTheme.primary_button("Nouvelle run", 14)
+	restart_button.custom_minimum_size = Vector2(240, 50)
+	restart_button.pressed.connect(func(): restart.emit())
+	buttons.add_child(restart_button)
+	var menu_button := UiTheme.ghost_button("Menu", 13)
+	menu_button.custom_minimum_size = Vector2(160, 50)
+	menu_button.pressed.connect(func(): menu.emit())
+	buttons.add_child(menu_button)
