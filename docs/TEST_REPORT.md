@@ -7,7 +7,7 @@
 | Moteur + UI | `make test` | **519 vérifications, 0 échec** |
 | Run complète | `make smoke` | 207 cartes, deck builder, upgrade picker, run complète |
 | Mise en page | `make audit` | 18 vues d'écrans (dont archétype, récit, règles et sélecteur d'amélioration) : **0 débordement, 0 texte coupé, 0 chevauchement, contraste ≥ 4,5:1** |
-| Textes | `make text` | **645 chaînes (33 776 caractères), 0 erreur, 0 avertissement** |
+| Textes | `make text` | **645 chaînes (39 342 caractères), 0 erreur, 0 avertissement** |
 | Équilibrage | `make balance` | combat 1 à 3,3 tours de moyenne, rampe monotone, boss acte I 8/8 pour les 4 familles (11,8–13,5 tours) |
 | Captures | `make shots` | **23 captures + planche-contact** dans `docs/captures/` |
 

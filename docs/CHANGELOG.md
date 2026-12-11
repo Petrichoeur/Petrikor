@@ -22,7 +22,7 @@
 ### Parcours
 - **8 couches par acte**, arbre de décision sans croisement ; route principale + détours ; convergence vers le boss.
 - **Actes I–II en ascension**, **acte III en descente** dans le Noyau ; entrée au bon bord à chaque acte.
-- **Choix explicites** : 2–3 cartes de sceau accessibles avec type, route/détour, risque, récompense et bouton CHOISIR.
+- **Choix explicites** : 2–3 cartes de sceau accessibles avec type, route/détour, risque et récompense ; un clic sur le sceau ou la carte y mène directement, flèches + Entrée au clavier. Carte d'acte en pleine largeur sur `bg_map.png`, sceaux étiquetés.
 
 ### Combat et UI
 - Attaques **automatiques** des Modèles non utilisés en fin de tour ; frappe directe de l'adversaire sans défenseur.

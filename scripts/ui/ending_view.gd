@@ -6,7 +6,7 @@ signal menu
 
 ## Only the defeat is local: the three story endings live in data/story.json.
 const EPILOGUES := {
-	"DEFEAT": "Le rapport est classé sans suite. Le Conseil nomme un autre auditeur. Sur la table, votre badge et une tasse froide. Personne ne vous raccompagne.",
+	"DEFEAT": "Votre rapport est classé sans suite avant même d'atteindre la salle du Conseil. À midi, un autre Auditeur débarque sur le quai. Sur la table, il ne reste que votre badge et une tasse froide.",
 }
 
 const COLORS := {

@@ -51,7 +51,7 @@ La famille choisie au départ définit le **deck de départ de 20 cartes** et re
 
 ## 4. Le parcours
 
-Huit couches par acte, trois colonnes, un arbre de décision sans croisement. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss. Un panneau de choix liste les 2–3 sceaux accessibles, avec route principale/détour, risque et récompense. Types de nœuds :
+Huit couches par acte, trois colonnes, un arbre de décision sans croisement. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss. Un panneau de choix liste les 2–3 sceaux accessibles, avec route principale/détour, risque et récompense. Un clic sur un sceau ou sur sa carte y mène directement ; au clavier, les flèches changent la sélection et Entrée valide. Types de nœuds :
 
 - **Inférence** — combat standard.
 - **Benchmark** — élite, carte rare.

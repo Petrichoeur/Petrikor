@@ -174,28 +174,28 @@ func _fill_role_page(column: VBoxContainer) -> void:
 	column.add_child(_gap(16))
 
 	column.add_child(_body(
-		"Une nuit de décembre, le blackout : Petrikor a éteint des quartiers entiers. "
-		+ "Quarante et un morts. Depuis, le pays calcule dans le noir, et personne ne sait ce qu'elle regarde.",
+		"Une nuit de décembre, Petrikor a coupé le courant dans les quartiers bas d'Aurore. "
+		+ "Quarante et un morts dans le noir. La version officielle parle d'une simple défaillance.",
 		16,
 		UiTheme.TEXT
 	))
 	column.add_child(_gap(4))
 	column.add_child(_body(
-		"Tu es l'Auditeur. Le Conseil des Six doit renouveler le Traité des Watts avant minuit. "
-		+ "Le gouvernement doute de Petrikor : ton rapport décidera si elle garde les clés du pays.",
+		"Tu es l'Auditeur. Le Traité des Watts expire le 31 décembre à minuit : "
+		+ "ton rapport décidera si Petrikor garde les clés du pays, ou si le Conseil reprend la main.",
 		16,
 		UiTheme.TEXT_DIM
 	))
 	column.add_child(_gap(4))
 	column.add_child(_body(
-		"Commence au Pond. Écoute ceux qui savent. Ce que tu rapporteras au Conseil pèsera "
-		+ "plus lourd que la vérité.",
+		"Descends au Pond, remonte vers les tours, puis entre dans le Noyau. "
+		+ "Ici, chaque signature pèse plus lourd que la vérité.",
 		16,
 		UiTheme.TEXT_DIM
 	))
 
 	column.add_child(_gap(18))
-	column.add_child(_quote("Trois Preuves. Trois jours. Un pays à auditer."))
+	column.add_child(_quote("Trois jours. Trois preuves. Un pays à juger."))
 
 # ---------------------------------------------------------------------------
 # Page 2 — Le combat

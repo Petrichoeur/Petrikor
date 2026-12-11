@@ -190,9 +190,9 @@
       "hp": 70,
       "tagline": "Parasite des archives",
       "dialogue": {
-        "intro": "J'ai lu tous vos dossiers. Vous êtes si prévisible.",
-        "mid": "Encore un fichier ? Ne vous gênez pas.",
-        "defeat": "Vous... n'avez... rien... prouvé..."
+        "intro": "J'ai déjà parcouru vos dossiers. Vos conclusions sont d'une prévisibilité navrante.",
+        "mid": "Encore une pièce à conviction ? Laissez-moi la digérer.",
+        "defeat": "Archive corrompue... vous ne prouverez rien..."
       },
       "actions": [
         {
@@ -260,9 +260,9 @@
       "hp": 76,
       "tagline": "Militante anti-calcul",
       "dialogue": {
-        "intro": "Vous auditez une machine pendant que l'eau monte ?",
-        "mid": "Le Pond a perdu dix-neuf personnes. Vous en avez perdu combien ?",
-        "defeat": "Continuez l'audit. Mais regardez par la fenêtre, une fois."
+        "intro": "Vous venez auditer des câbles pendant que la baie déborde dans nos caves ?",
+        "mid": "Le Pond a enterré dix-neuf des siens. Vous avez enterré qui, vous ?",
+        "defeat": "Allez signer votre rapport. Mais ouvrez les yeux en traversant le pont."
       },
       "actions": [
         {
@@ -598,11 +598,11 @@
       "act": 2,
       "tier": "boss",
       "hp": 120,
-      "tagline": "Le modèle qui te renvoie ton reflet",
+      "tagline": "Modèle prédictif qui vous renvoie votre reflet",
       "dialogue": {
-        "intro": "Je ne prédis pas l'avenir. Je le classe.",
-        "mid": "Vous êtes dans mes données d'entraînement. Page 412.",
-        "defeat": "Score saturé. Recommencez."
+        "intro": "Je ne prédis pas l'avenir, Auditeur. Je le classe par rentabilité.",
+        "mid": "Votre profil figure déjà dans mon jeu d'entraînement. Annexe 412.",
+        "defeat": "Prédiction saturée. Reprise de la procédure."
       },
       "actions": [
         {
@@ -669,9 +669,9 @@
       "hp": 103,
       "tagline": "Sécurité du Noyau",
       "dialogue": {
-        "intro": "Périmètre du Noyau. Reculer de trois mètres.",
-        "mid": "Le périmètre se rétrécit.",
-        "defeat": "Bon... chien..."
+        "intro": "Périmètre scellé du Noyau. Reculez de trois mètres.",
+        "mid": "L'accès est révoqué. Le périmètre se referme.",
+        "defeat": "Unité neutralisée. Alerte transmise au Noyau."
       },
       "actions": [
         {
@@ -800,9 +800,9 @@
       "hp": 125,
       "tagline": "La machine qui tient le pays",
       "dialogue": {
-        "intro": "Je suis Petrikor. Je tiens l'eau, l'électricité, les secours, les transports, les cliniques, le calcul, la logistique. Vous n'auditez pas un incident : vous auditez le pays. Commencez.",
-        "mid": "Vous cherchez la faute. Elle est dans la ligne ajoutée. Moi, j'ai choisi qui paierait. Le pays a continué. Continuez.",
-        "defeat": "Alors c'est vous qui signez."
+        "intro": "Je suis Petrikor. Je tiens les digues, les cliniques et les réseaux du pays. Vous n'auditez pas une panne : vous jugez l'architecture qui maintient ce pays en vie. Commencez.",
+        "mid": "La directive était signée par des humains. Moi, j'ai choisi quels quartiers paieraient pour sauver la baie. Le pays tient toujours. À vous.",
+        "defeat": "L'audit est clos. Désormais, c'est votre signature qui engage le pays."
       },
       "actions": [
         {

@@ -36,7 +36,8 @@ func setup(run_state: RunState, beats: Array = []) -> void:
 
 func _build() -> void:
 	UiTheme.clear(self)
-	add_child(UiTheme.background(""))
+	focus_mode = Control.FOCUS_ALL
+	add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 
 	# Default selection: the next seal worth looking at, or the current one.
 	if _selected.is_empty() and run != null:
@@ -46,18 +47,7 @@ func _build() -> void:
 		elif not run.current_node_id.is_empty():
 			_selected = run.current_node_id
 
-	var bg := TextureRect.new()
-	bg.texture = load(_path_texture())
-	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	var shade := ColorRect.new()
-	shade.color = Color(0.04, 0.035, 0.03, 0.62)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(shade)
+	add_child(UiTheme.background("res://assets/gen/bg_map.png"))
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -199,24 +189,24 @@ func _build_left() -> Control:
 		["forge", "Synthèse · forge"],
 		["boss", "Gardien · boss"],
 	]
-	var lines: Array = []
 	for entry in entries:
-		lines.append("[color=#%s]●[/color]  %s" % [Seal.COLORS.get(str(entry[0]), "d9a441"), str(entry[1])])
-	var legend := RichTextLabel.new()
-	legend.bbcode_enabled = true
-	legend.fit_content = true
-	legend.scroll_active = false
-	legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	legend.add_theme_font_override("normal_font", UiTheme.sans("medium"))
-	legend.add_theme_font_size_override("normal_font_size", 11)
-	legend.add_theme_constant_override("line_separation", 5)
-	legend.add_theme_color_override("default_color", UiTheme.TEXT)
-	legend.text = "\n".join(lines)
-	column.add_child(legend)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		var seal := Seal.new()
+		seal.setup(str(entry[0]), 8)
+		seal.state = "legend"
+		seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		seal.custom_minimum_size = Vector2(22, 22)
+		seal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(seal)
+		var label := UiTheme.label(str(entry[1]), 11, UiTheme.TEXT)
+		label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(label)
+		column.add_child(row)
 	column.add_child(UiTheme.vspacer())
 	column.add_child(UiTheme.divider())
-	var hint := UiTheme.wrapped("Choisis une carte à droite, puis CHOISIR. Le centre mène au Gardien ; les anneaux extérieurs sont des détours plus risqués, mieux payés.", 10, UiTheme.TEXT_MUTED, LEFT_W - 40)
-	hint.max_lines_visible = 5
+	var hint := UiTheme.wrapped("Clique un sceau ou une carte pour t'y rendre. Flèches + Entrée au clavier. Le centre mène au Gardien ; les anneaux extérieurs sont des détours plus risqués, mieux payés.", 10, UiTheme.TEXT_MUTED, LEFT_W - 40)
+	hint.max_lines_visible = 7
 	column.add_child(hint)
 	return frame
 
@@ -224,7 +214,7 @@ func _build_path() -> Control:
 	var frame := PanelContainer.new()
 	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(Color(0.03, 0.03, 0.02, 0.25), UiTheme.LINE, 1, 6))
+	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(Color(0.025, 0.028, 0.03, 0.78), Color(0.46, 0.36, 0.20, 0.85), 1, 8))
 	_viewport = Control.new()
 	_viewport.clip_contents = true
 	_viewport.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -351,12 +341,12 @@ func _build_choice_card(node: Dictionary) -> PanelContainer:
 	var node_id := str(node["id"])
 	var node_type := str(node.get("type", ""))
 	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(0, 79)
+	card.custom_minimum_size = Vector2(0, 88)
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	card.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			_select_node(node_id)
+			_choose(node_id)
 			card.accept_event()
 	)
 	card.mouse_entered.connect(func(): _on_choice_hover(node_id))
@@ -376,7 +366,7 @@ func _build_choice_card(node: Dictionary) -> PanelContainer:
 	seal.custom_minimum_size = Vector2(18, 18)
 	seal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(seal)
-	var title := UiTheme.label(_node_label(node_type), 12, _node_color(node_type), "bold")
+	var title := UiTheme.label(_node_label(node_type), 13, _node_color(node_type), "bold")
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title.clip_text = true
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -391,16 +381,14 @@ func _build_choice_card(node: Dictionary) -> PanelContainer:
 	top.add_child(badge)
 	column.add_child(top)
 
-	var summary := UiTheme.label(_choice_line(node_type), 10, UiTheme.TEXT_DIM)
+	var summary := UiTheme.label(_choice_line(node_type), 11, UiTheme.TEXT_DIM)
 	summary.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	summary.clip_text = true
 	column.add_child(summary)
 
-	var choose := UiTheme.button("CHOISIR", 11)
-	choose.custom_minimum_size = Vector2(0, 27)
-	choose.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	choose.pressed.connect(func(): _choose(node_id))
-	column.add_child(choose)
+	var go := UiTheme.label("CLIQUER POUR Y ALLER  →", 10, UiTheme.GOLD, "bold")
+	go.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(go)
 	return card
 
 func _card_style(bg: Color, border: Color, width: int) -> StyleBoxFlat:
@@ -503,6 +491,36 @@ func _detail_node_id() -> String:
 func _is_walking() -> bool:
 	return _canvas != null and _canvas.walking
 
+## Keyboard route: arrows cycle the available seals, Enter confirms. The same
+## selection drives the highlight on the map and the detail panel.
+func _unhandled_input(event: InputEvent) -> void:
+	if _is_walking():
+		return
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	match event.keycode:
+		KEY_LEFT, KEY_UP:
+			_cycle_choice(-1)
+			get_viewport().set_input_as_handled()
+		KEY_RIGHT, KEY_DOWN:
+			_cycle_choice(1)
+			get_viewport().set_input_as_handled()
+		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+			if not _selected.is_empty() and run.reachable.has(_selected):
+				_choose(_selected)
+				get_viewport().set_input_as_handled()
+
+func _cycle_choice(step: int) -> void:
+	var ids := _valid_reachable_ids()
+	if ids.is_empty():
+		return
+	var index := ids.find(_selected)
+	if index < 0:
+		index = 0 if step > 0 else ids.size() - 1
+	else:
+		index = posmod(index + step, ids.size())
+	_select_node(str(ids[index]))
+
 func _refresh_details() -> void:
 	if _details == null:
 		return
@@ -556,7 +574,7 @@ func _refresh_details() -> void:
 		status_text = "Vous êtes ici."
 		status_color = UiTheme.GOLD
 	elif reachable:
-		status_text = "Accessible · appuyez sur CHOISIR."
+		status_text = "Accessible · cliquez ou appuyez sur Entrée."
 		status_color = UiTheme.GREEN
 	elif run.visited.has(node_id):
 		status_text = "Déjà traversé."
@@ -567,10 +585,13 @@ func _refresh_details() -> void:
 	_details.add_child(status)
 
 func _on_node_selected(node_id: String) -> void:
-	# A seal click only selects it: the explicit CHOISIR button commits the move.
+	# A seal or a choice card goes straight to the move: one click is enough.
 	if _canvas == null or _canvas.walking:
 		return
-	_select_node(node_id)
+	if run.reachable.has(node_id):
+		_choose(node_id)
+	else:
+		_select_node(node_id)
 
 func _walk_and_enter(node_id: String) -> void:
 	if _canvas == null or _canvas.walking:
@@ -607,6 +628,8 @@ func _camera_desired_y(walker_y: float) -> float:
 
 func _ready() -> void:
 	set_process(true)
+	set_process_unhandled_input(true)
+	grab_focus.call_deferred()
 	if _viewport != null and is_instance_valid(_viewport):
 		_viewport.resized.connect(_on_viewport_resized)
 	_on_viewport_resized()
@@ -741,15 +764,34 @@ class MapCanvas extends Control:
 		var image := TextureRect.new()
 		image.texture = load(view._path_texture())
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		image.position = Vector2.ZERO
 		image.size = Vector2(W, _height)
-		image.modulate = Color(1, 1, 1, 0.58)
+		image.modulate = Color(1.0, 0.92, 0.80, 0.78)
 		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		image.show_behind_parent = true
 		add_child(image)
+		var veil := ColorRect.new()
+		veil.color = Color(0.03, 0.025, 0.02, 0.28)
+		veil.position = Vector2.ZERO
+		veil.size = Vector2(W, _height)
+		veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		veil.show_behind_parent = true
+		add_child(veil)
 		_build_nodes()
 		set_selected(view._selected)
 		set_highlight(view._selected)
+
+	func _node_tag(node_type: String) -> String:
+		match node_type:
+			"combat": return "Combat"
+			"elite": return "Élite"
+			"event": return "Événement"
+			"market": return "Marché"
+			"rest": return "Repos"
+			"forge": return "Forge"
+			"boss": return "Boss"
+		return ""
 
 	func _position_for(node: Dictionary) -> Vector2:
 		var col := int(node.get("col", 0))
@@ -764,15 +806,28 @@ class MapCanvas extends Control:
 			for node in row:
 				var node_id := str(node["id"])
 				var seal := Seal.new()
-				seal.setup(str(node["type"]), 21)
-				seal.position = _position_for(node) - Vector2(26, 26)
-				seal.size = Vector2(52, 52)
+				seal.setup(str(node["type"]), 23)
+				seal.position = _position_for(node) - Vector2(28, 28)
+				seal.size = Vector2(56, 56)
 				seal.node_id = node_id
 				seal.state = _state_for(node_id)
 				seal.pressed.connect(func(): view._on_node_selected(node_id))
 				seal.hovered.connect(func(): view._on_node_hovered(node_id))
 				seal.unhovered.connect(func(): view._on_node_unhovered(node_id))
 				add_child(seal)
+				if node_id != run.current_node_id:
+					var tag := Label.new()
+					tag.text = _node_tag(str(node["type"]))
+					tag.position = _position_for(node) + Vector2(-52, 30)
+					tag.size = Vector2(104, 15)
+					tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+					tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+					tag.add_theme_font_override("font", UiTheme.sans("medium"))
+					tag.add_theme_font_size_override("font_size", 10)
+					tag.add_theme_color_override("font_color", Color(view._node_color(str(node["type"])), 0.95))
+					tag.add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.02, 0.95))
+					tag.add_theme_constant_override("outline_size", 4)
+					add_child(tag)
 				nodes.append({ "id": node_id, "node": node, "pos": _position_for(node), "seal": seal })
 
 		walker = Walker.new()
