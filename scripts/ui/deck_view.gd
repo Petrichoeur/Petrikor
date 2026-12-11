@@ -15,29 +15,29 @@ func setup(run_state: RunState, selectable: bool = false) -> void:
 
 func _build() -> void:
 	UiTheme.clear(self)
-	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.03, 0.04, 0.88)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(shade)
+	add_child(UiTheme.background("res://assets/gen/bg_main.png"))
 
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 24)
+	margin.add_theme_constant_override("margin_right", 24)
+	margin.add_theme_constant_override("margin_top", 20)
+	margin.add_theme_constant_override("margin_bottom", 20)
+	add_child(margin)
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(UiTheme.SURFACE, UiTheme.LINE, 1, 12))
-	frame.custom_minimum_size = Vector2(1120, 600)
-	center.add_child(frame)
+	margin.add_child(frame)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 10)
 	frame.add_child(column)
 
 	var header := HBoxContainer.new()
-	header.add_theme_constant_override("separation", 10)
+	header.add_theme_constant_override("separation", 14)
 	column.add_child(header)
 	var titles := VBoxContainer.new()
 	titles.add_theme_constant_override("separation", 2)
-	titles.add_child(UiTheme.title("Station de synthèse" if _selectable else "Deck", 24))
+	titles.add_child(UiTheme.overline("Forge" if _selectable else "Collection", UiTheme.AMBER))
+	titles.add_child(UiTheme.title("Station de synthèse" if _selectable else "Deck", 26))
 	var summary := "%d cartes · %s · %s · %s" % [
 		_run.deck.size(),
 		_plural(_count_type("model"), "Modèle", "Modèles"),
@@ -48,7 +48,8 @@ func _build() -> void:
 	header.add_child(titles)
 	header.add_child(UiTheme.spacer())
 	var close := UiTheme.ghost_button("FERMER", 12)
-	close.custom_minimum_size = Vector2(110, 36)
+	close.custom_minimum_size = Vector2(110, 38)
+	close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	close.pressed.connect(func(): closed.emit())
 	header.add_child(close)
 
@@ -60,11 +61,14 @@ func _build() -> void:
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	column.add_child(scroll)
+	var center := CenterContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(center)
 	var grid := GridContainer.new()
 	grid.columns = 5
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 10)
-	scroll.add_child(grid)
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	center.add_child(grid)
 
 	var ids: Array = _run.deck.duplicate()
 	ids.sort_custom(func(a, b):
@@ -77,7 +81,7 @@ func _build() -> void:
 	for card_id in ids:
 		var inst := CardInstance.create(str(card_id))
 		var view := CardView.new()
-		view.setup(inst, { "size": Vector2(228, 294), "full": true, "interactive": _selectable })
+		view.setup(inst, { "size": Vector2(204, 252), "full": true, "interactive": _selectable })
 		if _selectable:
 			view.pressed.connect(func(): card_selected.emit(str(card_id)))
 		grid.add_child(view)

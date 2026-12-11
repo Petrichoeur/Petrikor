@@ -10,10 +10,10 @@ const EPILOGUES := {
 }
 
 const COLORS := {
-	"DOOMED BY AI": "b98cff",
-	"ECOLOGIC FAILURE": "ffb454",
-	"STABILITY": "8bd98c",
-	"DEFEAT": "ff6b7a",
+	"DOOMED BY AI": "b394dc",
+	"ECOLOGIC FAILURE": "d9a441",
+	"STABILITY": "8fbf6a",
+	"DEFEAT": "e06a4c",
 }
 
 const LABELS := {
@@ -30,7 +30,7 @@ func _build(ending: String, run: RunState, epilogue_text: String = "", note: Str
 	UiTheme.clear(self)
 	add_child(UiTheme.background("res://assets/gen/bg_main.png"))
 
-	var color := Color(str(COLORS.get(ending, "6fd6c9")))
+	var color := Color(str(COLORS.get(ending, "6fd0c2")))
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
@@ -47,6 +47,8 @@ func _build(ending: String, run: RunState, epilogue_text: String = "", note: Str
 	var rule := ColorRect.new()
 	rule.color = color
 	rule.custom_minimum_size = Vector2(64, 3)
+	rule.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(rule)
 
 	if not note.is_empty():
@@ -57,6 +59,7 @@ func _build(ending: String, run: RunState, epilogue_text: String = "", note: Str
 	var body := epilogue_text if not epilogue_text.is_empty() else str(EPILOGUES.get(ending, "L'audit se termine sans conclusion."))
 	var epilogue := UiTheme.wrapped(body, 16, UiTheme.TEXT, 800)
 	epilogue.custom_minimum_size = Vector2(800, 0)
+	epilogue.add_theme_constant_override("line_spacing", 4)
 	column.add_child(epilogue)
 	column.add_child(UiTheme.divider())
 
@@ -77,7 +80,7 @@ func _build(ending: String, run: RunState, epilogue_text: String = "", note: Str
 	restart_button.custom_minimum_size = Vector2(240, 50)
 	restart_button.pressed.connect(func(): restart.emit())
 	buttons.add_child(restart_button)
-	var menu_button := UiTheme.ghost_button("Menu", 13)
+	var menu_button := UiTheme.ghost_button("MENU", 13)
 	menu_button.custom_minimum_size = Vector2(160, 50)
 	menu_button.pressed.connect(func(): menu.emit())
 	buttons.add_child(menu_button)

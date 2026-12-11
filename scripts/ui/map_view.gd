@@ -1,23 +1,27 @@
 class_name MapView
 extends Control
 
-## Act path: an illustrated scroll, brass seals, and an isometric auditor who
-## walks from seal to seal while the camera follows.
+## Act path: a compact decision tree, eight layers, three lanes. The centre
+## lane is the main route to the Gardien; the outer lanes are optional detours
+## that merge back into it. Available seals are listed as explicit choice cards
+## in the right rail; hovering either a seal or a card lights the route to it.
 
 signal node_selected(node_id: String)
 signal deck_requested
 signal menu_requested
 
-const LEFT_W := 200
-const RIGHT_W := 246
-const STAT_W := 66
-const SIDE_H := 567
+const LEFT_W := 192
+const RIGHT_W := 292
 const CAMERA_DEADZONE := 32.0
 const CAMERA_FOLLOW := 5.5
 
 var run: RunState
 var _details: VBoxContainer
+var _choices: VBoxContainer
+var _choice_count: Label
+var _choice_cards: Dictionary = {}
 var _selected: String = ""
+var _hovered_id: String = ""
 var _viewport: Control
 var _beats: Array = []
 var _canvas: MapCanvas
@@ -34,9 +38,13 @@ func _build() -> void:
 	UiTheme.clear(self)
 	add_child(UiTheme.background(""))
 
-	# Default selection: the next seal worth looking at, not a past one.
-	if _selected.is_empty() and run != null and not run.reachable.is_empty():
-		_selected = str(run.reachable[0])
+	# Default selection: the next seal worth looking at, or the current one.
+	if _selected.is_empty() and run != null:
+		var next_id := _first_reachable_id()
+		if not next_id.is_empty():
+			_selected = next_id
+		elif not run.current_node_id.is_empty():
+			_selected = run.current_node_id
 
 	var bg := TextureRect.new()
 	bg.texture = load(_path_texture())
@@ -46,7 +54,7 @@ func _build() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	var shade := ColorRect.new()
-	shade.color = Color(0.04, 0.035, 0.03, 0.55)
+	shade.color = Color(0.04, 0.035, 0.03, 0.62)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
@@ -89,6 +97,51 @@ func _path_texture() -> String:
 	var path := "res://assets/gen/path_%d.jpg" % clamp(act, 1, 4)
 	return path if ResourceLoader.exists(path) else "res://assets/gen/path_1.jpg"
 
+func _layer_count() -> int:
+	return max(1, run.map_data.get("rows", []).size())
+
+func _layer_number() -> int:
+	var node := run.current_node()
+	if not node.is_empty():
+		return int(node.get("row", 0)) + 1
+	if not run.reachable.is_empty():
+		var next := MapGenerator.node_by_id(run.map_data, str(run.reachable[0]))
+		if not next.is_empty():
+			return int(next.get("row", 0)) + 1
+	return 1
+
+func _is_ascending() -> bool:
+	var direction := str(run.map_data.get("direction", "descente" if run.act >= 3 else "ascension"))
+	return direction != "descente"
+
+func _expected_choice_row() -> int:
+	var current := run.current_node()
+	if not current.is_empty():
+		return int(current.get("row", 0)) + 1
+	var best := -1
+	for node_id in run.reachable:
+		var node := MapGenerator.node_by_id(run.map_data, str(node_id))
+		if node.is_empty():
+			continue
+		var row := int(node.get("row", 0))
+		if best < 0 or row < best:
+			best = row
+	return best
+
+func _first_reachable_id() -> String:
+	# A stale id can survive a transition or a save reload; only trust ids that
+	# exist in the current act's map and on the expected next layer. Prefer the
+	# main spine when available.
+	var ids := _valid_reachable_ids()
+	for node_id in ids:
+		var node := MapGenerator.node_by_id(run.map_data, str(node_id))
+		if bool(node.get("main", false)):
+			return str(node_id)
+	return str(ids[0]) if not ids.is_empty() else ""
+
+func _direction_label() -> String:
+	return "ASCENSION" if _is_ascending() else "DESCENTE"
+
 func _build_header() -> Control:
 	var bar := PanelContainer.new()
 	bar.add_theme_stylebox_override("panel", UiTheme.panel_style(Color(0.06, 0.05, 0.04, 0.92), UiTheme.LINE, 1, 6))
@@ -106,17 +159,14 @@ func _build_header() -> Control:
 	var act_label := UiTheme.heading("ACTE %s : %s" % [_roman(run.act), act_name.to_upper()], 17)
 	act_label.clip_text = true
 	titles.add_child(act_label)
-	var objective := UiTheme.label("Couche %d / 12 · %s" % [run.floor_index, _objective()], 11, UiTheme.TEXT_MUTED)
+	var objective := UiTheme.label("Couche %d / %d · %s" % [_layer_number(), _layer_count(), _objective()], 11, UiTheme.TEXT_MUTED)
 	objective.clip_text = true
 	titles.add_child(objective)
 	row.add_child(titles)
 
-	# Fixed-width stat slots: the header never breathes with changing digits.
-	row.add_child(_stat("SANTÉ", "%d" % run.hp, UiTheme.RED))
-	row.add_child(_stat("FLOPs", "%d" % run.flops, UiTheme.AMBER))
-	row.add_child(_stat("EMPREINTE", "%d" % run.empreinte, UiTheme.RED if run.empreinte > 50 else UiTheme.TEXT_DIM))
-	row.add_child(_stat("EMPRISE", "%d" % run.emprise, UiTheme.PURPLE if run.emprise > 50 else UiTheme.TEXT_DIM))
-	row.add_child(_stat("PREUVES", "%d/3" % run.proofs, UiTheme.GOLD))
+	var direction := UiTheme.badge(_direction_label(), UiTheme.GOLD if _is_ascending() else UiTheme.PURPLE, 10)
+	direction.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(direction)
 
 	var deck := UiTheme.button("DECK · %d" % run.deck.size(), 12)
 	deck.custom_minimum_size = Vector2(110, 36)
@@ -130,71 +180,45 @@ func _build_header() -> Control:
 	row.add_child(menu)
 	return bar
 
-func _stat(title: String, value: String, color: Color) -> Control:
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 0)
-	box.custom_minimum_size = Vector2(STAT_W, 0)
-	box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var head := UiTheme.overline(title, UiTheme.TEXT_MUTED)
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	head.clip_text = true
-	box.add_child(head)
-	var val := UiTheme.number(value, 14, color)
-	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(val)
-	return box
-
 func _build_left() -> Control:
 	var frame := PanelContainer.new()
-	frame.custom_minimum_size = Vector2(LEFT_W, SIDE_H)
-	frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	frame.custom_minimum_size = Vector2(LEFT_W, 0)
+	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(Color(0.06, 0.05, 0.04, 0.9), UiTheme.LINE, 1, 6))
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 6)
+	column.add_theme_constant_override("separation", 5)
 	frame.add_child(column)
-	column.add_child(UiTheme.heading("Légende", 15))
+	column.add_child(UiTheme.heading("Légende", 14))
 	column.add_child(UiTheme.divider())
 	var entries := [
-		["combat", "Inférence", "Combat standard"],
-		["elite", "Benchmark", "Élite · carte rare"],
-		["event", "Espace latent", "Événement à choix"],
-		["market", "Dépôt", "Marché de calcul"],
-		["rest", "Checkpoint", "Repos"],
-		["forge", "Synthèse", "Retirer une carte"],
-		["boss", "Gardien", "Boss d'acte"],
+		["combat", "Inférence · combat"],
+		["elite", "Benchmark · élite"],
+		["event", "Espace latent · choix"],
+		["market", "Dépôt · marché"],
+		["rest", "Checkpoint · repos"],
+		["forge", "Synthèse · forge"],
+		["boss", "Gardien · boss"],
 	]
+	var lines: Array = []
 	for entry in entries:
-		column.add_child(_legend_row(str(entry[0]), str(entry[1]), str(entry[2])))
+		lines.append("[color=#%s]●[/color]  %s" % [Seal.COLORS.get(str(entry[0]), "d9a441"), str(entry[1])])
+	var legend := RichTextLabel.new()
+	legend.bbcode_enabled = true
+	legend.fit_content = true
+	legend.scroll_active = false
+	legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	legend.add_theme_font_override("normal_font", UiTheme.sans("medium"))
+	legend.add_theme_font_size_override("normal_font_size", 11)
+	legend.add_theme_constant_override("line_separation", 5)
+	legend.add_theme_color_override("default_color", UiTheme.TEXT)
+	legend.text = "\n".join(lines)
+	column.add_child(legend)
 	column.add_child(UiTheme.vspacer())
 	column.add_child(UiTheme.divider())
-	var hint := UiTheme.wrapped("Sceau allumé : accessible. Clique pour t'y rendre. Les sceaux éteints restent consultables.", 11, UiTheme.TEXT_MUTED, 172)
-	hint.max_lines_visible = 4
+	var hint := UiTheme.wrapped("Choisis une carte à droite, puis CHOISIR. Le centre mène au Gardien ; les anneaux extérieurs sont des détours plus risqués, mieux payés.", 10, UiTheme.TEXT_MUTED, LEFT_W - 40)
+	hint.max_lines_visible = 5
 	column.add_child(hint)
 	return frame
-
-func _legend_row(node_type: String, label_text: String, detail: String) -> Control:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 9)
-	row.custom_minimum_size = Vector2(0, 30)
-	var seal := Seal.new()
-	seal.setup(node_type, 10)
-	seal.state = "legend"
-	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	seal.custom_minimum_size = Vector2(22, 22)
-	seal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(seal)
-	var texts := VBoxContainer.new()
-	texts.add_theme_constant_override("separation", 0)
-	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	texts.clip_contents = true
-	var title := UiTheme.label(label_text, 12, UiTheme.TEXT, "medium")
-	title.clip_text = true
-	texts.add_child(title)
-	var sub := UiTheme.label(detail, 10, UiTheme.TEXT_MUTED)
-	sub.clip_text = true
-	texts.add_child(sub)
-	row.add_child(texts)
-	return row
 
 func _build_path() -> Control:
 	var frame := PanelContainer.new()
@@ -215,7 +239,7 @@ func _build_path() -> Control:
 
 func _build_voice() -> Control:
 	var bar := PanelContainer.new()
-	bar.custom_minimum_size = Vector2(0, 56)
+	bar.custom_minimum_size = Vector2(0, 52)
 	bar.add_theme_stylebox_override("panel", UiTheme.panel_style(Color(0.06, 0.05, 0.04, 0.92), UiTheme.LINE, 1, 6))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
@@ -226,8 +250,8 @@ func _build_voice() -> Control:
 	if not _beats.is_empty():
 		var beat: Dictionary = _beats[run.floor_index % _beats.size()]
 		line = str(beat.get("text", ""))
-	var label := UiTheme.text_block("« %s »" % line, 12, UiTheme.TEXT_DIM, 32, 2)
-	label.custom_minimum_size = Vector2(0, 32)
+	var label := UiTheme.text_block("« %s »" % line, 12, UiTheme.TEXT_DIM, 30, 2)
+	label.custom_minimum_size = Vector2(0, 30)
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.size_flags_vertical = Control.SIZE_FILL
 	row.add_child(label)
@@ -235,20 +259,246 @@ func _build_voice() -> Control:
 
 func _build_right() -> Control:
 	var frame := PanelContainer.new()
-	frame.custom_minimum_size = Vector2(RIGHT_W, SIDE_H)
-	frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	frame.custom_minimum_size = Vector2(RIGHT_W, 0)
+	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(Color(0.06, 0.05, 0.04, 0.92), UiTheme.LINE, 1, 6))
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 8)
+	column.add_theme_constant_override("separation", 5)
 	frame.add_child(column)
-	column.add_child(UiTheme.heading("Prochain sceau", 15))
+
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	head.add_child(UiTheme.heading("Audit en cours", 15))
+	head.add_child(UiTheme.spacer())
+	head.add_child(UiTheme.overline("ACTE %s · %s · COUCHE %d / %d" % [_roman(run.act), _direction_label(), _layer_number(), _layer_count()], UiTheme.TEXT_MUTED))
+	column.add_child(head)
 	column.add_child(UiTheme.divider())
+
+	column.add_child(_stat_row("PV", "%d / %d" % [run.hp, run.max_hp], UiTheme.RED if run.hp <= run.max_hp / 3 else UiTheme.GREEN))
+	column.add_child(_stat_row("PREUVES", "%d / 3" % run.proofs, UiTheme.GOLD))
+	column.add_child(_stat_row("FLOPs", str(run.flops), UiTheme.AMBER))
+	column.add_child(_stat_row("EMPREINTE", str(run.empreinte), UiTheme.RED if run.empreinte > 50 else UiTheme.TEXT_DIM))
+	column.add_child(_stat_row("EMPRISE", str(run.emprise), UiTheme.PURPLE if run.emprise > 50 else UiTheme.TEXT_DIM))
+	column.add_child(UiTheme.divider())
+
+	var choice_head := HBoxContainer.new()
+	choice_head.add_theme_constant_override("separation", 6)
+	choice_head.add_child(UiTheme.overline("CHOIX ACCESSIBLES", UiTheme.GOLD))
+	choice_head.add_child(UiTheme.spacer())
+	_choice_count = UiTheme.overline("", UiTheme.TEXT_MUTED)
+	choice_head.add_child(_choice_count)
+	column.add_child(choice_head)
+
+	_choices = VBoxContainer.new()
+	_choices.add_theme_constant_override("separation", 5)
+	column.add_child(_choices)
+	_build_choices()
+	column.add_child(UiTheme.divider())
+
 	_details = VBoxContainer.new()
-	_details.add_theme_constant_override("separation", 8)
-	_details.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_details.add_theme_constant_override("separation", 4)
 	column.add_child(_details)
 	_refresh_details()
 	return frame
+
+func _stat_row(title: String, value: String, color: Color) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	row.custom_minimum_size = Vector2(0, 19)
+	var head := UiTheme.overline(title, UiTheme.TEXT_MUTED)
+	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(head)
+	row.add_child(UiTheme.number(value, 13, color))
+	return row
+
+func _valid_reachable_ids() -> Array:
+	var ids: Array = []
+	var expected := _expected_choice_row()
+	if expected < 0:
+		return ids
+	for node_id in run.reachable:
+		var id := str(node_id)
+		if ids.has(id):
+			continue
+		var node := MapGenerator.node_by_id(run.map_data, id)
+		if node.is_empty():
+			continue
+		if int(node.get("row", 0)) != expected:
+			continue
+		ids.append(id)
+	return ids
+
+func _build_choices() -> void:
+	if _choices == null:
+		return
+	UiTheme.clear(_choices)
+	_choice_cards.clear()
+	var ids := _valid_reachable_ids()
+	if _choice_count != null:
+		_choice_count.text = "%d SCEAU%s" % [ids.size(), "X" if ids.size() != 1 else ""]
+	if ids.is_empty():
+		var empty := UiTheme.wrapped("Aucun sceau accessible. Termine le nœud courant.", 10, UiTheme.TEXT_MUTED, RIGHT_W - 40)
+		_choices.add_child(empty)
+		return
+	for node_id in ids:
+		var node := MapGenerator.node_by_id(run.map_data, str(node_id))
+		var card := _build_choice_card(node)
+		_choices.add_child(card)
+		_choice_cards[str(node_id)] = card
+	_update_choice_styles()
+
+func _build_choice_card(node: Dictionary) -> PanelContainer:
+	var node_id := str(node["id"])
+	var node_type := str(node.get("type", ""))
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(0, 79)
+	card.mouse_filter = Control.MOUSE_FILTER_STOP
+	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	card.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_select_node(node_id)
+			card.accept_event()
+	)
+	card.mouse_entered.connect(func(): _on_choice_hover(node_id))
+	card.mouse_exited.connect(func(): _on_choice_unhover(node_id))
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 3)
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(column)
+
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 6)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var seal := Seal.new()
+	seal.setup(node_type, 8)
+	seal.state = "legend"
+	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	seal.custom_minimum_size = Vector2(18, 18)
+	seal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top.add_child(seal)
+	var title := UiTheme.label(_node_label(node_type), 12, _node_color(node_type), "bold")
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title.clip_text = true
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(title)
+	var main_route := bool(node.get("main", int(node.get("col", 1)) == MapGenerator.MAIN_COL))
+	var badge := UiTheme.badge("ROUTE PRINCIPALE" if main_route else "DÉTOUR", UiTheme.GOLD if main_route else UiTheme.AMBER, 9)
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for child in badge.get_children():
+		if child is Control:
+			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top.add_child(badge)
+	column.add_child(top)
+
+	var summary := UiTheme.label(_choice_line(node_type), 10, UiTheme.TEXT_DIM)
+	summary.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	summary.clip_text = true
+	column.add_child(summary)
+
+	var choose := UiTheme.button("CHOISIR", 11)
+	choose.custom_minimum_size = Vector2(0, 27)
+	choose.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	choose.pressed.connect(func(): _choose(node_id))
+	column.add_child(choose)
+	return card
+
+func _card_style(bg: Color, border: Color, width: int) -> StyleBoxFlat:
+	var style := UiTheme.panel_style(bg, border, width, 6)
+	style.content_margin_left = 8
+	style.content_margin_right = 8
+	style.content_margin_top = 5
+	style.content_margin_bottom = 5
+	return style
+
+func _choice_line(node_type: String) -> String:
+	match node_type:
+		"combat": return "Risque modéré · 1 carte"
+		"elite": return "Risque élevé · carte rare + FLOPs"
+		"event": return "Choix moral · Preuve / compteurs"
+		"market": return "Sans risque · cartes et artefacts"
+		"rest": return "Sans risque · PV / Empreinte / Emprise"
+		"forge": return "Coût : 1 carte · retrait du deck"
+		"boss": return "Boss d'acte · 1 Preuve"
+	return ""
+
+func _update_choice_styles() -> void:
+	for node_id in _choice_cards.keys():
+		var card: PanelContainer = _choice_cards[node_id]
+		if not is_instance_valid(card):
+			continue
+		var node := MapGenerator.node_by_id(run.map_data, str(node_id))
+		var main_route := bool(node.get("main", int(node.get("col", 1)) == MapGenerator.MAIN_COL))
+		var selected := str(node_id) == _selected
+		var hovered := str(node_id) == _hovered_id
+		var bg := Color(0.06, 0.05, 0.04, 0.94)
+		var border := UiTheme.LINE if main_route else UiTheme.LINE_SOFT
+		var width := 1
+		if hovered:
+			bg = Color(0.10, 0.085, 0.06, 0.98)
+			border = UiTheme.AMBER
+		if selected:
+			bg = Color(0.12, 0.10, 0.07, 1.0)
+			border = UiTheme.GOLD
+			width = 2
+		card.add_theme_stylebox_override("panel", _card_style(bg, border, width))
+
+func _on_choice_hover(node_id: String) -> void:
+	_hovered_id = node_id
+	if _canvas != null:
+		_canvas.set_highlight(node_id)
+	_update_choice_styles()
+	_refresh_details()
+
+func _on_choice_unhover(node_id: String) -> void:
+	if _hovered_id == node_id:
+		_hovered_id = ""
+		if _canvas != null:
+			_canvas.set_highlight(_selected)
+		_update_choice_styles()
+		_refresh_details()
+
+func _on_node_hovered(node_id: String) -> void:
+	_on_choice_hover(node_id)
+
+func _on_node_unhovered(node_id: String) -> void:
+	_on_choice_unhover(node_id)
+
+func _select_node(node_id: String) -> void:
+	if _canvas == null or _canvas.walking:
+		return
+	if MapGenerator.node_by_id(run.map_data, node_id).is_empty():
+		return
+	_selected = node_id
+	_hovered_id = ""
+	if _canvas != null:
+		_canvas.set_selected(node_id)
+		_canvas.set_highlight(node_id)
+	_update_choice_styles()
+	_refresh_details()
+
+func _choose(node_id: String) -> void:
+	if _canvas == null or _canvas.walking:
+		return
+	if not run.reachable.has(node_id):
+		return
+	_selected = node_id
+	_hovered_id = ""
+	_canvas.set_selected(node_id)
+	_canvas.set_highlight(node_id)
+	_update_choice_styles()
+	_refresh_details()
+	_walk_and_enter(node_id)
+
+func _detail_node_id() -> String:
+	if not _hovered_id.is_empty() and not MapGenerator.node_by_id(run.map_data, _hovered_id).is_empty():
+		return _hovered_id
+	if not _selected.is_empty() and not MapGenerator.node_by_id(run.map_data, _selected).is_empty():
+		return _selected
+	var first := _first_reachable_id()
+	if not first.is_empty():
+		return first
+	return run.current_node_id
 
 func _is_walking() -> bool:
 	return _canvas != null and _canvas.walking
@@ -257,36 +507,41 @@ func _refresh_details() -> void:
 	if _details == null:
 		return
 	UiTheme.clear(_details)
-	var node_id := _selected
-	if node_id.is_empty() and not run.reachable.is_empty():
-		node_id = str(run.reachable[0])
+	var node_id := _detail_node_id()
 	var node := MapGenerator.node_by_id(run.map_data, node_id)
 	if node.is_empty():
-		_details.add_child(UiTheme.heading("Aucun sceau", 17, UiTheme.TEXT_MUTED))
-		_details.add_child(UiTheme.wrapped("Les sceaux de la couche sont encore fermés.", 12, UiTheme.TEXT_MUTED, 214))
-		_details.add_child(UiTheme.vspacer())
-		_details.add_child(_disabled_action("AUCUNE CIBLE"))
+		_details.add_child(UiTheme.heading("Aucun sceau", 14, UiTheme.TEXT_MUTED))
+		_details.add_child(UiTheme.wrapped("Les sceaux de la couche sont encore fermés.", 11, UiTheme.TEXT_MUTED, RIGHT_W - 40))
 		return
 	var node_type := str(node.get("type", ""))
 	var color := _node_color(node_type)
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 10)
+	head.add_theme_constant_override("separation", 7)
 	var seal := Seal.new()
-	seal.setup(node_type, 13)
+	seal.setup(node_type, 11)
 	seal.state = "legend"
 	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	seal.custom_minimum_size = Vector2(30, 30)
+	seal.custom_minimum_size = Vector2(24, 24)
 	seal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(seal)
-	var title := UiTheme.heading(_node_label(node_type), 17, color)
+	var title := UiTheme.heading(_node_label(node_type), 14, color)
 	title.clip_text = true
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	_details.add_child(head)
-	var desc := UiTheme.wrapped(_node_description(node_type), 12, UiTheme.TEXT_DIM, 214)
-	desc.max_lines_visible = 4
+
+	var main_route := bool(node.get("main", int(node.get("col", 1)) == MapGenerator.MAIN_COL))
+	var role_text := "ROUTE PRINCIPALE" if main_route else "DÉTOUR"
+	var role_color := UiTheme.GOLD if main_route else UiTheme.AMBER
+	if int(node.get("row", 0)) == 0:
+		role_text = "ENTRÉE"
+		role_color = UiTheme.CYAN
+	var role := UiTheme.badge(role_text, role_color, 8)
+	role.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_details.add_child(role)
+	var desc := UiTheme.wrapped(_node_description(node_type), 10, UiTheme.TEXT_DIM, RIGHT_W - 40)
+	desc.max_lines_visible = 2
 	_details.add_child(desc)
-	_details.add_child(UiTheme.vspacer())
 	_details.add_child(UiTheme.divider())
 
 	var walking := _is_walking()
@@ -294,54 +549,28 @@ func _refresh_details() -> void:
 	var reachable := run.reachable.has(node_id)
 	var status_text := ""
 	var status_color := UiTheme.TEXT_MUTED
-	var action_text := ""
 	if walking and reachable:
-		status_text = "L'auditeur est en route vers ce sceau."
+		status_text = "En route vers ce sceau…"
 		status_color = UiTheme.GOLD
-		action_text = "MARCHE EN COURS"
 	elif is_current:
 		status_text = "Vous êtes ici."
 		status_color = UiTheme.GOLD
-		action_text = "VOUS ÊTES ICI"
 	elif reachable:
-		status_text = "Accessible depuis votre position."
+		status_text = "Accessible · appuyez sur CHOISIR."
 		status_color = UiTheme.GREEN
-		action_text = "MARCHER JUSQU'ICI"
 	elif run.visited.has(node_id):
 		status_text = "Déjà traversé."
-		action_text = "DÉJÀ TRAVERSÉ"
 	else:
 		status_text = "Hors de portée."
-		action_text = "HORS DE PORTÉE"
-	var status := UiTheme.label(status_text, 11, status_color)
-	status.clip_text = true
+	var status := UiTheme.label(status_text, 10, status_color)
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_details.add_child(status)
-	if reachable and not walking:
-		var go := UiTheme.primary_button("Marcher jusqu'ici", 14)
-		go.custom_minimum_size = Vector2(0, 46)
-		go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		go.pressed.connect(func(): _walk_and_enter(node_id))
-		_details.add_child(go)
-	else:
-		_details.add_child(_disabled_action(action_text))
-
-func _disabled_action(text_value: String) -> Button:
-	var button := UiTheme.button(text_value, 13)
-	button.custom_minimum_size = Vector2(0, 46)
-	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button.disabled = true
-	button.focus_mode = Control.FOCUS_NONE
-	return button
 
 func _on_node_selected(node_id: String) -> void:
-	# One walk at a time: a second click must not queue a tween or a second entry.
+	# A seal click only selects it: the explicit CHOISIR button commits the move.
 	if _canvas == null or _canvas.walking:
 		return
-	_selected = node_id
-	_canvas.set_selected(node_id)
-	_refresh_details()
-	if run.reachable.has(node_id):
-		_walk_and_enter(node_id)
+	_select_node(node_id)
 
 func _walk_and_enter(node_id: String) -> void:
 	if _canvas == null or _canvas.walking:
@@ -349,7 +578,10 @@ func _walk_and_enter(node_id: String) -> void:
 	if run == null or not run.reachable.has(node_id):
 		return
 	_selected = node_id
+	_hovered_id = ""
 	_canvas.set_selected(node_id)
+	_canvas.set_highlight(node_id)
+	_update_choice_styles()
 	_canvas.walk_to(node_id, func(): node_selected.emit(node_id))
 	if _canvas.walking:
 		_refresh_details()
@@ -432,7 +664,7 @@ func _act_name(act: int) -> String:
 	match act:
 		1: return "Le pré-entraînement"
 		2: return "Les tours de calcul"
-		3: return "Le Noyau"
+		3: return "Le Noyau de Petrikor"
 	return "Audit"
 
 func _objective() -> String:
@@ -455,8 +687,8 @@ func _node_label(node_type: String) -> String:
 
 func _node_description(node_type: String) -> String:
 	match node_type:
-		"combat": return "Un Opérateur ennemi garde cette couche. Combat standard, une carte en récompense."
-		"elite": return "Un adversaire d'élite. Combat difficile, carte rare et FLOPs."
+		"combat": return "Un Opérateur ennemi garde cette couche. Combat standard."
+		"elite": return "Un adversaire d'élite. Combat difficile, mais meilleure paie."
 		"event": return "Un choix narratif. Il déplace ton Empreinte, ton Emprise ou tes Preuves."
 		"market": return "Dépenser des FLOPs en cartes et en artefacts."
 		"rest": return "Récupérer de la santé, refroidir l'Empreinte ou réduire l'Emprise."
@@ -479,12 +711,11 @@ func _node_color(node_type: String) -> Color:
 class MapCanvas extends Control:
 	signal node_selected(node_id: String)
 
-	const W := 740
-	const H := 1102
-	const IMG_W := 620
-	const IMG_X := 60
-	const ROW_GAP := 92
-	const COL_OFFSET := 132
+	const W := 740.0
+	const TOP := 44.0
+	const BOTTOM := 34.0
+	const ROW_GAP := 66.0
+	const COL_OFFSET := 132.0
 
 	var run: RunState
 	var view: MapView
@@ -492,55 +723,99 @@ class MapCanvas extends Control:
 	var walker: Walker
 	var walking := false
 	var selected_id := ""
+	var _row_count := 8
+	var _height := 540.0
+	var _descending := false
 	var _walk_tween: Tween
+	var _route_edges: Dictionary = {}
+	var _route_target := ""
 
 	func setup(run_state: RunState, parent_view: MapView) -> void:
 		run = run_state
 		view = parent_view
-		custom_minimum_size = Vector2(W, H)
+		var direction := str(run.map_data.get("direction", "descente" if run.act >= 3 else "ascension"))
+		_descending = direction == "descente"
+		_row_count = max(1, run.map_data.get("rows", []).size())
+		_height = max(540.0, TOP + float(_row_count - 1) * ROW_GAP + BOTTOM)
+		custom_minimum_size = Vector2(W, _height)
 		var image := TextureRect.new()
 		image.texture = load(view._path_texture())
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		image.stretch_mode = TextureRect.STRETCH_SCALE
-		image.position = Vector2(IMG_X, 0)
-		image.size = Vector2(IMG_W, H)
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		image.position = Vector2.ZERO
+		image.size = Vector2(W, _height)
+		image.modulate = Color(1, 1, 1, 0.58)
 		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(image)
 		_build_nodes()
 		set_selected(view._selected)
+		set_highlight(view._selected)
 
 	func _position_for(node: Dictionary) -> Vector2:
 		var col := int(node.get("col", 0))
 		var row := int(node.get("row", 0))
-		var stagger: float = sin(row * 0.85) * 18.0
-		return Vector2(W * 0.5 + (col - 1) * COL_OFFSET + stagger, 74 + (11 - row) * ROW_GAP)
+		# Ascension: entry row at the bottom, boss at the top. Descent: the
+		# entry row at the top, boss at the bottom.
+		var depth := row if _descending else (_row_count - 1 - row)
+		return Vector2(W * 0.5 + (col - 1) * COL_OFFSET, TOP + float(depth) * ROW_GAP)
 
 	func _build_nodes() -> void:
 		for row in run.map_data.get("rows", []):
 			for node in row:
 				var node_id := str(node["id"])
 				var seal := Seal.new()
-				seal.setup(str(node["type"]), 20)
-				seal.position = _position_for(node) - Vector2(24, 24)
-				seal.size = Vector2(48, 48)
+				seal.setup(str(node["type"]), 21)
+				seal.position = _position_for(node) - Vector2(26, 26)
+				seal.size = Vector2(52, 52)
 				seal.node_id = node_id
 				seal.state = _state_for(node_id)
 				seal.pressed.connect(func(): view._on_node_selected(node_id))
+				seal.hovered.connect(func(): view._on_node_hovered(node_id))
+				seal.unhovered.connect(func(): view._on_node_unhovered(node_id))
 				add_child(seal)
 				nodes.append({ "id": node_id, "node": node, "pos": _position_for(node), "seal": seal })
 
 		walker = Walker.new()
 		walker.size = Vector2(132, 99)
+		# `visited` survives act transitions and still holds the previous act's
+		# ids, so always anchor on the current act first. The fallback to the
+		# first reachable seal keeps the walker at the entry edge of a new act.
 		var start_id := ""
-		if not run.visited.is_empty():
+		if not run.current_node_id.is_empty() and _find(run.current_node_id) != null:
+			start_id = run.current_node_id
+		else:
+			start_id = view._first_reachable_id()
+		if start_id.is_empty() and not run.visited.is_empty():
 			start_id = str(run.visited[run.visited.size() - 1])
-		elif not run.reachable.is_empty():
-			start_id = str(run.reachable[0])
 		var entry = _find(start_id)
+		if entry == null:
+			var first_reachable := view._first_reachable_id()
+			if not first_reachable.is_empty():
+				entry = _find(first_reachable)
+		if entry == null and not run.map_data.get("rows", []).is_empty():
+			entry = _find(str(run.map_data["rows"][0][0]["id"]))
 		if entry != null:
-			walker.position = entry["pos"] - Vector2(66, 86)
+			walker.position = _walker_target(entry)
 		walker.z_index = 40
 		add_child(walker)
+
+	func _walker_target(entry: Dictionary) -> Vector2:
+		var node: Dictionary = entry["node"]
+		var pos: Vector2 = entry["pos"]
+		var node_type := str(node.get("type", ""))
+		# The walker stands behind its seal relative to the travel direction.
+		# On the boss it moves to the far side so the Gardien stays readable.
+		var offset_y := 12.0 if _descending else -86.0
+		if node_type == "boss":
+			offset_y = -110.0 if _descending else 12.0
+		elif _descending and pos.y > _height - 130.0:
+			offset_y = -86.0
+		elif not _descending and pos.y < 130.0:
+			offset_y = 12.0
+		var target := Vector2(pos.x - 66, pos.y + offset_y)
+		target.x = clampf(target.x, 0.0, W - walker.size.x)
+		target.y = clampf(target.y, 2.0, _height - walker.size.y)
+		return target
 
 	func _state_for(node_id: String) -> String:
 		if not run.current_node_id.is_empty() and node_id == run.current_node_id:
@@ -558,6 +833,75 @@ class MapCanvas extends Control:
 			if is_instance_valid(seal):
 				seal.set_selected(str(entry["id"]) == node_id)
 
+	func set_highlight(node_id: String) -> void:
+		_route_target = node_id
+		_route_edges.clear()
+		if not node_id.is_empty():
+			var path := _route_path(node_id)
+			for index in range(path.size() - 1):
+				_route_edges[_edge_key(str(path[index]), str(path[index + 1]))] = true
+		for entry in nodes:
+			var seal: Seal = entry.get("seal")
+			if is_instance_valid(seal):
+				seal.set_route_highlight(str(entry["id"]) == node_id)
+		queue_redraw()
+
+	func _edge_key(from_id: String, to_id: String) -> String:
+		return from_id + ">" + to_id
+
+	## Prefer the player's actual visited path for this act, then append the
+	## selected reachable seal. Any other node falls back to a BFS route from
+	## the entry row, so hovering always lights one coherent path.
+	func _route_path(target_id: String) -> Array:
+		var path: Array = []
+		for node_id in run.visited:
+			var id := str(node_id)
+			if not MapGenerator.node_by_id(run.map_data, id).is_empty():
+				path.append(id)
+		var visited_index := path.find(target_id)
+		if visited_index >= 0:
+			return path.slice(0, visited_index + 1)
+		if run.reachable.has(target_id) and not path.is_empty():
+			var last := str(path[path.size() - 1])
+			if last == run.current_node_id:
+				path.append(target_id)
+				return path
+		if run.current_node_id.is_empty() and run.reachable.has(target_id) and path.is_empty():
+			return [target_id]
+		return _bfs_path(target_id)
+
+	func _bfs_path(target_id: String) -> Array:
+		var rows: Array = run.map_data.get("rows", [])
+		if rows.is_empty():
+			return []
+		var parents := {}
+		var queue: Array = []
+		for node in rows[0]:
+			var id := str(node["id"])
+			parents[id] = ""
+			queue.append(id)
+		while not queue.is_empty():
+			var node_id: String = queue.pop_front()
+			if node_id == target_id:
+				break
+			var node := MapGenerator.node_by_id(run.map_data, node_id)
+			for next_id in node.get("next", []):
+				var next_key := str(next_id)
+				if not parents.has(next_key):
+					parents[next_key] = node_id
+					queue.append(next_key)
+		if not parents.has(target_id):
+			return []
+		var path: Array = []
+		var cursor := target_id
+		while true:
+			path.push_front(cursor)
+			cursor = str(parents.get(cursor, ""))
+			if cursor.is_empty():
+				break
+		return path
+
+
 	func walk_to(node_id: String, on_done: Callable) -> void:
 		if walking:
 			return
@@ -567,7 +911,7 @@ class MapCanvas extends Control:
 		walking = true
 		if _walk_tween != null and _walk_tween.is_valid():
 			_walk_tween.kill()
-		var target: Vector2 = entry["pos"] - Vector2(66, 86)
+		var target: Vector2 = _walker_target(entry)
 		var distance := walker.position.distance_to(target)
 		var duration: float = clamp(distance / 280.0, 0.34, 0.72)
 		var delta_x: float = target.x - walker.position.x
@@ -602,6 +946,10 @@ class MapCanvas extends Control:
 					continue
 				var from: Vector2 = entry["pos"]
 				var to: Vector2 = target["pos"]
+				var on_route := _route_edges.has(_edge_key(str(entry["id"]), str(next_id)))
+				var main_edge := bool(node.get("main", false)) and bool(target["node"].get("main", false))
+				if main_edge:
+					draw_line(from, to, Color(0.62, 0.47, 0.20, 0.30), 7.0, true)
 				var color := Color(0.32, 0.25, 0.16, 0.55)
 				var width := 2.0
 				if run.visited.has(str(entry["id"])):
@@ -610,10 +958,26 @@ class MapCanvas extends Control:
 					color = Color(0.92, 0.74, 0.38, 1.0)
 					width = 3.0
 					draw_line(from, to, Color(0.95, 0.72, 0.30, 0.16), 7.0, true)
+				if on_route:
+					draw_line(from, to, Color(1.0, 0.88, 0.52, 0.20), 11.0, true)
+					color = Color(1.0, 0.93, 0.66, 1.0)
+					width = 3.8
 				draw_line(from, to, color, width, true)
+				_draw_arrow(from, to, color, 1.25 if on_route else 1.0)
 				draw_circle(to, 3.0, color)
 
-	func _find(node_id: String):
+	func _draw_arrow(from: Vector2, to: Vector2, color: Color, scale: float = 1.0) -> void:
+		var direction := (to - from).normalized()
+		if direction == Vector2.ZERO:
+			return
+		var side := Vector2(-direction.y, direction.x)
+		var mid := from.lerp(to, 0.60)
+		var tip := mid + direction * 5.5 * scale
+		var base := mid - direction * 3.5 * scale
+		var triangle := PackedVector2Array([tip, base + side * 4.0 * scale, base - side * 4.0 * scale])
+		draw_colored_polygon(triangle, color)
+
+	func _find(node_id):
 		for entry in nodes:
 			if str(entry["id"]) == str(node_id):
 				return entry
@@ -623,6 +987,7 @@ class MapCanvas extends Control:
 class Seal extends Control:
 	signal pressed
 	signal hovered
+	signal unhovered
 
 	const COLORS := {
 		"combat": "6fd0c2", "elite": "d2593f", "event": "b394dc",
@@ -638,6 +1003,7 @@ class Seal extends Control:
 	var state: String = "locked"
 	var radius: float = 20.0
 	var selected := false
+	var route_highlight := false
 	var _hover := false
 
 	func setup(p_type: String, p_radius: float) -> void:
@@ -646,7 +1012,7 @@ class Seal extends Control:
 		mouse_filter = Control.MOUSE_FILTER_STOP
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		mouse_entered.connect(func(): _hover = true; hovered.emit(); queue_redraw())
-		mouse_exited.connect(func(): _hover = false; queue_redraw())
+		mouse_exited.connect(func(): _hover = false; unhovered.emit(); queue_redraw())
 
 	func set_selected(value: bool) -> void:
 		if selected == value:
@@ -654,8 +1020,14 @@ class Seal extends Control:
 		selected = value
 		queue_redraw()
 
+	func set_route_highlight(value: bool) -> void:
+		if route_highlight == value:
+			return
+		route_highlight = value
+		queue_redraw()
+
 	func _process(_delta: float) -> void:
-		if state == "reachable" or state == "current" or _hover or selected:
+		if state == "reachable" or state == "current" or _hover or selected or route_highlight:
 			queue_redraw()
 
 	func _gui_input(event: InputEvent) -> void:
@@ -683,6 +1055,9 @@ class Seal extends Control:
 			draw_circle(center, r + 7, Color(0.55, 0.78, 0.42, 0.16))
 			draw_arc(center, r + 2.5, 0, TAU, 40, Color(0.56, 0.75, 0.42, 0.95), 2.6, true)
 
+		if node_type == "boss":
+			draw_arc(center, r + 8, 0, TAU, 44, Color(0.84, 0.34, 0.25, 0.42 * alpha), 2.0, true)
+
 		if locked:
 			draw_circle(center + Vector2(0, 1), r, Color(0.05, 0.045, 0.035, 0.78))
 		else:
@@ -698,24 +1073,26 @@ class Seal extends Control:
 			draw_arc(center, r + 7.5, 0, TAU, 40, Color(0.97, 0.94, 0.86, 0.96), 2.0, true)
 			draw_arc(center, r + 9.5, 0, TAU, 40, Color(0.97, 0.94, 0.86, 0.35), 1.0, true)
 
+		if route_highlight:
+			var pulse := 0.55 + 0.45 * sin(Time.get_ticks_msec() / 320.0)
+			draw_circle(center, r + 6, Color(1.0, 0.86, 0.45, 0.10 + 0.06 * pulse))
+			draw_arc(center, r + 12, 0, TAU, 44, Color(1.0, 0.90, 0.58, 0.92), 2.4, true)
+
 		if state == "visited" or state == "current":
 			draw_string(UiTheme.mono("bold"), center + Vector2(-5, 6), "✓", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UiTheme.GREEN if state == "current" else Color(0.72, 0.68, 0.56, 0.9))
 		else:
 			var icon: String = str(ICONS.get(node_type, "?"))
 			var font := UiTheme.sans("bold")
-			var ts: Vector2 = font.get_string_size(icon, HORIZONTAL_ALIGNMENT_LEFT, -1, 17)
-			draw_string(font, center - Vector2(ts.x * 0.5, -ts.y * 0.34), icon, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(color.r, color.g, color.b, alpha))
+			var text_size: Vector2 = font.get_string_size(icon, HORIZONTAL_ALIGNMENT_LEFT, -1, 17)
+			draw_string(font, center - Vector2(text_size.x * 0.5, -text_size.y * 0.34), icon, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(color.r, color.g, color.b, alpha))
 
 		if state == "current":
-			# Below the seal, clear of the walker sprite and the next row above.
 			var font := UiTheme.mono("bold")
 			var text := "VOUS"
-			var ts: Vector2 = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 9)
-			var pos := Vector2(center.x - ts.x * 0.5, center.y + r + 9)
-			draw_rect(Rect2(pos.x - 4, pos.y - ts.y + 1, ts.x + 8, ts.y + 2), Color(0.04, 0.035, 0.03, 0.82), true)
+			var text_size: Vector2 = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 9)
+			var pos := Vector2(center.x - text_size.x * 0.5, center.y + r + 9)
+			draw_rect(Rect2(pos.x - 4, pos.y - text_size.y + 1, text_size.x + 8, text_size.y + 2), Color(0.04, 0.035, 0.03, 0.82), true)
 			draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, UiTheme.GOLD)
-
-
 
 
 ## The auditor: a small isometric walker with a coat, a hat and a lantern.

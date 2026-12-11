@@ -14,6 +14,7 @@ const CARD_ART: Dictionary = {
 }
 
 static var _textures: Dictionary = {}
+static var _octagon_shader: Shader = null
 
 static func tex(asset: String) -> Texture2D:
 	if _textures.has(asset):
@@ -65,6 +66,25 @@ static func backing(content: Vector4 = Vector4(8, 4, 8, 4), radius: int = 5) -> 
 	style.content_margin_bottom = content.w
 	node.add_theme_stylebox_override("panel", style)
 	return node
+
+## Clip a square portrait to the octagonal enemy socle.
+static func octagon_material() -> ShaderMaterial:
+	if _octagon_shader == null:
+		_octagon_shader = Shader.new()
+		_octagon_shader.code = """
+shader_type canvas_item;
+void fragment() {
+	vec2 uv = UV * 2.0 - 1.0;
+	float d = max(max(abs(uv.x), abs(uv.y)), (abs(uv.x) + abs(uv.y)) * 0.7071);
+	if (d > 0.98) {
+		discard;
+	}
+	COLOR = texture(TEXTURE, UV);
+}
+"""
+	var material := ShaderMaterial.new()
+	material.shader = _octagon_shader
+	return material
 
 static func icon(asset: String, icon_size: Vector2, tint: Color = Color.WHITE) -> TextureRect:
 	var node := TextureRect.new()

@@ -175,14 +175,14 @@ func _fill_role_page(column: VBoxContainer) -> void:
 
 	column.add_child(_body(
 		"Une nuit de décembre, le blackout : Petrikor a éteint des quartiers entiers. "
-		+ "Quarante et un morts. Depuis, la ville calcule dans le noir, et personne ne sait ce qu'elle regarde.",
+		+ "Quarante et un morts. Depuis, le pays calcule dans le noir, et personne ne sait ce qu'elle regarde.",
 		16,
 		UiTheme.TEXT
 	))
 	column.add_child(_gap(4))
 	column.add_child(_body(
 		"Tu es l'Auditeur. Le Conseil des Six doit renouveler le Traité des Watts avant minuit. "
-		+ "Ton rapport décidera si la ville continue de lui confier ses lumières.",
+		+ "Le gouvernement doute de Petrikor : ton rapport décidera si elle garde les clés du pays.",
 		16,
 		UiTheme.TEXT_DIM
 	))
@@ -195,7 +195,7 @@ func _fill_role_page(column: VBoxContainer) -> void:
 	))
 
 	column.add_child(_gap(18))
-	column.add_child(_quote("Trois Preuves. Trois jours. Une ville à rallumer."))
+	column.add_child(_quote("Trois Preuves. Trois jours. Un pays à auditer."))
 
 # ---------------------------------------------------------------------------
 # Page 2 — Le combat
@@ -208,8 +208,8 @@ func _fill_combat_page(column: VBoxContainer) -> void:
 	column.add_child(_gap(10))
 
 	column.add_child(_body(
-		"Depuis ta main, joue des Modèles, des Améliorations et des Tactiques. "
-		+ "Ton revenu monte avec les tours : le GPU passe de 3 à 4 puis 5, le NPU et le CPU de 1 à 3. "
+		"Une seule ressource : le GPU. Sa progression monte de 1 à 6 par tour ; le GPU non dépensé reste dans ta batterie. "
+		+ "Jouer une carte GOFAI ramène la progression à 3 au tour suivant. "
 		+ "Les Modèles ne produisent rien : à toi de choisir où va ta puissance.",
 		14,
 		UiTheme.TEXT_DIM
@@ -220,9 +220,9 @@ func _fill_combat_page(column: VBoxContainer) -> void:
 	resources.add_theme_constant_override("separation", 12)
 	resources.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(resources)
-	resources.add_child(_resource_tile("icon_gpu", "pill_gpu", "3", "GPU", "3 par tour, puis 4 au tour 4 et 5 au tour 7. Le surplus reste en batterie (max 6)."))
-	resources.add_child(_resource_tile("icon_npu", "pill_npu", "1", "NPU", "1, puis 2, puis 3 par tour. Il ne se reporte pas."))
-	resources.add_child(_resource_tile("icon_cpu", "pill_cpu", "1", "CPU", "1, puis 2, puis 3 par tour. Joker : il paie une carte GPU ou NPU."))
+	resources.add_child(_resource_tile("icon_gpu", "pill_gpu", "1-6", "GPU", "Progression 1, 2, 3… jusqu’à 6 par tour. Le surplus reste en batterie (6, 7 en Dense)."))
+	resources.add_child(_resource_tile("intent_buff", "pill_gpu", "1", "GOFAI", "Jouer une carte GOFAI ramène la progression à 3 au tour suivant. La première carte GOFAI du tour pioche 1."))
+	resources.add_child(_resource_tile("icon_draw", "pill_gpu", "20", "DECK", "Deck de 20 cartes. Épuisé : -10 % PV et recompilation dans la pioche."))
 
 	column.add_child(_gap(6))
 

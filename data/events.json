@@ -125,7 +125,7 @@
           "effects": {
             "flops": -70,
             "add_cards": [
-              "dense_monolithe"
+              "dense_model_monolithe_1_8t"
             ]
           },
           "result": "Il glisse la carte dans votre poche. « Ne me remerciez pas. Les remerciements n'ont pas de valeur. » Il enveloppe la suivante dans du papier journal."
@@ -172,7 +172,7 @@
           "effects": {
             "empreinte": -8,
             "add_cards": [
-              "guardrail"
+              "gofai_upgrade_guardrail"
             ]
           },
           "result": "Mara vous prête un gilet. Vous marchez longtemps. Personne ne vous demande votre avis. À la fin, un vieil homme vous serre la main et dit : « Merci d'être venu. » Vous ne savez pas quoi répondre."
@@ -219,7 +219,7 @@
           "text": "Copier ses archives",
           "effects": {
             "add_cards": [
-              "analyse"
+              "dense_tactic_analyse"
             ],
             "empreinte": 2
           },
@@ -243,7 +243,7 @@
             "empreinte": -6,
             "hp": -8,
             "add_cards": [
-              "n_forteresse"
+              "gofai_model_rempart_d_archive_65b"
             ]
           },
           "result": "Vous tenez la place jusqu'à l'arrivée des caméras. Le propriétaire recule. Les respirateurs continuent. Une infirmière vous remercie dans une langue que vous ne parlez pas."
@@ -282,7 +282,7 @@
           "effects": {
             "emprise": 6,
             "add_cards": [
-              "latent_generatif"
+              "latent_model_nocturne_40b"
             ]
           },
           "result": "Le modèle vous remercie avec une phrase trop parfaite. Vous vous demandez qui l'a écrite. La patiente sort sans regarder personne. Le dossier se referme tout seul."
@@ -328,7 +328,7 @@
           "effects": {
             "empreinte": -2,
             "add_cards": [
-              "analyse"
+              "dense_tactic_analyse"
             ]
           },
           "result": "Elle comprend avant vous ce que le modèle cachait. Elle vous le dit sans fierté, comme un fait. Puis elle retourne jouer. Le modèle vous regarde partir."
@@ -404,7 +404,7 @@
           "effects": {
             "empreinte": -4,
             "add_cards": [
-              "quantization"
+              "dense_upgrade_quantization_4bit"
             ]
           },
           "result": "Vous condamnez la vanne. Le réseau municipal vous envoie une carte en remerciement. C'est la première fois qu'il vous parle. Le message est vide. La carte est valide."
@@ -426,7 +426,7 @@
         3
       ],
       "portrait": "summit",
-      "text": "Les Six vous écoutent. Le Traité expire dans trois jours. Les caméras tournent. Mara est au dernier rang. Cyrus est au premier. Vous avez peu de temps. La présidente du Conseil regarde sa montre. C'est une montre mécanique. Elle fait du bruit.",
+      "text": "Les Six vous écoutent. Le Traité expire à minuit. Les caméras tournent. Mara est au dernier rang. Cyrus est au premier. Vous avez peu de temps. La présidente du Conseil regarde sa montre. C'est une montre mécanique. Elle fait du bruit.",
       "choices": [
         {
           "text": "Défendre l'expansion",
@@ -487,6 +487,42 @@
             "empreinte": -3
           },
           "result": "Vous remettez le carnet à sa place. Vous fermez la porte. Le badge bipe une dernière fois. Dans le couloir, le silence sent la poussière chaude. Vous mettez longtemps à retrouver l'ascenseur."
+        }
+      ]
+    },
+    {
+      "id": "forge_de_quartier",
+      "title": "L'atelier de la rue des Tanneurs",
+      "acts": [
+        1,
+        2,
+        3
+      ],
+      "portrait": "market",
+      "text": "Dans une arrière-cour, une femme soude des cartes de calcul sur un établi. Elle ne lève pas la tête. « Une carte, une passe. Je ne touche pas au reste. » Derrière elle, un carton de cartes rayées attend la benne. Sur le mur, quelqu'un a écrit : ici on répare ce qui calcule encore.",
+      "choices": [
+        {
+          "text": "Faire améliorer une carte de ta collection",
+          "upgrade_card": true,
+          "result": "Elle prend la carte, la retourne, chauffe un contact. « Voilà. Elle tiendra un peu mieux. » Elle vous la rend sans regarder son nom."
+        },
+        {
+          "text": "Fouiller le carton de cartes rayées",
+          "effects": {
+            "flops": -20,
+            "add_cards": [
+              "dense_tactic_analyse"
+            ]
+          },
+          "result": "Vous trouvez une Analyse dont un coin a brûlé. Elle fonctionne encore. La femme hausse les épaules : « Prenez. Ici, rien ne se jette. »"
+        },
+        {
+          "text": "La laisser travailler",
+          "effects": {
+            "hp": 4,
+            "empreinte": -2
+          },
+          "result": "Vous restez un moment à écouter le fer chauffer. Elle ne dit rien. À la sortie, l'air de la rue paraît plus froid. Vous avez dormi debout sans vous en rendre compte."
         }
       ]
     }

@@ -35,11 +35,15 @@ var _art: TextureRect
 var _name: Label
 var _rules: RichTextLabel
 var _compact_rules: Label
-var _keyword_badge: PanelContainer
+var _status_box: VBoxContainer
+var _upgrade_halo: Control
+var _upgraded_badge: PanelContainer
 var _cost: Coin
 var _attack: Coin
 var _health: Coin
 var _hover_enabled := false
+## Status strings added by the combat view: INVOCATION, ÉTOURDI, ...
+var extra_statuses: Array = []
 static var _preview_layer: CanvasLayer = null
 
 func setup(card_inst: CardInstance, view_options: Dictionary = {}) -> void:
@@ -127,12 +131,15 @@ func _build() -> void:
 	_name = null
 	_rules = null
 	_compact_rules = null
-	_keyword_badge = null
+	_status_box = null
+	_upgrade_halo = null
+	_upgraded_badge = null
 	_cost = null
 	_attack = null
 	_health = null
 
 	var full := bool(options.get("full", false))
+	var on_board := bool(options.get("board", false))
 	var size_option: Vector2 = options.get("size", Vector2(150, 190))
 	custom_minimum_size = size_option
 	size = size_option
@@ -154,8 +161,16 @@ func _build() -> void:
 	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_frame)
 
+	if inst.upgraded:
+		_upgrade_halo = UpgradeHalo.new()
+		_upgrade_halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_upgrade_halo)
+		if not on_board:
+			_upgraded_badge = _make_upgraded_badge()
+			add_child(_upgraded_badge)
+
 	_cost = Coin.new()
-	_cost.setup(str(inst.cost_amount()), UiTheme.resource_color(inst.cost_resource()), false, "stat_cost", Color("2b1907"))
+	_cost.setup(str(inst.cost_amount()), UiTheme.AMBER, false, "stat_cost", Color("2b1907"))
 	add_child(_cost)
 
 	_name = _make_label(13, Color("1a1510"), "bold")
@@ -182,7 +197,7 @@ func _build() -> void:
 		_rules.fit_content = false
 		_rules.scroll_active = false
 		_rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_rules.text = "[center]%s[/center]" % inst.text()
+		_rules.text = "[center]%s[/center]" % _display_text(inst)
 		_rules.add_theme_font_override("normal_font", UiTheme.sans("regular"))
 		_rules.add_theme_font_override("bold_font", UiTheme.sans("bold"))
 		_rules.add_theme_color_override("default_color", Color("efe9dc"))
@@ -195,46 +210,60 @@ func _build() -> void:
 		add_child(_rules)
 
 	if not full:
-		var on_board := bool(options.get("board", false))
 		if on_board:
-			_keyword_badge = _make_keyword_badge()
-			add_child(_keyword_badge)
+			_status_box = VBoxContainer.new()
+			_status_box.add_theme_constant_override("separation", 1)
+			_status_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_status_box.visible = false
+			add_child(_status_box)
 		else:
 			_compact_rules = _make_label(9, Color("efe9dc"), "regular")
 			_compact_rules.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			_compact_rules.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-			_compact_rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			_compact_rules.max_lines_visible = -1
+			_compact_rules.autowrap_mode = TextServer.AUTOWRAP_OFF
+			_compact_rules.max_lines_visible = 1
 			_compact_rules.clip_text = true
-			_compact_rules.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+			_compact_rules.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			_compact_rules.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.60))
 			_compact_rules.add_theme_constant_override("outline_size", 2)
 			_compact_rules.add_theme_constant_override("line_spacing", 0)
 			_compact_rules.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			# The whole effect is shown; the font size adapts to the text in
-			# _layout() instead of truncating it to a fixed character count.
-			_compact_rules.text = inst.text()
+			_compact_rules.text = _short_effect(_display_text(inst))
 			add_child(_compact_rules)
 
 	if inst.is_model():
 		_attack = Coin.new()
-		_attack.setup(str(inst.attack()), UiTheme.AMBER, true, "stat_attack", Color("ffe9d6"))
+		_attack.setup(str(_display_attack(inst)), UiTheme.AMBER, true, "stat_attack", Color("ffe9d6"))
 		add_child(_attack)
 		_health = Coin.new()
-		_health.setup(str(inst.health()), UiTheme.CYAN, true, "stat_hp", Color("0c2410"))
+		_health.setup(str(_display_health(inst)), UiTheme.CYAN, true, "stat_hp", Color("0c2410"))
 		add_child(_health)
 
 	if not bool(options.get("playable", true)):
 		modulate = Color(0.52, 0.52, 0.55, 1.0)
 	elif bool(options.get("interactive", true)):
 		_hover_enabled = true
-	tooltip_text = "%s\n\n%s" % [inst.name(), Glossary.tooltip_for(inst.text())]
+	tooltip_text = "%s\n\nCoût : %d GPU\n\n%s" % [inst.name(), inst.cost_amount(), Glossary.tooltip_for(_display_text(inst))]
 	if not full and not bool(options.get("board", false)):
 		tooltip_text += "\n\nClic droit : voir la carte entière."
 	_layout()
 
 ## Fits the complete card text inside the rules plate. We measure with the
 ## actual font metrics instead of truncating, so no effect is ever cut.
+## One-line hand summary; the full text stays in the hover preview/tooltip.
+func _short_effect(text_value: String) -> String:
+	var value := text_value.strip_edges()
+	var cut := value.find(". ")
+	if cut > 0 and cut <= 36:
+		return value.substr(0, cut + 1)
+	if value.length() > 36:
+		value = value.substr(0, 36)
+		var space := value.rfind(" ")
+		if space > 24:
+			value = value.substr(0, space)
+		value = value.strip_edges() + "…"
+	return value
+
 func _fit_font_size(text_value: String, font: Font, box: Vector2, max_size: int, min_size: int, line_spacing: int) -> int:
 	var size := max_size
 	while size > min_size:
@@ -277,26 +306,119 @@ func _wrap_line_count(paragraph: String, font: Font, font_size: int, max_width: 
 			line_width += (space if line_width > 0.0 else 0.0) + word_width
 	return lines
 
-func _make_keyword_badge() -> PanelContainer:
+## Upgraded cards can expose improved data through CardInstance methods (future)
+## or through data keys; fall back to the base values until the data lands.
+func _display_text(card: CardInstance) -> String:
+	if card == null:
+		return ""
+	if card.upgraded:
+		if card.has_method("upgraded_text"):
+			return str(card.call("upgraded_text"))
+		for key in ["upgraded_text", "text_upgraded", "improved_text"]:
+			if card.data.has(key):
+				return str(card.data[key])
+	return card.text()
+
+func _display_attack(card: CardInstance) -> int:
+	if card != null and card.upgraded:
+		if card.has_method("upgraded_attack"):
+			return int(card.call("upgraded_attack"))
+		for key in ["upgraded_attack", "attack_upgraded"]:
+			if card.data.has(key):
+				return int(card.data[key])
+	return card.attack() if card != null else 0
+
+func _display_health(card: CardInstance) -> int:
+	if card != null and card.upgraded:
+		if card.has_method("upgraded_health"):
+			return int(card.call("upgraded_health"))
+		for key in ["upgraded_health", "health_upgraded"]:
+			if card.data.has(key):
+				return int(card.data[key])
+	return card.health() if card != null else 1
+
+func _make_upgraded_badge() -> PanelContainer:
 	var frame := PanelContainer.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.05, 0.045, 0.035, 0.9)
-	style.border_color = Color(0.72, 0.56, 0.30, 0.6)
+	style.bg_color = Color(0.05, 0.045, 0.035, 0.92)
+	style.border_color = Color(UiTheme.GOLD.r, UiTheme.GOLD.g, UiTheme.GOLD.b, 0.8)
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(4)
-	style.content_margin_left = 6
-	style.content_margin_right = 6
-	style.content_margin_top = 1
-	style.content_margin_bottom = 1
+	style.set_corner_radius_all(9)
+	style.content_margin_left = 2
+	style.content_margin_right = 2
+	style.content_margin_top = 0
+	style.content_margin_bottom = 0
 	frame.add_theme_stylebox_override("panel", style)
+	frame.custom_minimum_size = Vector2(18, 18)
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	frame.visible = false
-	var label := UiTheme.label("GARDE", 9, UiTheme.GOLD, "bold")
+	frame.tooltip_text = "Carte améliorée : texte et statistiques renforcés."
+	var label := UiTheme.label("+", 12, UiTheme.GOLD, "bold")
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(label)
 	return frame
+
+func _status_color(status: String) -> Color:
+	match status:
+		"GARDE": return UiTheme.GOLD
+		"INVOCATION": return UiTheme.CYAN
+		"ÉTOURDI": return UiTheme.PURPLE
+		"AMÉLIORÉE": return UiTheme.GOLD
+	return UiTheme.TEXT_MUTED
+
+func _status_tip(status: String) -> String:
+	match status:
+		"GARDE": return "Garde : ce Modèle doit être attaqué en premier."
+		"INVOCATION": return "Invocation : ne peut pas attaquer ce tour."
+		"ÉTOURDI": return "Étourdi : ne peut pas attaquer."
+		"AMÉLIORÉE": return "Carte améliorée : texte et statistiques renforcés."
+		"BOUCLIER": return "Bouclier : absorbe les dégâts avant l'intégrité."
+	return status
+
+func _status_chip(status: String) -> PanelContainer:
+	var color := _status_color(status)
+	var frame := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.05, 0.045, 0.035, 0.92)
+	style.border_color = Color(color.r, color.g, color.b, 0.75)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	style.content_margin_left = 3
+	style.content_margin_right = 3
+	style.content_margin_top = 0
+	style.content_margin_bottom = 0
+	frame.add_theme_stylebox_override("panel", style)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.tooltip_text = _status_tip(status)
+	var label := UiTheme.label(status, 9, color, "bold")
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(label)
+	return frame
+
+func _refresh_statuses(model) -> Array:
+	if _status_box == null:
+		return []
+	for child in _status_box.get_children():
+		_status_box.remove_child(child)
+		child.queue_free()
+	var statuses: Array = []
+	if inst != null and inst.upgraded:
+		statuses.append("AMÉLIORÉE")
+	if model.has_keyword("garde"):
+		statuses.append("GARDE")
+	for raw_status in extra_statuses:
+		var status := str(raw_status).to_upper()
+		if not statuses.has(status):
+			statuses.append(status)
+	if statuses.size() > 3:
+		statuses = statuses.slice(0, 3)
+	for status in statuses:
+		_status_box.add_child(_status_chip(str(status)))
+	_status_box.visible = not statuses.is_empty()
+	return statuses
 
 func _make_label(font_size: int, color: Color, weight: String) -> Label:
 	var label := Label.new()
@@ -327,7 +449,12 @@ func _layout() -> void:
 	var scale: float = clamp(size.y / 190.0, 0.82, 1.32)
 	_frame.position = Vector2.ZERO
 	_frame.size = size
-	_place(_art, CardArt.window_for(inst.family(), inst.type()))
+	var art_rect: Rect2 = CardArt.window_for(inst.family(), inst.type())
+	_place(_art, art_rect)
+	if _upgrade_halo != null:
+		_place(_upgrade_halo, art_rect)
+	if _upgraded_badge != null:
+		_place(_upgraded_badge, Rect2(0.72, 0.21, 0.11, 0.075))
 
 	var coin_ratio: float = 0.20 if _rules != null or size.y > 240.0 else 0.215
 	var coin_diameter: float = min(size.x, size.y) * coin_ratio
@@ -352,19 +479,17 @@ func _layout() -> void:
 		var rules_box: Rect2 = RULES_MODEL if inst.is_model() else RULES_OTHER
 		var rules_px := Vector2(rules_box.size.x * size.x - 4.0, rules_box.size.y * size.y - 2.0)
 		var rules_max: int = min(13, max(11, int(round(12.5 * scale))))
-		var rules_size := _fit_font_size(inst.text(), UiTheme.sans("regular"), rules_px, rules_max, 8, 1)
+		var rules_size := _fit_font_size(_display_text(inst), UiTheme.sans("regular"), rules_px, rules_max, 8, 1)
 		_rules.add_theme_font_size_override("normal_font_size", rules_size)
-		_rules.scroll_active = _wrapped_height(inst.text(), UiTheme.sans("regular"), 8, rules_px.x, 1) > rules_px.y
+		_rules.scroll_active = _wrapped_height(_display_text(inst), UiTheme.sans("regular"), 8, rules_px.x, 1) > rules_px.y
 		_rules.mouse_filter = Control.MOUSE_FILTER_PASS if _rules.scroll_active else Control.MOUSE_FILTER_IGNORE
 		_place(_rules, rules_box)
 	if _compact_rules != null:
 		var hand_box: Rect2 = RULES_HAND_MODEL if inst.is_model() else RULES_HAND_OTHER
-		var hand_px := Vector2(hand_box.size.x * size.x - 4.0, hand_box.size.y * size.y - 1.0)
-		var hand_size := _fit_font_size(inst.text(), UiTheme.sans("regular"), hand_px, 10, 8, 0)
-		_compact_rules.add_theme_font_size_override("font_size", hand_size)
+		_compact_rules.add_theme_font_size_override("font_size", 9)
 		_place(_compact_rules, hand_box)
-	if _keyword_badge != null:
-		_place(_keyword_badge, Rect2(0.29, 0.625, 0.42, 0.13))
+	if _status_box != null:
+		_place(_status_box, Rect2(0.44, 0.19, 0.54, 0.32))
 
 	if _attack != null:
 		_place_coin(_attack, LAYOUT["attack"], coin_diameter)
@@ -400,17 +525,23 @@ func show_model(model) -> void:
 		pieces.append("Garde")
 	for upgrade in model.upgrades:
 		pieces.append(upgrade.name())
-	if _keyword_badge != null:
-		_keyword_badge.visible = model.has_keyword("garde")
+	var statuses := _refresh_statuses(model)
+	var status_tips: Array = []
+	for status in statuses:
+		status_tips.append(_status_tip(str(status)))
 	if _rules != null:
 		_rules.text = "[center]%s[/center]" % " · ".join(pieces)
-	tooltip_text = "%s — ATQ %d · VIE %d/%d\n%s\n\n%s" % [
+	var tips_block := ""
+	if not status_tips.is_empty():
+		tips_block = "\n".join(status_tips) + "\n\n"
+	tooltip_text = "%s — ATQ %d · VIE %d/%d\n%s\n%s%s" % [
 		model.name(),
 		model.attack,
 		model.health,
 		model.max_health,
 		" · ".join(pieces) if not pieces.is_empty() else "Aucun mot-clé.",
-		Glossary.tooltip_for(model.card.text()),
+		tips_block,
+		Glossary.tooltip_for(_display_text(model.card)),
 	]
 	_layout()
 	queue_redraw()
@@ -464,3 +595,31 @@ class Coin extends Control:
 		if texture != null and text_color.get_luminance() > 0.55:
 			draw_string_outline(font, origin, value, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted, 3, Color(0.10, 0.05, 0.03, 0.85))
 		draw_string(font, origin, value, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted, text_color)
+
+## Very light gold/cyan halo around an upgraded card's illustration.
+class UpgradeHalo extends Control:
+	var _texture: GradientTexture2D
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var gradient := Gradient.new()
+		gradient.offsets = PackedFloat32Array([0.0, 0.52, 0.76, 0.92, 1.0])
+		gradient.colors = PackedColorArray([
+			Color(0.96, 0.88, 0.62, 0.0),
+			Color(1.0, 0.88, 0.58, 0.05),
+			Color(1.0, 0.86, 0.55, 0.13),
+			Color(0.67, 0.95, 1.0, 0.08),
+			Color(1.0, 0.86, 0.55, 0.0),
+		])
+		_texture = GradientTexture2D.new()
+		_texture.gradient = gradient
+		_texture.fill = GradientTexture2D.FILL_RADIAL
+		_texture.fill_from = Vector2(0.5, 0.5)
+		_texture.fill_to = Vector2(0.5, 1.0)
+		_texture.width = 128
+		_texture.height = 128
+		resized.connect(queue_redraw)
+
+	func _draw() -> void:
+		if _texture != null:
+			draw_texture_rect(_texture, Rect2(Vector2.ZERO, size), false)

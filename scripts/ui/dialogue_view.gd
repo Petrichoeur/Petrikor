@@ -35,7 +35,7 @@ func _build(title: String, text: String, portrait: String) -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 16)
 	column.add_child(head)
-	head.add_child(_portrait(portrait))
+	head.add_child(_portrait(portrait, _accent))
 
 	var titles := VBoxContainer.new()
 	titles.add_theme_constant_override("separation", 4)
@@ -49,6 +49,7 @@ func _build(title: String, text: String, portrait: String) -> void:
 
 	var body := UiTheme.wrapped(text, 16, UiTheme.TEXT, 800)
 	body.custom_minimum_size = Vector2(800, 0)
+	body.add_theme_constant_override("line_spacing", 4)
 	column.add_child(body)
 	_typewrite(body)
 
@@ -78,10 +79,10 @@ func _build(title: String, text: String, portrait: String) -> void:
 		button.pressed.connect(func(): choice_selected.emit(0))
 		list.add_child(button)
 
-func _portrait(portrait: String) -> Control:
+func _portrait(portrait: String, accent: Color) -> Control:
 	var frame := PanelContainer.new()
 	frame.custom_minimum_size = Vector2(96, 96)
-	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(UiTheme.BG_2, UiTheme.LINE, 1, 8))
+	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(UiTheme.BG_2, accent, 1, 8))
 	var texture := ArtDB.portrait(portrait)
 	var generated := texture != null
 	if texture == null:
@@ -120,7 +121,7 @@ func _gui_input(event: InputEvent) -> void:
 func _accent_for(portrait: String) -> Color:
 	match portrait:
 		"sycophante", "noyau", "oracle", "ferme_calcul", "benchmark": return UiTheme.RED
-		"archive", "datacenter", "ledger": return UiTheme.AMBER
-		"summit", "office", "court": return UiTheme.PURPLE
-		"elder", "tunnel", "blackout": return UiTheme.GREEN
+		"archive", "datacenter", "ledger", "market": return UiTheme.AMBER
+		"summit", "sommet", "office", "court": return UiTheme.PURPLE
+		"elder", "tunnel", "blackout", "debranchee": return UiTheme.GREEN
 	return UiTheme.CYAN

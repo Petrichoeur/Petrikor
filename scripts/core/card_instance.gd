@@ -16,7 +16,9 @@ static func reset_uids() -> void:
 
 static func create(id: String) -> CardInstance:
 	var inst := CardInstance.new()
-	inst.card_id = id
+	var base := CardDB.base_id(id)
+	inst.card_id = base if not base.is_empty() else id
+	inst.upgraded = CardDB.is_upgraded_id(id)
 	inst.data = CardDB.get_card(id).duplicate(true)
 	inst.uid = _next_uid
 	_next_uid += 1
@@ -40,7 +42,7 @@ func text() -> String:
 func cost() -> Dictionary:
 	var raw: Dictionary = data.get("cost", {})
 	var result: Dictionary = {}
-	var resource := str(raw.get("resource", "cpu"))
+	var resource := str(raw.get("resource", "gpu"))
 	var amount := int(raw.get("amount", 0))
 	if amount > 0:
 		result[resource] = amount
@@ -50,7 +52,7 @@ func cost_amount() -> int:
 	return int(data.get("cost", {}).get("amount", 0))
 
 func cost_resource() -> String:
-	return str(data.get("cost", {}).get("resource", "cpu"))
+	return str(data.get("cost", {}).get("resource", "gpu"))
 
 func attack() -> int:
 	return int(data.get("attack", 0))

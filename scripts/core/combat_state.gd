@@ -3,21 +3,17 @@ extends RefCounted
 
 ## Board combat. The player and the opponent each have an operator (HP),
 ## a board of Models, and a deck. Models attack, can be upgraded and die.
-## Resources follow a progressive income curve: CPU and NPU grow from 1 to 3,
-## GPU starts at 3 and ramps late, and only GPU carries over in a battery.
-## Models never produce anything.
+## There is one resource, GPU: income progresses from 1 to 6, unspent GPU
+## stays in a battery, and models never produce anything.
 
 signal changed
 signal combat_finished(won: bool)
 
 const BOARD_LIMIT := 4
 const HAND_LIMIT := 7
-const BASE_GPU := 3
-const BASE_NPU := 1
-const BASE_CPU := 1
-const CPU_CAP := 3
-const NPU_CAP := 3
+const BASE_GPU := 1
 const GPU_CAP := 6
+const DENSE_GPU_CAP := 7
 const START_HAND := 4
 
 var rng: GameRng
@@ -26,7 +22,15 @@ var seed_value := 2099
 var player_hp := 30
 var player_max_hp := 30
 var player_shield := 0
-var resources := { "cpu": 0, "gpu": 0, "npu": 0 }
+var resources := { "gpu": 0 }
+var gpu_progress := 0
+var gofai_reset_pending := false
+var gofai_reset_turn := 0
+
+## GOFAI resets the next income to 3 instead of 1: a deck made only of GOFAI
+## cards would otherwise be locked at 1 GPU per turn. The floor keeps the
+## archetype playable in acts II-III while preserving its loss of scaling.
+const GOFAI_RESET_FLOOR := 3
 
 var board: Array = []
 var hand: Array = []
@@ -37,20 +41,22 @@ var enemy: Dictionary = {}
 var enemy_board: Array = []
 var enemy_data: Dictionary = {}
 var enemy_intent: Dictionary = {}
-var income_bonus: Dictionary = {}
 var family := ""
 var last_archetype := ""
 var _routed := false
+var _gofai_bonus_used := false
 
 var turn := 0
 var ended := false
 var player_won := false
-var fatigue := 0
+var exhaustions := 0
+var last_exhaustion_loss := 0
 var log_lines: Array = []
 var run_empreinte_gain := 0
 var _next_enemy_id := 0
 var last_hit: Dictionary = {}
 var _enemy_acted: Array = []
+var _deck_ids: Array = []
 
 # ---------------------------------------------------------------------------
 # Setup
@@ -60,12 +66,12 @@ func setup(stack_ids: Array, enemy_source: Dictionary, hp: int, max_hp: int, com
 	seed_value = combat_seed
 	rng = GameRng.new(combat_seed)
 	family = str(profile.get("family", ""))
-	var income_source: Dictionary = profile.get("income", {})
-	income_bonus = income_source.duplicate()
 	player_hp = hp
 	player_max_hp = max_hp
 	player_shield = 0
-	resources = { "cpu": 0, "gpu": 0, "npu": 0 }
+	resources = { "gpu": 0 }
+	gpu_progress = 0
+	gofai_reset_pending = false
 	board.clear()
 	hand.clear()
 	draw_pile.clear()
@@ -74,12 +80,15 @@ func setup(stack_ids: Array, enemy_source: Dictionary, hp: int, max_hp: int, com
 	log_lines.clear()
 	ended = false
 	player_won = false
-	fatigue = 0
+	exhaustions = 0
+	last_exhaustion_loss = 0
 	turn = 0
 	run_empreinte_gain = 0
 	_next_enemy_id = 0
 
+	_deck_ids.clear()
 	for card_id in stack_ids:
+		_deck_ids.append(str(card_id))
 		draw_pile.append(CardInstance.create(str(card_id)))
 	rng.shuffle(draw_pile)
 
@@ -112,45 +121,59 @@ func start_player_turn() -> void:
 	turn += 1
 	player_shield = 0
 	_routed = false
+	_gofai_bonus_used = false
 	last_archetype = ""
 	for model in board:
 		model.can_attack = true
-	# Progressive income. Only unspent GPU carries over, in the battery, up to
-	# the cap. NPU and CPU are reset to the income of the current turn.
-	resources["gpu"] = min(GPU_CAP, int(resources.get("gpu", 0)) + current_income("gpu"))
-	resources["npu"] = current_income("npu")
-	resources["cpu"] = current_income("cpu")
+	# One resource: GPU. Income progresses 1, 2, 3... up to 6. A GOFAI card
+	# played last turn sets the next income to 3. Unspent GPU carries
+	# over in the battery, capped at 6 (7 for Dense).
+	if gofai_reset_pending:
+		gpu_progress = GOFAI_RESET_FLOOR
+		gofai_reset_pending = false
+		gofai_reset_turn = turn
+	else:
+		gpu_progress = mini(gpu_progress + 1, GPU_CAP)
+	resources["gpu"] = mini(gpu_cap(), int(resources.get("gpu", 0)) + gpu_progress)
 	_draw_one()
-	log_lines.append("Tour %d. %d CPU, %d GPU, %d NPU." % [turn, resources["cpu"], resources["gpu"], resources["npu"]])
+	log_lines.append("Tour %d. %d GPU." % [turn, resources["gpu"]])
 	_trim_log()
 	changed.emit()
 
-## Base income for a given turn, before the archetype bonus.
-## CPU / NPU: 1, 2, 3, 3, 3... (cap 3). GPU: 3, 3, 3, 4, 4, 4, 5...
-## GPU income stops at 5: the battery cap of 6 still allows 6-cost cards.
-static func base_income_for_turn(turn_number: int, resource: String) -> int:
-	var t := maxi(1, turn_number)
-	match resource:
-		"cpu":
-			return mini(t, CPU_CAP)
-		"npu":
-			return mini(t, NPU_CAP)
-		"gpu":
-			if t >= 7:
-				return 5
-			if t >= 4:
-				return 4
-			return BASE_GPU
-	return 0
+## The battery cap depends on the archetype: Dense banks one extra GPU.
+func gpu_cap() -> int:
+	return DENSE_GPU_CAP if family == "dense" else GPU_CAP
 
-## Income granted on a specific turn, including the archetype bonus
-## (GOFAI +1 CPU, MoE/Latent +1 NPU). Used by the HUD to preview a turn.
-func income_for_turn(turn_number: int, resource: String) -> int:
-	return base_income_for_turn(turn_number, resource) + int(income_bonus.get(resource, 0))
+## Theoretical progression for a turn, without a GOFAI reset: 1, 2, 3, 4, 5, 6.
+static func base_income_for_turn(turn_number: int, resource: String = "gpu") -> int:
+	if resource != "gpu":
+		return 0
+	return clampi(turn_number, 1, GPU_CAP)
 
-## Income granted at the start of the current turn, archetype bonus included.
-func current_income(resource: String) -> int:
-	return income_for_turn(turn, resource)
+## Actual income for a specific turn, following the current progression and
+## any pending GOFAI reset. Used by the HUD to preview future turns.
+func income_for_turn(turn_number: int, resource: String = "gpu") -> int:
+	if resource != "gpu":
+		return 0
+	if turn_number <= turn:
+		return gpu_progress
+	var level := gpu_progress
+	var reset := gofai_reset_pending
+	for _step in range(turn + 1, turn_number + 1):
+		if reset:
+			level = GOFAI_RESET_FLOOR
+			reset = false
+		else:
+			level = mini(level + 1, GPU_CAP)
+	return level
+
+## Income granted at the start of the current turn.
+func current_income(resource: String = "gpu") -> int:
+	return gpu_progress if resource == "gpu" else 0
+
+## Income that will be granted next turn if no new GOFAI card is played.
+func next_income(resource: String = "gpu") -> int:
+	return income_for_turn(turn + 1, resource)
 
 func end_player_turn() -> void:
 	if ended:
@@ -164,11 +187,12 @@ func end_player_turn() -> void:
 func apply_end_of_turn_passives() -> void:
 	if ended:
 		return
-	if family == "latent" and int(resources.get("npu", 0)) > 0:
-		var converted := int(resources["npu"])
+	if family == "latent" and int(resources.get("gpu", 0)) > 0:
+		var converted := int(resources["gpu"])
 		shield_player(converted)
+		resources["gpu"] = 0
 		last_archetype = "Cache latent · +%d bouclier" % converted
-		log_lines.append("Cache latent : %d NPU convertis en bouclier." % converted)
+		log_lines.append("Cache latent : %d GPU convertis en bouclier." % converted)
 		_trim_log()
 
 # ---------------------------------------------------------------------------
@@ -230,11 +254,8 @@ func play_card(inst: CardInstance, target = null) -> bool:
 		return false
 	_play_cost(inst)
 	hand.erase(inst)
-	if family == "gofai" and inst.cost_resource() == "cpu" and not _routed:
-		_routed = true
-		draw_cards(1)
-		last_archetype = "Arbre de décision · pioche 1"
-		log_lines.append("Arbre de décision : pioche 1.")
+	if inst.family() == "gofai":
+		_trigger_gofai()
 	match inst.type():
 		"model":
 			_play_model(inst)
@@ -245,6 +266,20 @@ func play_card(inst: CardInstance, target = null) -> bool:
 	discard_pile.append(inst)
 	changed.emit()
 	return true
+
+## GOFAI trades future economy for immediate control: the next turn's income
+## is capped at 3, then climbs again. The first GOFAI card of the turn draws 1.
+func _trigger_gofai() -> void:
+	gofai_reset_pending = true
+	if _gofai_bonus_used:
+		last_archetype = "Progression GPU ramenée à 3"
+		log_lines.append("Arbre de décision : progression GPU ramenée à 3 au prochain tour.")
+		return
+	_gofai_bonus_used = true
+	draw_cards(1)
+	last_archetype = "Arbre de décision · pioche 1 · progression ramenée à 3"
+	log_lines.append("Arbre de décision : pioche 1, progression GPU ramenée à 3 au prochain tour.")
+	_trim_log()
 
 func _play_model(inst: CardInstance) -> void:
 	var model := ModelInstance.create(inst, turn, "player")
@@ -258,8 +293,9 @@ func _play_model(inst: CardInstance) -> void:
 	elif family == "moe" and not _routed:
 		_routed = true
 		draw_cards(1)
-		last_archetype = "Routage · pioche 1"
-		log_lines.append("Routage : pioche 1.")
+		gain_resource("gpu", 1)
+		last_archetype = "Routage · pioche 1, +1 GPU"
+		log_lines.append("Routage : pioche 1 et rembourse 1 GPU.")
 	_trim_log()
 
 func _attach_upgrade(inst: CardInstance, target) -> void:
@@ -445,8 +481,8 @@ func shield_player(amount: int) -> void:
 	player_shield += amount
 
 func gain_resource(resource: String, amount: int) -> void:
-	if resources.has(resource):
-		resources[resource] = max(0, int(resources[resource]) + amount)
+	if resource == "gpu":
+		resources["gpu"] = clampi(int(resources.get("gpu", 0)) + amount, 0, gpu_cap())
 
 func summon_model(card_id: String, side: String = "player") -> void:
 	if not CardDB.has_card(card_id):
@@ -483,50 +519,51 @@ func add_card_to_hand(card_id: String) -> void:
 
 func _draw_one() -> void:
 	if draw_pile.is_empty():
+		# Deck exhaustion: 10% max integrity, direct. Then recompile the deck
+		# from the discard, or from the original deck list if the discard is empty.
 		if discard_pile.is_empty():
-			fatigue += 1
-			damage_player(fatigue, true)
-			log_lines.append("Fatigue : %d dégâts." % fatigue)
-			return
-		draw_pile = discard_pile.duplicate()
-		discard_pile.clear()
+			for card_id in _deck_ids:
+				draw_pile.append(CardInstance.create(card_id))
+		else:
+			draw_pile = discard_pile.duplicate()
+			discard_pile.clear()
 		rng.shuffle(draw_pile)
+		exhaustions += 1
+		last_exhaustion_loss = maxi(1, ceili(float(player_max_hp) * 0.10))
+		damage_player(last_exhaustion_loss, true)
+		log_lines.append("Deck épuisé : -%d PV. Recompilation." % last_exhaustion_loss)
+		_trim_log()
+		if draw_pile.is_empty():
+			return
 	var inst = draw_pile.pop_back()
 	if hand.size() < HAND_LIMIT:
 		hand.append(inst)
 	else:
 		discard_pile.append(inst)
 
+## Damage the next deck exhaustion will deal, for HUD previews.
+func exhaustion_damage() -> int:
+	return maxi(1, ceili(float(player_max_hp) * 0.10))
+
+## Number of cards in the combat deck (including draw, hand, board and discard).
+func deck_size() -> int:
+	return _deck_ids.size()
+
 # ---------------------------------------------------------------------------
 # Costs
 # ---------------------------------------------------------------------------
 
-## CPU is a last-resort wildcard: it pays for any GPU or NPU card, one for one.
-## CPU cards themselves can only be paid with CPU.
+## Every card is paid with GPU.
 func _can_pay(inst: CardInstance) -> bool:
 	return payment_plan(inst).get("possible", false)
 
 func payment_plan(inst: CardInstance) -> Dictionary:
-	var resource := inst.cost_resource()
 	var amount := inst.cost_amount()
-	if resource == "cpu":
-		return { "possible": int(resources["cpu"]) >= amount, "cpu": amount, "other": 0 }
-	var have := int(resources.get(resource, 0))
-	if have >= amount:
-		return { "possible": true, resource: amount, "cpu": 0 }
-	var missing := amount - have
-	if int(resources["cpu"]) >= missing:
-		return { "possible": true, resource: have, "cpu": missing }
-	return { "possible": false, resource: have, "cpu": 0 }
+	var have := int(resources.get("gpu", 0))
+	return { "possible": have >= amount, "gpu": mini(have, amount) }
 
 func _play_cost(inst: CardInstance) -> void:
-	var plan := payment_plan(inst)
-	var resource := inst.cost_resource()
-	if resource == "cpu":
-		resources["cpu"] = max(0, int(resources["cpu"]) - inst.cost_amount())
-		return
-	resources[resource] = max(0, int(resources.get(resource, 0)) - int(plan.get(resource, 0)))
-	resources["cpu"] = max(0, int(resources["cpu"]) - int(plan.get("cpu", 0)))
+	resources["gpu"] = max(0, int(resources.get("gpu", 0)) - inst.cost_amount())
 
 # ---------------------------------------------------------------------------
 # Board helpers
@@ -607,15 +644,11 @@ static func family_short(value: String) -> String:
 
 static func family_passive(value: String) -> String:
 	match value:
-		"dense": return "Surparamétrage · chaque Modèle gagne +1 PV"
-		"moe": return "Routage · le premier Modèle du tour pioche 1"
-		"latent": return "Cache latent · le NPU non dépensé devient bouclier"
-		"gofai": return "Arbre de décision · la première carte CPU du tour pioche 1"
+		"dense": return "Surparamétrage · chaque Modèle gagne +1 PV · batterie 7"
+		"moe": return "Routage · le premier Modèle du tour pioche 1 et rembourse 1 GPU"
+		"latent": return "Cache latent · le GPU non dépensé devient bouclier au lieu de rester en batterie"
+		"gofai": return "Arbre de décision · la première carte GOFAI du tour pioche 1 ; jouer GOFAI ramène la progression GPU à 3"
 	return "Aucun passif d'archétype"
 
 static func resource_short(resource: String) -> String:
-	match resource:
-		"cpu": return "CPU"
-		"gpu": return "GPU"
-		"npu": return "NPU"
-	return resource.to_upper()
+	return "GPU" if resource == "gpu" else resource.to_upper()

@@ -2,12 +2,15 @@ extends Control
 
 ## Application shell: owns the run, switches screens and wires the views.
 
+const ForgeViewScript = preload("res://scripts/ui/forge_view.gd")
+
 var run: RunState = null
 var combat: CombatState = null
 var _last_enemy_data: Dictionary = {}
 var _shop_offers: Array = []
 var _settings: Dictionary = {}
 var _story: Dictionary = {}
+var _deck_builder: Control = null
 
 func _ready() -> void:
 	theme = UiTheme.build_theme()
@@ -99,7 +102,7 @@ func _play_story(lines: Array, on_done: Callable, act_title: String = "") -> voi
 		on_done.call()
 		return
 	var view := StoryView.new()
-	view.setup(lines)
+	view.setup(lines, act_title)
 	view.finished.connect(on_done)
 	_set_screen(view)
 
@@ -144,11 +147,48 @@ func _on_menu_requested() -> void:
 	_show_menu()
 
 func _show_deck() -> void:
+	if run == null:
+		return
+	# The deck builder is a separate agent's screen. Load it dynamically so the
+	# game still compiles on branches where the file has not landed yet.
+	var builder_path := "res://scripts/ui/deck_builder_view.gd"
+	if ResourceLoader.exists(builder_path):
+		var script = load(builder_path)
+		if script != null:
+			var builder = script.new()
+			if builder != null and builder.has_method("setup") and builder.has_signal("confirmed"):
+				_deck_builder = builder
+				builder.setup(run.collection, run.deck, run.family)
+				builder.connect("confirmed", _on_deck_confirmed)
+				builder.connect("closed", _close_deck_builder)
+				add_child(builder)
+				builder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				return
+	# TODO deck builder: remove this fallback once DeckBuilderView is always
+	# present. It keeps the old read-only archive reachable meanwhile.
 	var view := DeckView.new()
 	view.setup(run, false)
 	view.closed.connect(view.queue_free)
 	add_child(view)
 	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func _on_deck_confirmed(deck_ids: Array) -> void:
+	_close_deck_builder()
+	if run == null:
+		return
+	if run.set_deck(deck_ids):
+		SaveManager.save_run(run)
+	else:
+		push_warning("Deck refusé : 20 cartes exactement, toutes possédées dans la collection.")
+	if run.awaiting_final_choice:
+		_show_final_choice()
+	else:
+		_show_map()
+
+func _close_deck_builder() -> void:
+	if _deck_builder != null and is_instance_valid(_deck_builder):
+		_deck_builder.queue_free()
+	_deck_builder = null
 
 # ---------------------------------------------------------------------------
 # Combat
@@ -184,7 +224,7 @@ func _early_enemy(source: Dictionary, tier: String) -> Dictionary:
 	# picked enemy, so the ramp is monotone whatever the draw. Damage rises
 	# on the same layers. From layer 7 the normal act-I stats apply.
 	if run.floor_index <= 6:
-		var early_hp := { 2: 27, 3: 34, 4: 42, 5: 50, 6: 58 }
+		var early_hp := { 2: 12, 3: 20, 4: 25, 5: 34, 6: 39 }
 		var early_damage := { 2: 0.75, 3: 0.85, 4: 0.95, 5: 1.0, 6: 1.05 }
 		var layer := clampi(run.floor_index, 2, 6)
 		enemy_data["hp"] = int(early_hp[layer])
@@ -267,7 +307,9 @@ func _maybe_tutorial(view: CombatView) -> void:
 	overlay.show_steps(steps)
 
 func _on_combat_finished(won: bool) -> void:
-	run.hp = combat.player_hp
+	# Sacrifice costs can lower the operator's maximum integrity for the run.
+	run.max_hp = maxi(1, combat.player_max_hp)
+	run.hp = clampi(combat.player_hp, 0, run.max_hp)
 	if not won:
 		SaveManager.delete_run()
 		_set_screen(_ending_view("DEFEAT", run))
@@ -291,7 +333,8 @@ func _on_combat_finished(won: bool) -> void:
 	_set_screen(view)
 
 func _on_reward_chosen(card_id: String) -> void:
-	run.deck.append(card_id)
+	run.add_card_to_collection(card_id)
+	SaveManager.save_run(run)
 	_after_node()
 
 func _on_reward_skipped() -> void:
@@ -316,6 +359,7 @@ func _after_node() -> void:
 
 func _show_act_transition() -> void:
 	var act_data: Dictionary = _story.get("acts", {}).get(str(run.act), {})
+	var act_title := str(act_data.get("title", ""))
 	if run.act == 3:
 		var variants: Dictionary = act_data.get("variants", {})
 		var variant: Dictionary = variants.get(run.route, {})
@@ -325,7 +369,7 @@ func _show_act_transition() -> void:
 	if lines.is_empty():
 		_show_map()
 		return
-	_play_story(lines, func(): _show_map())
+	_play_story(lines, func(): _show_map(), act_title)
 
 # ---------------------------------------------------------------------------
 # Events, shop, rest, forge
@@ -353,11 +397,39 @@ func _on_event_choice(index: int, event: Dictionary) -> void:
 		_finish_node()
 		return
 	var choice: Dictionary = choices[index]
+	if bool(choice.get("upgrade_card", false)):
+		_open_upgrade_picker(func(): _show_event_result(event, choice))
+		return
 	run.apply_effects(choice.get("effects", {}))
+	SaveManager.save_run(run)
+	_show_event_result(event, choice)
+
+func _show_event_result(event: Dictionary, choice: Dictionary) -> void:
 	var view := DialogueView.new()
 	view.setup(str(event.get("title", "")), str(choice.get("result", "")), [{ "text": "Continuer" }], str(event.get("portrait", "")))
 	view.choice_selected.connect(func(_i: int): _finish_node())
 	_set_screen(view)
+
+## Opens the upgrade picker and calls `on_done` once the player picks a card or
+## backs out. The run itself is mutated by RunState.upgrade_card.
+func _open_upgrade_picker(on_done: Callable) -> void:
+	if run.upgradeable_cards().is_empty():
+		on_done.call()
+		return
+	var picker = ForgeViewScript.new()
+	picker.setup(run.collection)
+	picker.connect("card_chosen", func(card_id: String):
+		if run.upgrade_card(str(card_id)):
+			SaveManager.save_run(run)
+		picker.queue_free()
+		on_done.call()
+	)
+	picker.connect("closed", func():
+		picker.queue_free()
+		on_done.call()
+	)
+	add_child(picker)
+	picker.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 func _start_shop() -> void:
 	_shop_offers = []
@@ -385,7 +457,8 @@ func _on_shop_buy(index: int) -> void:
 	offer["sold"] = true
 	match str(offer.get("kind", "")):
 		"card":
-			run.deck.append(str(offer["id"]))
+			run.add_card_to_collection(str(offer["id"]))
+			SaveManager.save_run(run)
 		"heal":
 			run.hp = min(run.max_hp, run.hp + 8)
 	_show_shop()

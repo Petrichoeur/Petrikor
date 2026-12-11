@@ -25,18 +25,26 @@ func _ready() -> void:
 	await _frames(3)
 	await _shot("01b_archetypes")
 
+	main._show_tutorial()
+	await _frames(3)
+	await _shot("01c_tutoriel")
+	main._show_menu()
+	await _frames(2)
+
 	main._start_run("dense")
 	await get_tree().create_timer(1.3).timeout
 	await _shot("02_intro_titre")
 	await get_tree().create_timer(2.5).timeout
 	await _shot("02_intro")
 	var intro = main.get_child(0) if main.get_child_count() > 0 else null
-	if intro is IntroView:
+	if is_instance_valid(intro) and intro is IntroView:
 		intro._advance_phase()
 		await get_tree().create_timer(1.2).timeout
 		await _shot("02_intro_scene")
-		intro._close_intro()
-		await get_tree().create_timer(0.9).timeout
+	# The intro owns a closing tween; switching screens directly avoids killing
+	# it mid-callback (a Godot 4.7 crash on some drivers).
+	main._show_map()
+	await _frames(3)
 
 	main._settings.erase("tutorial_v2_done")
 	main.run.reachable = [main.run.map_data["rows"][0][0]["id"]]
@@ -44,13 +52,20 @@ func _ready() -> void:
 	await _frames(5)
 	await _shot("02b_tutoriel")
 	main._settings["tutorial_v2_done"] = true
+	main._show_deck()
+	await _frames(3)
+	await _shot("03c_deck_builder")
 	main._show_map()
 	await _frames(2)
 
 	for row in range(5):
 		for node in main.run.map_data["rows"][row]:
 			main.run.visited.append(node["id"])
-	main.run.reachable = [main.run.map_data["rows"][5][1]["id"]]
+	main.run.current_node_id = str(main.run.map_data["rows"][4][1]["id"])
+	main.run.floor_index = 5
+	main.run.reachable = []
+	for node in main.run.map_data["rows"][5]:
+		main.run.reachable.append(node["id"])
 	main._show_map()
 	await _frames(3)
 	await _shot("03_map")
@@ -66,18 +81,18 @@ func _ready() -> void:
 	main.combat = CombatState.new()
 	main.combat.setup(main.run.deck, enemy, 26, 30, 4242, main.run.combat_profile())
 	main._last_enemy_data = enemy
-	main.combat.resources = { "cpu": 2, "gpu": 1, "npu": 1 }
+	main.combat.resources = { "gpu": 3 }
 	main.combat.board.clear()
-	for card_id in ["dense_frontier", "gofai_symbolique", "latent_reveur"]:
+	for card_id in ["dense_model_rempart_65b", "gofai_model_symbolique_v1_0_2b", "latent_model_reveur_v2_3_8b"]:
 		var model := ModelInstance.create(CardInstance.create(card_id), 2)
 		model.can_attack = true
 		main.combat.board.append(model)
-	main.combat.board[0].upgrades.append(CardInstance.create("fine_tuning"))
+	main.combat.board[0].upgrades.append(CardInstance.create("gofai_upgrade_fine_tuning_d_archive"))
 	main.combat.board[0].recalc()
 	main.combat.summon_model("enemy_ferme", "enemy")
 	main.combat.summon_model("enemy_ver", "enemy")
 	main.combat.hand.clear()
-	for card_id in ["dense_rupture", "quantization", "dense_marteau", "guardrail", "analyse"]:
+	for card_id in ["dense_tactic_rupture", "dense_upgrade_quantization_4bit", "dense_model_marteau_7b", "gofai_upgrade_guardrail", "dense_tactic_analyse"]:
 		main.combat.hand.append(CardInstance.create(card_id))
 	main.combat.log_message("Tour 3. La Ferme de Calcul accélère.")
 	main.combat.log_message("Rupture jouée sur le Ventilateur.")

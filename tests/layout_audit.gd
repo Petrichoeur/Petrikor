@@ -16,9 +16,25 @@ func _ready() -> void:
 	await _frames(2)
 	_audit("menu", main)
 
+	main._show_archetypes()
+	await _frames(2)
+	_audit("archetype", main)
+
 	main._start_run("dense")
 	await _frames(2)
 	_audit("intro", main)
+
+	var story_lines: Array = main._story.get("intro", {}).get("lines", [])
+	if not story_lines.is_empty():
+		var story := StoryView.new()
+		story.setup(story_lines, "Acte I · Le pré-entraînement")
+		main._set_screen(story)
+		await _frames(2)
+		_audit("story", main)
+		for i in range(2):
+			story._advance()
+		await _frames(2)
+		_audit("story (historique)", main)
 
 	main.run.reachable = [main.run.map_data["rows"][0][0]["id"]]
 	main._show_map()
@@ -34,18 +50,18 @@ func _ready() -> void:
 	await _frames(2)
 	_audit("combat (départ)", main)
 
-	combat.resources = { "cpu": 2, "gpu": 1, "npu": 1 }
+	combat.resources = { "gpu": 3 }
 	combat.board.clear()
-	for card_id in ["dense_frontier", "gofai_symbolique", "latent_reveur"]:
+	for card_id in ["dense_model_rempart_65b", "gofai_model_symbolique_v1_0_2b", "latent_model_reveur_v2_3_8b"]:
 		var model := ModelInstance.create(CardInstance.create(card_id), 2)
 		model.can_attack = true
 		combat.board.append(model)
-	combat.board[0].upgrades.append(CardInstance.create("fine_tuning"))
+	combat.board[0].upgrades.append(CardInstance.create("gofai_upgrade_fine_tuning_d_archive"))
 	combat.board[0].recalc()
 	combat.summon_model("enemy_ferme", "enemy")
 	combat.summon_model("enemy_ver", "enemy")
 	combat.hand.clear()
-	for card_id in ["dense_rupture", "quantization", "dense_marteau", "guardrail", "analyse"]:
+	for card_id in ["dense_tactic_rupture", "dense_upgrade_quantization_4bit", "dense_model_marteau_7b", "gofai_upgrade_guardrail", "dense_tactic_analyse"]:
 		combat.hand.append(CardInstance.create(card_id))
 	combat.log_message("Tour 3. La Ferme de Calcul accélère.")
 	combat.log_message("Rupture jouée sur le Ventilateur.")
@@ -73,7 +89,13 @@ func _ready() -> void:
 
 	main._start_forge()
 	await _frames(2)
-	_audit("forge", main)
+	_audit("forge (retrait)", main)
+
+	var upgrade := ForgeView.new()
+	upgrade.setup(main.run.collection)
+	main._set_screen(upgrade)
+	await _frames(2)
+	_audit("forge (amélioration)", main)
 
 	var event: Dictionary = ContentDB.events[0]
 	var dialogue := DialogueView.new()
@@ -93,6 +115,12 @@ func _ready() -> void:
 	main._set_screen(main._ending_view("STABILITY", main.run))
 	await _frames(2)
 	_audit("ending", main)
+
+	var rules := RulesView.new()
+	rules.setup()
+	main._set_screen(rules)
+	await _frames(2)
+	_audit("rules", main)
 
 	get_tree().quit()
 
@@ -138,7 +166,7 @@ func _walk(node: Node, path: String, report: Dictionary, issues: Array, ctx: Dic
 						if minimum.y > rect.size.y + 1.5:
 							report["clipped"] += 1
 							issues.append("CLIP-H %s '%s' rect=%s min=%s" % [child_path, label.text.substr(0, 32), str(rect.size), str(minimum)])
-					elif minimum.x > rect.size.x + 1.5:
+					elif not label.clip_text and minimum.x > rect.size.x + 1.5:
 						report["clipped"] += 1
 						issues.append("CLIP-W %s '%s' rect=%s min=%s" % [child_path, label.text.substr(0, 32), str(rect.size), str(minimum)])
 			if control is Button and rect.size.y < 22:

@@ -4,49 +4,52 @@
 
 | Vérification | Commande | Résultat |
 |---|---|---|
-| Moteur + UI | `make test` | **319 vérifications, 0 échec** |
-| Run complète | `make smoke` | 14 écrans, 107 cartes, run terminée en **STABILITY** |
-| Mise en page | `make audit` | 13 écrans : **0 débordement, 0 texte coupé, 0 chevauchement, contraste ≥ 4,5:1** |
-| Textes | `make text` | **0 erreur, 0 avertissement** : aucun smiley hors IA, aucun placeholder |
-| Équilibrage | `make balance` | acte I : 4 familles franchissent les combats normaux ; boss difficile (voir §4) |
-| Captures | `make shots` | **19 captures + planche-contact** dans `docs/captures/` |
+| Moteur + UI | `make test` | **519 vérifications, 0 échec** |
+| Run complète | `make smoke` | 207 cartes, deck builder, upgrade picker, run complète |
+| Mise en page | `make audit` | 18 vues d'écrans (dont archétype, récit, règles et sélecteur d'amélioration) : **0 débordement, 0 texte coupé, 0 chevauchement, contraste ≥ 4,5:1** |
+| Textes | `make text` | **645 chaînes (33 776 caractères), 0 erreur, 0 avertissement** |
+| Équilibrage | `make balance` | combat 1 à 3,3 tours de moyenne, rampe monotone, boss acte I 8/8 pour les 4 familles (11,8–13,5 tours) |
+| Captures | `make shots` | **23 captures + planche-contact** dans `docs/captures/` |
 
 ### Couverture de `make test`
 
 - RNG déterministe et sauvegardable.
-- Validation des 107 cartes : 3 types, coûts, familles, primitives, cibles.
-- Combat : démarrage, revenu progressif, batterie GPU, jeu de Modèle, attaque, duel de Modèles, destruction, Amélioration, Tactique ciblée, tour ennemi, Garde, victoire/défaite, cycle de pioche, fatigue, passifs d'archétype.
-- Contenu : 11 ennemis, 13 événements, histoire (intro, acte II, 3 fins).
-- Parcours : connectivité sur 20 seeds × 3 actes, déterminisme.
+- Validation des **207 cartes** (200 jouables + 7 jetons) : 3 types, coûts GPU, familles, primitives, cibles, **200 upgrades**.
+- Combat : démarrage, revenu progressif, batterie GPU, jeu de Modèle, attaque, duel de Modèles, destruction, Amélioration, Tactique ciblée, tour ennemi, Garde, victoire/défaite, cycle de pioche, épuisement/recompilation, passifs d'archétype, decks de 20 cartes, pools verrouillés.
+- Contenu : 12 ennemis, 14 événements, histoire (intro, actes II–III, 3 fins).
+- Parcours : 8 couches × 3 actes, 2–3 nœuds/couche, choix explicites, 20 seeds, déterminisme, directions ascension/descente.
 - Run : decks de départ, nœuds, effets, conditions de fin, sauvegarde/relecture.
 - Chaque carte jouée une fois ; chaque action ennemie résolue une fois ; fuzz ≥ 1000 actions.
 - Cadres de cartes : les 15 fichiers existent ; chaque carte résout une illustration.
 - Contraste : 9 couleurs × 3 fonds ≥ 4,5:1.
 - Glossaire : 17 termes, reconnaissance des mots-clés.
 
-## 2. Dernière passe : lisibilité, menu, narration
+## 2. Dernière passe — 11 décembre 2026
 
-- **Police changée** : Noto Sans (grande hauteur d'x, grasse, lisible à 10–11 px) pour le texte, JetBrains Mono pour les nombres. Lato est retirée de l'UI.
-- **Alignement** : coût centré dans l'orbe (fonte mono, gras), nom centré dans le bandeau, règles centrées via BBCode, texte borné au panneau du cadre.
-- **Menu repensé** : les quatre assets fournis (hall, plaques, cadres de boutons, widgets) sont découpés et utilisés ; titre, « Aurore, 2099 », Jouer / Continuer / Comment jouer / Quitter, tout centré sur une colonne unique. Plus aucune mention des fins ni de lore dans le menu.
-- **Écran « Nouvelle run »** : quatre archétypes, chacun avec sa carte-signature, sa description et son style de deck.
-- **Narration** : intro cinématique (titre → crawl sur fond de lumières → 4 scènes illustrées → dialogue de 6 répliques), interludes de 6 répliques (5 pour les variantes d'acte III), une phrase de Petrikor sur la carte du parcours, 13 événements réécrits autour de personnages nommés, première fin en boucle, finale avec rappel des Preuves.
-- **Plateau** : les playmats fournis sont intégrés, l'interface flotte dessus et la main devient un éventail de grandes cartes. Une pastille de tour persistante indique « À VOUS DE JOUER » / « TOUR ADVERSE », le passif d'archétype est visible, la carte d'action adverse est révélée avant résolution, et un journal court affiche les derniers faits.
-- **Animations** : carte jouée, attaque, dégâts flottants, secousse, bannières, et VFX 8 frames par famille (attaque sur la cible, amélioration sur le lanceur).
+- **Économie GPU unique** : progression 1 → 6, batterie 6 (7 Dense), reset GOFAI, suppression NPU/CPU.
+- **200 cartes** (50 par archétype) + 7 jetons, **200 upgrades** uniques, **8 sacrifices**, 4 decks de 20.
+- **Collection** de départ = 20 cartes ; les cartes s'acquièrent en récompense/marché/événement et vont dans la collection ; **Deck Builder** 20 cartes.
+- **Épuisement** : 10 % des PV max directs, puis recyclage/recompilation du deck.
+- **Carte** : 8 couches par acte, arbre de décision, choix explicites (route principale/détour), ascension I–II, descente III, convergence boss.
+- **Combat** : auto-attaques, ciblage des dégâts/Améliorations, modal carte complet, journal, HUD GPU, reset GOFAI visible, tutoriel 5 étapes.
+- **Boutique** refondue, tutoriel menu 3 pages, **intro cinématique continue** avec vitesse, scénario bible/retournements, palette SFX.
+- **VFX** : 8 animations par famille aux bords adoucis, halo d'upgrade.
+- **Audits** : mise en page 0 overflow/clipped/overlap ; textes 0 erreur ; 519 tests.
 
-## 3. Ce qui a été refait (passe précédente)
+## 3. Refonte de la table et du parcours
 
-Le système précédent était illisible : huit panneaux, deux ressources abstraites, des « modeles » immobiles, des fins affichées au menu. Tout a été repris :
+Le système précédent était illisible : huit panneaux, deux ressources abstraites, des Modèles immobiles, des fins affichées au menu. La table actuelle repose sur :
 
 - **3 types de cartes** : Modèle (créature ATQ/VIE), Amélioration, Tactique.
 - **Table de combat** : adversaire en haut avec ses Modèles, ta table au milieu, main en bas, FIN DU TOUR à droite.
-- **Ressources produites par les Modèles** : plus de deck de matériel, plus de Surchauffe, plus de P/C.
+- **Ressource unique GPU** : progression 1 → 6, batterie 6/7, reset GOFAI, épuisement 10 % + recompilation.
 - **Cadres de cartes fournis** découpés et utilisés (15 cadres, 5 planches × 3 types).
-- **Parcours** diagonal à icônes vectorielles, sans croisement, avec « vous êtes ici ».
-- **Histoire** en trois actes (prologue, interludes, finale) et 13 événements.
-- **Archétypes mélangeables** : récompenses de toutes les familles.
+- **Parcours en arbre** de 8 couches, 3 colonnes, sans croisement, choix explicites et convergence vers le boss ; ascension en actes I–II, descente en acte III.
+- **200 cartes** (50 par famille), 200 upgrades, 8 sacrifices, 4 decks de 20 cartes, collection et Deck Builder.
+- **Histoire** en trois actes (prologue, interludes, finale), 14 événements, boss final Petrikor, 3 fins.
+- **Archétypes verrouillés** : récompenses et boutique limitées à la famille du run.
 - **Fins retirées du menu** : elles se découvrent en jouant.
-- **Tutoriel 5 étapes**, **écran Règles**, **glossaire** en info-bulle.
+- **Tutoriel 5 étapes**, **tutoriel menu 3 pages**, **écran Règles**, **glossaire** en info-bulle.
 - **godot-ai** installé et activé (`addons/godot_ai`).
 
 ## 4. Corrections
@@ -63,30 +66,57 @@ Le système précédent était illisible : huit panneaux, deux ressources abstra
 
 ## 5. Équilibrage mesuré (8 combats par ligne)
 
-| Famille | 3 combats normaux | Boss Sycophante |
-|---|---|---|
-| Dense | 8/8 | 6/8 |
-| MoE | 8/8 | 8/8 |
-| Latent | 8/8 | 7/8 |
-| GOFAI | 8/8 | 6/8 |
+| Famille | 3 combats normaux | Boss Sycophante | Tours boss |
+|---|---|---|---|
+| Dense | 8/8 | 8/8 | 12,8 |
+| MoE | 8/8 | 8/8 | 13,5 |
+| Latent | 8/8 | 8/8 | 12,6 |
+| GOFAI | 8/8 | 8/8 | 11,8 |
 
-Le boss reste une marche réelle (6 à 8 victoires sur 8), les combats normaux sont franchis par les quatre familles. Le CPU joker et les 55 nouvelles cartes ont corrigé la faiblesse de Latent.
+Les quatre familles franchissent les combats normaux et le boss d'acte I. GOFAI est la plus rapide sur le boss (11,8 tours) depuis le plancher de progression à 3. Le passage au GPU unique, les decks de 20 cartes, le reset GOFAI et les 200 cartes ont été rééquilibrés par simulation ; les actes II–III sont couverts par une sonde dédiée.
+
+### Actes II–III — sonde finale
+
+- **Normaux et élite** : 8/8 pour les quatre familles, 8,2 à 14,1 tours, max 18.
+- **Oracle (boss acte II)** : 8/8 en base et en midrun après Décodage 7 et Brouillage 3 ; 14,5 à 16,4 tours, max 21. Le combat reste une épreuve de construction, pas une formalité.
+- **Petrikor (boss final, 125 PV)** : Dense 7/8 · 16,8 tours · max 21 ; MoE 8/8 · 16,4 · max 20 ; Latent 8/8 · 18,1–18,4 · max 22 ; GOFAI 8/8 · 16,2–16,4 · max 21. Souvenir 4/3, Mémoire 8, Décision 5.
+- **Upgrades** : 3 améliorations + 2 récompenses accélèrent les combats de 0,5 à 1,5 tour et ajoutent 1 à 3 victoires sur les boss, sans les rendre triviaux.
+- **Acte I** : premier combat 3,3 tours ; couches 1–6 à 3,3 / 4,2 / 5,2 / 5,7 / 6,3 / 6,8 ; Sycophante 11,8–13,5 tours ; courbes monotones.
 
 ## 6. Limites honnêtes
 
-- **Je ne juge pas une image comme un œil humain.** Ce qui est garanti est mesuré : régions de texte dans les cadres, pas de débordement, contraste, une action principale, tutoriel, règles accessibles. Les 19 captures et la planche-contact servent à ta revue.
-- **Quota AGY épuisé** : 14 illustrations sur 41. Portraits en repli. `make assets` complétera.
-- **Animations** : attaque, dégâts, secousse et bannières sont là ; soin, bouclier, étourdissement et pioche ne le sont pas encore.
-- **Son** : dix effets originaux, pas encore de musique ni de voix.
-- Pas de manette, pas de sauvegarde en combat.
-- Le tutoriel ne couvre pas encore le ciblage des attaques.
-- La planche de scénario est écrite ; les portraits définitifs des personnages restent à produire.
+- **Les images ne sont pas jugées comme un œil humain.** Ce qui est garanti est mesuré : régions de texte dans les cadres, pas de débordement, contraste, une action principale, tutoriel, règles accessibles. Les captures et la planche-contact servent à la revue humaine.
+- **Illustrations** : les 200 cartes utilisent les cadres et les plaques générées ; les illustrations définitives carte par carte (et leurs versions `_up`) restent à produire. Le brief complet est dans `docs/CARDS_ART_BRIEF.md`.
+- **Portraits** : certains personnages utilisent une plaque de repli.
+- **Animations** : attaque, dégâts, secousse et bannières sont là ; soin, bouclier, étourdissement et pioche ne sont pas encore animés.
+- **Son** : 13 effets synthétisés, pas encore de musique ni de voix.
+- **Manette** : pas de support natif ; la souris et le clavier sont couverts.
+- **Sauvegarde en combat** : la run se sauvegarde entre les nœuds, pas au milieu d'un combat.
+- **Micro-cinématiques** : les 15 scénarios sont écrits (`docs/CINEMATICS.md`) ; les vidéos restent à produire, avec fallback image fixe.
 
 ## 7. Prochaines étapes
 
-1. Générer les portraits et les illustrations manquantes (`make assets`).
-2. Playtests humains de l'acte I ; ajuster Latent.
-3. Animations de soin, bouclier, étourdissement et pioche ; musique et voix.
-4. Sauvegarde en combat, options, manette.
-5. Remplacer les plaques génériques par des illustrations par carte.
-6. Relire la planche de scénario à voix haute et tester les deux routes de l'acte III.
+1. Produire les 200 illustrations définitives et leurs variantes améliorées (`docs/CARDS_ART_BRIEF.md`).
+2. Générer les portraits définitifs et tourner les 15 micro-cinématiques (`docs/CINEMATICS.md`).
+3. Playtests humains des actes I–III ; ajuster les derniers archétypes et le boss final.
+4. Animations de soin, bouclier, étourdissement et pioche ; musique et voix.
+5. Sauvegarde en combat, options, manette, accessibilité.
+6. Portage Steam Deck vérifié sur matériel, puis soumission Steam.
+
+## 8. Passe DA finale — écrans secondaires
+
+Passe dédiée aux écrans encore hors du langage visuel commun (récompense, repos, forge/upgrade, événements, récit, fins, règles, archétype). Aucun nouvel asset, aucune dépendance ; API et signaux conservés.
+
+- **Socle commun** : fond sombre + voile, panneaux `UiTheme.panel_style`, titres serif, overline ambre, corps sans, nombres mono, marges régulières de 20–24 px.
+- **`rules_view`** : le cadre `panel_modal` du combat est remplacé par une feuille plate 960×640 ; contenu 860 px, texte plus jamais rogné, barre de défilement visible.
+- **`forge_view`** : feuille pleine hauteur, grille 4/5 colonnes, 10 cartes visibles sans coupe, compteur « N cartes améliorables », petites collections centrées.
+- **`ending_view`** : couleurs alignées sur la palette (`GREEN`, `AMBER`, `PURPLE`, `RED`), filet d'accent court, bouton `MENU` en capitales, interlignage du corps.
+- **`reward_view`** : `+ N FLOPS`, bouton « Passer cette récompense » recentré.
+- **`rest_view`** : jetons de couleur de la palette, retour visuel au survol/focus, soin annoncé à 40 % pour coller à l'effet réel.
+- **`archetype_view`** : overline, aperçus 232×300, bouton Retour non étiré, textes de famille à 13 px.
+- **`story_view`** : titres d'acte transmis par `main._play_story`, bouton « Passer » neutre, indice clavier complet.
+- **`dialogue_view`** : portrait cerclé de l'accent du locuteur, interlignage du corps.
+- **`deck_view`** (station de synthèse / archive de repli) : même fond, même en-tête, cartes 204×252.
+- **Global** : barres de défilement lisibles (grabber ambre au survol), curseur main sur les boutons.
+
+Vérifications : `make audit` sur **18 vues d'écrans** (menu, archétype, intro, récit et historique, carte, combat, récompense, marché, repos, deck, forge retrait/amélioration, événement, choix final, fin, règles), **0 overflow / 0 clipped / 0 overlap / contraste OK** ; `make smoke` OK ; `make text` **645 chaînes, 0 erreur** ; `make test` **519 vérifications, 0 échec**. Captures 1280×720 dans `docs/captures/` (menu, archétype, tutoriel, intro, récit, carte, combat, récompense, marché, repos, deck builder, forge, événement, choix final, fins, règles).

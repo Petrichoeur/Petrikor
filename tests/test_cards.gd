@@ -8,12 +8,12 @@ static func _fresh() -> CombatState:
 		"actions": [{ "name": "Attente", "kind": "buff", "text": "", "effects": [] }],
 	}
 	var combat := CombatState.new()
-	combat.setup(["sonde", "requete", "cache"], enemy, 30, 30, 1)
+	combat.setup(["gofai_model_index_2b", "dense_tactic_requete", "dense_tactic_cache"], enemy, 30, 30, 1)
 	combat.player_hp = 999
 	combat.player_max_hp = 999
-	var model := ModelInstance.create(CardInstance.create("gofai_symbolique"), 1)
+	var model := ModelInstance.create(CardInstance.create("gofai_model_symbolique_v1_0_2b"), 1)
 	combat.board.append(model)
-	combat.resources = { "cpu": 99, "gpu": 99, "npu": 99 }
+	combat.resources = { "gpu": 99 }
 	return combat
 
 static func run(r: TestReporter) -> void:
@@ -32,7 +32,7 @@ static func run(r: TestReporter) -> void:
 		if card_type == "model":
 			combat.board.clear()
 		var target = combat.board[0] if not combat.board.is_empty() else null
-		var enemy_model = ModelInstance.create(CardInstance.create("sonde"), 1, "enemy")
+		var enemy_model = ModelInstance.create(CardInstance.create("gofai_model_index_2b"), 1, "enemy")
 		combat.enemy_board.append(enemy_model)
 		combat.hand.append(inst)
 		r.check(combat.play_card(inst, target), "Carte jouable: %s" % card_id)
@@ -58,7 +58,7 @@ static func run(r: TestReporter) -> void:
 		fuzz.rng = GameRng.new(seed_value)
 		fuzz.enemy["hp"] = 200
 		for i in range(120):
-			fuzz.draw_pile.append(CardInstance.create("cache"))
+			fuzz.draw_pile.append(CardInstance.create("dense_tactic_cache"))
 		var guard := 0
 		while not fuzz.ended and guard < 200:
 			guard += 1

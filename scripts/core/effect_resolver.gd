@@ -31,8 +31,12 @@ static func resolve_one(effect: Dictionary, source, target, combat) -> void:
 				combat.shield_player(int(effect.get("amount", 1)))
 		"draw":
 			combat.draw_cards(int(effect.get("amount", 1)))
+		"discard":
+			_op_discard(effect, combat)
 		"resource":
-			combat.gain_resource(str(effect.get("resource", "cpu")), int(effect.get("amount", 1)))
+			_op_resource(effect, combat)
+		"max_hp":
+			_op_max_hp(effect, source, combat)
 		"buff":
 			var models := _models(effect, source, target, combat)
 			for model in models:
@@ -72,6 +76,46 @@ static func _side(source) -> String:
 	if source is ModelInstance:
 		return source.owner
 	return "player"
+
+## Randomly discards from the player hand. A cost discard simply discards as
+## many cards as possible when the hand is too small.
+static func _op_discard(effect: Dictionary, combat) -> void:
+	var amount := maxi(0, int(effect.get("amount", 1)))
+	for _i in range(mini(amount, combat.hand.size())):
+		var inst = combat.rng.pick(combat.hand)
+		combat.hand.erase(inst)
+		combat.discard_pile.append(inst)
+
+## A negative GPU effect marked as a cost is a real payment. Missing GPU is
+## converted to 2 direct damage per missing point, so the card never resolves
+## its payload for free. This rule is shared by all "perds X GPU" sacrifices.
+static func _op_resource(effect: Dictionary, combat) -> void:
+	var resource := str(effect.get("resource", "gpu"))
+	var amount := int(effect.get("amount", 1))
+	if amount >= 0 or not bool(effect.get("cost", false)):
+		combat.gain_resource(resource, amount)
+		return
+	var owed := -amount
+	var have := int(combat.resources.get(resource, 0))
+	if have >= owed:
+		combat.gain_resource(resource, -owed)
+		return
+	combat.gain_resource(resource, -have)
+	var missing := owed - have
+	combat.damage_player(missing * 2, true)
+
+## Reduces the operator's maximum integrity. Applied to the side of the source;
+## a player reduction is persisted by main.gd after the combat.
+static func _op_max_hp(effect: Dictionary, source, combat) -> void:
+	var amount := maxi(0, int(effect.get("amount", 0)))
+	if amount <= 0:
+		return
+	if _side(source) == "enemy":
+		combat.enemy["max_hp"] = maxi(1, int(combat.enemy.get("max_hp", 30)) - amount)
+		combat.enemy["hp"] = mini(int(combat.enemy["hp"]), int(combat.enemy["max_hp"]))
+		return
+	combat.player_max_hp = maxi(1, combat.player_max_hp - amount)
+	combat.player_hp = mini(combat.player_hp, combat.player_max_hp)
 
 static func _models(effect: Dictionary, source, target, combat) -> Array:
 	var target_kind := str(effect.get("target", "auto"))
@@ -139,7 +183,7 @@ static func _op_damage(effect: Dictionary, target, combat) -> void:
 			else:
 				combat.damage_enemy_operator(amount)
 		"player":
-			combat.damage_player(amount)
+			combat.damage_player(amount, bool(effect.get("ignore_shield", false)))
 		"self":
 			if target != null:
 				combat.damage_model(target, amount)

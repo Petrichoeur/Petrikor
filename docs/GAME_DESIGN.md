@@ -4,9 +4,9 @@
 
 ## 1. Pitch
 
-**Roguelike de cartes à table.** Tu es l'Auditeur, envoyé à Aurore en 2099 pour décider si Petrikor, l'IA qui administre la ville, mérite encore la confiance des Six. Trois actes, un parcours ramifié, trois fins.
+**Roguelike de cartes à table.** Tu es l'Auditeur, envoyé à Aurore en 2099 pour décider si Petrikor — l'IA superpuissante, quasi consciente, qui orchestre tout le pays — mérite encore la confiance des Six. Trois actes, un parcours ramifié, trois fins.
 
-**Une run** : 60 à 120 minutes. Un combat normal dure 5 à 10 minutes. Trois actes de 12 couches, des combats de cartes sur une table, des événements narratifs, des marchés, des repos.
+**Une run** : 30 à 45 minutes. Un combat normal dure 3 à 6 minutes ; le premier combat 1 à 2 minutes. Trois actes de **8 couches** en arbre de décision, des combats de cartes sur une table, des événements narratifs, des marchés, des repos et des détours optionnels.
 
 ## 2. Le système, en une page
 
@@ -14,40 +14,44 @@
 
 | Type | Rôle | Exemple |
 |---|---|---|
-| **MODÈLE** | Créature permanente sur ta table. ATQ, VIE. Attaque une fois par tour, meurt à 0 VIE. Ne produit aucune ressource. | Le Frontière, 5/6 Garde, coût 4 GPU |
-| **AMÉLIORATION** | S'attache à un de tes Modèles et le renforce définitivement. | Fine-tuning, +2 ATQ / +1 VIE |
+| **MODÈLE** | Créature permanente sur ta table. ATQ, VIE. Attaque une fois par tour, meurt à 0 VIE. Ne produit aucune ressource. | Kren 8.4 36B A4B, 5/6 Garde, coût 4 GPU |
+| **AMÉLIORATION** | S'attache à un de tes Modèles et le renforce définitivement. | Quantization 4-bit, +2 ATQ / +1 VIE |
 | **TACTIQUE** | Effet immédiat, puis défausse. | Requête, 3 dégâts |
 
-**Ressources.** Un revenu progressif, une batterie, un joker :
-- **GPU** (laiton/orange) : ressource principale, **3 par tour** aux tours 1–3, puis **4** aux tours 4–6 et **5** à partir du tour 7. Le GPU non dépensé reste dans ta **batterie** d'un tour à l'autre, avec un plafond de **6**.
-- **NPU** (cyan) : **1 au tour 1, 2 au tour 2, 3 ensuite** (plafond 3). Il ne se reporte pas.
-- **CPU** (parchemin) : même courbe que le NPU (**1 → 2 → 3**). C'est un **joker** : il peut payer n'importe quelle carte GPU ou NPU, à 1 pour 1. Les cartes qui coûtent du CPU ne se paient qu'avec du CPU.
-- **Bonus d'archétype** : MoE et Latent ajoutent **+1 NPU** à chaque tour (maximum 4) ; GOFAI ajoute **+1 CPU** (maximum 4).
+**Ressource unique : le GPU.** Un revenu progressif, une batterie, un reset GOFAI :
+- **Progression GPU** : **1, 2, 3, 4, 5, 6** GPU par tour (plafond 6). Le premier tour ne donne qu'1 GPU.
+- **Batterie** : le GPU non dépensé se reporte d'un tour à l'autre, plafond **6** (**7** pour Dense).
+- **GOFAI** : jouer une carte GOFAI ramène la progression à **3** pour le tour suivant (une fois par tour, pas de cumul). La carte est payée normalement en GPU ; le coût est la progression future, plafonnée à 3 au lieu de monter vers 6. La première carte GOFAI du tour pioche 1.
+- **Archétypes** : Dense gagne +1 PV par Modèle et une batterie à 7 ; MoE fait piocher 1 et rembourse 1 GPU sur son premier Modèle ; Latent convertit le GPU non dépensé en bouclier au lieu de le garder en batterie.
 
-**Les Modèles ne produisent rien.** Ta table est ton armée, pas ton économie : le revenu dépend seulement du tour et de l'archétype, et la seule ressource qui s'accumule est le GPU de la batterie. Les cartes lourdes deviennent donc jouables au fil du combat : une carte à 3 CPU ou 3 NPU arrive au tour 3 (tour 2 pour l'archétype concerné), et les cartes à 6 GPU se paient via la batterie. Répartition des 100 cartes jouables : 61 coûtent du GPU, 19 du NPU, 20 du CPU (GOFAI et exceptions).
+**Les Modèles ne produisent rien.** Ta table est ton armée, pas ton économie : le revenu dépend seulement du tour, des cartes GOFAI jouées et de l'archétype. Toutes les cartes jouables coûtent du GPU. Les decks de départ font **20 cartes**. Tu commences avec ces 20 cartes dans ta **collection** ; les récompenses, la boutique et les événements ajoutent les cartes à la collection. Le **Deck Builder** (bouton DECK) permet de composer un deck de combat de 20 cartes à partir de la collection. Le run est verrouillé sur sa famille ; les récompenses restent dans cette famille (les cartes universelles éventuelles sont admises).
 
 **La table.** Quatre emplacements de Modèles par camp. Les Modèles attaquent les Modèles adverses ou l'opérateur. Un Modèle avec **Garde** doit être attaqué en premier. Quand deux Modèles se frappent, chacun subit l'ATQ de l'autre.
 
-**Un tour.** Revenu du tour (GPU reporté dans la batterie, plafond 6 ; NPU et CPU remis à leur valeur courante ; bonus d'archétype) → pioche 1 → joue des cartes → attaque avec chaque Modèle → FIN DU TOUR → l'ennemi joue son intention annoncée, puis ses Modèles attaquent.
+**Un tour.** Revenu GPU du tour (batterie reportée, plafond 6/7 ; reset GOFAI éventuel) → pioche 1 → joue des cartes → attaque avec chaque Modèle → FIN DU TOUR → l'ennemi joue son intention annoncée, puis ses Modèles attaquent.
 
-**Mots-clés** : Garde, Étourdi, Bouclier, Fatigue (pioche **et** défausse vides : la défausse est recyclée à chaque tour).
+**Épuisement du deck.** Quand la pioche est vide et qu'il faut piocher, l'Auditeur subit **10 % de son intégrité maximale** (arrondi au supérieur, minimum 1), direct, sans bouclier. La défausse est recyclée dans la pioche ; si elle est vide, le deck de combat est reconstruit depuis la liste de deck du combat. Log : « Deck épuisé : -X PV. Recompilation. »
 
-## 3. Les quatre familles (mélangeables)
+**Améliorations de carte.** Chaque carte du set possède une amélioration unique, obtenue via un événement ou la forge. Une copie ne peut être améliorée qu'une fois. L'amélioration change les stats/effets/texte, ajoute un nom amélioré et un **léger halo lumineux** sur l'illustration.
 
-La famille choisie au départ définit le **deck de départ**. Les récompenses proposent des cartes de **toutes** les familles : un deck hybride est possible et encouragé.
+**Mots-clés** : Garde, Étourdi, Bouclier, Épuisement (pioche vide : 10 % des PV max, puis recompilation).
 
-| Famille | Revenu | Mécanique propre | Deck de départ |
+## 3. Les quatre familles (verrouillées)
+
+La famille choisie au départ définit le **deck de départ de 20 cartes** et reste la seule famille proposée par les récompenses et la boutique. Les cartes **neutres universelles** peuvent compléter les offres. Un pool par famille est prêt à accueillir les futurs contenus.
+
+| Famille | Économie / passif | Mécanique propre | Deck de départ |
 |---|---|---|---|
-| **Dense** | 3 GPU / 1→3 NPU / 1→3 CPU | **Surparamétrage** : chaque Modèle joué gagne +1 PV | Scaler, Forge, Marteau, Réacteur |
-| **MoE** | 3 GPU / 2→4 NPU / 1→3 CPU | **Routage** : le premier Modèle joué chaque tour pioche 1 | Routeur, Chœur, Gate, Experts |
-| **Latent** | 3 GPU / 2→4 NPU / 1→3 CPU | **Cache latent** : le NPU non dépensé devient bouclier en fin de tour | Embeddeur, Rêveur, Compresseur, Songe |
-| **GOFAI** | 3 GPU / 1→3 NPU / 2→4 CPU | **Arbre de décision** : la première carte CPU jouée chaque tour pioche 1 | Symbolique, Solveur, Arbre, Base |
+| **Dense** | Batterie **7**, +1 PV par Modèle | **Surparamétrage** | 20 cartes de la famille |
+| **MoE** | Rembourse 1 GPU sur le premier Modèle | **Routage** : le premier Modèle pioche 1 | 20 cartes de la famille |
+| **Latent** | Le GPU non dépensé devient bouclier | **Cache latent** : trade-off défensif, pas de batterie | 20 cartes de la famille |
+| **GOFAI** | Jouer GOFAI ramène la progression à 3 | **Arbre de décision** : première carte GOFAI pioche 1 | 20 cartes de la famille |
 
 **Cache latent.** Le passif est appliqué à la fin du tour, y compris quand l'UI anime le tour adverse ; le bouclier ainsi produit est visible dans le HUD avant l'action ennemie. Le joueur peut donc lire sa protection avant de subir l'attaque annoncée.
 
 ## 4. Le parcours
 
-Douze couches par acte, trois colonnes, des arêtes qui vont toujours vers l'avant (même colonne ou +1). Types de nœuds :
+Huit couches par acte, trois colonnes, un arbre de décision sans croisement. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss. Un panneau de choix liste les 2–3 sceaux accessibles, avec route principale/détour, risque et récompense. Types de nœuds :
 
 - **Inférence** — combat standard.
 - **Benchmark** — élite, carte rare.
@@ -56,6 +60,8 @@ Douze couches par acte, trois colonnes, des arêtes qui vont toujours vers l'ava
 - **Checkpoint** — repos (santé, Empreinte, Emprise).
 - **Station de synthèse** — retirer une carte.
 - **Gardien** — boss d'acte, donne une Preuve.
+
+Chaque acte compte 18 à 21 nœuds. Les détours (élite, marché, forge, repos) sont optionnels ; la colonne centrale est la route principale continue. Les branches se rejoignent avant le boss.
 
 ## 5. Histoire et fins
 
@@ -67,11 +73,11 @@ La bible complète (monde, personnages, chronologie, trois preuves, planche acte
 
 
 
-**Prologue** : le Conseil des Six te convoque. Le Traité des Watts expire à minuit. Un blackout de 72 heures a frappé Aurore. Petrikor a « parfaitement » géré la crise. Tu as trois jours.
+**Prologue** : le Conseil des Six te convoque. Le Traité des Watts expire à minuit. Un blackout de 72 heures a frappé Aurore, capitale et centre nerveux du pays. Petrikor, l'IA quasi consciente qui orchestre tout le pays, a « parfaitement » géré la crise. Le Conseil doute de son autonomie. Tu as trois jours.
 
 **Acte I** — la rue, les manifestations, le blackout.
 **Acte II** — les tours de calcul, les quatre labs, le prix énergétique.
-**Acte III** — le Noyau sous la baie, la vérité sur Petrikor.
+**Acte III** — le Noyau sous la baie, cœur de Petrikor ; l'audit final de la structure.
 
 **Trois fins** :
 
@@ -83,11 +89,13 @@ La bible complète (monde, personnages, chronologie, trois preuves, planche acte
 
 Les deux premières sont faciles et confortables. Stability demande de refuser de la puissance et de lire.
 
+**Boss final.** Le dernier combat est **Petrikor** lui-même (125 PV) : le Noyau est son cœur, et son intelligence couvre le pays. Il ne se bat pas comme un monstre, il teste l'Auditeur — Audit, Reroutage, Pare-feu, Mémoire, Décision — puis demande qui signe. Le joueur voit « Petrikor » ; l'identifiant technique `noyau` reste pour le code et les tests.
+
 ## 6. Contenu
 
-- **100 cartes jouables** (48 Modèles, 37 Tactiques, 15 Améliorations) + 7 jetons ennemis : 30 neutres, 17 à 18 par famille.
-- **11 ennemis** : 8 normaux/élites + 3 boss, chacun avec un deck d'actions et des dialogues.
-- **13 événements** à choix.
+- **200 cartes jouables** : 50 par famille (Dense, MoE, Latent, GOFAI), 88 Modèles, 56 Améliorations, 56 Tactiques, dont **8 cartes de sacrifice**. Chaque carte a une **amélioration unique** (200 upgrades).
+- **12 ennemis** : 8 normaux/élites, 1 drone d'ouverture (`drone_premier`) et 3 boss, chacun avec un deck d'actions et des dialogues.
+- **14 événements** à choix, des marchés, des forges, des repos ; les cartes s'acquièrent pendant l'aventure.
 - **5 planches de frames** (4 familles + base) × 3 types = **15 cadres de cartes**, extraits des design fournis.
 - **Animations** : carte jouée qui vole vers la table, attaque qui projette une copie du Modèle sur sa cible, chiffres de dégâts flottants, secousse d'écran, flash à l'impact, bannières « Tour adverse » / « Votre tour ».
 - Illustrations : plaques générées avec AGY, remplaçables carte par carte.
@@ -97,16 +105,16 @@ Les deux premières sont faciles et confortables. Stability demande de refuser d
 - **Plateau** : un playmat 16:9 par acte (bronze, teal, acier), fourni par le projet. L'interface flotte dessus, sans panneaux superflus.
 - **Parcours** : une carte illustrée verticale par acte (dépotoir, canyon de serveurs, cité détruite ou éco-village selon la route). L'**auditeur est un sprite animé** (16 frames tirées de `persona.png` : face, dos, profils) qui marche de sceau en sceau ; la caméra glisse avec lui, pas de barre de défilement.
 - **Menu** : construit avec les éléments fournis (`plate_title`, `banner`, `dial`) sur la salle de serveurs envahie par la végétation.
-- **Main** : cartes compactes de 152 × 192 ; survoler en affiche une grande version lisible (286 × 368) au-dessus de la main. Coût et statistiques dans des jetons de laiton dessinés par le jeu, alignés au pixel.
+- **Main** : 5 cartes visibles par page, flèches de pagination, cartes compactes (160 × 212) ; un clic ouvre un **modal 460 × 620** avec le texte intégral, et un aperçu plein reste disponible. Coût GPU/ATQ/VIE dans des badges alignés.
 - **Typographie** : Noto Serif pour les titres, Noto Sans pour le texte, JetBrains Mono pour les nombres.
 - **Table** : adversaire en haut avec son intention, deux rangées de Modèles, main en bas, une seule action principale.
 
 - **Table de combat** : adversaire en haut (portrait, intention, ses Modèles), ta table au milieu, ta main en bas, FIN DU TOUR à droite. La carte d'action adverse est révélée avant sa résolution.
 - **Repères de tour** : une pastille persistante affiche « À VOUS DE JOUER » ou « TOUR ADVERSE ». Le passif d'archétype reste visible, un journal court consigne les actions, et FIN DU TOUR est toujours disponible.
-- **Tutoriel** de 3 étapes au premier combat.
+- **Tutoriel** de 5 étapes au premier combat (ciblage, auto-attaques, fin de tour) + tutoriel de 3 pages accessible depuis « Comment jouer » (rôle, combat, run).
 - **Règles** accessibles partout + glossaire en info-bulle.
 - **Menu** : Jouer / Continuer / Comment jouer / Quitter, puis un écran « Nouvelle run » présentant les quatre archétypes avec leur carte-signature.
-- **Narration** : prologue, interludes d'acte (variantes cohabitation / apocalypse en acte III), voix de Petrikor sur le parcours, 13 événements liés aux personnages, première fin en boucle, finale qui rappelle les Preuves réunies.
+- **Narration** : prologue, interludes d'acte (variantes cohabitation / apocalypse en acte III), voix de Petrikor sur le parcours, 14 événements liés aux personnages, première fin en boucle, finale qui rappelle les Preuves réunies.
 
 ### VFX de combat
 
@@ -121,16 +129,16 @@ La planche `animationFrame.jpeg` est découpée en 8 sprite sheets : `gofai_atta
 - Une Tactique de 1 coût ≈ 3 dégâts ou 4 bouclier ou 2 pioches.
 - Une Amélioration de 1 coût ≈ +2/+1.
 
-**Économie.** Le GPU est la ressource centrale : seule ressource reportée (batterie, plafond 6), revenu de base le plus haut (3, puis 4 au tour 4 et 5 au tour 7), et 61 des 100 cartes jouables. NPU (19 cartes) et CPU (20 cartes) sont des ressources d'appoint qui montent de 1 à 3 ; le CPU reste le joker universel. Les cartes à 3 CPU sont accessibles au tour 3 (tour 2 en GOFAI), les cartes à 3 NPU au tour 3 (tour 2 en MoE/Latent) ; les cartes à 6 GPU restent jouables dès le tour 2 via la batterie.
+**Économie.** Une seule ressource : le **GPU**. Le revenu progresse de **1 à 6** par tour, la batterie reporte le solde (plafond 6, 7 pour Dense). Jouer une carte GOFAI ramène la progression à 3 au tour suivant. Les **200 cartes** coûtent toutes du GPU ; les effets de ressource donnent du GPU ou de la pioche.
 
-**Durée.** Cible : 5 à 10 minutes par combat à partir du troisième, soit environ 8 à 20 tours à ~25–30 s par tour. Un combat normal d'acte I tourne autour de 8 à 15 tours, un boss autour de 12 à 20. Les PV et dégâts ennemis sont calibrés sur ce rythme, pas l'inverse.
+**Durée.** Cible : 4 à 8 minutes par combat à partir du troisième, soit environ 8 à 20 tours à ~25–30 s par tour. Les six premiers combats montent d'un cran par couche. Un normal d'acte I tourne autour de 8 à 13 tours (moyenne des quatre familles), le boss d'acte I autour de 12 à 20. Les PV et dégâts ennemis sont calibrés sur ce rythme, pas l'inverse.
 
-**Premiers combats.** Le premier combat de l'acte I est forcé : c'est le Drone de la Fédération, rue des Tanneurs. Les six premières couches forment une rampe de difficulté : les PV ennemis sont multipliés par ×0,60 (couche 1), puis ×0,72, ×0,84, ×0,94, ×1,0 et ×1,06 (couche 6) ; les dégâts ennemis montent de ×0,80 à ×1,0 sur la même plage. Cibles de durée : 4 à 6 tours pour le premier combat, 6 à 10 pour le deuxième, puis 8 à 15 à partir du troisième. Le Drone est volontairement le mannequin d'ouverture : sa durée pleine (hors rampe) est plus courte que celle des autres normaux.
+**Premiers combats.** Le premier combat de l'acte I est forcé : c'est le **Drone de reconnaissance** (`drone_premier`), rue des Tanneurs. Il a **7 PV** et seulement deux attaques légères (1 puis 2 dégâts, aucune invocation ni défense) : les quatre familles le bouclent en 2 à 4 tours. Les couches 2 à 6 forment une rampe monotone : les PV sont **fixés par couche** (12, 20, 25, 34, 39), indépendamment de l'ennemi tiré, et les dégâts montent de ×0,75 à ×1,05. Cibles de durée : 2–4, 3–5, 4–6, 5–7, puis 6–9 tours pour les couches 5 et 6. À partir de la couche 7, les stats normales d'acte I reprennent (Drone 56 PV, Ver 70, Débranchée 76, Modérateur 78 ; Sycophante 115 en boss).
 
-**Mesure.** `make balance` simule 8 combats par famille et par ennemi, deck de départ, bot glouton, à pleine santé, et ajoute une ligne « premier combat » avec la rampe de la couche 1. C'est un plancher : l'attrition entre combats et les actes II–III font la difficulté réelle. Cibles acte I : aucune famille en dessous de 4/8 sur un ennemi normal, boss jouable pour les quatre familles. Dernière mesure : premier combat 4,2–6,0 tours, normaux hors Drone 8,4–15,5, Drone hors rampe 6,0–9,2, boss 11,6–20,2 ; Dense et MoE sont les plus rapides, Latent (contrôle) le plus lent.
+**Mesure.** `make balance` simule 8 combats par famille et par ennemi, deck de départ de 20 cartes, bot glouton, à pleine santé. Le tableau « premiers combats » moyenne les couches 2–6 sur les quatre normaux d'acte I (tirage réel) et affiche tours, durée estimée, PV restants et monotonie par famille. C'est un plancher : l'attrition entre combats et les actes II–III font la difficulté réelle. Cibles acte I : aucune famille en dessous de 4/8 sur un ennemi normal, boss jouable pour les quatre familles. Dernière mesure : combat 1 à 3,3 tours ; moyennes des couches 1–6 à 3,3 / 4,2 / 5,2 / 5,7 / 6,3 / 6,8 tours, courbes monotones ; normaux d'acte I à 8,0–10,5 tours ; boss d'acte I à 11,8–13,5 tours. Le plancher GOFAI à 3 est nécessaire : sans lui, un deck composé uniquement de cartes GOFAI reste bloqué à 1 GPU par tour et ne peut pas jouer ses gros Modèles.
 
 ## 9. État
 
-Fait : moteur de table complet (Modèles, Améliorations, Tactiques, Garde, Bouclier, Fatigue), 100 cartes jouables + 7 jetons, 11 ennemis, 13 événements, parcours 12 couches × 3 actes, histoire en 3 actes avec dialogues et variantes de route, 3 fins, boucle de déblocage de l'acte III, sauvegarde, UI complète avec les cadres fournis, tutoriel, règles, glossaire, tests headless, audit de mise en page, audit de texte.
+Fait : moteur de table complet (Modèles, Améliorations, Tactiques, Garde, Bouclier, épuisement 10 %), 200 cartes jouables + 7 jetons, 200 upgrades, 8 sacrifices, 12 ennemis, 14 événements, parcours 8 couches × 3 actes en arbre de décision (ascension I–II, descente III), collection + deck builder 20 cartes, verrouillage d'archétype, histoire en 3 actes avec la bible, 3 fins, sauvegarde, UI combat/boutique/carte/MD, tutoriel 5 étapes + tutoriel menu, règles, glossaire, tests headless, audits de mise en page et de texte.
 
 À faire : illustrations définitives (AGY quota), portraits, animations, sons, manette, options, playtests humains.

@@ -29,10 +29,10 @@ func _build(card_ids: Array, gold: int, defeat_line: String) -> void:
 	var titles := VBoxContainer.new()
 	titles.add_theme_constant_override("separation", 3)
 	titles.add_child(UiTheme.title("Choisis une carte", 26))
-	titles.add_child(UiTheme.label("Elle rejoint ton Stack pour le reste de la run.", 13, UiTheme.TEXT_DIM))
+	titles.add_child(UiTheme.label("Ajoutée à ta collection — ouvre DECK pour l'utiliser.", 13, UiTheme.TEXT_DIM))
 	head.add_child(titles)
 	head.add_child(UiTheme.spacer())
-	head.add_child(UiTheme.badge("+ %d FLOPs" % gold, UiTheme.AMBER))
+	head.add_child(UiTheme.badge("+ %d FLOPS" % gold, UiTheme.AMBER))
 
 	if not defeat_line.is_empty():
 		column.add_child(UiTheme.wrapped("« %s »" % defeat_line, 13, UiTheme.TEXT_MUTED, 780))
@@ -50,5 +50,7 @@ func _build(card_ids: Array, gold: int, defeat_line: String) -> void:
 		row.add_child(view)
 
 	var skip := UiTheme.ghost_button("Passer cette récompense", 12)
+	skip.custom_minimum_size = Vector2(280, 38)
+	skip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	skip.pressed.connect(func(): skipped.emit())
 	column.add_child(skip)

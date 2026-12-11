@@ -114,8 +114,8 @@ func _build_header() -> Control:
 	titles.add_child(UiTheme.overline("Récit", UiTheme.TEXT_MUTED))
 	titles.add_child(UiTheme.title(_title, 24))
 
-	var skip := UiTheme.ghost_button("Passer l'intro", 12)
-	skip.custom_minimum_size = Vector2(156, 38)
+	var skip := UiTheme.ghost_button("Passer", 12)
+	skip.custom_minimum_size = Vector2(132, 38)
 	skip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	skip.pressed.connect(_finish)
 	head.add_child(skip)
@@ -173,7 +173,7 @@ func _build_footer() -> Control:
 	row.add_theme_constant_override("separation", 14)
 	footer.add_child(row)
 
-	var hint := UiTheme.label("Clic ou Entrée pour continuer", 12, UiTheme.TEXT_MUTED)
+	var hint := UiTheme.label("Clic, Entrée ou Espace pour continuer", 12, UiTheme.TEXT_MUTED)
 	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(hint)
 	row.add_child(UiTheme.spacer())

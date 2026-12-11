@@ -4,11 +4,12 @@
 
 Roguelike deckbuilder 2D sur la stack IA : tu construis un **Stack** de
 Modèles, d'Améliorations et de Tactiques, tu tiens ta table avec un **revenu
-progressif** (GPU, NPU, CPU en joker), tu enquêtes sur le blackout d'Aurore en 2099,
-et tu choisis l'une des trois fins : **Doomed by AI**, **Stability** ou
-**Ecologic Failure**. Le jeu s'ouvre sur une **intro cinématique** — titre,
-crawl sur fond de lumières, quatre scènes illustrées, puis un dialogue — et se
-joue en une **campagne de trois actes**.
+progressif de GPU**, tu audites Petrikor — l'IA quasi consciente qui orchestre
+tout le pays — pour le gouvernement des Six en 2099, et tu choisis l'une des
+trois fins : **Doomed by AI**,
+**Stability** ou **Ecologic Failure**. Le jeu s'ouvre sur une **intro
+cinématique** — titre, crawl sur fond de lumières, quatre scènes illustrées,
+puis un dialogue — et se joue en une **campagne de trois actes**.
 
 ## État du projet
 
@@ -16,12 +17,13 @@ Roguelike de cartes jouable de bout en bout :
 
 - **3 types de cartes seulement** : Modèle (créature), Amélioration, Tactique ;
 - **plateau 16:9** : un playmat par acte, main en éventail, deux rangées de Modèles ;
-- **Revenu progressif** : CPU/NPU 1 → 2 → 3 (plafond 3), GPU 3 puis 4 au tour 4 et 5 au tour 7, **batterie GPU** (report plafonné à 6), **CPU joker** 1:1 ; chaque archétype gagne +1 de sa ressource ;
-- **100 cartes jouables** et 11 ennemis ;
+- **Ressource unique : GPU** — progression 1 → 6 par tour, **batterie** (6, 7 pour Dense), cartes GOFAI qui ramènent la progression à 3 ;
+- **200 cartes jouables** (50 par archétype, toutes en GPU), 200 upgrades uniques et 12 ennemis ;
 - **animations** : carte jouée, attaque, dégâts flottants, secousse, bannières de tour ;
-- **4 archétypes mélangeables** (Dense, MoE, Latent, GOFAI) ;
-- **parcours ramifié** de 12 couches par acte, personnage sprite animé et caméra qui suit ;
-- **histoire en trois actes** avec dialogues, 13 événements, 3 fins, et une **planche de scénario** (`docs/SCENARIO.md`) ;
+- **4 archétypes verrouillés** (Dense, MoE, Latent, GOFAI), decks de départ de **20 cartes** et pools de récompense par famille ;
+- **parcours en arbre de décision** de 8 couches par acte (ascension I–II, descente III), choix explicites, détours et boss ;
+- **histoire en trois actes** avec dialogues, 14 événements, 3 fins, le **boss final Petrikor** et une **planche de scénario** (`docs/SCENARIO.md`) ;
+- **15 micro-cinématiques** scénarisées (`docs/CINEMATICS.md`), prêtes à produire ;
 - **cadres de cartes** extraits des planches fournies (`tools/extract_frames.py`) ;
 - **illustrations** générées avec AGY (`tools/generate_assets.sh`) ;
 - **godot-ai** installé et activé pour l'édition assistée.
@@ -47,9 +49,9 @@ make assets    # génère les illustrations manquantes avec AGY
 make check     # import + tests + smoke + audit + texte
 ```
 
-Dernier bilan : 319 vérifications moteur, run complète terminée en STABILITY,
-audit propre sur 13 écrans, 0 erreur de texte. Détails dans
-`docs/TEST_REPORT.md`. Captures et planche-contact dans `docs/captures/`.
+Dernier bilan : 519 vérifications moteur, 200 cartes jouables, run complète
+terminée en STABILITY, audit propre sur 18 vues d’écrans, 0 erreur de texte. Détails
+dans `docs/TEST_REPORT.md`. Captures et planche-contact dans `docs/captures/`.
 
 ## Documentation
 
@@ -57,6 +59,9 @@ audit propre sur 13 écrans, 0 erreur de texte. Détails dans
 - `docs/GAME_DESIGN.md` : règles complètes et design.
 - `docs/ARCHITECTURE.md` : architecture du moteur.
 - `docs/ILLUSTRATIONS.md` : direction artistique et brief de chaque carte.
+- `docs/CINEMATICS.md` : 15 micro-cinématiques scénarisées (15–30 s), prêtes à tourner.
+- `docs/CARD_UPGRADES.json` : les 200 améliorations uniques.
+- `docs/CARDS_ART_BRIEF.md` : brief de production des 200 illustrations.
 - `docs/STEAM_AND_CONSOLES.md` : portage Steam et consoles.
 
 ## Licence

@@ -20,7 +20,7 @@ static func _hitter_enemy(damage: int = 4) -> Dictionary:
 	}
 
 static func _starter_deck() -> Array:
-	return ["sonde", "sonde", "serveur", "requete", "cache", "sentinelle", "fine_tuning", "analyse", "rafale", "recrutement", "purge", "automate"]
+	return ["latent_model_lueur_4b", "latent_model_lueur_4b", "dense_model_vela_7b", "dense_tactic_requete", "dense_tactic_cache", "gofai_model_sentinelle_3b", "gofai_upgrade_fine_tuning_d_archive", "dense_tactic_analyse", "dense_tactic_rafale", "moe_tactic_recrutement", "latent_tactic_purge", "dense_model_aurore_1_24b"]
 
 static func _make_combat(enemy_data: Dictionary, seed_value: int = 1234) -> CombatState:
 	var combat := CombatState.new()
@@ -31,171 +31,130 @@ static func run(r: TestReporter) -> void:
 	CardDB.load_file("res://data/cards.json")
 	r.suite("Base de cartes")
 	r.equal(CardDB.errors(), [], "toutes les cartes sont valides")
-	r.check(CardDB.count() >= 40, "au moins 40 cartes")
-	r.check(CardDB.has_card("dense_frontier"), "Le Frontière existe")
-	r.check(CardDB.has_card("requete"), "Requête existe")
+	r.check(CardDB.count() >= 200, "au moins 200 cartes jouables + ennemis")
+	r.check(CardDB.has_card("dense_model_rempart_65b"), "Le Frontière existe")
+	r.check(CardDB.has_card("dense_tactic_requete"), "Requête existe")
+	r.check(CardDB.has_card("sonde"), "alias legacy : sonde")
+	r.equal(CardDB.base_id("sonde"), "gofai_model_index_2b", "alias legacy résolu")
+	r.equal(CardDB.canonical_id("requete"), "dense_tactic_requete", "canonicalisation d'une vieille sauvegarde")
+	r.equal(CardDB.canonical_id("requete+"), "dense_tactic_requete+", "canonicalisation conserve le +")
 
 	r.suite("Combat : démarrage")
 	var c := _make_combat(_dummy_enemy())
 	r.equal(c.turn, 1, "tour 1")
 	r.equal(c.hand.size(), 5, "main de départ : 4 + 1 pioche")
-	r.equal(int(c.resources["gpu"]), 3, "3 GPU de base")
-	r.equal(int(c.resources["npu"]), 1, "1 NPU de base")
-	r.equal(int(c.resources["cpu"]), 1, "1 CPU de base")
-	r.check(CardDB.get_card("sonde").get("cost", {}).get("resource", "") == "gpu", "la Sonde coûte du GPU")
+	r.equal(int(c.resources["gpu"]), 1, "1 GPU au tour 1")
+	r.check(not c.resources.has("npu") and not c.resources.has("cpu"), "aucune ressource NPU/CPU")
+	r.check(CardDB.get_card("latent_model_lueur_4b").get("cost", {}).get("resource", "") == "gpu", "la Sonde coûte du GPU")
 	r.equal(c.board.size(), 0, "table vide")
 
 	r.suite("Jouer un Modèle")
-	var sonde = _find_hand(c, "sonde")
-	r.not_null(sonde, "une Sonde est en main")
-	if sonde != null:
-		r.check(c.play_card(sonde), "la Sonde est jouable")
+	var latent_model_lueur_4b = _find_hand(c, "latent_model_lueur_4b")
+	r.not_null(latent_model_lueur_4b, "une Sonde est en main")
+	if latent_model_lueur_4b != null:
+		r.check(c.play_card(latent_model_lueur_4b), "la Sonde est jouable")
 		r.equal(c.board.size(), 1, "elle occupe la table")
-		r.equal(int(c.resources["gpu"]), 2, "son coût GPU est payé")
+		r.equal(int(c.resources["gpu"]), 0, "son coût GPU est payé")
 
 	r.suite("Revenu progressif et batterie GPU")
 	var income := _make_combat(_dummy_enemy())
 	var before := int(income.resources["gpu"])
 	income.end_player_turn()
 	r.equal(income.turn, 2, "tour 2")
-	r.equal(int(income.resources["gpu"]), before + 3, "le GPU non dépensé est reporté, +3 au tour 2")
-	r.equal(int(income.resources["npu"]), 2, "le NPU monte à 2 au tour 2")
-	r.equal(int(income.resources["cpu"]), 2, "le CPU monte à 2 au tour 2")
+	r.equal(int(income.resources["gpu"]), before + 2, "le GPU non dépensé est reporté, +2 au tour 2")
+	r.equal(income.current_income("gpu"), 2, "le revenu du tour 2 est 2 GPU")
+	r.equal(income.next_income("gpu"), 3, "le revenu du tour 3 sera 3 GPU")
 
 	var battery := _make_combat(_dummy_enemy())
-	battery.resources = { "cpu": 4, "gpu": 5, "npu": 3 }
+	battery.resources = { "gpu": 5 }
 	battery.start_player_turn()
 	r.equal(int(battery.resources["gpu"]), CombatState.GPU_CAP, "la batterie est plafonnée à 6")
-	r.equal(int(battery.resources["npu"]), 2, "le NPU ne se reporte pas")
-	r.equal(int(battery.resources["cpu"]), 2, "le CPU ne se reporte pas")
+	r.equal(battery.current_income("gpu"), 2, "le revenu du tour 2 est 2 GPU")
 
 	battery.resources["gpu"] = CombatState.GPU_CAP
 	battery.start_player_turn()
 	r.equal(int(battery.resources["gpu"]), CombatState.GPU_CAP, "un GPU plein ne dépasse jamais 6")
 
 	var empty_battery := _make_combat(_dummy_enemy())
-	empty_battery.resources = { "cpu": 0, "gpu": 0, "npu": 1 }
+	empty_battery.resources = { "gpu": 0 }
 	empty_battery.start_player_turn()
-	r.equal(int(empty_battery.resources["gpu"]), CombatState.BASE_GPU, "une batterie vide repart à 3 GPU")
+	r.equal(int(empty_battery.resources["gpu"]), 2, "une batterie vide repart au revenu du tour 2")
 
-	r.suite("Courbe de revenu")
-	r.equal(CombatState.base_income_for_turn(1, "cpu"), 1, "CPU tour 1 : 1")
-	r.equal(CombatState.base_income_for_turn(2, "cpu"), 2, "CPU tour 2 : 2")
-	r.equal(CombatState.base_income_for_turn(3, "cpu"), 3, "CPU tour 3 : 3")
-	r.equal(CombatState.base_income_for_turn(9, "cpu"), CombatState.CPU_CAP, "CPU plafonné à 3")
-	r.equal(CombatState.base_income_for_turn(1, "npu"), 1, "NPU tour 1 : 1")
-	r.equal(CombatState.base_income_for_turn(2, "npu"), 2, "NPU tour 2 : 2")
-	r.equal(CombatState.base_income_for_turn(3, "npu"), 3, "NPU tour 3 : 3")
-	r.equal(CombatState.base_income_for_turn(9, "npu"), CombatState.NPU_CAP, "NPU plafonné à 3")
-	r.equal(CombatState.base_income_for_turn(1, "gpu"), 3, "GPU tour 1 : 3")
+	var dense_battery := _profile_combat("dense")
+	dense_battery.resources = { "gpu": 6 }
+	dense_battery.start_player_turn()
+	r.equal(int(dense_battery.resources["gpu"]), CombatState.DENSE_GPU_CAP, "Dense peut stocker 7 GPU")
+
+	r.suite("Courbe de revenu GPU")
+	r.equal(CombatState.base_income_for_turn(1, "gpu"), 1, "GPU tour 1 : 1")
+	r.equal(CombatState.base_income_for_turn(2, "gpu"), 2, "GPU tour 2 : 2")
 	r.equal(CombatState.base_income_for_turn(3, "gpu"), 3, "GPU tour 3 : 3")
 	r.equal(CombatState.base_income_for_turn(4, "gpu"), 4, "GPU tour 4 : 4")
-	r.equal(CombatState.base_income_for_turn(7, "gpu"), 5, "GPU tour 7 : 5")
-	r.equal(CombatState.base_income_for_turn(12, "gpu"), 5, "GPU ne monte plus après le tour 7")
+	r.equal(CombatState.base_income_for_turn(5, "gpu"), 5, "GPU tour 5 : 5")
+	r.equal(CombatState.base_income_for_turn(6, "gpu"), 6, "GPU tour 6 : 6")
+	r.equal(CombatState.base_income_for_turn(9, "gpu"), CombatState.GPU_CAP, "GPU plafonné à 6")
+	r.equal(CombatState.base_income_for_turn(3, "npu"), 0, "plus de revenu NPU")
+	r.equal(CombatState.base_income_for_turn(3, "cpu"), 0, "plus de revenu CPU")
 
-	var gofai_curve := _profile_combat("gofai", { "cpu": 1 })
-	r.equal(gofai_curve.current_income("cpu"), 2, "GOFAI : 1 + 1 CPU au tour 1")
-	gofai_curve.start_player_turn()
-	r.equal(gofai_curve.current_income("cpu"), 3, "GOFAI : 2 + 1 CPU au tour 2")
-	gofai_curve.start_player_turn()
-	r.equal(gofai_curve.current_income("cpu"), 4, "GOFAI : 3 + 1 CPU au tour 3")
+	var ramp := _profile_combat("")
+	var expected := [2, 3, 4, 5, 6, 6]
+	for i in range(6):
+		ramp.start_player_turn()
+		r.equal(ramp.current_income("gpu"), expected[i], "progression GPU tour %d" % (i + 2))
+	r.equal(ramp.next_income("gpu"), 6, "le revenu plafonne à 6")
 
-	var moe_curve := _profile_combat("moe", { "npu": 1 })
-	moe_curve.start_player_turn()
-	r.equal(moe_curve.current_income("npu"), 3, "MoE : 2 + 1 NPU au tour 2")
-	moe_curve.start_player_turn()
-	r.equal(moe_curve.current_income("npu"), 4, "MoE : 3 + 1 NPU au tour 3")
-
-	for i in range(12):
-		moe_curve.start_player_turn()
-	r.equal(moe_curve.current_income("npu"), 4, "le bonus NPU plafonne à 4")
-	r.equal(moe_curve.current_income("cpu"), 3, "le CPU de base plafonne à 3")
-	r.equal(moe_curve.current_income("gpu"), 5, "le revenu GPU plafonne à 5")
-
-	r.suite("Cartes 3 CPU et 3 NPU jouables")
-	var plain_cpu := _profile_combat("")
-	plain_cpu.hand.clear()
-	var automate_card := CardInstance.create("g_automate")
-	plain_cpu.hand.append(automate_card)
-	plain_cpu.start_player_turn()
-	r.equal(int(plain_cpu.resources["cpu"]), 2, "hors GOFAI, 2 CPU au tour 2")
-	r.check(not plain_cpu.can_play(automate_card), "g_automate (3 CPU) n'est pas jouable au tour 2 hors GOFAI")
-	plain_cpu.start_player_turn()
-	r.equal(int(plain_cpu.resources["cpu"]), 3, "hors GOFAI, 3 CPU au tour 3")
-	r.check(plain_cpu.can_play(automate_card), "g_automate (3 CPU) est jouable au tour 3")
-
-	var gofai_cpu := _profile_combat("gofai", { "cpu": 1 })
-	gofai_cpu.hand.clear()
-	var gofai_automate := CardInstance.create("g_automate")
-	gofai_cpu.hand.append(gofai_automate)
-	gofai_cpu.start_player_turn()
-	r.equal(int(gofai_cpu.resources["cpu"]), 3, "GOFAI a 3 CPU dès le tour 2")
-	r.check(gofai_cpu.can_play(gofai_automate), "g_automate (3 CPU) est jouable au tour 2 en GOFAI")
-
-	var plain_npu := _profile_combat("")
-	plain_npu.hand.clear()
-	var espace_card := CardInstance.create("l_espace")
-	plain_npu.hand.append(espace_card)
-	plain_npu.start_player_turn()
-	r.equal(int(plain_npu.resources["npu"]), 2, "hors MoE/Latent, 2 NPU au tour 2")
-	plain_npu.resources["cpu"] = 0
-	r.check(not plain_npu.can_play(espace_card), "l_espace (3 NPU) n'est pas jouable au tour 2 hors MoE/Latent sans joker")
-	plain_npu.start_player_turn()
-	r.equal(int(plain_npu.resources["npu"]), 3, "hors MoE/Latent, 3 NPU au tour 3")
-	plain_npu.resources["cpu"] = 0
-	r.check(plain_npu.can_play(espace_card), "l_espace (3 NPU) est jouable au tour 3")
-
-	var moe_npu := _profile_combat("moe", { "npu": 1 })
-	moe_npu.hand.clear()
-	var latent_card := CardInstance.create("latent_generatif")
-	moe_npu.hand.append(latent_card)
-	moe_npu.start_player_turn()
-	r.equal(int(moe_npu.resources["npu"]), 3, "MoE a 3 NPU dès le tour 2")
-	r.check(moe_npu.can_play(latent_card), "latent_generatif (3 NPU) est jouable au tour 2 en MoE")
-
-	var latent_npu := _profile_combat("latent", { "npu": 1 })
-	latent_npu.hand.clear()
-	var reve_card := CardInstance.create("l_reve_lucide")
-	latent_npu.hand.append(reve_card)
-	latent_npu.start_player_turn()
-	r.equal(int(latent_npu.resources["npu"]), 3, "Latent a 3 NPU dès le tour 2")
-	r.check(latent_npu.can_play(reve_card), "l_reve_lucide (3 NPU) est jouable au tour 2 en Latent")
+	r.suite("Cartes lourdes payées en GPU")
+	var heavy := _profile_combat("")
+	heavy.hand.clear()
+	var automate_card := CardInstance.create("gofai_model_automate_11b")
+	heavy.hand.append(automate_card)
+	heavy.resources = { "gpu": 3 }
+	r.check(heavy.can_play(automate_card), "gofai_model_automate_11b (3 GPU) est jouable")
+	heavy.resources = { "gpu": 2 }
+	r.check(not heavy.can_play(automate_card), "gofai_model_automate_11b n'est pas jouable avec 2 GPU")
 
 	var condenseur := _profile_combat("")
 	condenseur.hand.clear()
-	var condenseur_card := CardInstance.create("l_condenseur")
+	var condenseur_card := CardInstance.create("latent_model_compresseur_28b")
 	condenseur.hand.append(condenseur_card)
-	condenseur.start_player_turn()
-	r.equal(int(condenseur.resources["npu"]), 2, "hors bonus, 2 NPU au tour 2")
-	r.equal(int(condenseur.resources["cpu"]), 2, "le CPU joker est disponible")
-	r.check(condenseur.can_play(condenseur_card), "l_condenseur (4 NPU) est jouable au tour 2 via le joker CPU")
+	condenseur.resources = { "gpu": 4 }
+	r.check(condenseur.can_play(condenseur_card), "latent_model_compresseur_28b (4 GPU) est jouable")
 
-	var gpu_battery := _profile_combat("")
-	gpu_battery.hand.clear()
-	var titan_card := CardInstance.create("d_titan")
-	gpu_battery.hand.append(titan_card)
-	gpu_battery.resources["gpu"] = CombatState.BASE_GPU
-	gpu_battery.end_player_turn()
-	r.equal(int(gpu_battery.resources["gpu"]), 6, "la batterie conserve 3 GPU et en ajoute 3 au tour 2")
-	r.check(gpu_battery.can_play(titan_card), "d_titan (6 GPU) reste jouable via la batterie")
+	var titan := _profile_combat("")
+	titan.hand.clear()
+	var titan_card := CardInstance.create("dense_model_orion_405b")
+	titan.hand.append(titan_card)
+	titan.resources = { "gpu": 6 }
+	r.check(titan.can_play(titan_card), "dense_model_orion_405b (6 GPU) est jouable via la batterie")
 
-	r.suite("CPU joker 1:1")
-	var joker := _make_combat(_dummy_enemy())
-	joker.hand.clear()
-	var joker_model := CardInstance.create("sonde")
-	joker.hand.append(joker_model)
-	joker.resources = { "cpu": 2, "gpu": 0, "npu": 0 }
-	r.check(joker.can_play(joker_model), "le CPU peut payer une carte GPU")
-	joker.play_card(joker_model)
-	r.equal(int(joker.resources["cpu"]), 1, "1 CPU paie 1 GPU")
-	var joker_npu := _make_combat(_dummy_enemy())
-	joker_npu.hand.clear()
-	var npu_model := CardInstance.create("m_expert_memoire")
-	joker_npu.hand.append(npu_model)
-	joker_npu.resources = { "cpu": 1, "gpu": 0, "npu": 0 }
-	r.check(joker_npu.can_play(npu_model), "le CPU peut payer une carte NPU")
-	joker_npu.play_card(npu_model)
-	r.equal(int(joker_npu.resources["cpu"]), 0, "1 CPU paie 1 NPU")
+	var no_other_cost := []
+	for card in CardDB.all_cards():
+		if str(card.get("family", "")) == "enemy" or str(card.get("type", "")) == "token":
+			continue
+		if str(card.get("cost", {}).get("resource", "gpu")) != "gpu":
+			no_other_cost.append(str(card.get("id", "?")))
+	r.equal(no_other_cost, [], "toutes les cartes jouables coûtent du GPU")
+
+	var bad_resource_effects := []
+	for card in CardDB.all_cards():
+		_collect_bad_resources(card.get("effects", []), bad_resource_effects, str(card.get("id", "?")))
+	r.equal(bad_resource_effects, [], "aucun effet ne donne du NPU/CPU")
+
+	r.suite("GOFAI : reset de progression")
+	var gofai := _profile_combat("gofai")
+	gofai.hand.clear()
+	gofai.hand.append(CardInstance.create("gofai_tactic_plan"))
+	gofai.resources = { "gpu": 5 }
+	r.equal(gofai.current_income("gpu"), 1, "GOFAI commence aussi à 1 GPU")
+	r.check(gofai.play_card(gofai.hand[0]), "la carte GOFAI se joue")
+	r.check(gofai.gofai_reset_pending, "le reset GOFAI est armé")
+	r.equal(gofai.next_income("gpu"), 3, "le prochain tour est plafonné à 3 GPU")
+	gofai.start_player_turn()
+	r.equal(gofai.current_income("gpu"), 3, "le plancher GOFAI s'applique au tour suivant")
+	r.check(not gofai.gofai_reset_pending, "le reset est consommé")
+	r.equal(gofai.next_income("gpu"), 4, "la progression repart à 4")
+	gofai.start_player_turn()
+	r.equal(gofai.current_income("gpu"), 4, "puis 4 GPU au tour d'après")
 
 	r.suite("Aucune production de Modèle")
 	var no_produce := true
@@ -203,19 +162,17 @@ static func run(r: TestReporter) -> void:
 		if card.has("produce"):
 			no_produce = false
 	r.check(no_produce, "aucune carte ne déclare de production")
-	var producer := ModelInstance.create(CardInstance.create("serveur"), 1)
+	var producer := ModelInstance.create(CardInstance.create("dense_model_vela_7b"), 1)
 	r.check(not producer.has_method("production"), "un Modèle n'a plus de production")
 	var table_income := _make_combat(_dummy_enemy())
 	table_income.board.append(producer)
-	table_income.resources = { "cpu": 0, "gpu": 1, "npu": 0 }
+	table_income.resources = { "gpu": 1 }
 	table_income.start_player_turn()
-	r.equal(int(table_income.resources["gpu"]), 4, "seul le revenu progressif compte, même avec un Modèle en jeu")
-	r.equal(int(table_income.resources["npu"]), 2, "le Modèle ne produit pas de NPU")
-	r.equal(int(table_income.resources["cpu"]), 2, "le Modèle ne produit pas de CPU")
+	r.equal(int(table_income.resources["gpu"]), 3, "seul le revenu progressif compte, même avec un Modèle en jeu")
 
 	r.suite("Attaque")
 	var guard := _make_combat(_dummy_enemy())
-	var model = ModelInstance.create(CardInstance.create("dense_marteau"), 1)
+	var model = ModelInstance.create(CardInstance.create("dense_model_marteau_7b"), 1)
 	guard.board.append(model)
 	model.can_attack = true
 	var hp_before: int = int(guard.enemy["hp"])
@@ -225,10 +182,10 @@ static func run(r: TestReporter) -> void:
 
 	r.suite("Combat de Modèles")
 	var duel := _make_combat(_dummy_enemy())
-	var attacker = ModelInstance.create(CardInstance.create("dense_marteau"), 1)
+	var attacker = ModelInstance.create(CardInstance.create("dense_model_marteau_7b"), 1)
 	attacker.can_attack = true
 	duel.board.append(attacker)
-	var defender = ModelInstance.create(CardInstance.create("sentinelle"), 1, "enemy")
+	var defender = ModelInstance.create(CardInstance.create("gofai_model_sentinelle_3b"), 1, "enemy")
 	duel.enemy_board.append(defender)
 	var defender_hp: int = defender.health
 	var attacker_hp: int = attacker.health
@@ -238,55 +195,55 @@ static func run(r: TestReporter) -> void:
 
 	r.suite("Destruction")
 	var wipe := _make_combat(_dummy_enemy())
-	var fragile = ModelInstance.create(CardInstance.create("sonde"), 1)
+	var fragile = ModelInstance.create(CardInstance.create("latent_model_lueur_4b"), 1)
 	wipe.board.append(fragile)
 	wipe.damage_model(fragile, 99)
 	r.equal(wipe.board.size(), 0, "un Modèle à 0 VIE est retiré")
 
 	r.suite("Amélioration")
 	var buff := _make_combat(_dummy_enemy())
-	var host = ModelInstance.create(CardInstance.create("gofai_symbolique"), 1)
+	var host = ModelInstance.create(CardInstance.create("latent_model_lueur_4b"), 1)
 	buff.board.append(host)
-	var upgrade := CardInstance.create("fine_tuning")
+	var upgrade := CardInstance.create("gofai_upgrade_fine_tuning_d_archive")
 	buff.hand.append(upgrade)
-	buff.resources = { "cpu": 5, "gpu": 0, "npu": 0 }
+	buff.resources = { "gpu": 5 }
 	var attack_before: int = host.attack
 	var health_before: int = host.health
 	r.check(buff.play_card(upgrade, host), "l'Amélioration se joue")
 	r.equal(host.attack, attack_before + 2, "+2 ATQ")
-	r.equal(host.health, health_before + 1, "+1 VIE")
+	r.equal(host.health, health_before + 0, "+0 VIE")
 
 	r.suite("Tactique et ciblage")
 	var tactic := _make_combat(_dummy_enemy())
-	var target = ModelInstance.create(CardInstance.create("automate"), 1, "enemy")
+	var target = ModelInstance.create(CardInstance.create("dense_model_aurore_1_24b"), 1, "enemy")
 	tactic.enemy_board.append(target)
-	var req := CardInstance.create("requete")
+	var req := CardInstance.create("dense_tactic_requete")
 	tactic.hand.append(req)
-	tactic.resources = { "cpu": 3, "gpu": 0, "npu": 0 }
+	tactic.resources = { "gpu": 3 }
 	var target_hp: int = target.health
 	tactic.play_card(req, target)
 	r.equal(target.health, target_hp - 3, "Requête inflige 3 dégâts au Modèle ciblé")
 
-	var req_operator := CardInstance.create("requete")
+	var req_operator := CardInstance.create("dense_tactic_requete")
 	tactic.hand.append(req_operator)
 	var enemy_hp_before := int(tactic.enemy["hp"])
 	tactic.play_card(req_operator, &"enemy_operator")
 	r.equal(int(tactic.enemy["hp"]), enemy_hp_before - 3, "Requête peut viser l'adversaire")
-	r.equal(tactic.target_scope_for(CardInstance.create("requete")), "enemy_model_or_operator", "Requête demande une cible Modèle ou adversaire")
-	r.equal(tactic.target_scope_for(CardInstance.create("rafale")), "", "Rafale est un dégât direct sans cible")
-	r.equal(tactic.target_scope_for(CardInstance.create("surcharge")), "friendly_model", "Surcharge demande un Modèle allié")
-	r.equal(tactic.target_scope_for(CardInstance.create("d_impact")), "enemy_model", "Impact demande un Modèle ennemi")
-	r.equal(tactic.target_scope_for(CardInstance.create("purge")), "enemy_model", "Purge demande un Modèle ennemi")
+	r.equal(tactic.target_scope_for(CardInstance.create("dense_tactic_requete")), "enemy_model_or_operator", "Requête demande une cible Modèle ou adversaire")
+	r.equal(tactic.target_scope_for(CardInstance.create("dense_tactic_rafale")), "", "Rafale est un dégât direct sans cible")
+	r.equal(tactic.target_scope_for(CardInstance.create("moe_tactic_surcharge")), "friendly_model", "Surcharge demande un Modèle allié")
+	r.equal(tactic.target_scope_for(CardInstance.create("dense_tactic_impact")), "enemy_model", "Impact demande un Modèle ennemi")
+	r.equal(tactic.target_scope_for(CardInstance.create("latent_tactic_purge")), "enemy_model", "Purge demande un Modèle ennemi")
 
 	var buff_combat := _profile_combat("")
-	buff_combat.resources = { "cpu": 9, "gpu": 9, "npu": 9 }
-	var friendly = ModelInstance.create(CardInstance.create("sonde"), 1, "player")
+	buff_combat.resources = { "gpu": 9 }
+	var friendly = ModelInstance.create(CardInstance.create("latent_model_lueur_4b"), 1, "player")
 	buff_combat.board.append(friendly)
-	var surcharge := CardInstance.create("surcharge")
-	buff_combat.hand.append(surcharge)
+	var moe_tactic_surcharge := CardInstance.create("moe_tactic_surcharge")
+	buff_combat.hand.append(moe_tactic_surcharge)
 	var surcharge_before: int = int(friendly.attack)
-	buff_combat.play_card(surcharge, friendly)
-	r.equal(int(friendly.attack), surcharge_before + 3, "Surcharge renforce le Modèle allié choisi")
+	buff_combat.play_card(moe_tactic_surcharge, friendly)
+	r.equal(int(friendly.attack), surcharge_before + 2, "Surcharge renforce le Modèle allié choisi")
 
 	r.suite("Tour ennemi")
 	var enemy_turn := _make_combat(_hitter_enemy(4))
@@ -316,11 +273,11 @@ static func run(r: TestReporter) -> void:
 		"id": "test_sweeper", "name": "Balayeur", "hp": 30,
 		"actions": [{ "name": "Onde", "kind": "attack", "text": "Zone.", "effects": [{ "op": "damage_all", "amount": 2 }] }],
 	})
-	var ally = ModelInstance.create(CardInstance.create("sonde"), 1, "enemy")
+	var ally = ModelInstance.create(CardInstance.create("latent_model_lueur_4b"), 1, "enemy")
 	ally.health = 5
 	ally.attack = 0
 	sweeper.enemy_board.append(ally)
-	var victim = ModelInstance.create(CardInstance.create("sonde"), 1)
+	var victim = ModelInstance.create(CardInstance.create("latent_model_lueur_4b"), 1)
 	victim.health = 5
 	victim.attack = 0
 	sweeper.board.append(victim)
@@ -330,9 +287,9 @@ static func run(r: TestReporter) -> void:
 
 	r.suite("Garde")
 	var guard_test := _make_combat(_dummy_enemy())
-	var guard_model = ModelInstance.create(CardInstance.create("sentinelle"), 1, "enemy")
+	var guard_model = ModelInstance.create(CardInstance.create("gofai_model_sentinelle_3b"), 1, "enemy")
 	guard_test.enemy_board.append(guard_model)
-	var striker = ModelInstance.create(CardInstance.create("dense_marteau"), 1)
+	var striker = ModelInstance.create(CardInstance.create("dense_model_marteau_7b"), 1)
 	striker.can_attack = true
 	guard_test.board.append(striker)
 	r.check(not guard_test.attack_with(striker, "operator"), "on ne peut pas frapper l'opérateur avec un Garde en face")
@@ -350,67 +307,197 @@ static func run(r: TestReporter) -> void:
 
 	_archetype_tests(r)
 
-	r.suite("Fatigue")
-	var fatigue := _make_combat(_dummy_enemy())
-	fatigue.draw_pile.clear()
-	fatigue.hand.clear()
-	fatigue.draw_cards(1)
-	r.equal(fatigue.player_hp, 29, "piocher à vide inflige 1 dégât")
+	r.suite("Effets de sacrifice")
+	var sacrifice := _make_combat(_dummy_enemy())
+	var sacrifice_ally = ModelInstance.create(CardInstance.create("latent_model_lueur_4b"), 1)
+	sacrifice.board.append(sacrifice_ally)
+	EffectResolver.resolve([{ "op": "destroy", "target": "friendly_model" }], sacrifice_ally, sacrifice_ally, sacrifice)
+	r.equal(sacrifice.board.size(), 0, "destroy peut cibler un Modèle allié")
+	sacrifice.player_hp = 20
+	EffectResolver.resolve([{ "op": "damage", "amount": 4, "target": "player" }], { "side": "player" }, null, sacrifice)
+	r.equal(sacrifice.player_hp, 16, "damage peut cibler le joueur")
+	sacrifice.resources = { "gpu": 1 }
+	EffectResolver.resolve([{ "op": "resource", "resource": "gpu", "amount": 1 }], { "side": "player" }, null, sacrifice)
+	r.equal(int(sacrifice.resources["gpu"]), 2, "resource peut donner du GPU")
 
-static func _profile_combat(family: String, income: Dictionary = {}) -> CombatState:
+	r.suite("Sacrifices : discard, max HP et GPU réel")
+	var discard_test := _make_combat(_dummy_enemy())
+	discard_test.hand = [CardInstance.create("dense_tactic_cache"), CardInstance.create("dense_tactic_cache"), CardInstance.create("dense_tactic_cache")]
+	discard_test.discard_pile.clear()
+	EffectResolver.resolve([{ "op": "discard", "amount": 2, "cost": true }], { "side": "player" }, null, discard_test)
+	r.equal(discard_test.hand.size(), 1, "discard défausse N cartes")
+	r.equal(discard_test.discard_pile.size(), 2, "les cartes défaussées vont à la défausse")
+
+	var max_hp_test := _make_combat(_dummy_enemy())
+	max_hp_test.player_max_hp = 30
+	max_hp_test.player_hp = 30
+	EffectResolver.resolve([{ "op": "max_hp", "amount": 6, "cost": true }], { "side": "player" }, null, max_hp_test)
+	r.equal(max_hp_test.player_max_hp, 24, "max_hp réduit l'intégrité maximale")
+	r.equal(max_hp_test.player_hp, 24, "les PV courants sont bornés au nouveau maximum")
+
+	var gpu_cost := _make_combat(_dummy_enemy())
+	gpu_cost.resources = { "gpu": 1 }
+	gpu_cost.player_hp = 30
+	gpu_cost.player_shield = 5
+	EffectResolver.resolve([{ "op": "resource", "resource": "gpu", "amount": -2, "cost": true }], { "side": "player" }, null, gpu_cost)
+	r.equal(int(gpu_cost.resources["gpu"]), 0, "le GPU disponible est payé")
+	r.equal(gpu_cost.player_hp, 28, "1 GPU manquant = 2 dégâts directs")
+	r.equal(gpu_cost.player_shield, 5, "la pénalité de GPU ignore le bouclier")
+
+	var sacrifice_cards := [
+		"dense_tactic_recyclage_a_chaud", "dense_tactic_fonte_du_chassis",
+		"moe_tactic_quorum_force", "moe_tactic_expert_sacrifie",
+		"latent_tactic_songe_amer", "latent_tactic_compression_fatale",
+		"gofai_tactic_preuve_par_l_absurde", "gofai_tactic_purge_d_archive",
+	]
+	for card_id in sacrifice_cards:
+		var sac_combat := _make_combat(_dummy_enemy())
+		sac_combat.resources = { "gpu": 99 }
+		sac_combat.hand = [CardInstance.create(card_id)]
+		for _i in range(3):
+			sac_combat.hand.append(CardInstance.create("dense_tactic_cache"))
+		var sac_ally = ModelInstance.create(CardInstance.create("latent_model_lueur_4b"), 1)
+		sac_combat.board.append(sac_ally)
+		var sac_enemy = ModelInstance.create(CardInstance.create("latent_model_lueur_4b"), 1, "enemy")
+		sac_combat.enemy_board.append(sac_enemy)
+		r.check(sac_combat.play_card(sac_combat.hand[0], sac_enemy), "sacrifice jouable : %s" % card_id)
+
+
+	r.suite("Épuisement du deck")
+	var exhaust := _make_combat(_dummy_enemy())
+	exhaust.player_hp = 30
+	exhaust.player_max_hp = 30
+	exhaust.draw_pile.clear()
+	exhaust.hand.clear()
+	exhaust.discard_pile.clear()
+	exhaust.draw_cards(1)
+	r.equal(exhaust.player_hp, 27, "deck épuisé : 10 % de 30 PV = 3 dégâts")
+	r.equal(exhaust.exhaustions, 1, "une recompilation comptée")
+	r.equal(exhaust.draw_pile.size(), 11, "le deck de combat est reconstruit dans la pioche")
+	r.equal(exhaust.hand.size(), 1, "la carte piochée arrive en main")
+	r.check(exhaust.log_lines.has("Deck épuisé : -3 PV. Recompilation."), "log d'épuisement clair")
+
+	var no_double := _make_combat(_dummy_enemy())
+	no_double.player_hp = 30
+	no_double.player_max_hp = 30
+	no_double.draw_pile.clear()
+	no_double.hand.clear()
+	no_double.discard_pile.clear()
+	no_double.draw_cards(5)
+	r.equal(no_double.player_hp, 27, "une seule peine par vidage, même en piochant plusieurs cartes")
+	r.equal(no_double.exhaustions, 1, "pas de double épuisement")
+
+	var recycled := _make_combat(_dummy_enemy())
+	recycled.player_hp = 30
+	recycled.player_max_hp = 30
+	recycled.draw_pile.clear()
+	recycled.hand.clear()
+	recycled.discard_pile = [CardInstance.create("latent_model_lueur_4b")]
+	recycled.draw_cards(1)
+	r.equal(recycled.player_hp, 27, "recycler la défausse coûte aussi 10 %")
+	r.equal(recycled.discard_pile.size(), 0, "la défausse est vidée dans la pioche")
+	r.equal(recycled.hand.size(), 1, "la carte recyclée est piochée")
+
+	var preserved := _make_combat(_dummy_enemy())
+	preserved.player_hp = 30
+	preserved.player_max_hp = 30
+	preserved.draw_pile.clear()
+	preserved.discard_pile.clear()
+	preserved.hand = [CardInstance.create("dense_tactic_cache")]
+	var kept_model = ModelInstance.create(CardInstance.create("latent_model_lueur_4b"), 1)
+	preserved.board.append(kept_model)
+	preserved.draw_cards(1)
+	r.equal(preserved.hand.size(), 2, "la main existante est conservée")
+	r.equal(preserved.board.size(), 1, "la table est conservée")
+	r.equal(preserved.exhaustion_damage(), 3, "les dégâts d'épuisement sont exposés au HUD")
+
+	var odd_hp := _make_combat(_dummy_enemy())
+	odd_hp.player_hp = 25
+	odd_hp.player_max_hp = 25
+	odd_hp.player_shield = 5
+	odd_hp.draw_pile.clear()
+	odd_hp.hand.clear()
+	odd_hp.discard_pile.clear()
+	odd_hp.draw_cards(1)
+	r.equal(odd_hp.player_hp, 22, "10 % de 25 PV arrondi au supérieur = 3")
+	r.equal(odd_hp.player_shield, 5, "l'épuisement ignore le bouclier")
+
+	var safe_draw := _make_combat(_dummy_enemy())
+	safe_draw.player_hp = 30
+	safe_draw.player_max_hp = 30
+	safe_draw.draw_cards(1)
+	r.equal(safe_draw.player_hp, 30, "aucun dégât tant que la pioche n'est pas vide")
+
+static func _profile_combat(family: String) -> CombatState:
 	var combat := CombatState.new()
-	combat.setup(_starter_deck(), _dummy_enemy(), 30, 30, 1234, { "family": family, "income": income })
+	combat.setup(_starter_deck(), _dummy_enemy(), 30, 30, 1234, { "family": family })
 	return combat
 
 static func _archetype_tests(r: TestReporter) -> void:
 	r.suite("Mécaniques d'archétype")
 	var dense := _profile_combat("dense")
-	dense.resources = { "cpu": 9, "gpu": 9, "npu": 9 }
-	var dense_card := CardInstance.create("sonde")
+	dense.resources = { "gpu": 9 }
+	var dense_card := CardInstance.create("latent_model_lueur_4b")
 	dense.hand.append(dense_card)
-	var base_hp: int = int(CardDB.get_card("sonde").get("health", 0))
+	var base_hp: int = int(CardDB.get_card("latent_model_lueur_4b").get("health", 0))
 	dense.play_card(dense_card)
 	r.equal(dense.board[dense.board.size() - 1].max_health, base_hp + 1, "Dense : Surparamétrage donne +1 PV")
 	r.equal(dense.last_archetype, "Surparamétrage · +1 PV", "Dense : le HUD reçoit le déclenchement")
+	r.equal(dense.gpu_cap(), CombatState.DENSE_GPU_CAP, "Dense : batterie à 7")
 
 	var moe := _profile_combat("moe")
-	moe.resources = { "cpu": 9, "gpu": 9, "npu": 9 }
+	moe.resources = { "gpu": 6 }
 	moe.hand.clear()
-	moe.hand.append(CardInstance.create("sonde"))
-	moe.hand.append(CardInstance.create("sonde"))
+	moe.hand.append(CardInstance.create("latent_model_lueur_4b"))
+	moe.hand.append(CardInstance.create("latent_model_lueur_4b"))
+	var moe_gpu: int = int(moe.resources["gpu"])
 	moe.play_card(moe.hand[0])
+	r.equal(int(moe.resources["gpu"]), moe_gpu, "MoE : le premier Modèle rembourse son GPU")
+	r.equal(moe.hand.size(), 2, "MoE : le premier Modèle pioche 1")
+	r.equal(moe.last_archetype, "Routage · pioche 1, +1 GPU", "MoE : le HUD reçoit le déclenchement")
 	moe.play_card(moe.hand[0])
-	r.equal(moe.hand.size(), 1, "MoE : seul le premier Modèle du tour pioche")
-	r.equal(moe.last_archetype, "Routage · pioche 1", "MoE : le HUD reçoit le déclenchement")
+	r.equal(int(moe.resources["gpu"]), moe_gpu - 1, "MoE : le deuxième Modèle est payé normalement")
 
 	var latent := CombatState.new()
-	latent.setup(_starter_deck(), _hitter_enemy(2), 30, 30, 1234, { "family": "latent", "income": {} })
-	latent.resources = { "cpu": 0, "gpu": 0, "npu": 2 }
+	latent.setup(_starter_deck(), _hitter_enemy(2), 30, 30, 1234, { "family": "latent" })
+	latent.resources = { "gpu": 3 }
 	latent.player_shield = 0
-	latent.end_player_turn()
-	r.equal(latent.player_hp, 30, "Latent : le NPU non dépensé absorbe les dégâts")
-	r.equal(latent.last_archetype, "", "Latent : le déclenchement est effacé au tour suivant")
-
-	var latent_ui := CombatState.new()
-	latent_ui.setup(_starter_deck(), _hitter_enemy(2), 30, 30, 1234, { "family": "latent", "income": {} })
-	latent_ui.resources = { "cpu": 0, "gpu": 0, "npu": 2 }
-	latent_ui.player_shield = 0
-	latent_ui.apply_end_of_turn_passives()
-	r.equal(latent_ui.player_shield, 2, "Latent : le chemin UI applique aussi le bouclier")
-	latent_ui.enemy_begin()
-	r.equal(latent_ui.player_hp, 30, "Latent : le bouclier UI absorbe l'action ennemie")
+	latent.apply_end_of_turn_passives()
+	r.equal(latent.player_shield, 3, "Latent : le GPU non dépensé devient bouclier")
+	r.equal(int(latent.resources["gpu"]), 0, "Latent : le GPU converti ne reste pas en batterie")
+	r.equal(latent.last_archetype, "Cache latent · +3 bouclier", "Latent : le HUD reçoit le déclenchement")
+	latent.enemy_begin()
+	r.equal(latent.player_hp, 30, "Latent : le bouclier absorbe l'action ennemie")
 
 	var gofai := _profile_combat("gofai")
-	gofai.resources = { "cpu": 9, "gpu": 9, "npu": 9 }
+	gofai.resources = { "gpu": 9 }
 	gofai.hand.clear()
-	gofai.hand.append(CardInstance.create("gofai_arbre"))
+	gofai.hand.append(CardInstance.create("gofai_model_arbre_pi_13b"))
 	var gofai_before := gofai.draw_pile.size()
 	gofai.play_card(gofai.hand[0])
-	r.equal(gofai.draw_pile.size(), gofai_before - 1, "GOFAI : une carte CPU jouée pioche 1")
-	r.equal(gofai.last_archetype, "Arbre de décision · pioche 1", "GOFAI : le HUD reçoit le déclenchement")
+	r.equal(gofai.draw_pile.size(), gofai_before - 1, "GOFAI : la première carte GOFAI pioche 1")
+	r.check(gofai.gofai_reset_pending, "GOFAI : le reset de progression est armé")
+	r.equal(gofai.last_archetype, "Arbre de décision · pioche 1 · progression ramenée à 3", "GOFAI : le HUD reçoit le déclenchement")
+
+	gofai.hand.append(CardInstance.create("gofai_model_arbre_pi_13b"))
+	var after_first := gofai.draw_pile.size()
+	gofai.play_card(gofai.hand[0])
+	r.equal(gofai.draw_pile.size(), after_first, "GOFAI : une seule pioche par tour")
+	r.check(gofai.gofai_reset_pending, "GOFAI : le reset ne se cumule pas")
+
 	r.equal(CombatState.family_short("moe"), "Routage", "libellé court d'archétype")
 	var plain := _profile_combat("")
 	r.equal(plain.hand.size(), CombatState.START_HAND + 1, "sans archétype, pioche normale")
+
+static func _collect_bad_resources(effects: Variant, out: Array, card_id: String) -> void:
+	if effects is Array:
+		for effect in effects:
+			_collect_bad_resources(effect, out, card_id)
+	elif effects is Dictionary:
+		if str(effects.get("op", "")) == "resource" and str(effects.get("resource", "gpu")) != "gpu":
+			out.append(card_id)
+		for key in ["then", "else", "effects"]:
+			_collect_bad_resources(effects.get(key, []), out, card_id)
 
 static func _find_hand(combat: CombatState, card_id: String):
 	for inst in combat.hand:

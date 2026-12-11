@@ -102,16 +102,27 @@ static func build_theme() -> Theme:
 	theme.set_font("font", "TooltipLabel", sans("regular"))
 	theme.set_font_size("font_size", "TooltipLabel", 13)
 
-	var grab := StyleBoxFlat.new()
-	grab.bg_color = LINE
-	grab.set_corner_radius_all(4)
-	grab.content_margin_left = 4
-	grab.content_margin_right = 4
-	theme.set_stylebox("grabber", "VScrollBar", grab)
-	theme.set_stylebox("grabber_highlight", "VScrollBar", grab)
-	var scroll_bg := StyleBoxFlat.new()
-	scroll_bg.bg_color = Color(0, 0, 0, 0.0)
-	theme.set_stylebox("scroll", "VScrollBar", scroll_bg)
+	# Scrollbars must be visible on the dark surfaces: a thin, quiet rail with a
+	# brighter grabber so long lists (forge, rules, deck) still read as scrollable.
+	for axis in ["VScrollBar", "HScrollBar"]:
+		var grab := StyleBoxFlat.new()
+		grab.bg_color = Color(TEXT_MUTED.r, TEXT_MUTED.g, TEXT_MUTED.b, 0.62)
+		grab.set_corner_radius_all(4)
+		grab.content_margin_left = 4
+		grab.content_margin_right = 4
+		grab.content_margin_top = 4
+		grab.content_margin_bottom = 4
+		var grab_hot := grab.duplicate() as StyleBoxFlat
+		grab_hot.bg_color = Color(AMBER.r, AMBER.g, AMBER.b, 0.72)
+		var scroll_bg := StyleBoxFlat.new()
+		scroll_bg.bg_color = Color(LINE_SOFT.r, LINE_SOFT.g, LINE_SOFT.b, 0.45)
+		scroll_bg.set_corner_radius_all(4)
+		scroll_bg.content_margin_left = 4
+		scroll_bg.content_margin_right = 4
+		theme.set_stylebox("grabber", axis, grab)
+		theme.set_stylebox("grabber_highlight", axis, grab_hot)
+		theme.set_stylebox("grabber_pressed", axis, grab_hot)
+		theme.set_stylebox("scroll", axis, scroll_bg)
 	return theme
 
 # ---------------------------------------------------------------------------
@@ -228,6 +239,7 @@ static func button(text_value: String, size: int = 14) -> Button:
 	node.add_theme_font_override("font", sans("medium"))
 	node.add_theme_font_size_override("font_size", size)
 	node.custom_minimum_size = Vector2(0, 38)
+	node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	return node
 
 static func primary_button(text_value: String, size: int = 15) -> Button:

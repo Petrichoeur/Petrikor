@@ -1,9 +1,9 @@
 class_name ShopView
 extends Control
 
-## Le marché de Sorel. Three cards on dark supports, services kept apart,
-## a persistent balance and a single amber action colour. Buying stays a
-## clear, deliberate click: price, consequence and reason are on screen.
+## Le marché de Sorel. Three large cards on dark supports, services kept
+## apart, a persistent balance and a single amber action colour. Prices,
+## consequences and refusal reasons stay legible without hovering.
 
 signal buy(index: int)
 signal leave
@@ -31,28 +31,28 @@ func _build() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 30)
-	margin.add_theme_constant_override("margin_right", 30)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_bottom", 20)
+	margin.add_theme_constant_override("margin_left", 24)
+	margin.add_theme_constant_override("margin_right", 24)
+	margin.add_theme_constant_override("margin_top", 16)
+	margin.add_theme_constant_override("margin_bottom", 16)
 	add_child(margin)
 
 	var page := VBoxContainer.new()
-	page.add_theme_constant_override("separation", 10)
+	page.add_theme_constant_override("separation", 8)
 	margin.add_child(page)
 
 	page.add_child(_header())
 
-	var hint := _banner("banner_hint", Vector4(104, 8, 104, 8), Vector4(24, 3, 24, 3))
-	hint.custom_minimum_size = Vector2(0, 40)
-	var hint_label := UiTheme.label(HELPFUL_LINE, 13, UiTheme.TEXT_DIM)
+	var hint := _banner("banner_hint", Vector4(104, 6, 104, 6), Vector4(24, 2, 24, 2))
+	hint.custom_minimum_size = Vector2(0, 34)
+	var hint_label := UiTheme.label(HELPFUL_LINE, 14, UiTheme.TEXT_DIM)
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	hint.add_child(hint_label)
 	page.add_child(hint)
 
 	var body := HBoxContainer.new()
-	body.add_theme_constant_override("separation", 20)
+	body.add_theme_constant_override("separation", 18)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(body)
 	body.add_child(_cards_section())
@@ -61,20 +61,18 @@ func _build() -> void:
 	page.add_child(_footer())
 
 func _header() -> Control:
-	var banner := _banner("banner_hint", Vector4(112, 7, 112, 7), Vector4(128, 9, 128, 9))
-	banner.custom_minimum_size = Vector2(0, 86)
+	var banner := _banner("banner_hint", Vector4(112, 7, 112, 7), Vector4(126, 7, 126, 7))
+	banner.custom_minimum_size = Vector2(0, 78)
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
 	banner.add_child(row)
 
 	var titles := VBoxContainer.new()
-	titles.add_theme_constant_override("separation", 1)
+	titles.add_theme_constant_override("separation", 0)
 	titles.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var overline := UiTheme.overline("Cimier · dépôt open-source", UiTheme.AMBER)
-	titles.add_child(overline)
-	var title := UiTheme.title("MARCHÉ", 32)
-	titles.add_child(title)
+	titles.add_child(_section_label("Cimier · dépôt open-source", UiTheme.AMBER))
+	titles.add_child(UiTheme.title("MARCHÉ", 33))
 	row.add_child(titles)
 	row.add_child(UiTheme.spacer())
 	row.add_child(_balance_plate())
@@ -83,30 +81,30 @@ func _header() -> Control:
 func _balance_plate() -> Control:
 	var plate := PanelContainer.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.035, 0.028, 0.020, 0.94)
-	style.border_color = Color(UiTheme.AMBER.r, UiTheme.AMBER.g, UiTheme.AMBER.b, 0.55)
+	style.bg_color = Color(0.035, 0.028, 0.020, 0.96)
+	style.border_color = Color(UiTheme.AMBER.r, UiTheme.AMBER.g, UiTheme.AMBER.b, 0.60)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(8)
-	style.content_margin_left = 14
-	style.content_margin_right = 16
-	style.content_margin_top = 6
-	style.content_margin_bottom = 6
+	style.content_margin_left = 16
+	style.content_margin_right = 18
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
 	plate.add_theme_stylebox_override("panel", style)
 	plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", 11)
 	plate.add_child(row)
-	row.add_child(CombatUi.icon("icon_gpu", Vector2(36, 24)))
+	row.add_child(CombatUi.icon("icon_gpu", Vector2(40, 26)))
 
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", -2)
+	column.add_theme_constant_override("separation", -1)
 	column.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	column.add_child(UiTheme.overline("Ton solde", UiTheme.TEXT_MUTED))
+	column.add_child(UiTheme.label("TON SOLDE", 11, UiTheme.TEXT_MUTED, "bold"))
 	var value := HBoxContainer.new()
-	value.add_theme_constant_override("separation", 6)
-	value.add_child(UiTheme.number(str(_run.flops), 27, UiTheme.AMBER))
-	var unit := UiTheme.label("FLOPS", 11, UiTheme.TEXT_DIM, "bold")
+	value.add_theme_constant_override("separation", 7)
+	value.add_child(UiTheme.number(str(_run.flops), 32, UiTheme.AMBER))
+	var unit := UiTheme.label("FLOPS", 12, UiTheme.TEXT_DIM, "bold")
 	unit.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	value.add_child(unit)
 	column.add_child(value)
@@ -115,19 +113,19 @@ func _balance_plate() -> Control:
 
 func _cards_section() -> Control:
 	var section := VBoxContainer.new()
-	section.add_theme_constant_override("separation", 8)
+	section.add_theme_constant_override("separation", 6)
 	section.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
-	head.add_child(UiTheme.overline("Cartes proposées", UiTheme.AMBER))
+	head.add_child(_section_label("Cartes proposées", UiTheme.AMBER))
 	head.add_child(UiTheme.spacer())
 	var count := _card_offer_count()
-	head.add_child(UiTheme.label("%d offre%s du jour" % [count, "s" if count > 1 else ""], 11, UiTheme.TEXT_MUTED))
+	head.add_child(UiTheme.label("%d offres · achat immédiat" % count, 12, UiTheme.TEXT_MUTED))
 	section.add_child(head)
 
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
+	row.add_theme_constant_override("separation", 10)
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	section.add_child(row)
 
@@ -142,7 +140,7 @@ func _cards_section() -> Control:
 	if shown == 0:
 		var empty := _flat_panel(UiTheme.SURFACE, UiTheme.LINE_SOFT, 10, 16)
 		empty.custom_minimum_size = Vector2(0, 120)
-		var text := UiTheme.wrapped("Aucune carte sur le comptoir aujourd'hui.", 13, UiTheme.TEXT_MUTED)
+		var text := UiTheme.wrapped("Aucune carte sur le comptoir aujourd'hui.", 14, UiTheme.TEXT_MUTED)
 		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		empty.add_child(text)
@@ -158,18 +156,18 @@ func _card_offer(index: int, number: int, offer: Dictionary) -> Control:
 	var card_type := str(data.get("type", ""))
 	var rarity := str(data.get("rarity", "common"))
 
-	var stall := _flat_panel(UiTheme.SURFACE, UiTheme.LINE_SOFT, 10, 10)
-	stall.custom_minimum_size = Vector2(250, 0)
+	var stall := _flat_panel(UiTheme.SURFACE, UiTheme.LINE_SOFT, 10, 8)
+	stall.custom_minimum_size = Vector2(284, 0)
 	stall.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stall.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 8)
+	column.add_theme_constant_override("separation", 6)
 	stall.add_child(column)
 
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 6)
-	head.add_child(UiTheme.overline("Offre %02d" % number, UiTheme.TEXT_MUTED))
+	head.add_child(UiTheme.label("OFFRE %02d" % number, 11, UiTheme.TEXT_MUTED, "bold"))
 	head.add_child(UiTheme.spacer())
 	head.add_child(_tag(UiTheme.type_name(card_type), UiTheme.TEXT_DIM))
 	if rarity == "rare":
@@ -177,12 +175,12 @@ func _card_offer(index: int, number: int, offer: Dictionary) -> Control:
 	column.add_child(head)
 
 	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(224, 246)
+	holder.custom_minimum_size = Vector2(268, 300)
 	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	column.add_child(holder)
 
 	var view := CardView.new()
-	view.setup(card_inst, { "size": Vector2(224, 246), "full": true, "interactive": not sold })
+	view.setup(card_inst, { "size": Vector2(268, 300), "full": true, "interactive": not sold })
 	holder.add_child(view)
 
 	if sold:
@@ -198,27 +196,27 @@ func _card_offer(index: int, number: int, offer: Dictionary) -> Control:
 		var stamp := PanelContainer.new()
 		var stamp_style := StyleBoxFlat.new()
 		stamp_style.bg_color = Color(0.035, 0.028, 0.020, 0.96)
-		stamp_style.border_color = Color(UiTheme.AMBER.r, UiTheme.AMBER.g, UiTheme.AMBER.b, 0.78)
+		stamp_style.border_color = Color(UiTheme.AMBER.r, UiTheme.AMBER.g, UiTheme.AMBER.b, 0.80)
 		stamp_style.set_border_width_all(1)
 		stamp_style.set_corner_radius_all(4)
 		stamp_style.content_margin_left = 18
 		stamp_style.content_margin_right = 18
-		stamp_style.content_margin_top = 7
-		stamp_style.content_margin_bottom = 7
+		stamp_style.content_margin_top = 8
+		stamp_style.content_margin_bottom = 8
 		stamp.add_theme_stylebox_override("panel", stamp_style)
-		stamp.custom_minimum_size = Vector2(224, 46)
+		stamp.custom_minimum_size = Vector2(268, 52)
 		stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var stamp_label := UiTheme.label("VENDU", 21, UiTheme.AMBER, "bold")
+		var stamp_label := UiTheme.label("VENDU", 24, UiTheme.AMBER, "bold")
 		stamp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		stamp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		stamp.add_child(stamp_label)
 		center.add_child(stamp)
 
 	column.add_child(UiTheme.divider(UiTheme.LINE_SOFT))
-	column.add_child(_price_row(price))
-	column.add_child(UiTheme.spacer())
+	column.add_child(_price_row(price, 28, 22))
 
-	var button := _action_button("VENDU" if sold else "ACHETER", true)
+	var button := _action_button("VENDU" if sold else "ACHETER", true, 16)
+	button.custom_minimum_size = Vector2(0, 46)
 	button.disabled = sold or missing > 0
 	button.pressed.connect(func(): _on_buy_pressed(index, stall))
 	_buy_buttons.append(button)
@@ -233,26 +231,34 @@ func _card_offer(index: int, number: int, offer: Dictionary) -> Control:
 		reason_color = UiTheme.RED
 	else:
 		reason_text = "Après achat : %d FLOPS." % (_run.flops - price)
-	var reason := UiTheme.label(reason_text, 11, reason_color)
+	var reason := UiTheme.label(reason_text, 13, reason_color)
 	reason.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(reason)
 	return stall
 
 func _services_panel() -> Control:
-	var frame := _banner("panel_modal", Vector4(54, 42, 54, 42), Vector4(74, 70, 74, 84))
-	frame.custom_minimum_size = Vector2(380, 0)
+	var frame := _banner("panel_modal", Vector4(54, 42, 54, 42), Vector4(64, 60, 64, 76))
+	frame.custom_minimum_size = Vector2(336, 0)
 	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 8)
 	frame.add_child(column)
 
-	column.add_child(UiTheme.overline("Services", UiTheme.AMBER))
-	column.add_child(UiTheme.heading("Le comptoir de Sorel", 18))
-	var intro := UiTheme.wrapped("Sorel répare ton intégrité et allège ton deck.", 11, UiTheme.TEXT_MUTED)
-	column.add_child(intro)
+	column.add_child(_section_label("Services", UiTheme.AMBER))
+	column.add_child(UiTheme.heading("Le comptoir", 22))
+	column.add_child(UiTheme.wrapped("Sorel répare ton intégrité et allège ton deck.", 12, UiTheme.TEXT_MUTED))
 	column.add_child(UiTheme.divider(Color(0.72, 0.56, 0.30, 0.36)))
+
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 8)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
 
 	var service_count := 0
 	for index in range(_offers.size()):
@@ -260,17 +266,14 @@ func _services_panel() -> Control:
 		if str(offer.get("kind", "")) == "card":
 			continue
 		service_count += 1
-		column.add_child(_service_offer(index, offer))
+		list.add_child(_service_offer(index, offer))
 
 	if service_count == 0:
-		column.add_child(UiTheme.wrapped("Aucun service disponible aujourd'hui.", 12, UiTheme.TEXT_MUTED))
+		list.add_child(UiTheme.wrapped("Aucun service disponible aujourd'hui.", 13, UiTheme.TEXT_MUTED))
 
-	column.add_child(UiTheme.vspacer())
 	column.add_child(UiTheme.divider(UiTheme.LINE_SOFT))
-	var deck_line := UiTheme.label("Deck : %d cartes." % _run.deck.size(), 11, UiTheme.TEXT_DIM, "medium")
-	column.add_child(deck_line)
-	var reminder := UiTheme.label("Achats immédiats, solde conservé.", 10, UiTheme.TEXT_MUTED)
-	column.add_child(reminder)
+	column.add_child(UiTheme.label("Deck : %d cartes." % _run.deck.size(), 12, UiTheme.TEXT_DIM, "medium"))
+	column.add_child(UiTheme.label("Achats immédiats, solde conservé.", 12, UiTheme.TEXT_MUTED))
 	return frame
 
 func _service_offer(index: int, offer: Dictionary) -> Control:
@@ -293,15 +296,13 @@ func _service_offer(index: int, offer: Dictionary) -> Control:
 		reason_text = "Il te manque %d FLOPS." % missing
 		reason_color = UiTheme.RED
 
-	var box := CombatUi.backing(Vector4(10, 9, 10, 9), 6)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 7)
-	box.add_child(column)
 
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 9)
 	column.add_child(head)
-	var icon := CombatUi.icon(str(copy["icon"]), Vector2(38, 38))
+	var icon := CombatUi.icon(str(copy["icon"]), Vector2(42, 42))
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(icon)
 
@@ -309,31 +310,28 @@ func _service_offer(index: int, offer: Dictionary) -> Control:
 	texts.add_theme_constant_override("separation", 1)
 	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(texts)
-	var title := UiTheme.label(str(copy["title"]), 14, UiTheme.TEXT if not sold else UiTheme.TEXT_MUTED, "bold")
-	texts.add_child(title)
-	var effect := UiTheme.wrapped(str(copy["effect"]), 11, UiTheme.TEXT_DIM)
-	texts.add_child(effect)
+	texts.add_child(UiTheme.label(str(copy["title"]), 15, UiTheme.TEXT if not sold else UiTheme.TEXT_MUTED, "bold"))
+	texts.add_child(UiTheme.wrapped(str(copy["effect"]), 13, UiTheme.TEXT_DIM))
 	var detail := str(copy.get("detail", ""))
 	if not detail.is_empty():
-		texts.add_child(UiTheme.label(detail, 10, UiTheme.TEXT_MUTED))
+		texts.add_child(UiTheme.label(detail, 12, UiTheme.TEXT_MUTED))
 
-	column.add_child(_price_row(price, 18, 22))
+	column.add_child(_price_row(price, 24, 20))
 
-	var button := _action_button("VENDU" if sold else "ACHETER", true, 13)
-	button.custom_minimum_size = Vector2(0, 38)
+	var button := _action_button("VENDU" if sold else "ACHETER", true, 15)
+	button.custom_minimum_size = Vector2(0, 42)
 	button.disabled = unavailable
-	button.pressed.connect(func(): _on_buy_pressed(index, box))
+	button.pressed.connect(func(): _on_buy_pressed(index, column))
 	_buy_buttons.append(button)
 	column.add_child(button)
 
 	if not reason_text.is_empty():
-		var reason := UiTheme.label(reason_text, 10, reason_color)
+		var reason := UiTheme.label(reason_text, 12, reason_color)
 		reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		column.add_child(reason)
 	elif not sold:
-		var after := UiTheme.label("Après achat : %d FLOPS." % (_run.flops - price), 10, UiTheme.TEXT_MUTED)
-		column.add_child(after)
-	return box
+		column.add_child(UiTheme.label("Après achat : %d FLOPS." % (_run.flops - price), 12, UiTheme.TEXT_MUTED))
+	return column
 
 func _service_copy(kind: String, offer: Dictionary) -> Dictionary:
 	match kind:
@@ -357,20 +355,19 @@ func _service_copy(kind: String, offer: Dictionary) -> Dictionary:
 func _footer() -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
-	row.custom_minimum_size = Vector2(0, 48)
+	row.custom_minimum_size = Vector2(0, 46)
 	row.size_flags_vertical = Control.SIZE_SHRINK_END
 
 	var status := VBoxContainer.new()
 	status.add_theme_constant_override("separation", 1)
 	status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var balance := UiTheme.label("Il te reste %d FLOPS." % _run.flops, 13, UiTheme.TEXT_DIM, "medium")
-	status.add_child(balance)
-	status.add_child(UiTheme.label("Les achats sont immédiats et définitifs.", 10, UiTheme.TEXT_MUTED))
+	status.add_child(UiTheme.label("Il te reste %d FLOPS." % _run.flops, 15, UiTheme.TEXT_DIM, "medium"))
+	status.add_child(UiTheme.label("Les achats sont immédiats et définitifs.", 12, UiTheme.TEXT_MUTED))
 	row.add_child(status)
 	row.add_child(UiTheme.spacer())
 
-	var quit := CombatUi.secondary_button("btn_sec_normal", "btn_sec_hover", "QUITTER LE MARCHÉ", 13)
-	quit.custom_minimum_size = Vector2(244, 48)
+	var quit := CombatUi.secondary_button("btn_sec_normal", "btn_sec_hover", "QUITTER LE MARCHÉ", 15)
+	quit.custom_minimum_size = Vector2(262, 46)
 	quit.add_theme_color_override("font_color", UiTheme.TEXT)
 	quit.add_theme_color_override("font_hover_color", UiTheme.TEXT)
 	quit.tooltip_text = "Quitte le marché et revient à la carte. Raccourci : Échap."
@@ -444,55 +441,76 @@ func _flat_panel(bg: Color, border: Color, radius: int, padding: int) -> PanelCo
 	node.add_theme_stylebox_override("panel", style)
 	return node
 
-func _tag(text_value: String, color: Color, font_size: int = 9, minimum: Vector2 = Vector2.ZERO) -> PanelContainer:
-	var tag := CombatUi.panel("badge_tag", Vector4(30, 12, 30, 12), Vector4(7, 1, 7, 1))
-	if minimum != Vector2.ZERO:
-		tag.custom_minimum_size = minimum
+func _section_label(text_value: String, color: Color) -> Label:
+	return UiTheme.label(text_value.to_upper(), 12, color, "bold")
+
+func _tag(text_value: String, color: Color, font_size: int = 11) -> PanelContainer:
+	var tag := CombatUi.panel("badge_tag", Vector4(30, 12, 30, 12), Vector4(8, 2, 8, 2))
 	var label := UiTheme.label(text_value.to_upper(), font_size, color, "bold")
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	tag.add_child(label)
 	return tag
 
-func _price_row(price: int, font_size: int = 22, icon_height: int = 20) -> HBoxContainer:
+func _price_row(price: int, font_size: int = 28, icon_height: int = 22) -> HBoxContainer:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
+	row.add_theme_constant_override("separation", 7)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(CombatUi.icon("icon_gpu", Vector2(int(icon_height * 1.5), icon_height)))
 	row.add_child(UiTheme.number(str(price), font_size, UiTheme.AMBER))
-	var unit := UiTheme.label("FLOPS", 10, UiTheme.TEXT_MUTED, "bold")
+	var unit := UiTheme.label("FLOPS", 12, UiTheme.TEXT_MUTED, "bold")
 	unit.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(unit)
 	return row
 
-func _action_button(text_value: String, primary: bool, font_size: int = 15, compact: bool = false) -> Button:
+func _action_button(text_value: String, primary: bool, font_size: int = 16) -> Button:
 	var node := Button.new()
 	node.text = text_value
 	node.add_theme_font_override("font", UiTheme.sans("bold"))
 	node.add_theme_font_size_override("font_size", font_size)
-	node.custom_minimum_size = Vector2(0, 42)
+	node.custom_minimum_size = Vector2(0, 46)
 	node.focus_mode = Control.FOCUS_NONE
 	node.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	var margins := Vector4(28, 8, 28, 8) if compact else Vector4(42, 12, 42, 12)
-	var content := Vector4(8, 3, 8, 3) if compact else Vector4(14, 4, 14, 4)
 	if primary:
-		node.add_theme_stylebox_override("normal", CombatUi.stylebox("btn_end_turn_normal", margins, content))
-		node.add_theme_stylebox_override("hover", CombatUi.stylebox("btn_end_turn_hover", margins, content))
-		node.add_theme_stylebox_override("pressed", CombatUi.stylebox("btn_end_turn_hover", margins, content))
-		node.add_theme_color_override("font_color", Color("1b1207"))
+		node.add_theme_stylebox_override("normal", _primary_style(UiTheme.AMBER, Color("f2c568")))
+		node.add_theme_stylebox_override("hover", _primary_style(Color("ffc477"), Color("ffe0a3")))
+		node.add_theme_stylebox_override("pressed", _primary_style(Color("c99235"), Color("e6b45e")))
+		node.add_theme_color_override("font_color", Color("171008"))
 		node.add_theme_color_override("font_hover_color", Color("120c05"))
 		node.add_theme_color_override("font_pressed_color", Color("120c05"))
 	else:
+		var margins := Vector4(42, 12, 42, 12)
+		var content := Vector4(14, 4, 14, 4)
 		node.add_theme_stylebox_override("normal", CombatUi.stylebox("btn_sec_normal", margins, content))
 		node.add_theme_stylebox_override("hover", CombatUi.stylebox("btn_sec_hover", margins, content))
 		node.add_theme_stylebox_override("pressed", CombatUi.stylebox("btn_sec_hover", margins, content))
 		node.add_theme_color_override("font_color", UiTheme.TEXT)
 		node.add_theme_color_override("font_hover_color", UiTheme.TEXT)
 		node.add_theme_color_override("font_pressed_color", UiTheme.AMBER)
-	var disabled := CombatUi.stylebox("btn_sec_normal", margins, content, Color(0.52, 0.52, 0.52, 1.0))
+	var disabled := StyleBoxFlat.new()
+	disabled.bg_color = UiTheme.SURFACE_2
+	disabled.border_color = UiTheme.LINE_SOFT
+	disabled.set_border_width_all(1)
+	disabled.set_corner_radius_all(6)
+	disabled.content_margin_left = 14
+	disabled.content_margin_right = 14
+	disabled.content_margin_top = 8
+	disabled.content_margin_bottom = 8
 	node.add_theme_stylebox_override("disabled", disabled)
 	node.add_theme_color_override("font_disabled_color", UiTheme.TEXT_MUTED)
 	return node
+
+func _primary_style(bg: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg
+	style.border_color = border
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(6)
+	style.content_margin_left = 14
+	style.content_margin_right = 14
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
+	return style
 
 func _card_offer_count() -> int:
 	var count := 0

@@ -13,6 +13,9 @@ var act := 1
 
 var _selected_model = null
 var _targeting_card = null
+var _targeting_scope := ""
+var _card_modal: Control = null
+var _card_modal_card: CardView = null
 var _overlay: Control = null
 var _fx: Control
 var _rebuild_queued := false
@@ -24,14 +27,15 @@ var _hand_fan: HandFan
 var _hud_left: Control
 var _hud_hp: Control
 var _hud_gpu: Control
-var _hud_npu: Control
-var _hud_cpu: Control
 var _turn_pill: Control
 var _enemy_panel: Control
-var _enemy_card_panel: Control
+var _journal_panel: Control
 var _end_button: BaseButton
 var _toast_panel: Control
 var _preview: Control
+var _hand_prev: TextureButton
+var _hand_next: TextureButton
+var _hand_page_label: Label
 var _model_views: Dictionary = {}
 var _enemy_views: Dictionary = {}
 var _intro_shown := false
@@ -40,12 +44,19 @@ var _auto_attacking := false
 var _suppress_changed := false
 var _pulse_tween: Tween
 var _theme_installed := false
+var _gofai_reset_active := false
+var _gofai_reset_manual := false
+var _gofai_flash_pending := false
+var _last_gpu_income := 0
+var _journal: Array = []
+var _stunned_uids: Dictionary = {}
+var _last_seen_turn := 0
 
 # Single layout grid: 20 px side margins, aligned bands and a fixed right column.
 const HUD_LEFT_RECT := Rect2(20, 8, 660, 56)
 const TURN_PILL_RECT := Rect2(712, 8, 548, 56)
 const ENEMY_PANEL_RECT := Rect2(20, 70, 960, 100)
-const ENEMY_CARD_RECT := Rect2(1040, 70, 220, 90)
+const COMBAT_LOG_RECT := Rect2(1000, 70, 260, 100)
 const ENEMY_BOARD_RECT := Rect2(20, 180, 1240, 140)
 const PLAYER_BOARD_RECT := Rect2(20, 326, 1240, 140)
 const HINT_RECT := Rect2(20, 454, 1040, 30)
@@ -53,6 +64,9 @@ const HAND_RECT := Rect2(20, 496, 1040, 212)
 const END_RECT := Rect2(1070, 520, 190, 60)
 const JOURNAL_BTN_RECT := Rect2(1070, 590, 190, 36)
 const RULES_BTN_RECT := Rect2(1070, 634, 190, 36)
+const HAND_PREV_RECT := Rect2(24, 658, 30, 30)
+const HAND_NEXT_RECT := Rect2(58, 658, 30, 30)
+const HAND_PAGE_RECT := Rect2(94, 658, 44, 30)
 const BOARD_CARD := Vector2(120, 132)
 const BOARD_GAP := 14
 const HAND_CARD := Vector2(160, 212)
@@ -69,12 +83,31 @@ func setup(combat_state: CombatState, data: Dictionary, act_number: int = 1) -> 
 		_rebuild()
 		call_deferred("_show_start_banner")
 
+## Hook for the future GOFAI fusion: the core can call this when a GOFAI card
+## caps the GPU progression.
+func notify_gofai_reset() -> void:
+	_gofai_reset_manual = true
+	_gofai_reset_active = true
+	_gofai_flash_pending = true
+	_log_event("Progression GPU ramenée à 3 (GOFAI).")
+	if is_inside_tree():
+		_rebuild()
+
 func _ready() -> void:
 	_install_theme()
+	if get_parent() != null and not get_parent().child_entered_tree.is_connected(_on_sibling_added):
+		get_parent().child_entered_tree.connect(_on_sibling_added)
 	if combat != null and get_child_count() == 0:
 		_rebuild()
 	if combat != null:
 		call_deferred("_show_start_banner")
+
+## The combat tutorial is added by main.gd while the opening banners play.
+## Hold it until the table has settled, then reveal it on top.
+func _on_sibling_added(node: Node) -> void:
+	# Keep the combat tutorial above the fanned hand, but never hide it.
+	if node is TutorialOverlay and node is Control:
+		(node as Control).z_index = 2000
 
 ## Local copy of the project theme so tooltips use the combat art without
 ## touching the global Theme resource.
@@ -94,10 +127,9 @@ func _show_start_banner() -> void:
 	if _busy or _enemy_phase:
 		return
 	_intro_shown = true
-	_banner("PREMIER CONTACT")
-	await _wait(0.85)
+	await _banner("PREMIER CONTACT")
 	if is_inside_tree() and combat != null and not combat.ended and not _busy and not _enemy_phase:
-		_banner("À VOUS DE JOUER")
+		await _banner("À VOUS DE JOUER")
 
 func _on_combat_changed() -> void:
 	# During the enemy phase the view drives the sequence and rebuilds at each
@@ -139,8 +171,30 @@ func _rebuild() -> void:
 		_selected_model = null
 	if _targeting_card != null and not combat.hand.has(_targeting_card):
 		_targeting_card = null
+		_targeting_scope = ""
+	if combat.turn != _last_seen_turn:
+		_stunned_uids.clear()
+		_gofai_reset_manual = false
+		_last_seen_turn = combat.turn
+	var income_now := combat.current_income("gpu")
+	var reset_now := _gofai_reset_manual or (combat.family == "gofai" and combat.gofai_reset_turn == combat.turn)
+	if reset_now and not _gofai_reset_active:
+		_gofai_flash_pending = true
+		_log_event("Progression GPU ramenée à 3 (GOFAI).")
+	_gofai_reset_active = reset_now
+	_last_gpu_income = income_now
+	if _journal.is_empty():
+		for line in combat.log_lines.slice(max(0, combat.log_lines.size() - 4)):
+			var entry := str(line).strip_edges()
+			if entry.is_empty() or entry.begins_with("Tour ") or entry.contains("CPU") or entry.contains("NPU"):
+				continue
+			_journal.append(entry)
+	var kept_page: int = _hand_fan.page if _hand_fan != null and is_instance_valid(_hand_fan) else 0
 	_overlay = null
 	_toast_panel = null
+	_preview = null
+	_card_modal = null
+	_card_modal_card = null
 	if _pulse_tween != null and _pulse_tween.is_valid():
 		_pulse_tween.kill()
 	_pulse_tween = null
@@ -153,6 +207,11 @@ func _rebuild() -> void:
 	_hud_left = _build_hud_left()
 	_place(_hud_left, HUD_LEFT_RECT)
 	add_child(_hud_left)
+	if _gofai_flash_pending and _hud_gpu != null and is_instance_valid(_hud_gpu):
+		_gofai_flash_pending = false
+		var flash := create_tween().set_ease(Tween.EASE_OUT)
+		flash.tween_property(_hud_gpu, "modulate", Color(1.35, 1.18, 0.9, 1.0), 0.18)
+		flash.tween_property(_hud_gpu, "modulate", Color(1, 1, 1, 1), 0.45)
 	_turn_pill = _build_turn_pill()
 	_place(_turn_pill, TURN_PILL_RECT)
 	add_child(_turn_pill)
@@ -160,12 +219,12 @@ func _rebuild() -> void:
 	_enemy_panel = _build_enemy_panel()
 	_place(_enemy_panel, ENEMY_PANEL_RECT)
 	add_child(_enemy_panel)
-	if _targeting_card != null and combat.target_scope_for(_targeting_card) == "enemy_model_or_operator":
+	if _targeting_card != null and _targeting_scope == "enemy_model_or_operator":
 		_add_operator_target()
 
-	_enemy_card_panel = _build_enemy_card_panel()
-	_place(_enemy_card_panel, ENEMY_CARD_RECT)
-	add_child(_enemy_card_panel)
+	_journal_panel = _build_combat_log_panel()
+	_place(_journal_panel, COMBAT_LOG_RECT)
+	add_child(_journal_panel)
 
 	var enemy_row := _build_enemy_board()
 	_place(enemy_row, ENEMY_BOARD_RECT)
@@ -188,13 +247,28 @@ func _rebuild() -> void:
 	hint_backing.add_child(_hint_label)
 
 	var fan := HandFan.new()
-	fan.setup(combat.hand, HAND_CARD, _on_card_pressed)
-	fan.card_pressed.connect(_on_card_pressed)
+	fan.setup(combat.hand, HAND_CARD, _on_card_pressed, kept_page)
+	fan.card_pressed.connect(_open_card_modal)
 	fan.card_hovered.connect(_show_card_preview)
-	fan.card_unhovered.connect(_hide_card_preview)
+	fan.page_changed.connect(_on_hand_page_changed)
 	_place(fan, HAND_RECT)
 	add_child(fan)
 	_hand_fan = fan
+
+	_hand_prev = CombatUi.texture_button("btn_arrow_left", "btn_arrow_left", HAND_PREV_RECT.size, "Cartes précédentes")
+	_hand_prev.pressed.connect(func(): _hand_fan.set_page(_hand_fan.page - 1))
+	add_child(_hand_prev)
+	_place(_hand_prev, HAND_PREV_RECT)
+	_hand_next = CombatUi.texture_button("btn_arrow_right", "btn_arrow_right", HAND_NEXT_RECT.size, "Cartes suivantes")
+	_hand_next.pressed.connect(func(): _hand_fan.set_page(_hand_fan.page + 1))
+	add_child(_hand_next)
+	_place(_hand_next, HAND_NEXT_RECT)
+	_hand_page_label = UiTheme.label("", 10, UiTheme.TEXT_MUTED, "medium")
+	_hand_page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hand_page_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	add_child(_hand_page_label)
+	_place(_hand_page_label, HAND_PAGE_RECT)
+	_sync_hand_pager()
 
 	_end_button = CombatUi.texture_button("btn_end_turn_normal", "btn_end_turn_hover", END_RECT.size, "Termine le tour, même sans jouer de carte.")
 	_end_button.disabled = combat.ended or _busy
@@ -332,9 +406,9 @@ func _build_hud_left() -> Control:
 	_hud_hp = hp_box
 	row.add_child(hp_box)
 
-	# GPU : batterie + capsule de valeur.
-	var gpu_box := CombatUi.backing(Vector4(8, 3, 8, 3))
-	gpu_box.custom_minimum_size = Vector2(152, 44)
+	# Une seule ressource : la jauge GPU (stock/batterie + progression).
+	var gpu_box := CombatUi.backing(Vector4(10, 3, 10, 3))
+	gpu_box.custom_minimum_size = Vector2(374, 44)
 	var gpu_col := VBoxContainer.new()
 	gpu_col.add_theme_constant_override("separation", 2)
 	var gpu_head := HBoxContainer.new()
@@ -342,51 +416,25 @@ func _build_hud_left() -> Control:
 	gpu_head.add_child(CombatUi.icon("icon_gpu", Vector2(18, 14)))
 	gpu_head.add_child(_hud_overline("GPU", UiTheme.resource_color("gpu")))
 	gpu_head.add_child(UiTheme.spacer())
-	gpu_head.add_child(_hud_label("+%d/tour" % combat.current_income("gpu"), 9, UiTheme.TEXT_MUTED))
+	var income := combat.current_income("gpu")
+	var progress_text := "Progression ramenée à 3" if _gofai_reset_active else "Progression +%d/tour" % income
+	var progress_color := UiTheme.AMBER if _gofai_reset_active else UiTheme.TEXT_MUTED
+	var progress_weight := "bold" if _gofai_reset_active else "medium"
+	gpu_head.add_child(_hud_label(progress_text, 9, progress_color, progress_weight))
 	gpu_col.add_child(gpu_head)
 	var gpu_value := HBoxContainer.new()
-	gpu_value.add_theme_constant_override("separation", 6)
+	gpu_value.add_theme_constant_override("separation", 7)
 	var gpu_now := int(combat.resources.get("gpu", 0))
-	gpu_value.add_child(_battery(gpu_now, CombatState.GPU_CAP))
-	gpu_value.add_child(CombatUi.pill("pill_gpu", "%d/%d" % [gpu_now, CombatState.GPU_CAP], Vector2(52, 24), 11))
+	var battery := _battery(gpu_now, CombatState.GPU_CAP)
+	battery.custom_minimum_size = Vector2(122, 16)
+	gpu_value.add_child(battery)
+	gpu_value.add_child(CombatUi.pill("pill_gpu", "%d/%d" % [gpu_now, CombatState.GPU_CAP], Vector2(56, 24), 11))
+	gpu_value.add_child(_hud_label("plafond %d" % CombatState.GPU_CAP, 9, UiTheme.TEXT_MUTED))
 	gpu_col.add_child(gpu_value)
 	gpu_box.add_child(gpu_col)
-	gpu_box.tooltip_text = "Revenu actuel : %d GPU par tour (3, puis 4 au tour 4, 5 au tour 7). La batterie garde le GPU non dépensé, plafond %d." % [combat.current_income("gpu"), CombatState.GPU_CAP]
+	gpu_box.tooltip_text = "Progression actuelle : +%d GPU par tour. Batterie : %d/%d (le GPU non dépensé est conservé). GOFAI : la progression est ramenée à 3 au tour suivant." % [income, gpu_now, CombatState.GPU_CAP]
 	_hud_gpu = gpu_box
 	row.add_child(gpu_box)
-
-	# NPU et CPU : icône + nombre, sans capsule redondante.
-	var npu_group := HBoxContainer.new()
-	npu_group.custom_minimum_size = Vector2(84, 44)
-	npu_group.add_theme_constant_override("separation", 6)
-	npu_group.add_child(CombatUi.icon("icon_npu", Vector2(20, 18)))
-	var npu_col := VBoxContainer.new()
-	npu_col.add_theme_constant_override("separation", 0)
-	npu_col.add_child(_hud_overline("NPU", UiTheme.resource_color("npu")))
-	npu_col.add_child(_hud_number(str(int(combat.resources.get("npu", 0))), 15, UiTheme.resource_color("npu")))
-	npu_col.add_child(_hud_label("+%d/tour" % combat.current_income("npu"), 8, UiTheme.TEXT_MUTED))
-	npu_group.add_child(npu_col)
-	npu_group.tooltip_text = "Revenu actuel : %d NPU par tour (1, 2, 3...). Ne se reporte pas." % combat.current_income("npu")
-	_hud_npu = npu_group
-	row.add_child(npu_group)
-
-	var cpu_group := HBoxContainer.new()
-	cpu_group.custom_minimum_size = Vector2(112, 44)
-	cpu_group.add_theme_constant_override("separation", 6)
-	cpu_group.add_child(CombatUi.icon("icon_cpu", Vector2(20, 18)))
-	var cpu_col := VBoxContainer.new()
-	cpu_col.add_theme_constant_override("separation", 0)
-	var cpu_head := HBoxContainer.new()
-	cpu_head.add_theme_constant_override("separation", 5)
-	cpu_head.add_child(_hud_overline("CPU", UiTheme.resource_color("cpu")))
-	cpu_head.add_child(_hud_label("joker", 9, UiTheme.TEXT_MUTED))
-	cpu_col.add_child(cpu_head)
-	cpu_col.add_child(_hud_number(str(int(combat.resources.get("cpu", 0))), 15, UiTheme.resource_color("cpu")))
-	cpu_col.add_child(_hud_label("+%d/tour" % combat.current_income("cpu"), 8, UiTheme.TEXT_MUTED))
-	cpu_group.add_child(cpu_col)
-	cpu_group.tooltip_text = "Revenu actuel : %d CPU par tour (1, 2, 3...). Joker : paie n'importe quelle carte, 1 pour 1. Les cartes CPU ne se paient qu'en CPU." % combat.current_income("cpu")
-	_hud_cpu = cpu_group
-	row.add_child(cpu_group)
 	return bar
 
 ## Persistent turn state: whose turn it is, the round number, and the passive
@@ -404,7 +452,6 @@ func _build_turn_pill() -> Control:
 
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 8)
-	top.add_child(_turn_medallion(24))
 	var pill := PanelContainer.new()
 	var pill_style := StyleBoxFlat.new()
 	pill_style.bg_color = Color(color.r, color.g, color.b, 0.16)
@@ -435,9 +482,12 @@ func _build_turn_pill() -> Control:
 	var sub := _hud_label(passive, 9, passive_color, passive_weight)
 	sub.clip_text = true
 	sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	sub.tooltip_text = CombatState.family_passive(combat.family)
+	var passive_tip := CombatState.family_passive(combat.family)
+	if passive_tip.contains("CPU") or passive_tip.contains("NPU"):
+		passive_tip = "%s · %s" % [CombatState.family_name(combat.family), CombatState.family_short(combat.family)]
+	sub.tooltip_text = passive_tip
 	column.add_child(sub)
-	bar.tooltip_text = CombatState.family_passive(combat.family)
+	bar.tooltip_text = passive_tip
 	return bar
 
 func _draw_discard_stat(icon_asset: String, label_text: String, value: int) -> Control:
@@ -450,28 +500,6 @@ func _draw_discard_stat(icon_asset: String, label_text: String, value: int) -> C
 	return row
 
 ## The round turn key doubles as a medal showing the current round.
-func _turn_medallion(diameter: float) -> Control:
-	var medal := Control.new()
-	medal.custom_minimum_size = Vector2(diameter, diameter)
-	medal.size = Vector2(diameter, diameter)
-	medal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var art := TextureRect.new()
-	art.texture = CombatUi.tex("btn_end_turn_round")
-	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	medal.add_child(art)
-	var value := UiTheme.number(str(combat.turn), maxi(9, int(diameter * 0.46)), Color("fff6e6"))
-	value.add_theme_color_override("font_outline_color", Color(0.13, 0.07, 0.02, 0.95))
-	value.add_theme_constant_override("outline_size", 3)
-	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	value.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	value.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	medal.add_child(value)
-	return medal
-
 ## A compact feed of the last events, so shields, guards, summons and passive
 ## triggers are visible without opening the journal.
 func _build_log_ticker() -> Control:
@@ -518,27 +546,29 @@ func _build_enemy_panel() -> Control:
 	bg.stretch_mode = TextureRect.STRETCH_SCALE
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bg.z_index = 0
 	root.add_child(bg)
 
 	var portrait := PanelContainer.new()
 	portrait.name = "EnemyPortrait"
 	_place(portrait, Rect2(38, 18, 64, 64))
 	portrait.clip_contents = true
+	portrait.z_index = 20
 	var portrait_style := UiTheme.panel_style(UiTheme.BG_2, Color(0.72, 0.56, 0.30, 0.8), 2, 7)
 	portrait_style.content_margin_left = 0
 	portrait_style.content_margin_right = 0
 	portrait_style.content_margin_top = 0
 	portrait_style.content_margin_bottom = 0
 	portrait.add_theme_stylebox_override("panel", portrait_style)
-	var texture := ArtDB.portrait(str(combat.enemy.get("id", "")))
-	if texture == null:
-		texture = ArtDB.portrait_fallback(str(combat.enemy.get("id", "")))
+	var texture := ArtDB.portrait_square(str(combat.enemy.get("id", "")))
 	if texture != null:
 		var art := TextureRect.new()
 		art.texture = texture
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		art.material = CombatUi.octagon_material()
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		portrait.add_child(art)
 	root.add_child(portrait)
 
@@ -548,9 +578,11 @@ func _build_enemy_panel() -> Control:
 
 	# Name + HP on a dark plate in the middle of the header.
 	var info_box := CombatUi.backing(Vector4(9, 4, 9, 4))
+	info_box.z_index = 10
 	_place(info_box, Rect2(206, 10, 566, 58))
 	root.add_child(info_box)
 	var info := VBoxContainer.new()
+	info.z_index = 10
 	info.add_theme_constant_override("separation", 3)
 	info_box.add_child(info)
 
@@ -567,7 +599,7 @@ func _build_enemy_panel() -> Control:
 	name_row.add_child(CombatUi.icon("stat_hp", Vector2(16, 16)))
 	name_row.add_child(_hud_number("%d/%d" % [int(combat.enemy["hp"]), int(combat.enemy["max_hp"])], 14, UiTheme.RED, 58))
 	if int(combat.enemy.get("shield", 0)) > 0:
-		name_row.add_child(CombatUi.shield(int(combat.enemy.get("shield", 0))))
+		name_row.add_child(_shield_chip(int(combat.enemy.get("shield", 0))))
 	info.add_child(name_row)
 
 	var hp_row := HBoxContainer.new()
@@ -581,9 +613,11 @@ func _build_enemy_panel() -> Control:
 
 	# Complete intention, on its own dark strip inside the sub-band.
 	var intent_box := CombatUi.backing(Vector4(7, 2, 7, 2), 4)
+	intent_box.z_index = 10
 	_place(intent_box, Rect2(206, 72, 614, 24))
 	root.add_child(intent_box)
 	var intent_row := HBoxContainer.new()
+	intent_row.z_index = 10
 	intent_row.add_theme_constant_override("separation", 7)
 	intent_box.add_child(intent_row)
 	var kind := str(combat.enemy_intent.get("kind", ""))
@@ -616,6 +650,20 @@ func _icon_plate_button(icon_asset: String, text_value: String, tip: String, cal
 	node.add_child(row)
 	return node
 
+func _sync_hand_pager() -> void:
+	if _hand_fan == null or not is_instance_valid(_hand_fan) or _hand_page_label == null:
+		return
+	var count := _hand_fan.page_count()
+	_hand_page_label.text = "%d/%d" % [_hand_fan.page + 1, count]
+	_hand_prev.disabled = _hand_fan.page <= 0
+	_hand_next.disabled = _hand_fan.page >= count - 1
+	_hand_prev.modulate.a = 0.35 if _hand_prev.disabled else 1.0
+	_hand_next.modulate.a = 0.35 if _hand_next.disabled else 1.0
+
+func _on_hand_page_changed(_page_number: int, _page_count: int) -> void:
+	_hide_card_preview()
+	_sync_hand_pager()
+
 func _intent_asset(kind: String) -> String:
 	match kind:
 		"attack": return "intent_attack"
@@ -628,6 +676,25 @@ func _intent_medallion(kind: String, diameter: float) -> TextureRect:
 	var medal := CombatUi.art(_intent_asset(kind), Vector2(diameter, diameter))
 	medal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return medal
+
+func _shield_chip(value: int) -> Control:
+	var frame := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.05, 0.045, 0.035, 0.92)
+	style.border_color = Color(UiTheme.CYAN.r, UiTheme.CYAN.g, UiTheme.CYAN.b, 0.75)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	style.content_margin_left = 6
+	style.content_margin_right = 6
+	style.content_margin_top = 1
+	style.content_margin_bottom = 1
+	frame.add_theme_stylebox_override("panel", style)
+	frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	frame.tooltip_text = "Bouclier : absorbe les dégâts avant l'intégrité."
+	var label := UiTheme.label("BOUCLIER %d" % value, 9, UiTheme.CYAN, "bold")
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	frame.add_child(label)
+	return frame
 
 func _tier_badge(tier: String) -> Control:
 	var asset := "badge_elite" if tier in ["elite", "boss"] else "badge_tag"
@@ -644,45 +711,122 @@ func _tier_badge(tier: String) -> Control:
 
 ## The announced action is a persistent card, so the player always knows what
 ## the opponent will do next; the centre reveal remains the dramatic beat.
-func _build_enemy_card_panel() -> Control:
-	var intent: Dictionary = combat.enemy_intent
-	var kind := str(intent.get("kind", ""))
-	var color := _kind_color(kind)
-	var frame := CombatUi.panel("panel_tooltip", Vector4(28, 24, 28, 24), Vector4(6, 6, 6, 6))
-	frame.tooltip_text = "%s — %s" % [str(intent.get("name", "?")), str(intent.get("text", ""))]
-	var backing := CombatUi.backing(Vector4(7, 5, 7, 5))
+func _log_event(text_value: String) -> void:
+	var value := text_value.strip_edges()
+	if value.is_empty():
+		return
+	if not _journal.is_empty() and str(_journal[-1]) == value:
+		return
+	_journal.append(value)
+	while _journal.size() > 12:
+		_journal.pop_front()
+
+func _target_label(target) -> String:
+	if target is ModelInstance:
+		return target.name()
+	if str(target) == "enemy_operator":
+		return "l'opérateur"
+	return ""
+
+func _snapshot_state() -> Dictionary:
+	var state := {
+		"player_hp": combat.player_hp,
+		"player_shield": combat.player_shield,
+		"enemy_hp": int(combat.enemy["hp"]),
+		"enemy_shield": int(combat.enemy.get("shield", 0)),
+		"board": {},
+		"enemy_board": {},
+	}
+	for model in combat.board:
+		state["board"][model.uid] = { "name": model.name(), "hp": model.health, "can": model.can_attack, "garde": model.has_keyword("garde") }
+	for model in combat.enemy_board:
+		state["enemy_board"][model.uid] = { "name": model.name(), "hp": model.health, "can": model.can_attack, "garde": model.has_keyword("garde") }
+	return state
+
+func _diff_model_maps(before: Dictionary, after: Dictionary, mark_stun: bool) -> void:
+	for uid in before:
+		var old: Dictionary = before[uid]
+		if not after.has(uid):
+			_log_event("%s est détruit." % str(old["name"]))
+			continue
+		var now: Dictionary = after[uid]
+		var delta: int = int(now["hp"]) - int(old["hp"])
+		if delta < 0:
+			_log_event("%s subit %d dégâts." % [str(now["name"]), -delta])
+		elif delta > 0:
+			_log_event("%s soigne %d PV." % [str(now["name"]), delta])
+		if mark_stun and bool(old["can"]) and not bool(now["can"]):
+			_stunned_uids[uid] = combat.turn
+			_log_event("%s est étourdi." % str(now["name"]))
+	for uid in after:
+		if not before.has(uid):
+			var suffix := " (Garde)" if bool(after[uid].get("garde", false)) else ""
+			_log_event("%s est invoqué%s." % [str(after[uid]["name"]), suffix])
+
+## Turns a before/after state into readable journal lines: shield absorption,
+## HP loss, heals, destroyed/invoked models and stuns.
+func _diff_state(before: Dictionary, mark_stun: bool = false) -> void:
+	var after := _snapshot_state()
+	if int(after["enemy_shield"]) > int(before["enemy_shield"]):
+		_log_event("L'opérateur gagne %d bouclier." % (int(after["enemy_shield"]) - int(before["enemy_shield"])))
+	elif int(after["enemy_shield"]) < int(before["enemy_shield"]):
+		_log_event("Bouclier absorbe %d dégâts." % (int(before["enemy_shield"]) - int(after["enemy_shield"])))
+	if int(after["enemy_hp"]) < int(before["enemy_hp"]):
+		_log_event("L'opérateur subit %d dégâts." % (int(before["enemy_hp"]) - int(after["enemy_hp"])))
+	elif int(after["enemy_hp"]) > int(before["enemy_hp"]):
+		_log_event("L'opérateur récupère %d PV." % (int(after["enemy_hp"]) - int(before["enemy_hp"])))
+	if int(after["player_shield"]) < int(before["player_shield"]):
+		_log_event("Bouclier absorbe %d dégâts." % (int(before["player_shield"]) - int(after["player_shield"])))
+	elif int(after["player_shield"]) > int(before["player_shield"]):
+		_log_event("L'auditeur gagne %d bouclier." % (int(after["player_shield"]) - int(before["player_shield"])))
+	if int(after["player_hp"]) < int(before["player_hp"]):
+		_log_event("L'auditeur subit %d dégâts." % (int(before["player_hp"]) - int(after["player_hp"])))
+	elif int(after["player_hp"]) > int(before["player_hp"]):
+		_log_event("L'auditeur soigne %d PV." % (int(after["player_hp"]) - int(before["player_hp"])))
+	_diff_model_maps(before["board"], after["board"], mark_stun)
+	_diff_model_maps(before["enemy_board"], after["enemy_board"], mark_stun)
+
+func _effects_have_op(value: Variant, wanted: String) -> bool:
+	if value is Array:
+		for entry in value:
+			if _effects_have_op(entry, wanted):
+				return true
+	elif value is Dictionary:
+		if str(value.get("op", "")) == wanted:
+			return true
+		for key in ["then", "else", "effects"]:
+			if _effects_have_op(value.get(key, []), wanted):
+				return true
+	return false
+
+## Compact combat feed: what just happened, including the enemy action and
+## its consequences. The header intention remains the persistent enemy card.
+func _build_combat_log_panel() -> Control:
+	var frame := CombatUi.panel("panel_tooltip", Vector4(28, 24, 28, 24), Vector4(8, 5, 8, 5))
+	var backing := CombatUi.backing(Vector4(7, 4, 7, 4))
 	frame.add_child(backing)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 3)
+	column.add_theme_constant_override("separation", 1)
 	backing.add_child(column)
 
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 6)
-	head.add_child(UiTheme.overline("Carte adverse", UiTheme.AMBER))
+	head.add_child(UiTheme.overline("Journal", UiTheme.AMBER))
 	head.add_child(UiTheme.spacer())
-	var word := UiTheme.label(_kind_word(kind), 9, color, "bold")
-	word.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	head.add_child(word)
+	head.add_child(UiTheme.label("Tour %d" % combat.turn, 9, UiTheme.TEXT_MUTED, "medium"))
 	column.add_child(head)
+	column.add_child(UiTheme.divider(Color(0.72, 0.56, 0.30, 0.26)))
 
-	var body := HBoxContainer.new()
-	body.add_theme_constant_override("separation", 7)
-	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_child(_intent_medallion(kind, 26))
-	var texts := VBoxContainer.new()
-	texts.add_theme_constant_override("separation", 1)
-	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var action_name := UiTheme.title(str(intent.get("name", "?")), 13, color)
-	action_name.clip_text = true
-	action_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	texts.add_child(action_name)
-	var action_text := UiTheme.label(str(intent.get("text", "")), 9, UiTheme.TEXT_DIM)
-	action_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	action_text.custom_minimum_size = Vector2(0, 26)
-	action_text.max_lines_visible = 2
-	texts.add_child(action_text)
-	body.add_child(texts)
-	column.add_child(body)
+	var lines: Array = _journal.slice(max(0, _journal.size() - 4))
+	if lines.is_empty():
+		lines = ["Le combat commence.", "Les Modèles non utilisés frappent en fin de tour."]
+	for line in lines:
+		var row := UiTheme.label(str(line), 9, UiTheme.TEXT_DIM)
+		row.clip_text = true
+		row.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		row.custom_minimum_size = Vector2(0, 16)
+		row.tooltip_text = str(line)
+		column.add_child(row)
 	return frame
 
 func _compact_button(text_value: String, callback: Callable) -> Button:
@@ -735,6 +879,7 @@ func _enemy_model_view(index: int) -> Control:
 	var model = combat.enemy_board[index]
 	var view := CardView.new()
 	view.setup(model.card, { "size": BOARD_CARD, "interactive": false, "playable": true, "board": true })
+	view.extra_statuses = _statuses_for(model)
 	view.show_model(model)
 	if _targeting_card != null and _scope_accepts_model(true):
 		view.add_child(_target_frame())
@@ -772,6 +917,7 @@ func _player_model_view(model) -> Control:
 		"playable": model.can_attack or _selected_model == model,
 		"board": true,
 	})
+	view.extra_statuses = _statuses_for(model)
 	view.show_model(model)
 	var button := Button.new()
 	button.flat = true
@@ -789,6 +935,14 @@ func _player_model_view(model) -> Control:
 	elif _selected_model == model:
 		view.set_selected(true)
 	return view
+
+func _statuses_for(model) -> Array:
+	var statuses: Array = []
+	if model.summoned_turn == combat.turn:
+		statuses.append("INVOCATION")
+	if _stunned_uids.has(model.uid):
+		statuses.append("ÉTOURDI")
+	return statuses
 
 func _target_frame() -> TextureRect:
 	var frame := TextureRect.new()
@@ -829,6 +983,13 @@ func _empty_slot(enemy_side: bool) -> Control:
 
 # --- Interaction -----------------------------------------------------------
 
+func _play_scope_for(inst: CardInstance) -> String:
+	if inst.is_upgrade():
+		return "friendly_model"
+	if inst.is_tactic():
+		return combat.target_scope_for(inst)
+	return ""
+
 func _on_card_pressed(inst: CardInstance, source_view: Control) -> void:
 	if combat.ended or _busy:
 		return
@@ -837,6 +998,7 @@ func _on_card_pressed(inst: CardInstance, source_view: Control) -> void:
 			_cancel_targeting()
 			return
 		_targeting_card = null
+		_targeting_scope = ""
 		if not combat.can_play(inst):
 			_refuse_card(inst)
 			_rebuild()
@@ -844,35 +1006,39 @@ func _on_card_pressed(inst: CardInstance, source_view: Control) -> void:
 	if not combat.can_play(inst):
 		_refuse_card(inst)
 		return
-	# Tactics that need a target enter a dedicated selection step; the card
-	# stays in hand and nothing is paid until a valid target is clicked.
-	var scope := combat.target_scope_for(inst) if inst.is_tactic() else ""
-	if not scope.is_empty() and _scope_has_targets(scope):
-		_begin_targeting(inst, scope)
+	# Upgrades and target tactics always ask for a target; never default to the
+	# first Model. Nothing is paid until a valid target is clicked.
+	var scope := _play_scope_for(inst)
+	if not scope.is_empty():
+		if _scope_has_targets(scope):
+			_begin_targeting(inst, scope)
+		else:
+			_toast(_scope_refusal_text(scope), UiTheme.AMBER)
 		return
 	var from_rect := Rect2(source_view.global_position, source_view.size)
-	var target = null
-	if inst.is_upgrade():
-		target = _selected_model if _selected_model != null else (combat.board[0] if not combat.board.is_empty() else null)
 	var target_rect := _board_center_rect()
 	if inst.is_tactic():
 		target_rect = _enemy_area_rect()
-	# Capture the upgraded Model's position before the rebuild clears its view.
-	var upgrade_rect := Rect2()
-	if target != null:
-		upgrade_rect = _model_rect(target)
-	_finish_card_play(inst, target, from_rect, target_rect, upgrade_rect)
+	_finish_card_play(inst, null, from_rect, target_rect, Rect2())
 
 func _finish_card_play(inst: CardInstance, target, from_rect: Rect2, target_rect: Rect2, upgrade_rect: Rect2) -> void:
 	# The view rebuilds manually below; do not let the changed signal queue a
 	# second rebuild that would erase the VFX spawned right after it.
 	_targeting_card = null
+	_targeting_scope = ""
+	var before := _snapshot_state()
+	var target_label := _target_label(target)
+	if inst.is_upgrade() and not target_label.is_empty():
+		_log_event("Vous améliorez %s." % target_label)
+	else:
+		_log_event("Vous jouez %s%s." % [inst.name(), (" sur " + target_label) if not target_label.is_empty() else ""])
 	_suppress_changed = true
 	var played: bool = combat.play_card(inst, target)
 	_suppress_changed = false
 	if not played:
 		_rebuild()
 		return
+	_diff_state(before, _effects_have_op(inst.data.get("effects", []), "stun"))
 	Sfx.play("card", -10.0)
 	_selected_model = null
 	_rebuild()
@@ -897,14 +1063,18 @@ func _finish_card_play(inst: CardInstance, target, from_rect: Rect2, target_rect
 
 func _begin_targeting(inst: CardInstance, scope: String) -> void:
 	_targeting_card = inst
+	_targeting_scope = scope
 	_selected_model = null
-	_hide_card_preview()
 	_rebuild()
+	var source := _hand_card_view(inst)
+	if source != null:
+		_show_card_preview(inst, source)
 
 func _cancel_targeting() -> void:
 	if _targeting_card == null:
 		return
 	_targeting_card = null
+	_targeting_scope = ""
 	_selected_model = null
 	_rebuild()
 	_toast("Ciblage annulé.", UiTheme.TEXT_MUTED)
@@ -917,14 +1087,139 @@ func _scope_has_targets(scope: String) -> bool:
 		"friendly_model": return not combat.board.is_empty()
 	return false
 
+func _scope_refusal_text(scope: String) -> String:
+	match scope:
+		"enemy_model": return "Aucun Modèle adverse à cibler."
+		"friendly_model": return "Aucun Modèle allié à cibler."
+		"any_model": return "Aucun Modèle à cibler."
+	return "Aucune cible valide pour cette carte."
+
 func _scope_accepts_model(enemy_side: bool) -> bool:
 	if _targeting_card == null:
 		return false
-	match combat.target_scope_for(_targeting_card):
+	match _targeting_scope:
 		"enemy_model", "enemy_model_or_operator": return enemy_side
 		"any_model": return true
 		"friendly_model": return not enemy_side
 	return false
+
+func _card_type_label(card_type: String) -> String:
+	match card_type:
+		"model": return "MODÈLE"
+		"upgrade": return "AMÉLIORATION"
+		"tactic": return "TACTIQUE"
+	return card_type.to_upper()
+
+func _play_refusal_reason(inst: CardInstance) -> String:
+	if combat.ended:
+		return "Combat terminé."
+	if _busy:
+		return "Patiente un instant."
+	if inst.is_model() and combat.board.size() >= CombatState.BOARD_LIMIT:
+		return "Table pleine : %d Modèles maximum." % CombatState.BOARD_LIMIT
+	if inst.is_upgrade() and combat.board.is_empty():
+		return "Aucun Modèle à améliorer."
+	var missing := maxi(0, inst.cost_amount() - int(combat.resources.get("gpu", 0)))
+	if missing > 0:
+		return "Il te manque %d GPU." % missing
+	return "Carte non jouable pour le moment."
+
+## Left-clicking a hand card opens a large, readable card, never plays it.
+func _open_card_modal(inst: CardInstance, _source_view: Control) -> void:
+	if combat.ended or _busy:
+		return
+	if _targeting_card != null:
+		if _targeting_card == inst:
+			_cancel_targeting()
+			return
+		_cancel_targeting()
+	_close_card_modal()
+	_hide_card_preview()
+
+	var shade := ColorRect.new()
+	shade.color = Color(0.02, 0.02, 0.02, 0.88)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	shade.z_index = 1500
+	add_child(shade)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.add_child(center)
+	var frame := CombatUi.panel("panel_modal", Vector4(64, 54, 64, 54), Vector4(58, 46, 58, 46))
+	frame.custom_minimum_size = Vector2(460, 620)
+	frame.mouse_filter = Control.MOUSE_FILTER_STOP
+	center.add_child(frame)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 6)
+	frame.add_child(column)
+
+	var upgraded_tag := " · AMÉLIORÉE" if inst.upgraded else ""
+	var header := UiTheme.overline("%s · %s · Coût %d GPU%s" % [_card_type_label(inst.type()), UiTheme.family_name(inst.family()), inst.cost_amount(), upgraded_tag], UiTheme.AMBER)
+	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var header_backing := CombatUi.backing(Vector4(8, 1, 8, 1), 4)
+	column.add_child(header_backing)
+	header_backing.add_child(header)
+
+	var card := CardView.new()
+	card.setup(inst, { "size": Vector2(320, 430), "full": true, "interactive": false, "playable": true })
+	card.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	card.mouse_filter = Control.MOUSE_FILTER_STOP
+	column.add_child(card)
+
+	var scope := _play_scope_for(inst)
+	var reason := ""
+	if not combat.can_play(inst):
+		reason = _play_refusal_reason(inst)
+	elif not scope.is_empty() and not _scope_has_targets(scope):
+		reason = _scope_refusal_text(scope)
+	var reason_label := UiTheme.label(reason, 10, UiTheme.AMBER, "medium")
+	reason_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	reason_label.visible = not reason.is_empty()
+	column.add_child(reason_label)
+	column.add_child(UiTheme.vspacer())
+
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 10)
+	column.add_child(actions)
+	var close := UiTheme.ghost_button("FERMER", 12)
+	close.custom_minimum_size = Vector2(120, 42)
+	close.pressed.connect(_close_card_modal)
+	actions.add_child(close)
+	var play := UiTheme.primary_button("JOUER", 14)
+	play.custom_minimum_size = Vector2(160, 42)
+	play.disabled = not reason.is_empty()
+	play.tooltip_text = reason if not reason.is_empty() else "Jouer cette carte."
+	play.pressed.connect(func(): _play_from_modal(inst, card))
+	actions.add_child(play)
+
+	_card_modal = shade
+	_card_modal_card = card
+	shade.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed:
+			_close_card_modal()
+	)
+
+func _close_card_modal() -> void:
+	if _card_modal != null and is_instance_valid(_card_modal):
+		_card_modal.queue_free()
+	_card_modal = null
+	_card_modal_card = null
+
+func _play_from_modal(inst: CardInstance, card: CardView) -> void:
+	if _card_modal == null or combat.ended or _busy:
+		return
+	var from_rect := Rect2(card.global_position, card.size)
+	_close_card_modal()
+	var scope := _play_scope_for(inst)
+	if not scope.is_empty():
+		_begin_targeting(inst, scope)
+		return
+	var target_rect := _board_center_rect()
+	if inst.is_tactic():
+		target_rect = _enemy_area_rect()
+	_finish_card_play(inst, null, from_rect, target_rect, Rect2())
 
 func _hand_card_view(inst: CardInstance) -> CardView:
 	if _hand_fan == null or not is_instance_valid(_hand_fan):
@@ -977,9 +1272,12 @@ func _attack_operator() -> void:
 	var family := _vfx_family(attacker.card.family())
 	var from_rect := _model_rect(attacker)
 	var damage: int = attacker.attack
+	var before := _snapshot_state()
+	_log_event("%s attaque l'opérateur." % attacker.name())
 	_suppress_changed = true
 	combat.attack_with(attacker, "operator")
 	_suppress_changed = false
+	_diff_state(before)
 	_selected_model = null
 	_rebuild()
 	_fx_strike(from_rect, _enemy_area_rect(), UiTheme.RED, damage, ArtDB.card_art(attacker.card.card_id, attacker.card.type(), attacker.card.family()))
@@ -1001,9 +1299,13 @@ func _attack_enemy_model(index: int) -> void:
 	var from_rect := _model_rect(attacker)
 	var to_rect := _enemy_rect(index)
 	var damage: int = attacker.attack
+	var before := _snapshot_state()
+	var guard_mark := " (Garde)" if target.has_keyword("garde") else ""
+	_log_event("%s attaque %s%s." % [attacker.name(), target.name(), guard_mark])
 	_suppress_changed = true
 	combat.attack_with(attacker, "model", index)
 	_suppress_changed = false
+	_diff_state(before)
 	_selected_model = null
 	_rebuild()
 	_fx_strike(from_rect, to_rect, UiTheme.AMBER, damage, ArtDB.card_art(attacker.card.card_id, attacker.card.type(), attacker.card.family()))
@@ -1027,6 +1329,8 @@ func _on_end_turn() -> void:
 		return
 	_enemy_phase = true
 	var intent: Dictionary = combat.enemy_intent.duplicate(true)
+	var enemy_turn_start := _snapshot_state()
+	_log_event("%s joue %s." % [str(combat.enemy.get("name", "L'ennemi")), str(intent.get("name", "?"))])
 	_rebuild()
 	Sfx.play("turn", -12.0)
 	await _banner("TOUR ADVERSE")
@@ -1038,14 +1342,18 @@ func _on_end_turn() -> void:
 	# End-of-turn archetype passives (Cache latent, ...) must resolve before the
 	# enemy action. We animate the enemy turn ourselves, so call the public hook.
 	var shield_before := combat.player_shield
+	var before_passives := _snapshot_state()
 	combat.apply_end_of_turn_passives()
+	_diff_state(before_passives)
 	_rebuild()
 	# Let the player see the granted shield before the enemy action lands.
 	if combat.player_shield > shield_before and not combat.ended:
 		await _wait(0.45)
 	if not is_inside_tree():
 		return
+	var before_intent := _snapshot_state()
 	combat.enemy_begin()
+	_diff_state(before_intent, _effects_have_op(intent.get("effects", []), "stun"))
 	_rebuild()
 	var guard := 0
 	while not combat.ended and guard < 12:
@@ -1054,10 +1362,14 @@ func _on_end_turn() -> void:
 		var guard_rect := Rect2()
 		if player_guard != null:
 			guard_rect = _model_rect(player_guard)
+		var before_hit := _snapshot_state()
 		var acted: bool = combat.enemy_attack_next()
 		if not acted:
 			break
 		var hit: Dictionary = combat.last_hit
+		var hit_target := "l'auditeur" if str(hit.get("target", "")) == "operator" else str(hit.get("target", "un Modèle"))
+		_log_event("%s attaque %s." % [str(hit.get("attacker", "L'ennemi")), hit_target])
+		_diff_state(before_hit)
 		_rebuild()
 		var hit_operator := str(hit.get("target", "")) == "operator"
 		if hit_operator:
@@ -1073,6 +1385,12 @@ func _on_end_turn() -> void:
 			return
 	combat.enemy_end()
 	_enemy_phase = false
+	var lost_hp: int = int(enemy_turn_start["player_hp"]) - combat.player_hp
+	var lost_models: int = int(enemy_turn_start["board"].size()) - combat.board.size()
+	if lost_hp > 0 or lost_models > 0:
+		_log_event("Bilan : -%d PV, %d Modèle(s) détruit(s)." % [lost_hp, maxi(0, lost_models)])
+	else:
+		_log_event("Bilan : aucun dégât subi.")
 	_rebuild()
 	if not combat.ended and is_inside_tree():
 		await _banner("À VOUS DE JOUER")
@@ -1112,11 +1430,21 @@ func _auto_attack_end_of_turn() -> void:
 			target_rect = _enemy_rect(0)
 		var damage: int = model.attack
 		var family := _vfx_family(model.card.family())
+		var target_label := "l'opérateur"
+		var guard_mark := ""
+		if target_kind == "model" and target_index >= 0 and target_index < combat.enemy_board.size():
+			var defender = combat.enemy_board[target_index]
+			target_label = defender.name()
+			if defender.has_keyword("garde"):
+				guard_mark = " (Garde)"
+		var before := _snapshot_state()
+		_log_event("%s attaque %s%s." % [model.name(), target_label, guard_mark])
 		_suppress_changed = true
 		var acted: bool = combat.attack_with(model, target_kind, target_index)
 		_suppress_changed = false
 		if not acted:
 			continue
+		_diff_state(before)
 		_rebuild()
 		var color := UiTheme.RED if target_kind == "operator" else UiTheme.AMBER
 		_fx_strike(from_rect, target_rect, color, damage, ArtDB.card_art(model.card.card_id, model.card.type(), model.card.family()))
@@ -1132,6 +1460,12 @@ func _auto_attack_end_of_turn() -> void:
 
 ## Keyboard end turn: E, and the End/Fin key.
 func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		var key := event as InputEventKey
+		if key.pressed and not key.echo and key.keycode == KEY_ESCAPE and _card_modal != null:
+			_close_card_modal()
+			get_viewport().set_input_as_handled()
+			return
 	if combat == null or combat.ended or _busy:
 		return
 	if event is InputEventKey:
@@ -1151,22 +1485,13 @@ func _refuse_card(inst: CardInstance) -> void:
 	if inst.is_upgrade() and combat.board.is_empty():
 		_toast("Aucun Modèle à améliorer.", UiTheme.AMBER)
 		return
-	var resource := inst.cost_resource()
-	var available := int(combat.resources.get(resource, 0))
-	if resource != "cpu":
-		available += int(combat.resources.get("cpu", 0))
+	var available := int(combat.resources.get("gpu", 0))
 	var missing := maxi(0, inst.cost_amount() - available)
 	if missing <= 0:
 		_toast("Carte non jouable pour le moment.", UiTheme.AMBER)
 		return
-	var resource_name := UiTheme.resource_name(resource)
-	_toast("%s insuffisant : il te manque %d." % [resource_name, missing], UiTheme.RED)
-	var target: Control = null
-	match resource:
-		"gpu": target = _hud_gpu
-		"npu": target = _hud_npu
-		"cpu": target = _hud_cpu
-	_shake_control(target, 4.0)
+	_toast("GPU insuffisant : il te manque %d." % missing, UiTheme.RED)
+	_shake_control(_hud_gpu, 4.0)
 
 ## Short side-to-side shake for one HUD group (resource feedback).
 func _shake_control(target: Control, strength: float) -> void:
@@ -1453,7 +1778,7 @@ func _hint_text() -> String:
 	if _busy:
 		return "À toi de jouer."
 	if _targeting_card != null:
-		match combat.target_scope_for(_targeting_card):
+		match _targeting_scope:
 			"enemy_model":
 				return "CHOISIS UNE CIBLE · %s : un Modèle adverse. Clic droit ou Échap pour annuler." % _targeting_card.name()
 			"enemy_model_or_operator":
@@ -1469,7 +1794,7 @@ func _hint_text() -> String:
 		return "Clique un Modèle adverse, ou « attaquer l'opérateur »."
 	for inst in combat.hand:
 		if combat.can_play(inst):
-			return "Clique une carte de ta main. Le GPU monte avec les tours ; le CPU dépanne en joker."
+			return "Clique une carte de ta main. Le GPU se recharge chaque tour ; la batterie garde le surplus."
 	for model in combat.board:
 		if model.can_attack and model.attack > 0:
 			return "Tes Modèles peuvent attaquer : clique-en un. Ceux qui n'ont pas attaqué frappent automatiquement en fin de tour."
@@ -1642,8 +1967,9 @@ func tutorial_targets() -> Dictionary:
 		result["turn"] = Rect2(_turn_pill.global_position, _turn_pill.size)
 	if _end_button != null and _end_button.is_inside_tree():
 		result["end"] = Rect2(_end_button.global_position, _end_button.size)
-	if _enemy_card_panel != null and _enemy_card_panel.is_inside_tree():
-		result["enemy_card"] = Rect2(_enemy_card_panel.global_position, _enemy_card_panel.size)
+	if _journal_panel != null and _journal_panel.is_inside_tree():
+		result["enemy_card"] = Rect2(_journal_panel.global_position, _journal_panel.size)
+		result["journal"] = Rect2(_journal_panel.global_position, _journal_panel.size)
 	return result
 
 # --- Card preview ----------------------------------------------------------

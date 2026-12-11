@@ -18,6 +18,26 @@ func _ready() -> void:
 	await get_tree().process_frame
 	print("UI SMOKE: menu, carte OK")
 
+	# Deck builder round-trip: setup(collection, deck, family) then confirmed.
+	main._show_deck()
+	await get_tree().process_frame
+	if main._deck_builder != null:
+		main._on_deck_confirmed(main.run.deck.duplicate())
+		await get_tree().process_frame
+		print("UI SMOKE: deck builder confirmé (%d cartes)" % main.run.deck.size())
+	else:
+		print("UI SMOKE: deck builder absent, archive en lecture seule")
+
+	# Upgrade picker builds from the collection.
+	var forge_script = load("res://scripts/ui/forge_view.gd")
+	if forge_script != null:
+		var forge = forge_script.new()
+		forge.setup(main.run.collection)
+		add_child(forge)
+		await get_tree().process_frame
+		forge.queue_free()
+		print("UI SMOKE: sélecteur d'amélioration OK")
+
 	for card_id in CardDB.ids():
 		var inst := CardInstance.create(str(card_id))
 		var view := CardView.new()
@@ -55,7 +75,7 @@ func _ready() -> void:
 
 	var shop := ShopView.new()
 	shop.setup(main.run, [
-		{ "kind": "card", "id": "requete", "price": 55, "sold": false },
+		{ "kind": "card", "id": "dense_tactic_requete", "price": 55, "sold": false },
 		{ "kind": "heal", "id": "heal", "price": 40, "sold": false },
 	])
 	add_child(shop)

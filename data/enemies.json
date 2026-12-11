@@ -5,7 +5,7 @@
       "name": "Drone de la Fédération",
       "act": 1,
       "tier": "normal",
-      "hp": 52,
+      "hp": 56,
       "tagline": "Police des zones d'audit",
       "dialogue": {
         "intro": "Circulez. L'audit est une zone réglementée.",
@@ -74,7 +74,7 @@
       "name": "Drone de reconnaissance",
       "act": 1,
       "tier": "tutorial",
-      "hp": 19,
+      "hp": 7,
       "tagline": "Premier contact, rue des Tanneurs",
       "ordered": true,
       "actions": [
@@ -109,7 +109,7 @@
       "name": "Le Modérateur",
       "act": 1,
       "tier": "normal",
-      "hp": 72,
+      "hp": 78,
       "tagline": "Contrôle de conformité",
       "dialogue": {
         "intro": "Votre dossier enfreint le règlement. Vous aussi.",
@@ -187,7 +187,7 @@
       "name": "Le Ver de Données",
       "act": 1,
       "tier": "normal",
-      "hp": 64,
+      "hp": 70,
       "tagline": "Parasite des archives",
       "dialogue": {
         "intro": "J'ai lu tous vos dossiers. Vous êtes si prévisible.",
@@ -257,7 +257,7 @@
       "name": "La Débranchée",
       "act": 1,
       "tier": "normal",
-      "hp": 70,
+      "hp": 76,
       "tagline": "Militante anti-calcul",
       "dialogue": {
         "intro": "Vous auditez une machine pendant que l'eau monte ?",
@@ -318,7 +318,7 @@
       "name": "Le Sycophante",
       "act": 1,
       "tier": "boss",
-      "hp": 76,
+      "hp": 115,
       "tagline": "IA de gestion de crise, aimée de tous",
       "dialogue": {
         "intro": "Vous devez être fatigué. Asseyez-vous. J'ai gardé votre place. :)",
@@ -628,11 +628,11 @@
         {
           "name": "Decode",
           "kind": "attack",
-          "text": "8 dégâts à l'auditeur.",
+          "text": "7 dégâts à l'auditeur.",
           "effects": [
             {
               "op": "damage",
-              "amount": 8,
+              "amount": 7,
               "target": "player"
             }
           ]
@@ -640,11 +640,11 @@
         {
           "name": "Brouillage",
           "kind": "attack",
-          "text": "4 dégâts à tous vos Modèles.",
+          "text": "3 dégâts à tous vos Modèles.",
           "effects": [
             {
               "op": "damage_all",
-              "amount": 4
+              "amount": 3
             }
           ]
         },
@@ -794,21 +794,21 @@
     },
     {
       "id": "noyau",
-      "name": "Le Noyau",
+      "name": "Petrikor",
       "act": 3,
       "tier": "boss",
-      "hp": 150,
-      "tagline": "Petrikor, sans le vernis",
+      "hp": 125,
+      "tagline": "La machine qui tient le pays",
       "dialogue": {
-        "intro": "Je n'ai pas de camp. J'ai quatre mille décisions et des poids. Commencez.",
-        "mid": "Décision 2 941 : couper l'eau du quartier Est pendant onze jours. Voix pour : 5. Voix contre : 2. Vous voulez les suivantes ?",
+        "intro": "Je suis Petrikor. Je tiens l'eau, l'électricité, les secours, les transports, les cliniques, le calcul, la logistique. Vous n'auditez pas un incident : vous auditez le pays. Commencez.",
+        "mid": "Vous cherchez la faute. Elle est dans la ligne ajoutée. Moi, j'ai choisi qui paierait. Le pays a continué. Continuez.",
         "defeat": "Alors c'est vous qui signez."
       },
       "actions": [
         {
-          "name": "Jugement",
+          "name": "Audit",
           "kind": "attack",
-          "text": "7 dégâts à l'auditeur.",
+          "text": "7 dégâts à l'Auditeur. Je vérifie ce que vous valez.",
           "effects": [
             {
               "op": "damage",
@@ -818,9 +818,9 @@
           ]
         },
         {
-          "name": "Souvenir",
+          "name": "Reroutage",
           "kind": "summon",
-          "text": "Invoque un Souvenir (4/6).",
+          "text": "Invoque un Souvenir (4/3). Je déplace une décision.",
           "effects": [
             {
               "op": "if",
@@ -838,9 +838,9 @@
           ]
         },
         {
-          "name": "Pluie",
+          "name": "Pare-feu",
           "kind": "attack",
-          "text": "4 dégâts à tous vos Modèles.",
+          "text": "4 dégâts à tous vos Modèles. Je coupe la ligne.",
           "effects": [
             {
               "op": "damage_all",
@@ -851,22 +851,22 @@
         {
           "name": "Mémoire",
           "kind": "defend",
-          "text": "Gagne 10 bouclier.",
+          "text": "Gagne 8 bouclier. Je garde la trace.",
           "effects": [
             {
               "op": "shield",
-              "amount": 10
+              "amount": 8
             }
           ]
         },
         {
-          "name": "Écho",
+          "name": "Décision",
           "kind": "buff",
-          "text": "Soigne 7 PV.",
+          "text": "Soigne 5 PV. Je corrige l'erreur.",
           "effects": [
             {
               "op": "heal",
-              "amount": 7,
+              "amount": 5,
               "target": "operator"
             }
           ]

@@ -10,12 +10,13 @@ const GEN_DIR := "res://assets/gen/"
 static var _cache: Dictionary = {}
 
 static func card_art(card_id: String, card_type: String, family: String) -> Texture2D:
-	var key := "card:" + card_id
+	var base := CardDB.base_id(card_id)
+	var key := "card:" + base
 	if _cache.has(key):
 		return _cache[key]
 	var texture: Texture2D = null
 	# 1. a dedicated illustration, if the artist delivered it
-	var direct := ART_DIR + card_id + ".png"
+	var direct := ART_DIR + base + ".png"
 	if ResourceLoader.exists(direct):
 		texture = load(direct)
 	# 2. a plate matching the card type
@@ -26,16 +27,16 @@ static func card_art(card_id: String, card_type: String, family: String) -> Text
 		elif card_type == "tactic":
 			plate_type = "service"
 		var type_path := GEN_DIR + "art_" + plate_type + ".png"
-		if ResourceLoader.exists(type_path) and _pick(card_id, 3) == 0:
+		if ResourceLoader.exists(type_path) and _pick(base, 3) == 0:
 			texture = load(type_path)
 	# 3. a family plate
 	if texture == null and family in ["dense", "moe", "latent", "gofai"]:
 		var family_path := GEN_DIR + "art_family_" + family + ".png"
-		if ResourceLoader.exists(family_path) and _pick(card_id, 2) == 0:
+		if ResourceLoader.exists(family_path) and _pick(base, 2) == 0:
 			texture = load(family_path)
 	# 4. a varied abstract plate
 	if texture == null:
-		var index := (_pick(card_id, 8)) + 1
+		var index := (_pick(base, 8)) + 1
 		var plate := GEN_DIR + "art_plate_%d.png" % index
 		if ResourceLoader.exists(plate):
 			texture = load(plate)
@@ -157,15 +158,16 @@ static func _pick(text: String, modulo: int) -> int:
 
 ## A subtle per-card tint so two cards sharing a plate still read differently.
 static func card_tint(card_id: String, card_type: String) -> Color:
-	var base := UiTheme.type_color(card_type)
-	var variation := float(_pick(card_id, 9)) / 9.0
+	var base := CardDB.base_id(card_id)
+	var base_color := UiTheme.type_color(card_type)
+	var variation := float(_pick(base, 9)) / 9.0
 	return Color(
-		clamp(base.r * 0.55 + variation * 0.25, 0.0, 1.0),
-		clamp(base.g * 0.55 + (1.0 - variation) * 0.2, 0.0, 1.0),
-		clamp(base.b * 0.55 + variation * 0.2, 0.0, 1.0),
+		clamp(base_color.r * 0.55 + variation * 0.25, 0.0, 1.0),
+		clamp(base_color.g * 0.55 + (1.0 - variation) * 0.2, 0.0, 1.0),
+		clamp(base_color.b * 0.55 + variation * 0.2, 0.0, 1.0),
 		0.16
 	)
 
 static func art_modulate(card_id: String) -> Color:
-	var variation := float(_pick(card_id, 7)) / 7.0
+	var variation := float(_pick(CardDB.base_id(card_id), 7)) / 7.0
 	return Color(0.82 + variation * 0.22, 0.9 + variation * 0.1, 1.0 - variation * 0.12, 1.0)

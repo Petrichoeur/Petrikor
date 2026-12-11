@@ -3,15 +3,15 @@ extends Node
 ## Balance probe: plays starter decks against act-1 enemies with a greedy
 ## policy and prints win rates, turns and an estimated match duration.
 ## The first six fights follow the layer ramp: 2-4, 3-5, 4-6, 5-7 and 6-9
-## turns at roughly 25 seconds per turn. Act-I normals target 8-12 turns.
-## The curve below mirrors _early_enemy() in scripts/main.gd: the HP budget is
-## fixed per layer, so the ramp stays monotone whatever enemy is drawn.
+## turns at roughly 25 seconds per turn. Act-I normals target 8-13 turns.
+## EARLY_HP is the recommended ramp for the 1->6 GPU economy; scripts/main.gd
+## must reuse the same table (that file is owned by the UI agent).
 
 const MATCHUPS := ["drone_federation", "moderateur", "ver_donnees", "debranchee", "sycophante"]
 const FAMILIES := ["dense", "moe", "latent", "gofai"]
 const SEEDS := 8
 const SECONDS_PER_TURN := 25.0
-const EARLY_HP := { 1: 20, 2: 27, 3: 34, 4: 42, 5: 50, 6: 58 }
+const EARLY_HP := { 1: 7, 2: 12, 3: 20, 4: 25, 5: 34, 6: 39 }
 const EARLY_DAMAGE := { 1: 1.0, 2: 0.75, 3: 0.85, 4: 0.95, 5: 1.0, 6: 1.05 }
 const EARLY_TARGETS := { 1: [2, 4], 2: [3, 5], 3: [4, 6], 4: [5, 7], 5: [6, 9], 6: [6, 9] }
 
@@ -76,6 +76,7 @@ func _ready() -> void:
 	ContentDB.load_enemies("res://data/enemies.json")
 	print("BALANCE - %d combats par ligne, estimation à %.0f s/tour (HP x%.2f, dégâts x%.2f, PV joueur %d)" % [
 		SEEDS, SECONDS_PER_TURN, _hp_mult(), _dmg_mult(), _start_hp() if _start_hp() > 0 else RunState.START_HP])
+	print("Rampe premiers combats proposée : %s (main.gd doit reprendre cette table)" % [str(EARLY_HP)])
 	for family in FAMILIES:
 		for enemy_id in MATCHUPS:
 			var wins := 0
@@ -100,11 +101,13 @@ func _ready() -> void:
 				family, enemy_id, wins, SEEDS, avg_turns,
 				avg_turns * SECONDS_PER_TURN / 60.0, avg_turns * SECONDS_PER_TURN * 1.6 / 60.0,
 				float(hp_left) / max(1, wins)])
-	print("PREMIERS COMBATS - rampe acte I : PV fixés par couche, dégâts x0.75 -> x1.05")
-	print("%-7s %-6s %-18s %-11s %-13s %s" % ["famille", "combat", "ennemi", "tours", "durée (min)", "PV restants"])
+	# First six fights: same layer curve as main.gd. Fights 2-6 average the
+	# four act-I normal enemies, because any of them can be drawn.
+	var early_turns := {}
+	var early_hp := {}
 	for family in FAMILIES:
-		var previous_turns := 0.0
-		var monotone := true
+		early_turns[family] = {}
+		early_hp[family] = {}
 		for layer in range(1, 7):
 			var wins := 0
 			var attempts := 0
@@ -122,18 +125,39 @@ func _ready() -> void:
 					if won:
 						wins += 1
 						hp_left += combat.player_hp
-			var avg_turns: float = float(turns) / float(maxi(1, attempts))
-			if layer > 1 and avg_turns + 0.05 < previous_turns:
+			early_turns[family][layer] = float(turns) / float(maxi(1, attempts))
+			early_hp[family][layer] = float(hp_left) / float(maxi(1, wins))
+
+	print("PREMIERS COMBATS - rampe acte I : PV fixés par couche, dégâts x0.75 -> x1.05")
+	print("%-6s %-17s %6s %6s %6s %6s %6s %-8s %-7s %s" % [
+		"combat", "ennemi", "dense", "moe", "latent", "gofai", "moy.", "durée", "cible", "état"])
+	for layer in range(1, 7):
+		var mean := 0.0
+		for family in FAMILIES:
+			mean += float(early_turns[family][layer])
+		mean /= float(FAMILIES.size())
+		var target: Array = EARLY_TARGETS[layer]
+		var in_target: bool = mean >= float(target[0]) and mean <= float(target[1])
+		print("%-6d %-17s %6.1f %6.1f %6.1f %6.1f %6.1f %-8s %-7s %s" % [
+			layer, _early_label(layer),
+			float(early_turns["dense"][layer]), float(early_turns["moe"][layer]),
+			float(early_turns["latent"][layer]), float(early_turns["gofai"][layer]),
+			mean, "%.0f-%.0f min" % [mean * SECONDS_PER_TURN / 60.0, mean * SECONDS_PER_TURN * 1.6 / 60.0],
+			"%d-%d" % [target[0], target[1]], "OK" if in_target else "HORS CIBLE"])
+
+	print("PV RESTANTS (moyenne des victoires)")
+	print("%-6s %6s %6s %6s %6s" % ["combat", "dense", "moe", "latent", "gofai"])
+	for layer in range(1, 7):
+		print("%-6d %6.1f %6.1f %6.1f %6.1f" % [
+			layer, float(early_hp["dense"][layer]), float(early_hp["moe"][layer]),
+			float(early_hp["latent"][layer]), float(early_hp["gofai"][layer])])
+
+	for family in FAMILIES:
+		var monotone := true
+		for layer in range(2, 7):
+			if float(early_turns[family][layer]) + 0.05 < float(early_turns[family][layer - 1]):
 				monotone = false
-			previous_turns = avg_turns
-			var target: Array = EARLY_TARGETS[layer]
-			var in_target: bool = avg_turns >= float(target[0]) - 0.5 and avg_turns <= float(target[1]) + 0.5
-			print("%-7s %-6d %-18s %5.1f %-13s %5.1f  %s %s" % [
-				family, layer, _early_label(layer), avg_turns,
-				"%.0f-%.0f" % [avg_turns * SECONDS_PER_TURN / 60.0, avg_turns * SECONDS_PER_TURN * 1.6 / 60.0],
-				float(hp_left) / max(1, wins),
-				"OK" if in_target else "HORS CIBLE",
-				"" if monotone else "NON MONOTONE"])
+		print("  %-7s monotonie : %s" % [family, "OK" if monotone else "NON MONOTONE"])
 	get_tree().quit()
 
 func _auto_play(combat: CombatState) -> bool:

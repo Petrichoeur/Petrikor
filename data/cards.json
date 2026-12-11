@@ -1,363 +1,16 @@
 {
   "cards": [
     {
-      "id": "sonde",
-      "name": "Sonde locale",
-      "type": "model",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "attack": 1,
-      "health": 2,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "serveur",
-      "name": "Serveur de calcul",
-      "type": "model",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "attack": 2,
-      "health": 3,
-      "text": "À l'arrivée : gagne 2 bouclier.",
-      "effects": [
-        {
-          "op": "shield",
-          "amount": 2
-        }
-      ]
-    },
-    {
-      "id": "relais",
-      "name": "Relais NPU",
-      "type": "model",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "attack": 1,
-      "health": 4,
-      "text": "À l'arrivée : gagne 2 bouclier.",
-      "effects": [
-        {
-          "op": "shield",
-          "amount": 2
-        }
-      ]
-    },
-    {
-      "id": "sentinelle",
-      "name": "Sentinelle",
-      "type": "model",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 3
-      },
-      "attack": 3,
-      "health": 4,
-      "keywords": [
-        "garde"
-      ],
-      "text": "Garde."
-    },
-    {
-      "id": "noeud",
-      "name": "Nœud d'inférence",
-      "type": "model",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 3
-      },
-      "attack": 2,
-      "health": 5,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "automate",
-      "name": "Automate de secours",
-      "type": "model",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 4
-      },
-      "attack": 4,
-      "health": 5,
-      "effects": [
-        {
-          "op": "shield",
-          "amount": 2
-        }
-      ],
-      "text": "À l'arrivée : gagne 2 bouclier."
-    },
-    {
-      "id": "requete",
-      "name": "Requête",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "text": "3 dégâts à un Modèle ennemi ou à l'adversaire.",
-      "effects": [
-        {
-          "op": "damage",
-          "amount": 3,
-          "target": "enemy_model_or_operator"
-        }
-      ]
-    },
-    {
-      "id": "cache",
-      "name": "Cache",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "text": "Gagne 4 bouclier.",
-      "effects": [
-        {
-          "op": "shield",
-          "amount": 4
-        }
-      ]
-    },
-    {
-      "id": "analyse",
-      "name": "Analyse",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "text": "Pioche 2 cartes.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 2
-        }
-      ]
-    },
-    {
-      "id": "purge",
-      "name": "Purge",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "rare",
-      "cost": {
-        "resource": "gpu",
-        "amount": 3
-      },
-      "text": "Détruit un Modèle ennemi.",
-      "effects": [
-        {
-          "op": "destroy",
-          "target": "enemy_model"
-        }
-      ]
-    },
-    {
-      "id": "recrutement",
-      "name": "Recrutement",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "text": "Invoque deux Sondes locales.",
-      "effects": [
-        {
-          "op": "summon",
-          "card": "sonde",
-          "count": 2
-        }
-      ]
-    },
-    {
-      "id": "rafale",
-      "name": "Rafale",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "text": "5 dégâts à l'adversaire.",
-      "effects": [
-        {
-          "op": "damage",
-          "amount": 5,
-          "target": "operator"
-        }
-      ]
-    },
-    {
-      "id": "balayage",
-      "name": "Balayage",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "rare",
-      "cost": {
-        "resource": "gpu",
-        "amount": 3
-      },
-      "text": "3 dégâts à tous les Modèles ennemis.",
-      "effects": [
-        {
-          "op": "damage_all_enemy_models",
-          "amount": 3
-        }
-      ]
-    },
-    {
-      "id": "surcharge",
-      "name": "Surcharge",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "text": "+3 ATQ à un Modèle allié.",
-      "effects": [
-        {
-          "op": "buff",
-          "attack": 3,
-          "target": "friendly_model"
-        }
-      ]
-    },
-    {
-      "id": "fine_tuning",
-      "name": "Fine-tuning",
-      "type": "upgrade",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "stat_bonus": {
-        "attack": 2,
-        "health": 1
-      },
-      "text": "Attache : +2 ATQ, +1 VIE."
-    },
-    {
-      "id": "guardrail",
-      "name": "Guardrail",
-      "type": "upgrade",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "stat_bonus": {
-        "health": 3
-      },
-      "keywords": [
-        "garde"
-      ],
-      "text": "Attache : +3 VIE et Garde."
-    },
-    {
-      "id": "quantization",
-      "name": "Quantization",
-      "type": "upgrade",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 1
-      },
-      "stat_bonus": {
-        "attack": 1,
-        "health": 2
-      },
-      "text": "Attache : +1 ATQ, +2 VIE."
-    },
-    {
-      "id": "rag",
-      "name": "RAG",
-      "type": "upgrade",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "stat_bonus": {
-        "attack": 1,
-        "health": 2
-      },
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ],
-      "text": "Attache : +1 ATQ, +2 VIE. Pioche 1."
-    },
-    {
-      "id": "distillation",
-      "name": "Distillation",
-      "type": "upgrade",
-      "family": "neutral",
-      "rarity": "rare",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "stat_bonus": {
-        "attack": 3
-      },
-      "text": "Attache : +3 ATQ."
-    },
-    {
-      "id": "dense_scaler",
-      "name": "Scaler",
+      "id": "dense_model_vela_3b",
+      "name": "Vela 3B",
       "type": "model",
       "family": "dense",
-      "rarity": "common",
       "cost": {
         "resource": "gpu",
         "amount": 1
       },
       "attack": 2,
-      "health": 2,
+      "health": 1,
       "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
@@ -365,34 +18,379 @@
           "amount": 1,
           "target": "enemy_model"
         }
-      ]
+      ],
+      "rarity": "common",
+      "image_filename": "dense_model_vela_3b.png",
+      "image_brief": "Un cube de calcul compact aux arêtes vives, posé sur une grille de serveurs ; une seule LED ambre pulse à son sommet. Poussière en suspension, halo orange.",
+      "keywords": [],
+      "upgrade_id": "dense_model_vela_3b_up",
+      "legacy": "dense_scaler"
     },
     {
-      "id": "dense_marteau",
-      "name": "Le Marteau",
+      "id": "dense_model_vela_7b",
+      "name": "Vela 7B",
       "type": "model",
       "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
       "rarity": "common",
+      "image_filename": "dense_model_vela_7b.png",
+      "image_brief": "Deux cubes de calcul empilés, reliés par un câble de cuivre incandescent, dans un couloir de baie vitrée. Lumière rasante ambre, reflets de chaleur.",
+      "keywords": [],
+      "upgrade_id": "dense_model_vela_7b_up",
+      "legacy": "serveur",
+      "universal": true
+    },
+    {
+      "id": "dense_model_vela_13b",
+      "name": "Vela 13B",
+      "type": "model",
+      "family": "dense",
       "cost": {
         "resource": "gpu",
         "amount": 2
       },
       "attack": 3,
       "health": 3,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "dense_model_vela_13b.png",
+      "image_brief": "Un cube de calcul fendu en trois lames parallèles, chacune projetant une ombre différente sur un sol de basalte. Palette ambre et noir, brume légère.",
+      "keywords": [],
+      "upgrade_id": "dense_model_vela_13b_up"
+    },
+    {
+      "id": "dense_model_kren_8_4_8b",
+      "name": "Kren 8.4 8B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 4,
+      "health": 2,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "dense_model_kren_8_4_8b.png",
+      "image_brief": "Un châssis de serveur trapu à quatre pattes magnétiques, comme un buffle de métal, dans un hangar de calcul. Poussière ocre, éclairage industriel.",
+      "keywords": [],
+      "upgrade_id": "dense_model_kren_8_4_8b_up"
+    },
+    {
+      "id": "dense_model_kren_8_4_36b_a4b",
+      "name": "Kren 8.4 36B A4B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 4,
+      "health": 4,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_model_kren_8_4_36b_a4b.png",
+      "image_brief": "Une tour de calcul octogonale, ceinturée de quatre anneaux de laiton, au centre d'une fosse de refroidissement. Vapeur orange, perspective monumentale.",
+      "keywords": [],
+      "upgrade_id": "dense_model_kren_8_4_36b_a4b_up",
+      "legacy": "d_reacteur"
+    },
+    {
+      "id": "dense_model_kren_8_4_70b",
+      "name": "Kren 8.4 70B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 5,
+      "health": 5,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_model_kren_8_4_70b.png",
+      "image_brief": "Un colosse de serveurs à dos de dissipateurs, gravissant une rampe de béton, des câbles traînant comme des racines. Plan large, chaleur visible.",
+      "keywords": [],
+      "upgrade_id": "dense_model_kren_8_4_70b_up",
+      "legacy": "d_broie"
+    },
+    {
+      "id": "dense_model_nestseek_v4_1_180b",
+      "name": "NestSeek v4.1 180B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 6,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_model_nestseek_v4_1_180b.png",
+      "image_brief": "Un monolithe noir aux veines de laiton, posé seul dans une plaine de serveurs éteints ; une lentille ambre s'ouvre à mi-hauteur. Composition symétrique, halo discret.",
+      "keywords": [],
+      "upgrade_id": "dense_model_nestseek_v4_1_180b_up"
+    },
+    {
+      "id": "dense_model_nestseek_v4_1_1t",
+      "name": "NestSeek v4.1 1T",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 6
+      },
+      "attack": 7,
+      "health": 7,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_model_nestseek_v4_1_1t.png",
+      "image_brief": "Un cube monumental suspendu au-dessus d'une mer de circuits, retenu par quatre câbles de cuivre ; des éclairs orange courent à sa surface. Plan très large, échelle écrasante.",
+      "keywords": [],
+      "upgrade_id": "dense_model_nestseek_v4_1_1t_up"
+    },
+    {
+      "id": "dense_model_nestseek_v3_2_70b",
+      "name": "NestSeek v3.2 70B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 5
+      },
+      "attack": 6,
+      "health": 6,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_model_nestseek_v3_2_70b.png",
+      "image_brief": "Un monolithe incliné, à demi enfoui dans le sable noir d'une plage de calcul, une fissure lumineuse traversant son flanc. Lumière froide sur pierre chaude.",
+      "keywords": [],
+      "upgrade_id": "dense_model_nestseek_v3_2_70b_up"
+    },
+    {
+      "id": "dense_model_orion_70b",
+      "name": "Orion 70B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 6,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_model_orion_70b.png",
+      "image_brief": "Une statue de serveur à tête de chasseur, arc de câbles tendu, debout devant un ciel de particules ambre. Silhouette héroïque, contre-jour.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "dense_model_orion_70b_up"
+    },
+    {
+      "id": "dense_model_orion_180b",
+      "name": "Orion 180B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 5
+      },
+      "attack": 6,
+      "health": 6,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_model_orion_180b.png",
+      "image_brief": "Un chasseur de calcul aux épaules couvertes de radiateurs, marchant dans une forêt de pylônes. Brume orange, pas lourds, éclats de verre.",
+      "keywords": [],
+      "upgrade_id": "dense_model_orion_180b_up"
+    },
+    {
+      "id": "dense_model_orion_405b",
+      "name": "Orion 405B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 6
+      },
+      "attack": 7,
+      "health": 7,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_model_orion_405b.png",
+      "image_brief": "Un colosse à tête de constellation, chaque étoile étant une LED ambre, les pieds dans un lac de lave de refroidissement. Plan large, mythologique et industriel.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "dense_model_orion_405b_up",
+      "legacy": "d_titan"
+    },
+    {
+      "id": "dense_model_aurore_1_24b",
+      "name": "Aurore-1 24B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 5,
+      "text": "À l'arrivée : gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "dense_model_aurore_1_24b.png",
+      "image_brief": "Une sphère de calcul cuivrée, posée sur un toit de la ville basse, reflétant les néons des quartiers inondés. Ambiance de pluie, halo ambre.",
+      "keywords": [],
+      "upgrade_id": "dense_model_aurore_1_24b_up",
+      "legacy": "automate",
+      "universal": true
+    },
+    {
+      "id": "dense_model_aurore_2_72b",
+      "name": "Aurore-2 72B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 5
+      },
+      "attack": 5,
+      "health": 7,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_model_aurore_2_72b.png",
+      "image_brief": "Une sphère de calcul fendue en deux hémisphères, reliée par un pont de lumière, au-dessus d'une digue. Palette ambre et bleu nocturne.",
+      "keywords": [],
+      "upgrade_id": "dense_model_aurore_2_72b_up"
+    },
+    {
+      "id": "dense_model_bastion_9b",
+      "name": "Bastion 9B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "dense_model_bastion_9b.png",
+      "image_brief": "Un cube de calcul bas et large, hérissé de plaques de blindage, devant une porte de dépôt. Lumière de projecteur, poussière de ciment.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "dense_model_bastion_9b_up"
+    },
+    {
+      "id": "dense_model_bastion_34b",
+      "name": "Bastion 34B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 5,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "dense_model_bastion_34b.png",
+      "image_brief": "Une forteresse de serveurs à quatre étages, chaque fenêtre une fente ambre, entourée de fils barbelés de fibre optique. Plan large, ambiance de siège.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "dense_model_bastion_34b_up"
+    },
+    {
+      "id": "dense_model_fonte_12b",
+      "name": "Fonte 12B",
+      "type": "model",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 3,
+      "health": 3,
+      "text": "À l'arrivée : 1 dégât à tous les Modèles ennemis.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
           "amount": 1
         }
       ],
-      "text": "À l'arrivée : 1 dégât à tous les Modèles ennemis."
+      "rarity": "common",
+      "image_filename": "dense_model_fonte_12b.png",
+      "image_brief": "Une gueule de four de calcul, métal encore rouge, des lingots de données coulant sur un rail. Chaleur tangible, étincelles.",
+      "keywords": [],
+      "upgrade_id": "dense_model_fonte_12b_up",
+      "legacy": "dense_forge"
     },
     {
-      "id": "dense_forge",
-      "name": "La Forge",
+      "id": "dense_model_fonte_48b",
+      "name": "Fonte 48B",
       "type": "model",
       "family": "dense",
-      "rarity": "common",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 5,
+      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis.",
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 2
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "dense_model_fonte_48b.png",
+      "image_brief": "Un haut-fourneau de serveurs, cheminée de câbles, coulée de lumière orange dans des moules de silicium. Plan large, vapeur industrielle.",
+      "keywords": [],
+      "upgrade_id": "dense_model_fonte_48b_up",
+      "legacy": "d_fournaise"
+    },
+    {
+      "id": "dense_model_etau_26b",
+      "name": "Étau 26B",
+      "type": "model",
+      "family": "dense",
       "cost": {
         "resource": "gpu",
         "amount": 3
@@ -406,55 +404,685 @@
           "attack": 1,
           "target": "all_friendly_models"
         }
-      ]
+      ],
+      "rarity": "rare",
+      "image_filename": "dense_model_etau_26b.png",
+      "image_brief": "Un étau géant de laiton serrant un cube de calcul, les mâchoires marquées d'usure. Gros plan, fond noir, lumière d'atelier.",
+      "keywords": [],
+      "upgrade_id": "dense_model_etau_26b_up",
+      "legacy": "d_belier"
     },
     {
-      "id": "dense_frontier",
-      "name": "Le Frontière",
+      "id": "dense_model_rempart_65b",
+      "name": "Rempart 65B",
       "type": "model",
       "family": "dense",
-      "rarity": "rare",
       "cost": {
         "resource": "gpu",
-        "amount": 4
+        "amount": 5
       },
-      "attack": 5,
-      "health": 6,
+      "attack": 3,
+      "health": 8,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_model_rempart_65b.png",
+      "image_brief": "Un mur de serveurs à créneaux, une seule porte de laiton, des projecteurs ambre balayant la pluie. Plan large, composition défensive.",
       "keywords": [
         "garde"
       ],
-      "text": "Garde."
+      "upgrade_id": "dense_model_rempart_65b_up",
+      "legacy": "dense_frontier"
     },
     {
-      "id": "dense_monolithe",
-      "name": "Le Monolithe",
+      "id": "dense_model_marteau_7b",
+      "name": "Marteau 7B",
       "type": "model",
       "family": "dense",
-      "rarity": "rare",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 3,
+      "health": 3,
+      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 1,
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "dense_model_marteau_7b.png",
+      "image_brief": "Un cube de calcul à bras-piston, frappant une enclume de silicium, étincelles en gerbe. Gros plan dynamique, contraste fort.",
+      "keywords": [],
+      "upgrade_id": "dense_model_marteau_7b_up",
+      "legacy": "dense_marteau"
+    },
+    {
+      "id": "dense_model_monolithe_1_8t",
+      "name": "Monolithe 1.8T",
+      "type": "model",
+      "family": "dense",
       "cost": {
         "resource": "gpu",
         "amount": 6
       },
       "attack": 7,
       "health": 7,
+      "text": "À l'arrivée : 1 dégât à tous les Modèles ennemis.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "dense_model_monolithe_1_8t.png",
+      "image_brief": "Une dalle noire verticale, haute comme une falaise, posée dans un désert de circuits ; une fissure ambre unique la traverse. Plan très large, silence minéral.",
+      "keywords": [],
+      "upgrade_id": "dense_model_monolithe_1_8t_up",
+      "legacy": "dense_monolithe"
+    },
+    {
+      "id": "dense_upgrade_quantization_4bit",
+      "name": "Quantization 4-bit",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +2 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "dense_upgrade_quantization_4bit.png",
+      "image_brief": "Un cube de calcul écrasé sous une presse, sa surface réduite à de gros pixels nets. Objet centré, lumière ambre rasante, fond noir.",
+      "keywords": [],
+      "upgrade_id": "dense_upgrade_quantization_4bit_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 2
+      },
+      "legacy": "quantization",
+      "universal": true
+    },
+    {
+      "id": "dense_upgrade_fine_tuning_supervise",
+      "name": "Fine-tuning supervisé",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "dense_upgrade_fine_tuning_supervise.png",
+      "image_brief": "Une clé à molette de laiton ajustant la mâchoire d'un petit cube de calcul, copeaux de métal en suspension. Gros plan, atelier sombre.",
+      "keywords": [],
+      "upgrade_id": "dense_upgrade_fine_tuning_supervise_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 0
+      }
+    },
+    {
+      "id": "dense_upgrade_surchauffe_controlee",
+      "name": "Surchauffe contrôlée",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +3 ATQ, -1 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "dense_upgrade_surchauffe_controlee.png",
+      "image_brief": "Un radiateur de calcul rouge incandescent, vapeur s'échappant par des fentes, un régulateur de laiton à peine lisible. Objet, chaleur orange.",
+      "keywords": [],
+      "upgrade_id": "dense_upgrade_surchauffe_controlee_up",
+      "stat_bonus": {
+        "attack": 3,
+        "health": -1
+      },
+      "legacy": "d_fureur"
+    },
+    {
+      "id": "dense_upgrade_poids_partages",
+      "name": "Poids partagés",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +3 VIE. À l'attache : gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
           "amount": 2
         }
       ],
-      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis."
+      "rarity": "common",
+      "image_filename": "dense_upgrade_poids_partages.png",
+      "image_brief": "Deux blocs de calcul reliés par un même câble de laiton, une seule ombre portée. Composition symétrique, fond charbonneux.",
+      "keywords": [],
+      "upgrade_id": "dense_upgrade_poids_partages_up",
+      "stat_bonus": {
+        "attack": 0,
+        "health": 3
+      }
     },
     {
-      "id": "dense_rupture",
-      "name": "Rupture",
-      "type": "tactic",
+      "id": "dense_upgrade_distillation",
+      "name": "Distillation",
+      "type": "upgrade",
       "family": "dense",
-      "rarity": "common",
       "cost": {
         "resource": "gpu",
         "amount": 2
       },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +3 ATQ.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_upgrade_distillation.png",
+      "image_brief": "Un grand cube de calcul versant un filet de lumière ambre dans un petit cube ouvert, comme un alambic. Objet, fond noir, reflets chauds.",
+      "keywords": [],
+      "upgrade_id": "dense_upgrade_distillation_up",
+      "stat_bonus": {
+        "attack": 3,
+        "health": 0
+      }
+    },
+    {
+      "id": "dense_upgrade_elagage_structure",
+      "name": "Élagage structuré",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +4 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "dense_upgrade_elagage_structure.png",
+      "image_brief": "Des cisailles de laiton coupant une branche de circuits, la sève lumineuse suspendue. Gros plan, fond sombre, éclat orange.",
+      "keywords": [],
+      "upgrade_id": "dense_upgrade_elagage_structure_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 4
+      }
+    },
+    {
+      "id": "dense_upgrade_fusion_de_noyaux",
+      "name": "Fusion de noyaux",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +2 VIE.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_upgrade_fusion_de_noyaux.png",
+      "image_brief": "Deux engrenages de serveurs fondant en un seul, la soudure encore jaune. Objet centré, étincelles, ambiance d'atelier.",
+      "keywords": [],
+      "upgrade_id": "dense_upgrade_fusion_de_noyaux_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 2
+      }
+    },
+    {
+      "id": "dense_upgrade_lora_de_combat",
+      "name": "LoRA de combat",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +2 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "dense_upgrade_lora_de_combat.png",
+      "image_brief": "Un petit module de laiton clipsé sur l'échine d'un cube de calcul, lueur ambre à la jointure. Gros plan, fond noir.",
+      "keywords": [],
+      "upgrade_id": "dense_upgrade_lora_de_combat_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 2
+      }
+    },
+    {
+      "id": "dense_upgrade_blindage_lourd",
+      "name": "Blindage lourd",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +4 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "dense_upgrade_blindage_lourd.png",
+      "image_brief": "Des plaques de blindage rivetées sur un cube de calcul, impacts anciens, poussière de rouille. Objet, lumière dure.",
+      "keywords": [],
+      "upgrade_id": "dense_upgrade_blindage_lourd_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 4
+      },
+      "legacy": "d_blindage_lourd"
+    },
+    {
+      "id": "dense_upgrade_tete_de_serie",
+      "name": "Tête de série",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +1 VIE et Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_upgrade_tete_de_serie.png",
+      "image_brief": "Le premier cube d'une chaîne de montage, marqué d'une étoile de laiton, les autres en ombre derrière. Composition en profondeur, ambre.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "dense_upgrade_tete_de_serie_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 1
+      }
+    },
+    {
+      "id": "dense_upgrade_attention_sparse",
+      "name": "Attention sparse",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +3 VIE. À l'attache : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "dense_upgrade_attention_sparse.png",
+      "image_brief": "Un faisceau de projecteurs ambre éclairant seulement quelques cases d'une grille de calcul, le reste dans le noir. Objet, contraste net.",
+      "keywords": [],
+      "upgrade_id": "dense_upgrade_attention_sparse_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 3
+      }
+    },
+    {
+      "id": "dense_upgrade_parallelisme_tensoriel",
+      "name": "Parallélisme tensoriel",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +3 ATQ, +2 VIE.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_upgrade_parallelisme_tensoriel.png",
+      "image_brief": "Une matrice de calcul tranchée en quatre quartiers, quatre bras de laiton travaillant ensemble. Vue plongeante, fond noir, lignes ambre.",
+      "keywords": [],
+      "upgrade_id": "dense_upgrade_parallelisme_tensoriel_up",
+      "stat_bonus": {
+        "attack": 3,
+        "health": 2
+      }
+    },
+    {
+      "id": "dense_upgrade_checkpoint_de_gradient",
+      "name": "Checkpoint de gradient",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +7 VIE et Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "dense_upgrade_checkpoint_de_gradient.png",
+      "image_brief": "Un sentier de miettes lumineuses traversant un champ de serveurs, un drapeau de laiton au bout. Plan large, brume ambre.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "dense_upgrade_checkpoint_de_gradient_up",
+      "stat_bonus": {
+        "attack": 0,
+        "health": 7
+      }
+    },
+    {
+      "id": "dense_upgrade_cache_de_poids",
+      "name": "Cache de poids",
+      "type": "upgrade",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +4 VIE.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "dense_upgrade_cache_de_poids.png",
+      "image_brief": "Une armoire de tiroirs de laiton, chaque tiroir un bloc de calcul identique, un seul ouvert. Objet, lumière chaude.",
+      "keywords": [],
+      "upgrade_id": "dense_upgrade_cache_de_poids_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 4
+      }
+    },
+    {
+      "id": "dense_tactic_requete",
+      "name": "Requête",
+      "type": "tactic",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "3 dégâts à un Modèle ennemi ou à l'adversaire.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "enemy_model_or_operator"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "dense_tactic_requete.png",
+      "image_brief": "Un avion de papier fait de fibres optiques, lancé vers une cible circulaire, traînée ambre. Fond noir, mouvement net.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_requete_up",
+      "legacy": "requete",
+      "universal": true
+    },
+    {
+      "id": "dense_tactic_cache",
+      "name": "Cache",
+      "type": "tactic",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Gagne 6 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 6
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "dense_tactic_cache.png",
+      "image_brief": "Un tiroir de laiton ouvert, rempli de réponses identiques enveloppées de lumière, une seule tirée. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_cache_up",
+      "legacy": "cache",
+      "universal": true
+    },
+    {
+      "id": "dense_tactic_analyse",
+      "name": "Analyse",
+      "type": "tactic",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Pioche 2 cartes.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "dense_tactic_analyse.png",
+      "image_brief": "Un éventail de fiches de calcul déployé au-dessus d'une table, chaque fiche un motif différent. Vue plongeante, ambre et noir.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_analyse_up",
+      "legacy": "analyse",
+      "universal": true
+    },
+    {
+      "id": "dense_tactic_rafale",
+      "name": "Rafale",
+      "type": "tactic",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "6 dégâts à l'adversaire.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "operator"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "dense_tactic_rafale.png",
+      "image_brief": "Une rafale de flèches de laiton traversant un rideau de pluie, impacts lumineux sur une paroi. Plan large, mouvement, orange.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_rafale_up",
+      "legacy": "rafale",
+      "universal": true
+    },
+    {
+      "id": "dense_tactic_charge",
+      "name": "Charge",
+      "type": "tactic",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "+3 ATQ à tous tes Modèles.",
+      "effects": [
+        {
+          "op": "buff",
+          "attack": 3,
+          "target": "all_friendly_models"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "dense_tactic_charge.png",
+      "image_brief": "Une ligne de cubes de calcul chargeant ensemble, poussière soulevée, étendards de câbles. Plan large, contre-jour ambre.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_charge_up",
+      "legacy": "d_charge"
+    },
+    {
+      "id": "dense_tactic_overclock",
+      "name": "Overclock",
+      "type": "tactic",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Gagne 2 GPU.",
+      "effects": [
+        {
+          "op": "resource",
+          "resource": "gpu",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "dense_tactic_overclock.png",
+      "image_brief": "Un compteur de laiton dans le rouge, aiguille tremblante, étincelles autour d'un cube de calcul. Gros plan, chaleur.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_overclock_up"
+    },
+    {
+      "id": "dense_tactic_pression",
+      "name": "Pression",
+      "type": "tactic",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "4 dégâts à l'adversaire. Pioche 1 carte.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 4,
+          "target": "operator"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "dense_tactic_pression.png",
+      "image_brief": "Une presse hydraulique de laiton comprimant un cube de calcul, fissures lumineuses. Objet, fond noir, tension.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_pression_up",
+      "legacy": "d_pression"
+    },
+    {
+      "id": "dense_tactic_impact",
+      "name": "Impact",
+      "type": "tactic",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "4 dégâts à un Modèle ennemi. +1 ATQ à tous tes Modèles.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 4,
+          "target": "enemy_model"
+        },
+        {
+          "op": "buff",
+          "attack": 1,
+          "target": "all_friendly_models"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "dense_tactic_impact.png",
+      "image_brief": "Un marteau de calcul frappant une plaque de silicium, onde de choc circulaire. Gros plan, éclat ambre, mouvement.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_impact_up",
+      "legacy": "d_impact"
+    },
+    {
+      "id": "dense_tactic_compression",
+      "name": "Compression",
+      "type": "tactic",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Pioche 2 cartes. Gagne 1 GPU.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "resource",
+          "resource": "gpu",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "dense_tactic_compression.png",
+      "image_brief": "Un cube de calcul plié en accordéon, ses données condensées en un seul bloc lumineux. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_compression_up"
+    },
+    {
+      "id": "dense_tactic_rupture",
+      "name": "Rupture",
+      "type": "tactic",
+      "family": "dense",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
       "text": "6 dégâts à un Modèle ennemi. 2 dégâts à l'adversaire.",
       "effects": [
         {
@@ -467,246 +1095,990 @@
           "amount": 2,
           "target": "operator"
         }
-      ]
+      ],
+      "rarity": "rare",
+      "image_filename": "dense_tactic_rupture.png",
+      "image_brief": "Un cube de calcul brisé en deux, la fracture traversée d'une lumière orange, éclats suspendus. Gros plan dramatique.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_rupture_up",
+      "legacy": "dense_rupture"
     },
     {
-      "id": "moe_routeur",
-      "name": "Le Routeur",
-      "type": "model",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "attack": 1,
-      "health": 2,
-      "text": "À l'arrivée : pioche 1.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "moe_choeur",
-      "name": "Le Chœur",
-      "type": "model",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "attack": 2,
-      "health": 3,
-      "text": "À l'arrivée : pioche 1.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "moe_gate",
-      "name": "Le Gate",
-      "type": "model",
-      "family": "moe",
-      "rarity": "common",
+      "id": "dense_tactic_deflagration",
+      "name": "Déflagration",
+      "type": "tactic",
+      "family": "dense",
       "cost": {
         "resource": "gpu",
         "amount": 3
       },
-      "attack": 3,
-      "health": 5,
-      "keywords": [
-        "garde"
-      ],
-      "text": "Garde."
-    },
-    {
-      "id": "moe_experts",
-      "name": "Les Experts",
-      "type": "model",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 2
-      },
-      "attack": 2,
-      "health": 4,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "moe_bascule",
-      "name": "Bascule",
-      "type": "upgrade",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "stat_bonus": {
-        "attack": 2,
-        "health": 1
-      },
-      "text": "Attache : +2 ATQ, +1 VIE."
-    },
-    {
-      "id": "moe_redistribution",
-      "name": "Redistribution",
-      "type": "tactic",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "text": "Pioche 1 carte. Gagne 1 CPU.",
+      "attack": null,
+      "health": null,
+      "text": "5 dégâts à tous les Modèles ennemis. 3 dégâts à l'adversaire.",
       "effects": [
         {
-          "op": "draw",
-          "amount": 1
+          "op": "damage_all_enemy_models",
+          "amount": 5
         },
         {
-          "op": "resource",
-          "resource": "cpu",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "latent_embeddeur",
-      "name": "L'Embeddeur",
-      "type": "model",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 1
-      },
-      "attack": 1,
-      "health": 2,
-      "text": "À l'arrivée : pioche 1.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "latent_reveur",
-      "name": "Le Rêveur",
-      "type": "model",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 2
-      },
-      "attack": 2,
-      "health": 4,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "latent_compresseur",
-      "name": "Le Compresseur",
-      "type": "model",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 2
-      },
-      "attack": 2,
-      "health": 3,
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
+          "op": "damage",
+          "amount": 3,
+          "target": "operator"
         }
       ],
-      "text": "À l'arrivée : pioche 1 carte."
+      "rarity": "rare",
+      "image_filename": "dense_tactic_deflagration.png",
+      "image_brief": "Une explosion de chaleur orange au-dessus d'une rangée de serveurs, silhouettes de cubes projetées. Plan large, fournaise.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_deflagration_up",
+      "legacy": "d_deflagration"
     },
     {
-      "id": "latent_generatif",
-      "name": "Le Génératif",
-      "type": "model",
-      "family": "latent",
-      "rarity": "rare",
+      "id": "dense_tactic_decimation",
+      "name": "Décimation",
+      "type": "tactic",
+      "family": "dense",
       "cost": {
-        "resource": "npu",
+        "resource": "gpu",
         "amount": 3
       },
-      "attack": 3,
-      "health": 5,
+      "attack": null,
+      "health": null,
+      "text": "Détruis un Modèle ennemi. 2 dégâts à l'adversaire.",
       "effects": [
+        {
+          "op": "destroy",
+          "target": "enemy_model"
+        },
         {
           "op": "damage",
           "amount": 2,
-          "target": "enemy_model"
+          "target": "operator"
         }
       ],
-      "text": "À l'arrivée : 2 dégâts à un Modèle ennemi."
+      "rarity": "rare",
+      "image_filename": "dense_tactic_decimation.png",
+      "image_brief": "Une faux de laiton fauchant une ligne de cubes de calcul, étincelles et poussière. Plan large, mouvement, fond noir.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_decimation_up"
     },
     {
-      "id": "latent_decodage",
-      "name": "Décodage",
+      "id": "dense_tactic_recyclage_a_chaud",
+      "name": "Recyclage à chaud",
       "type": "tactic",
-      "family": "latent",
-      "rarity": "common",
+      "family": "dense",
       "cost": {
-        "resource": "npu",
+        "resource": "gpu",
         "amount": 2
       },
-      "text": "6 dégâts à un Modèle ennemi.",
+      "attack": null,
+      "health": null,
+      "text": "Coût : perds 4 PV. 5 dégâts à tous les Modèles ennemis. 2 dégâts à l'adversaire.",
       "effects": [
         {
           "op": "damage",
-          "amount": 6,
-          "target": "enemy_model"
-        }
-      ]
-    },
-    {
-      "id": "latent_brouillard",
-      "name": "Brouillard",
-      "type": "tactic",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 1
-      },
-      "text": "Étourdit un Modèle ennemi : il ne peut plus attaquer.",
-      "effects": [
+          "amount": 4,
+          "target": "player",
+          "cost": true,
+          "ignore_shield": true
+        },
         {
-          "op": "stun",
-          "target": "enemy_model"
+          "op": "damage_all_enemy_models",
+          "amount": 5
+        },
+        {
+          "op": "damage",
+          "amount": 2,
+          "target": "operator"
         }
-      ]
+      ],
+      "rarity": "rare",
+      "image_filename": "dense_tactic_recyclage_a_chaud.png",
+      "image_brief": "Un cube de calcul jeté dans une gueule de four, flammes orange, un bras de laiton le poussant. Scène, chaleur intense.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_recyclage_a_chaud_up",
+      "sacrifice": {
+        "kind": "hp",
+        "amount": 4
+      },
+      "engine_note": "Le coût en PV doit être payé avant le bouclier : utiliser ignore_shield ou un coût dédié si le resolver le permet."
     },
     {
-      "id": "latent_echange",
-      "name": "Échange latent",
+      "id": "dense_tactic_fonte_du_chassis",
+      "name": "Fonte du châssis",
       "type": "tactic",
-      "family": "latent",
-      "rarity": "common",
+      "family": "dense",
       "cost": {
         "resource": "gpu",
         "amount": 1
       },
+      "attack": null,
+      "health": null,
+      "text": "Coût : détruis un de tes Modèles. +4 ATQ et +1 VIE à tous tes autres Modèles. Pioche 1 carte.",
+      "effects": [
+        {
+          "op": "destroy",
+          "target": "friendly_model",
+          "cost": true
+        },
+        {
+          "op": "buff",
+          "attack": 4,
+          "health": 1,
+          "target": "all_friendly_models"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "dense_tactic_fonte_du_chassis.png",
+      "image_brief": "Un cube de calcul sacrifié, fondant sur une enclume, sa lumière s'écoulant vers quatre autres cubes. Scène, ambre et noir.",
+      "keywords": [],
+      "upgrade_id": "dense_tactic_fonte_du_chassis_up",
+      "sacrifice": {
+        "kind": "model"
+      },
+      "engine_note": "Détruire le Modèle allié avant d'appliquer le buff ; le buff ne touche que les Modèles restants."
+    },
+    {
+      "id": "moe_model_quorum_32x2b",
+      "name": "Quorum 32x2B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_model_quorum_32x2b.png",
+      "image_brief": "Un petit masque de laiton à deux yeux magenta, posé sur un socle de câbles, des fils plus fins le reliant à l'obscurité. Portrait, fond violet.",
+      "keywords": [],
+      "upgrade_id": "moe_model_quorum_32x2b_up",
+      "legacy": "moe_routeur"
+    },
+    {
+      "id": "moe_model_essaim_8x1_5b",
+      "name": "Essaim 8x1.5B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "moe_model_essaim_8x1_5b.png",
+      "image_brief": "Huit petits cubes de calcul en formation d'essaim, chacun une LED magenta, tourbillonnant autour d'un noyau vide. Plan large, mouvement.",
+      "keywords": [],
+      "upgrade_id": "moe_model_essaim_8x1_5b_up",
+      "legacy": "m_sonde_experte"
+    },
+    {
+      "id": "moe_model_kren_moe_8x8b",
+      "name": "Kren-MoE 8x8B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 3,
+      "health": 3,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "moe_model_kren_moe_8x8b.png",
+      "image_brief": "Huit tours de calcul basses alignées en cercle, reliées par des passerelles de câbles magenta. Vue plongeante, ambiance de place publique.",
+      "keywords": [],
+      "upgrade_id": "moe_model_kren_moe_8x8b_up",
+      "legacy": "m_expert_memoire"
+    },
+    {
+      "id": "moe_model_choeur_16x3b",
+      "name": "Chœur 16x3B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_model_choeur_16x3b.png",
+      "image_brief": "Seize masques de laiton empilés sur un même cou, bouches ouvertes en spirale, halos magenta. Portrait, fond noir.",
+      "keywords": [],
+      "upgrade_id": "moe_model_choeur_16x3b_up",
+      "legacy": "moe_choeur"
+    },
+    {
+      "id": "moe_model_quorum_32x4b",
+      "name": "Quorum 32x4B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 3,
+      "health": 3,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "moe_model_quorum_32x4b.png",
+      "image_brief": "Une assemblée de masques minuscules autour d'une table ronde de circuits, chaque masque éclairé de magenta. Plan large, démocratie étrange.",
+      "keywords": [],
+      "upgrade_id": "moe_model_quorum_32x4b_up"
+    },
+    {
+      "id": "moe_model_essaim_8x3b",
+      "name": "Essaim 8x3B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "moe_model_essaim_8x3b.png",
+      "image_brief": "Huit cubes de calcul cuirassés en formation défensive, un bouclier de lumière magenta devant eux. Plan large, tension.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "moe_model_essaim_8x3b_up",
+      "legacy": "n_relais_double",
+      "universal": true
+    },
+    {
+      "id": "moe_model_relais_6x9b",
+      "name": "Relais 6x9B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 4,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_model_relais_6x9b.png",
+      "image_brief": "Six pylônes de relais reliés par des arcs de lumière magenta, au-dessus d'un quartier inondé. Plan large, nuit pluvieuse.",
+      "keywords": [],
+      "upgrade_id": "moe_model_relais_6x9b_up",
+      "legacy": "m_echangeur"
+    },
+    {
+      "id": "moe_model_gate_12x5b",
+      "name": "Gate 12x5B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 5,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "moe_model_gate_12x5b.png",
+      "image_brief": "Une porte de laiton à douze serrures, une seule ouverte sur une lumière magenta, les autres scellées. Objet, fond noir.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "moe_model_gate_12x5b_up",
+      "legacy": "moe_gate"
+    },
+    {
+      "id": "moe_model_arbitre_7x8b",
+      "name": "Arbitre 7x8B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "moe_model_arbitre_7x8b.png",
+      "image_brief": "Un masque de laiton à trois visages superposés, tenant une balance de câbles, halo magenta. Portrait, autorité.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "moe_model_arbitre_7x8b_up",
+      "legacy": "m_arbitre"
+    },
+    {
+      "id": "moe_model_portail_12x6b",
+      "name": "Portail 12x6B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 4,
+      "text": "À l'arrivée : gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_model_portail_12x6b.png",
+      "image_brief": "Un portail circulaire de câbles tressés, ouvert sur un vide magenta, des silhouettes de cubes prêtes à passer. Plan large, seuil.",
+      "keywords": [],
+      "upgrade_id": "moe_model_portail_12x6b_up",
+      "legacy": "m_portail"
+    },
+    {
+      "id": "moe_model_aurore_moe_8x7b",
+      "name": "Aurore-MoE 8x7B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 5,
+      "health": 5,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_model_aurore_moe_8x7b.png",
+      "image_brief": "Huit masques de laiton formant une couronne autour d'une sphère de calcul, le tout suspendu au-dessus de la ville. Plan large, signature.",
+      "keywords": [],
+      "upgrade_id": "moe_model_aurore_moe_8x7b_up"
+    },
+    {
+      "id": "moe_model_kren_moe_8x22b",
+      "name": "Kren-MoE 8x22B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 6,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_model_kren_moe_8x22b.png",
+      "image_brief": "Huit tours de calcul hautes, reliées par un pont de lumière magenta, dans un canyon de serveurs. Plan large, échelle.",
+      "keywords": [],
+      "upgrade_id": "moe_model_kren_moe_8x22b_up"
+    },
+    {
+      "id": "moe_model_choeur_16x7b",
+      "name": "Chœur 16x7B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 5,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "moe_model_choeur_16x7b.png",
+      "image_brief": "Un chœur de masques flottant dans une nef de câbles, chaque bouche un faisceau magenta. Plan large, cathédrale distribuée.",
+      "keywords": [],
+      "upgrade_id": "moe_model_choeur_16x7b_up"
+    },
+    {
+      "id": "moe_model_gate_12x9b",
+      "name": "Gate 12x9B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 6,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_model_gate_12x9b.png",
+      "image_brief": "Une arche de laiton massive, gardée par douze cubes de calcul, un portail magenta au centre. Plan large, forteresse.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "moe_model_gate_12x9b_up",
+      "legacy": "moe_experts"
+    },
+    {
+      "id": "moe_model_relais_6x13b",
+      "name": "Relais 6x13B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 5,
+      "health": 5,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_model_relais_6x13b.png",
+      "image_brief": "Six relais en orbite autour d'une tour centrale, arcs magenta traversant la pluie. Plan large, réseau vivant.",
+      "keywords": [],
+      "upgrade_id": "moe_model_relais_6x13b_up",
+      "legacy": "relais",
+      "universal": true
+    },
+    {
+      "id": "moe_model_bascule_4x13b",
+      "name": "Bascule 4x13B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 5,
+      "health": 5,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_model_bascule_4x13b.png",
+      "image_brief": "Un basculeur de laiton à quatre bras, chaque bras tenant un cube de calcul, une lumière magenta passant de l'un à l'autre. Objet, mouvement.",
+      "keywords": [],
+      "upgrade_id": "moe_model_bascule_4x13b_up"
+    },
+    {
+      "id": "moe_model_jury_10x4b",
+      "name": "Jury 10x4B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 4,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "moe_model_jury_10x4b.png",
+      "image_brief": "Dix masques de laiton assis en arc, chacun tenant une fiche lumineuse, un verdict magenta au centre. Plan large, tribunal.",
+      "keywords": [],
+      "upgrade_id": "moe_model_jury_10x4b_up",
+      "legacy": "m_expert_code"
+    },
+    {
+      "id": "moe_model_consensus_24x3b",
+      "name": "Consensus 24x3B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 5,
+      "health": 5,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_model_consensus_24x3b.png",
+      "image_brief": "Vingt-quatre petits cubes de calcul fusionnant en une seule sphère magenta, fils encore visibles. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "moe_model_consensus_24x3b_up"
+    },
+    {
+      "id": "moe_model_tribune_6x16b",
+      "name": "Tribune 6x16B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 5
+      },
+      "attack": 6,
+      "health": 6,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_model_tribune_6x16b.png",
+      "image_brief": "Une tribune de laiton à six étages, chaque étage un masque parlant dans un câble, foule de cubes en bas. Plan large, discours.",
+      "keywords": [],
+      "upgrade_id": "moe_model_tribune_6x16b_up"
+    },
+    {
+      "id": "moe_model_carrefour_8x12b",
+      "name": "Carrefour 8x12B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 5
+      },
+      "attack": 5,
+      "health": 7,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_model_carrefour_8x12b.png",
+      "image_brief": "Huit routes de câbles convergeant vers un nœud de laiton, lumière magenta aux intersections. Vue plongeante, réseau.",
+      "keywords": [],
+      "upgrade_id": "moe_model_carrefour_8x12b_up"
+    },
+    {
+      "id": "moe_model_aurore_moe_8x22b",
+      "name": "Aurore-MoE 8x22B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 5
+      },
+      "attack": 6,
+      "health": 6,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_model_aurore_moe_8x22b.png",
+      "image_brief": "Une couronne de huit masques géants autour d'une sphère de calcul en feu, au-dessus de la baie. Plan très large, mythique.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "moe_model_aurore_moe_8x22b_up"
+    },
+    {
+      "id": "moe_model_conseil_30x1b",
+      "name": "Conseil 30x1B",
+      "type": "model",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 2,
+      "health": 6,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_model_conseil_30x1b.png",
+      "image_brief": "Trente masques minuscules autour d'un trône vide de laiton, une seule lumière magenta les reliant. Plan large, fond noir.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "moe_model_conseil_30x1b_up"
+    },
+    {
+      "id": "moe_upgrade_routage_top_2",
+      "name": "Routage top-2",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +2 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "moe_upgrade_routage_top_2.png",
+      "image_brief": "Un aiguillage de laiton à deux voies, deux cubes de calcul choisis par un faisceau magenta, les autres dans l'ombre. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "moe_upgrade_routage_top_2_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 2
+      },
+      "legacy": "m_routage"
+    },
+    {
+      "id": "moe_upgrade_redistribution",
+      "name": "Redistribution",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +3 VIE. À l'attache : gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_upgrade_redistribution.png",
+      "image_brief": "Un entonnoir de laiton versant une lumière magenta également dans quatre petits cubes. Objet, composition symétrique.",
+      "keywords": [],
+      "upgrade_id": "moe_upgrade_redistribution_up",
+      "stat_bonus": {
+        "attack": 0,
+        "health": 3
+      },
+      "legacy": "moe_redistribution"
+    },
+    {
+      "id": "moe_upgrade_cache_de_routage",
+      "name": "Cache de routage",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +1 VIE. À l'attache : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_upgrade_cache_de_routage.png",
+      "image_brief": "Un casier de laiton aux cases magenta, une seule case ouverte, des fils de routage autour. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "moe_upgrade_cache_de_routage_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 1
+      }
+    },
+    {
+      "id": "moe_upgrade_bascule_de_gate",
+      "name": "Bascule de gate",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +2 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "moe_upgrade_bascule_de_gate.png",
+      "image_brief": "Un levier de laiton basculant entre deux portes, l'une magenta, l'autre noire. Gros plan, tension.",
+      "keywords": [],
+      "upgrade_id": "moe_upgrade_bascule_de_gate_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 2
+      },
+      "legacy": "moe_bascule"
+    },
+    {
+      "id": "moe_upgrade_routage_expert",
+      "name": "Routage expert",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +2 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "moe_upgrade_routage_expert.png",
+      "image_brief": "Un masque de laiton à tête de standard, des câbles magenta colorés partant dans plusieurs directions. Portrait, fond noir.",
+      "keywords": [],
+      "upgrade_id": "moe_upgrade_routage_expert_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 2
+      }
+    },
+    {
+      "id": "moe_upgrade_charge_d_experts",
+      "name": "Charge d'experts",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +3 ATQ.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "moe_upgrade_charge_d_experts.png",
+      "image_brief": "Trois masques de laiton chargeant ensemble, reliés par un même câble magenta. Plan large, mouvement.",
+      "keywords": [],
+      "upgrade_id": "moe_upgrade_charge_d_experts_up",
+      "stat_bonus": {
+        "attack": 3,
+        "health": 0
+      }
+    },
+    {
+      "id": "moe_upgrade_jury_de_pairs",
+      "name": "Jury de pairs",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +4 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "moe_upgrade_jury_de_pairs.png",
+      "image_brief": "Cinq masques de laiton inclinés vers un cube de calcul, chacun projetant un faisceau magenta. Scène, tribunal intime.",
+      "keywords": [],
+      "upgrade_id": "moe_upgrade_jury_de_pairs_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 4
+      },
+      "legacy": "m_jury"
+    },
+    {
+      "id": "moe_upgrade_consensus_pondere",
+      "name": "Consensus pondéré",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +1 VIE et Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_upgrade_consensus_pondere.png",
+      "image_brief": "Une balance de laiton où chaque plateau est un cube de calcul, un fil magenta maintenant l'équilibre. Objet, fond noir.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "moe_upgrade_consensus_pondere_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 1
+      }
+    },
+    {
+      "id": "moe_upgrade_attention_multi_tetes",
+      "name": "Attention multi-têtes",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +2 VIE.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_upgrade_attention_multi_tetes.png",
+      "image_brief": "Un masque de laiton à neuf yeux, chacun éclairant une zone différente d'une grille. Portrait, magenta.",
+      "keywords": [],
+      "upgrade_id": "moe_upgrade_attention_multi_tetes_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 2
+      }
+    },
+    {
+      "id": "moe_upgrade_parallelisme_d_experts",
+      "name": "Parallélisme d'experts",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +3 ATQ, +1 VIE.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_upgrade_parallelisme_d_experts.png",
+      "image_brief": "Quatre bras de laiton travaillant sur quatre cubes simultanément, éclats magenta. Vue dynamique, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "moe_upgrade_parallelisme_d_experts_up",
+      "stat_bonus": {
+        "attack": 3,
+        "health": 1
+      }
+    },
+    {
+      "id": "moe_upgrade_rag_d_experts",
+      "name": "RAG d'experts",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +2 VIE. À l'attache : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_upgrade_rag_d_experts.png",
+      "image_brief": "Un masque de laiton plongeant un filet dans une archive de tiroirs, des fiches magenta s'accrochant. Scène, fond noir.",
+      "keywords": [],
+      "upgrade_id": "moe_upgrade_rag_d_experts_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 2
+      },
+      "legacy": "rag",
+      "universal": true
+    },
+    {
+      "id": "moe_upgrade_sparsite_conditionnelle",
+      "name": "Sparsité conditionnelle",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +3 VIE.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_upgrade_sparsite_conditionnelle.png",
+      "image_brief": "Une grille de calcul dont seules quelques cases sont éclairées en magenta, le reste en creux. Objet, contraste.",
+      "keywords": [],
+      "upgrade_id": "moe_upgrade_sparsite_conditionnelle_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 3
+      }
+    },
+    {
+      "id": "moe_upgrade_routage_adaptatif",
+      "name": "Routage adaptatif",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +2 VIE. À l'attache : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "moe_upgrade_routage_adaptatif.png",
+      "image_brief": "Un nœud de câbles magenta se réorganisant autour d'un cube de calcul, chemins qui se déplacent. Objet, mouvement.",
+      "keywords": [],
+      "upgrade_id": "moe_upgrade_routage_adaptatif_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 2
+      }
+    },
+    {
+      "id": "moe_upgrade_quorum_stable",
+      "name": "Quorum stable",
+      "type": "upgrade",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +7 VIE et Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "moe_upgrade_quorum_stable.png",
+      "image_brief": "Une table ronde de laiton à trente places, chaque place un point magenta, un centre vide et calme. Plan large, fond noir.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "moe_upgrade_quorum_stable_up",
+      "stat_bonus": {
+        "attack": 0,
+        "health": 7
+      }
+    },
+    {
+      "id": "moe_tactic_consensus",
+      "name": "Consensus",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
       "text": "Pioche 2 cartes. Gagne 2 bouclier.",
       "effects": [
         {
@@ -717,93 +2089,2523 @@
           "op": "shield",
           "amount": 2
         }
-      ]
-    },
-    {
-      "id": "gofai_symbolique",
-      "name": "Le Symbolique",
-      "type": "model",
-      "family": "gofai",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 1
-      },
-      "attack": 2,
-      "health": 3,
-      "keywords": [
-        "garde"
       ],
-      "text": "Garde."
+      "rarity": "common",
+      "image_filename": "moe_tactic_consensus.png",
+      "image_brief": "Deux masques de laiton se rejoignant, un fil magenta tendu entre leurs fronts, halo commun. Portrait double, fond noir.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_consensus_up",
+      "legacy": "m_consensus"
     },
     {
-      "id": "gofai_solveur",
-      "name": "Le Solveur",
-      "type": "model",
-      "family": "gofai",
-      "rarity": "common",
+      "id": "moe_tactic_division",
+      "name": "Division",
+      "type": "tactic",
+      "family": "moe",
       "cost": {
-        "resource": "cpu",
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Invoque deux Essaim 8x1.5B.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "moe_model_essaim_8x1_5b",
+          "count": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_tactic_division.png",
+      "image_brief": "Un cube de calcul se scindant en deux cubes identiques, étincelles magenta à la fracture. Gros plan, mouvement.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_division_up",
+      "legacy": "m_division"
+    },
+    {
+      "id": "moe_tactic_fusion_d_experts",
+      "name": "Fusion d'experts",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "+3 ATQ à tous tes Modèles. Pioche 1 carte.",
+      "effects": [
+        {
+          "op": "buff",
+          "attack": 3,
+          "target": "all_friendly_models"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_tactic_fusion_d_experts.png",
+      "image_brief": "Plusieurs masques de laiton fondant en un seul, traits magenta encore distincts. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_fusion_d_experts_up",
+      "legacy": "m_fusion_experts"
+    },
+    {
+      "id": "moe_tactic_recrutement",
+      "name": "Recrutement",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Invoque deux Quorum 32x2B.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "moe_model_quorum_32x2b",
+          "count": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_tactic_recrutement.png",
+      "image_brief": "Une file de petits cubes de calcul avançant vers une arche de laiton, badges magenta. Plan large, file d'attente.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_recrutement_up",
+      "legacy": "recrutement",
+      "universal": true
+    },
+    {
+      "id": "moe_tactic_surcharge",
+      "name": "Surcharge",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
         "amount": 1
       },
-      "attack": 2,
+      "attack": null,
+      "health": null,
+      "text": "+2 ATQ et +2 VIE à un Modèle allié.",
+      "effects": [
+        {
+          "op": "buff",
+          "attack": 2,
+          "health": 2,
+          "target": "friendly_model"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_tactic_surcharge.png",
+      "image_brief": "Un cube de calcul gonflé de lumière magenta, câbles tendus, étincelles. Gros plan, tension.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_surcharge_up",
+      "legacy": "surcharge",
+      "universal": true
+    },
+    {
+      "id": "moe_tactic_balayage",
+      "name": "Balayage",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "4 dégâts à tous les Modèles ennemis. 2 dégâts à l'adversaire.",
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 4
+        },
+        {
+          "op": "damage",
+          "amount": 2,
+          "target": "operator"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_tactic_balayage.png",
+      "image_brief": "Un projecteur de laiton balayant une rangée de cubes de calcul, cône magenta. Plan large, nuit.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_balayage_up",
+      "legacy": "balayage",
+      "universal": true
+    },
+    {
+      "id": "moe_tactic_contre_mesure",
+      "name": "Contre-mesure",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Étourdit un Modèle ennemi. Pioche 1 carte.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_tactic_contre_mesure.png",
+      "image_brief": "Un cadenas de laiton se refermant sur un câble magenta, une main de calcul retirée. Gros plan, fond noir.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_contre_mesure_up",
+      "legacy": "n_contre_mesure",
+      "universal": true
+    },
+    {
+      "id": "moe_tactic_requete_distribuee",
+      "name": "Requête distribuée",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "3 dégâts à un Modèle ennemi ou à l'adversaire.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "enemy_model_or_operator"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "moe_tactic_requete_distribuee.png",
+      "image_brief": "Un avion de papier magenta se multipliant en trois exemplaires au-dessus d'une ville de serveurs. Plan large, mouvement.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_requete_distribuee_up"
+    },
+    {
+      "id": "moe_tactic_tribune",
+      "name": "Prise de parole",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Pioche 3 cartes.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 3
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "moe_tactic_tribune.png",
+      "image_brief": "Une tribune de laiton vide, un faisceau magenta tombant sur un lutrin de câbles. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_tribune_up"
+    },
+    {
+      "id": "moe_tactic_quorum",
+      "name": "Quorum",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Étourdit tous les Modèles ennemis. Pioche 2 cartes.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "all_enemy_models"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "moe_tactic_quorum.png",
+      "image_brief": "Une assemblée de masques de laiton figée sous un halo magenta, tous les yeux fermés. Plan large, silence.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_quorum_up"
+    },
+    {
+      "id": "moe_tactic_arbitrage",
+      "name": "Arbitrage",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Détruis un Modèle ennemi. Pioche 1 carte.",
+      "effects": [
+        {
+          "op": "destroy",
+          "target": "enemy_model"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "moe_tactic_arbitrage.png",
+      "image_brief": "Une balance de laiton tranchant un câble magenta, un cube de calcul d'un côté, un masque de l'autre. Objet, drame.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_arbitrage_up"
+    },
+    {
+      "id": "moe_tactic_triage",
+      "name": "Triage",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "5 dégâts à un Modèle ennemi. 1 dégât à tous les Modèles ennemis.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 5,
+          "target": "enemy_model"
+        },
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "moe_tactic_triage.png",
+      "image_brief": "Trois cubes de calcul alignés, un bras de laiton en désignant un, les autres dans l'ombre. Scène, fond noir.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_triage_up"
+    },
+    {
+      "id": "moe_tactic_quorum_force",
+      "name": "Quorum forcé",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Coût : défausse 2 cartes. Pioche 3 cartes. Gagne 1 GPU et 2 bouclier.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 3
+        },
+        {
+          "op": "resource",
+          "resource": "gpu",
+          "amount": 1
+        },
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "moe_tactic_quorum_force.png",
+      "image_brief": "Un masque de laiton brisé au centre d'une table ronde, des fiches magenta s'envolant, les autres masques détournés. Scène, tension.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_quorum_force_up",
+      "sacrifice": {
+        "kind": "discard",
+        "amount": 2
+      },
+      "engine_note": "Aucune primitive de défausse n'existe : ajouter un coût discard(2) ou une op discard avant la résolution ; ne pas livrer la carte sans ce coût."
+    },
+    {
+      "id": "moe_tactic_expert_sacrifie",
+      "name": "Expert sacrifié",
+      "type": "tactic",
+      "family": "moe",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Coût : détruis un de tes Modèles. Détruis un Modèle ennemi. Pioche 1 carte.",
+      "effects": [
+        {
+          "op": "destroy",
+          "target": "friendly_model",
+          "cost": true
+        },
+        {
+          "op": "destroy",
+          "target": "enemy_model"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "moe_tactic_expert_sacrifie.png",
+      "image_brief": "Un masque de laiton se brisant contre une porte ennemie, la lumière magenta traversant la fissure. Scène, sacrifice.",
+      "keywords": [],
+      "upgrade_id": "moe_tactic_expert_sacrifie_up",
+      "sacrifice": {
+        "kind": "model"
+      },
+      "engine_note": "Détruire le Modèle allié avant la cible ennemie."
+    },
+    {
+      "id": "latent_model_embeddeur_3b",
+      "name": "Embeddeur 3B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": 1,
       "health": 2,
+      "text": "À l'arrivée : pioche 1 carte.",
       "effects": [
         {
           "op": "draw",
           "amount": 1
         }
       ],
-      "text": "À l'arrivée : pioche 1 carte."
+      "rarity": "common",
+      "image_filename": "latent_model_embeddeur_3b.png",
+      "image_brief": "Un bibliothécaire de tiroirs translucides, chaque tiroir un vecteur cyan, un doigt de lumière tirant une fiche. Portrait, fond bleu profond.",
+      "keywords": [],
+      "upgrade_id": "latent_model_embeddeur_3b_up",
+      "legacy": "latent_embeddeur"
     },
     {
-      "id": "gofai_arbre",
-      "name": "L'Arbre",
+      "id": "latent_model_lueur_4b",
+      "name": "Lueur 4B",
       "type": "model",
-      "family": "gofai",
-      "rarity": "common",
+      "family": "latent",
       "cost": {
-        "resource": "cpu",
+        "resource": "gpu",
         "amount": 1
       },
       "attack": 2,
       "health": 2,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "latent_model_lueur_4b.png",
+      "image_brief": "Une petite sphère de calcul cyan flottant au-dessus d'une main gantée, reflets nacrés. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_model_lueur_4b_up"
     },
     {
-      "id": "gofai_base",
-      "name": "La Base",
+      "id": "latent_model_chambre_2b",
+      "name": "Chambre 2B",
       "type": "model",
-      "family": "gofai",
-      "rarity": "rare",
+      "family": "latent",
       "cost": {
-        "resource": "cpu",
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": 1,
+      "health": 3,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "latent_model_chambre_2b.png",
+      "image_brief": "Une chambre de calcul minuscule, murs de verre cyan, un lit de câbles, une veilleuse. Plan large, intimité froide.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "latent_model_chambre_2b_up"
+    },
+    {
+      "id": "latent_model_songe_v3_12b",
+      "name": "Songe v3 12B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
         "amount": 2
       },
-      "attack": 3,
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_model_songe_v3_12b.png",
+      "image_brief": "Un nuage endormi aux plis cyan translucides, un œil fermé au centre, des fils de données s'échappant. Portrait onirique.",
+      "keywords": [],
+      "upgrade_id": "latent_model_songe_v3_12b_up",
+      "legacy": "l_songe"
+    },
+    {
+      "id": "latent_model_compresseur_12b",
+      "name": "Compresseur 12B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_model_compresseur_12b.png",
+      "image_brief": "Une presse de verre pliant une liasse de feuilles lumineuses en une seule carte cyan. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_model_compresseur_12b_up",
+      "legacy": "latent_compresseur"
+    },
+    {
+      "id": "latent_model_interpolateur_6b",
+      "name": "Interpolateur 6B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
       "health": 4,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "latent_model_interpolateur_6b.png",
+      "image_brief": "Une créature à mi-chemin entre un oiseau et un poisson, ligne pointillée cyan traversant son corps. Portrait, fond bleu.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "latent_model_interpolateur_6b_up"
+    },
+    {
+      "id": "latent_model_reveur_v2_3_8b",
+      "name": "Rêveur v2.3 8B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "latent_model_reveur_v2_3_8b.png",
+      "image_brief": "Un masque de verre endormi, entouré de volutes cyan, un souffle lumineux sortant de sa bouche. Portrait, fond noir.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "latent_model_reveur_v2_3_8b_up",
+      "legacy": "latent_reveur"
+    },
+    {
+      "id": "latent_model_prisme_7b",
+      "name": "Prisme 7B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : gagne 2 bouclier.",
       "effects": [
         {
           "op": "shield",
           "amount": 2
         }
       ],
-      "text": "À l'arrivée : gagne 2 bouclier."
+      "rarity": "common",
+      "image_filename": "latent_model_prisme_7b.png",
+      "image_brief": "Un prisme de verre cyan divisant un faisceau en plusieurs couleurs froides, des cubes de calcul dans les reflets. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "latent_model_prisme_7b_up",
+      "legacy": "n_calculateur",
+      "universal": true
     },
     {
-      "id": "gofai_contre",
+      "id": "latent_model_trame_11b",
+      "name": "Trame 11B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 5,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "latent_model_trame_11b.png",
+      "image_brief": "Une trame de fils cyan tendue entre deux parois de verre, des nœuds lumineux aux intersections. Plan large, abstraction.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "latent_model_trame_11b_up",
+      "legacy": "l_noeud"
+    },
+    {
+      "id": "latent_model_veille_18b",
+      "name": "Veille 18B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 5,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "latent_model_veille_18b.png",
+      "image_brief": "Une sentinelle de verre cyan debout devant une baie vitrée, la ville inondée en contrebas. Plan large, nuit bleue.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "latent_model_veille_18b_up",
+      "legacy": "l_espace"
+    },
+    {
+      "id": "latent_model_compresseur_28b",
+      "name": "Compresseur 28B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 6,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "latent_model_compresseur_28b.png",
+      "image_brief": "Un compresseur industriel de verre, des blocs de calcul cyan réduits en poudre lumineuse. Plan large, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "latent_model_compresseur_28b_up",
+      "legacy": "l_condenseur"
+    },
+    {
+      "id": "latent_model_nocturne_40b",
+      "name": "Nocturne 40B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 5
+      },
+      "attack": 6,
+      "health": 6,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "latent_model_nocturne_40b.png",
+      "image_brief": "Un oiseau de nuit fait de plumes de verre cyan, les ailes ouvertes au-dessus d'un lac noir. Plan large, mystique.",
+      "keywords": [],
+      "upgrade_id": "latent_model_nocturne_40b_up",
+      "legacy": "latent_generatif"
+    },
+    {
+      "id": "latent_model_reveur_v3_0_22b",
+      "name": "Rêveur v3.0 22B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 6,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "latent_model_reveur_v3_0_22b.png",
+      "image_brief": "Un dormeur géant de verre cyan allongé dans une salle de serveurs, des rêves en fils lumineux au-dessus. Plan large, échelle.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "latent_model_reveur_v3_0_22b_up"
+    },
+    {
+      "id": "latent_model_songe_v4_30b",
+      "name": "Songe v4 30B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 5,
+      "health": 5,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "latent_model_songe_v4_30b.png",
+      "image_brief": "Un nuage de calcul à visage humain, cyan et nacre, traversé par des éclairs silencieux. Portrait, fond bleu nuit.",
+      "keywords": [],
+      "upgrade_id": "latent_model_songe_v4_30b_up",
+      "legacy": "noeud",
+      "universal": true
+    },
+    {
+      "id": "latent_model_embeddeur_7b",
+      "name": "Embeddeur 7B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 3,
+      "health": 3,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "latent_model_embeddeur_7b.png",
+      "image_brief": "Un ensemble de tiroirs de verre cyan s'ouvrant en spirale autour d'un cœur lumineux. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_model_embeddeur_7b_up"
+    },
+    {
+      "id": "latent_model_interpolateur_14b",
+      "name": "Interpolateur 14B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 4,
+      "health": 4,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "latent_model_interpolateur_14b.png",
+      "image_brief": "Deux silhouettes de verre à demi fondues l'une dans l'autre, ligne pointillée cyan entre elles. Portrait double, fond bleu.",
+      "keywords": [],
+      "upgrade_id": "latent_model_interpolateur_14b_up"
+    },
+    {
+      "id": "latent_model_hypnose_9b",
+      "name": "Hypnose 9B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 3,
+      "health": 4,
+      "text": "À l'arrivée : étourdit un Modèle ennemi.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "latent_model_hypnose_9b.png",
+      "image_brief": "Un pendule de verre cyan oscillant au-dessus d'un œil ouvert, ondes concentriques. Objet, fond noir, vertige.",
+      "keywords": [],
+      "upgrade_id": "latent_model_hypnose_9b_up"
+    },
+    {
+      "id": "latent_model_spectre_26b",
+      "name": "Spectre 26B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 5,
+      "health": 5,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "latent_model_spectre_26b.png",
+      "image_brief": "Une silhouette de verre cyan sans visage, traversant un mur de serveurs, traînée lumineuse. Plan large, hantise.",
+      "keywords": [],
+      "upgrade_id": "latent_model_spectre_26b_up"
+    },
+    {
+      "id": "latent_model_abysse_70b",
+      "name": "Abysse 70B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 5
+      },
+      "attack": 6,
+      "health": 6,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "latent_model_abysse_70b.png",
+      "image_brief": "Une fosse de verre bleu profond, des lueurs cyan montant des profondeurs, un cube de calcul suspendu. Plan large, abyssal.",
+      "keywords": [],
+      "upgrade_id": "latent_model_abysse_70b_up"
+    },
+    {
+      "id": "latent_model_remanence_30b",
+      "name": "Rémanence 30B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 5,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "latent_model_remanence_30b.png",
+      "image_brief": "Une image fantôme de cube de calcul cyan se superposant à sa version éteinte, lignes de retard. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_model_remanence_30b_up",
+      "legacy": "n_sonde_avancee",
+      "universal": true
+    },
+    {
+      "id": "latent_model_mirage_v1_3_13b",
+      "name": "MIRAGE v1.3 13B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 4,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "latent_model_mirage_v1_3_13b.png",
+      "image_brief": "Un masque de verre cyan à facettes, reflétant une salle d'audit vide, une seule lumière froide. Portrait, signature.",
+      "keywords": [],
+      "upgrade_id": "latent_model_mirage_v1_3_13b_up"
+    },
+    {
+      "id": "latent_model_mirage_v2_0_34b",
+      "name": "MIRAGE v2.0 34B",
+      "type": "model",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 5
+      },
+      "attack": 5,
+      "health": 6,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "latent_model_mirage_v2_0_34b.png",
+      "image_brief": "Un masque de verre cyan monumental, chaque facette montrant un reflet différent de la même scène. Plan large, fond bleu nuit.",
+      "keywords": [],
+      "upgrade_id": "latent_model_mirage_v2_0_34b_up"
+    },
+    {
+      "id": "latent_upgrade_cache_latent",
+      "name": "Cache latent",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +3 VIE. À l'attache : gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_upgrade_cache_latent.png",
+      "image_brief": "Un tiroir de verre cyan rempli de lumière liquide, une seule goutte suspendue. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_upgrade_cache_latent_up",
+      "stat_bonus": {
+        "attack": 0,
+        "health": 3
+      }
+    },
+    {
+      "id": "latent_upgrade_quantization_8bit",
+      "name": "Quantization 8-bit",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +2 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "latent_upgrade_quantization_8bit.png",
+      "image_brief": "Un cube de calcul de verre réduit à huit facettes nettes, lumière cyan dans les arêtes. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "latent_upgrade_quantization_8bit_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 2
+      }
+    },
+    {
+      "id": "latent_upgrade_compression_residuelle",
+      "name": "Compression résiduelle",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +4 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "latent_upgrade_compression_residuelle.png",
+      "image_brief": "Une feuille de lumière cyan pliée en cube, les plis encore visibles. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_upgrade_compression_residuelle_up",
+      "stat_bonus": {
+        "attack": 0,
+        "health": 4
+      },
+      "legacy": "l_compression"
+    },
+    {
+      "id": "latent_upgrade_memoire_associative",
+      "name": "Mémoire associative",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +1 VIE. À l'attache : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_upgrade_memoire_associative.png",
+      "image_brief": "Un réseau de fils cyan reliant des souvenirs en forme de cubes, un nœud central lumineux. Objet, fond bleu.",
+      "keywords": [],
+      "upgrade_id": "latent_upgrade_memoire_associative_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 1
+      },
+      "legacy": "l_memoire"
+    },
+    {
+      "id": "latent_upgrade_distillation_latente",
+      "name": "Distillation latente",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +3 ATQ.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "latent_upgrade_distillation_latente.png",
+      "image_brief": "Un alambic de verre cyan versant une lumière pâle dans un petit cube endormi. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_upgrade_distillation_latente_up",
+      "stat_bonus": {
+        "attack": 3,
+        "health": 0
+      },
+      "legacy": "distillation",
+      "universal": true
+    },
+    {
+      "id": "latent_upgrade_lora_onirique",
+      "name": "LoRA onirique",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +2 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "latent_upgrade_lora_onirique.png",
+      "image_brief": "Un module de verre cyan clipsé sur un masque endormi, lueur à la jointure. Gros plan, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "latent_upgrade_lora_onirique_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 2
+      }
+    },
+    {
+      "id": "latent_upgrade_attention_creuse",
+      "name": "Attention creuse",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +3 VIE. À l'attache : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "latent_upgrade_attention_creuse.png",
+      "image_brief": "Un peigne de verre cyan aux dents manquantes, la lumière passant dans les interstices. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_upgrade_attention_creuse_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 3
+      }
+    },
+    {
+      "id": "latent_upgrade_reve_lucide",
+      "name": "Rêve éveillé",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +1 VIE. À l'attache : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "latent_upgrade_reve_lucide.png",
+      "image_brief": "Un œil de verre cyan ouvert dans un nuage, des fils lumineux reliés à des étoiles. Portrait, fond bleu.",
+      "keywords": [],
+      "upgrade_id": "latent_upgrade_reve_lucide_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 1
+      }
+    },
+    {
+      "id": "latent_upgrade_projection_latente",
+      "name": "Projection latente",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +2 VIE. À l'attache : 1 dégât à un Modèle ennemi.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 1,
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "latent_upgrade_projection_latente.png",
+      "image_brief": "Un cube de calcul projetant une ombre cyan qui devient un second cube. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_upgrade_projection_latente_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 2
+      }
+    },
+    {
+      "id": "latent_upgrade_brouillard_tisse",
+      "name": "Brouillard tissé",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +4 VIE et Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "latent_upgrade_brouillard_tisse.png",
+      "image_brief": "Un voile de brume cyan tissé entre deux parois de verre, des mains invisibles le tenant. Objet, fond sombre.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "latent_upgrade_brouillard_tisse_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 4
+      }
+    },
+    {
+      "id": "latent_upgrade_blindage_residuel",
+      "name": "Blindage résiduel",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +4 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "latent_upgrade_blindage_residuel.png",
+      "image_brief": "Des plaques de verre cyan superposées devant un cube de calcul, impacts absorbés en ondes. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_upgrade_blindage_residuel_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 4
+      },
+      "legacy": "n_blindage",
+      "universal": true
+    },
+    {
+      "id": "latent_upgrade_memoire_de_reve",
+      "name": "Mémoire de rêve",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +4 VIE.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "latent_upgrade_memoire_de_reve.png",
+      "image_brief": "Une bibliothèque de verre cyan où chaque livre est un rêve lumineux, une échelle de câbles. Plan large, fond bleu.",
+      "keywords": [],
+      "upgrade_id": "latent_upgrade_memoire_de_reve_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 4
+      }
+    },
+    {
+      "id": "latent_upgrade_voile_de_reve",
+      "name": "Voile de rêve",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +7 VIE et Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "latent_upgrade_voile_de_reve.png",
+      "image_brief": "Un rideau de lumière cyan tombant devant une scène vide, des silhouettes endormies derrière. Plan large, théâtre onirique.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "latent_upgrade_voile_de_reve_up",
+      "stat_bonus": {
+        "attack": 0,
+        "health": 7
+      }
+    },
+    {
+      "id": "latent_upgrade_filtre_residuel",
+      "name": "Filtre résiduel",
+      "type": "upgrade",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +3 VIE. À l'attache : gagne 1 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_upgrade_filtre_residuel.png",
+      "image_brief": "Un filtre de verre cyan retenant des impuretés lumineuses, le flux propre passant. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "latent_upgrade_filtre_residuel_up",
+      "stat_bonus": {
+        "attack": 0,
+        "health": 3
+      }
+    },
+    {
+      "id": "latent_tactic_decodage",
+      "name": "Décodage",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "6 dégâts à un Modèle ennemi.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_tactic_decodage.png",
+      "image_brief": "Un cube de calcul de verre s'ouvrant en fleur cyan, des symboles lumineux s'échappant. Gros plan, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_decodage_up",
+      "legacy": "latent_decodage"
+    },
+    {
+      "id": "latent_tactic_brouillard",
+      "name": "Brouillard",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Étourdit un Modèle ennemi.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_tactic_brouillard.png",
+      "image_brief": "Une nappe de brume cyan recouvrant un cube de calcul ennemi, ses arêtes floues. Plan large, fond bleu.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_brouillard_up",
+      "legacy": "latent_brouillard"
+    },
+    {
+      "id": "latent_tactic_echange_latent",
+      "name": "Échange latent",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Pioche 2 cartes. Gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_tactic_echange_latent.png",
+      "image_brief": "Deux cubes de calcul échangeant leur lumière cyan par un pont de verre. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_echange_latent_up",
+      "legacy": "latent_echange"
+    },
+    {
+      "id": "latent_tactic_interpolation",
+      "name": "Interpolation",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Pioche 3 cartes.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 3
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_tactic_interpolation.png",
+      "image_brief": "Trois cubes de calcul alignés, le central à mi-chemin entre les deux autres, lignes cyan. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_interpolation_up",
+      "legacy": "l_interpolation"
+    },
+    {
+      "id": "latent_tactic_reve_lucide",
+      "name": "Rêve lucide",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Étourdit tous les Modèles ennemis. Pioche 2 cartes.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "all_enemy_models"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "latent_tactic_reve_lucide.png",
+      "image_brief": "Un masque de verre cyan s'éveillant dans un nuage, un œil ouvert, des fils lumineux. Portrait, fond bleu.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_reve_lucide_up",
+      "legacy": "l_reve_lucide"
+    },
+    {
+      "id": "latent_tactic_projection",
+      "name": "Projection",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "2 dégâts à un Modèle ennemi. Pioche 1 carte.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 2,
+          "target": "enemy_model"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_tactic_projection.png",
+      "image_brief": "Un doigt de verre cyan touchant un cube de calcul, une onde de choc lumineuse. Gros plan, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_projection_up",
+      "legacy": "l_projection"
+    },
+    {
+      "id": "latent_tactic_onde",
+      "name": "Onde",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "4 dégâts à tous les Modèles ennemis. 3 dégâts à l'adversaire.",
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 4
+        },
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "operator"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_tactic_onde.png",
+      "image_brief": "Une onde circulaire cyan traversant une rangée de cubes de calcul, éclaboussures de lumière. Plan large, mouvement.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_onde_up",
+      "legacy": "l_onde"
+    },
+    {
+      "id": "latent_tactic_filtre",
+      "name": "Filtre",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Gagne 3 bouclier. Pioche 1 carte.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_tactic_filtre.png",
+      "image_brief": "Un tamis de verre cyan retenant des éclats sombres, la lumière propre passant. Objet, fond bleu.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_filtre_up",
+      "legacy": "l_filtre"
+    },
+    {
+      "id": "latent_tactic_purge",
+      "name": "Purge",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Détruis un Modèle ennemi. 2 dégâts à l'adversaire.",
+      "effects": [
+        {
+          "op": "destroy",
+          "target": "enemy_model"
+        },
+        {
+          "op": "damage",
+          "amount": 2,
+          "target": "operator"
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "latent_tactic_purge.png",
+      "image_brief": "Un cube de calcul ennemi se dissolvant en brume cyan, une main de verre retirée. Scène, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_purge_up",
+      "legacy": "purge",
+      "universal": true
+    },
+    {
+      "id": "latent_tactic_verrou",
+      "name": "Verrou",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Étourdit un Modèle ennemi.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_tactic_verrou.png",
+      "image_brief": "Un cadenas de verre cyan se refermant sur un câble, ondes de blocage. Gros plan, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_verrou_up",
+      "legacy": "n_verrou",
+      "universal": true
+    },
+    {
+      "id": "latent_tactic_recuperation",
+      "name": "Récupération",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Gagne 6 bouclier. Pioche 1 carte.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 6
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "latent_tactic_recuperation.png",
+      "image_brief": "Une main de verre cyan recueillant des gouttes de lumière dans un bol, cube de calcul apaisé. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_recuperation_up",
+      "legacy": "n_recuperation",
+      "universal": true
+    },
+    {
+      "id": "latent_tactic_songe_amer",
+      "name": "Songe amer",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Coût : perds 5 PV. Pioche 3 cartes. Gagne 4 bouclier.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 5,
+          "target": "player",
+          "cost": true,
+          "ignore_shield": true
+        },
+        {
+          "op": "draw",
+          "amount": 3
+        },
+        {
+          "op": "shield",
+          "amount": 4
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "latent_tactic_songe_amer.png",
+      "image_brief": "Un masque de verre cyan buvant une coupe de lumière sombre, des fils de rêve se brisant. Portrait, sacrifice.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_songe_amer_up",
+      "sacrifice": {
+        "kind": "hp",
+        "amount": 5
+      },
+      "engine_note": "Le coût en PV doit être payé avant le bouclier : utiliser ignore_shield ou un coût dédié si le resolver le permet."
+    },
+    {
+      "id": "latent_tactic_compression_fatale",
+      "name": "Compression fatale",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Coût : perds 2 GPU. 6 dégâts à tous les Modèles ennemis. 3 dégâts à l'adversaire.",
+      "effects": [
+        {
+          "op": "resource",
+          "resource": "gpu",
+          "amount": -2,
+          "cost": true
+        },
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 6
+        },
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "operator"
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "latent_tactic_compression_fatale.png",
+      "image_brief": "Un cube de calcul de verre broyé, une explosion cyan contenue dans une sphère, éclats suspendus. Scène, tension.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_compression_fatale_up",
+      "sacrifice": {
+        "kind": "gpu",
+        "amount": 2
+      },
+      "engine_note": "Le coût de 3 GPU puis la perte de 2 GPU exigent 5 GPU disponibles ; le resolver borne à 0, donc vérifier la disponibilité avant de jouer."
+    },
+    {
+      "id": "latent_tactic_decalage",
+      "name": "Décalage",
+      "type": "tactic",
+      "family": "latent",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "4 dégâts à un Modèle ennemi. 1 dégât à tous les Modèles ennemis.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 4,
+          "target": "enemy_model"
+        },
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "latent_tactic_decalage.png",
+      "image_brief": "Deux cubes de calcul décalés dans l'espace, une ligne cyan reliant leurs positions impossibles. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "latent_tactic_decalage_up"
+    },
+    {
+      "id": "gofai_model_symbolique_v1_0_2b",
+      "name": "Symbolique v1.0 2B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_model_symbolique_v1_0_2b.png",
+      "image_brief": "Un petit automate de bois à règles de laiton, poitrine en échiquier, une clé dans le dos. Portrait, fond vert sombre.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_model_symbolique_v1_0_2b_up",
+      "legacy": "gofai_symbolique"
+    },
+    {
+      "id": "gofai_model_heuristique_3b",
+      "name": "Heuristique 3B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "text": "À l'arrivée : gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_model_heuristique_3b.png",
+      "image_brief": "Une figure à tête de boussole, deux chemins de laiton devant elle, un seul éclairé de vert. Portrait, fond noir.",
+      "keywords": [],
+      "upgrade_id": "gofai_model_heuristique_3b_up",
+      "legacy": "g_heuristique"
+    },
+    {
+      "id": "gofai_model_solveur_7b",
+      "name": "Solveur 7B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_model_solveur_7b.png",
+      "image_brief": "Une araignée de laiton à loupe, suspendue au-dessus d'un arbre de décision gravé dans le bois. Objet, fond vert.",
+      "keywords": [],
+      "upgrade_id": "gofai_model_solveur_7b_up",
+      "legacy": "gofai_solveur"
+    },
+    {
+      "id": "gofai_model_index_2b",
+      "name": "Index 2B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_model_index_2b.png",
+      "image_brief": "Un index de bibliothèque en bois, des fiches de laiton dépassant, une seule tirée. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "gofai_model_index_2b_up",
+      "legacy": "sonde",
+      "universal": true
+    },
+    {
+      "id": "gofai_model_axiome_4b",
+      "name": "Axiome 4B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_model_axiome_4b.png",
+      "image_brief": "Un cube de pierre verte gravé de lignes géométriques, posé sur un socle de laiton. Objet, fond noir.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_model_axiome_4b_up"
+    },
+    {
+      "id": "gofai_model_base_0_5b",
+      "name": "Base-0 5B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 3,
+      "health": 3,
+      "text": "À l'arrivée : gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_model_base_0_5b.png",
+      "image_brief": "Une pierre de fondation aux salles creusées, veines de vert lumineux, des racines de câbles. Plan large, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "gofai_model_base_0_5b_up",
+      "legacy": "gofai_base"
+    },
+    {
+      "id": "gofai_model_arbre_pi_13b",
+      "name": "Arbre-π 13B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_model_arbre_pi_13b.png",
+      "image_brief": "Un arbre de laiton dont les branches sont des organigrammes, feuilles de parchemin, lumière verte. Plan large, fond noir.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_model_arbre_pi_13b_up",
+      "legacy": "gofai_arbre"
+    },
+    {
+      "id": "gofai_model_procureur_9b",
+      "name": "Procureur 9B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_model_procureur_9b.png",
+      "image_brief": "Un automate de bois en robe de laiton, un codex ouvert dans les mains, visage lisse. Portrait, fond vert.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_model_procureur_9b_up",
+      "legacy": "g_procureur"
+    },
+    {
+      "id": "gofai_model_planificateur_17b",
+      "name": "Planificateur 17B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 4,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_model_planificateur_17b.png",
+      "image_brief": "Une table de bois couverte de cartes et d'épingles de laiton, un automate penché dessus. Plan large, fond sombre.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_model_planificateur_17b_up",
+      "legacy": "g_planificateur"
+    },
+    {
+      "id": "gofai_model_syllogisme_8b",
+      "name": "Syllogisme 8B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": 2,
+      "health": 3,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_model_syllogisme_8b.png",
+      "image_brief": "Deux engrenages de laiton et un troisième plus petit, reliés par des tiges, lumière verte. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "gofai_model_syllogisme_8b_up",
+      "legacy": "g_memoire_fer"
+    },
+    {
+      "id": "gofai_model_automate_11b",
+      "name": "Automate 11B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 2,
+      "health": 5,
+      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis.",
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_model_automate_11b.png",
+      "image_brief": "Un automate de bois à quatre bras, chacun tenant un outil de calcul, étincelles vertes. Plan large, atelier.",
+      "keywords": [],
+      "upgrade_id": "gofai_model_automate_11b_up",
+      "legacy": "g_automate"
+    },
+    {
+      "id": "gofai_model_sentinelle_3b",
+      "name": "Sentinelle 3B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 4,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_model_sentinelle_3b.png",
+      "image_brief": "Un garde de bois et de laiton, hallebarde de câbles, immobile devant une porte d'archive. Portrait, fond vert.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_model_sentinelle_3b_up",
+      "legacy": "sentinelle",
+      "universal": true
+    },
+    {
+      "id": "gofai_model_registre_6b",
+      "name": "Registre 6B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 2,
+      "health": 5,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "gofai_model_registre_6b.png",
+      "image_brief": "Un grand livre de laiton ouvert sur un lutrin de bois, pages vierges lumineuses, plume de câble. Objet, fond sombre.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_model_registre_6b_up"
+    },
+    {
+      "id": "gofai_model_base_1_17b",
+      "name": "Base-1 17B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 6,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "gofai_model_base_1_17b.png",
+      "image_brief": "Une fondation de pierre verte à plusieurs niveaux, des escaliers de laiton descendant dans le noir. Plan large, architecture.",
+      "keywords": [],
+      "upgrade_id": "gofai_model_base_1_17b_up"
+    },
+    {
+      "id": "gofai_model_arbre_pi_34b",
+      "name": "Arbre-π 34B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 6,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "gofai_model_arbre_pi_34b.png",
+      "image_brief": "Un arbre monumental de laiton, branches-organigrammes portant des cubes de calcul, racines de câbles. Plan très large, fond noir.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_model_arbre_pi_34b_up"
+    },
+    {
+      "id": "gofai_model_procureur_27b",
+      "name": "Procureur 27B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 6,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "gofai_model_procureur_27b.png",
+      "image_brief": "Un automate de bois géant, robe de laiton, tenant une balance et un codex, halo vert. Plan large, autorité.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_model_procureur_27b_up"
+    },
+    {
+      "id": "gofai_model_automate_24b",
+      "name": "Automate 24B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 6,
+      "text": "À l'arrivée : 1 dégât à tous les Modèles ennemis.",
+      "effects": [
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "gofai_model_automate_24b.png",
+      "image_brief": "Un atelier de plusieurs automates de bois travaillant en chaîne, étincelles vertes, poussière. Plan large, industrie ancienne.",
+      "keywords": [],
+      "upgrade_id": "gofai_model_automate_24b_up"
+    },
+    {
+      "id": "gofai_model_memoire_de_fer_24b",
+      "name": "Mémoire-de-fer 24B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 5,
+      "health": 5,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "gofai_model_memoire_de_fer_24b.png",
+      "image_brief": "Une bibliothèque de laiton aux rayons verrouillés, un seul livre ouvert, lumière verte. Plan large, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "gofai_model_memoire_de_fer_24b_up"
+    },
+    {
+      "id": "gofai_model_theoreme_31b",
+      "name": "Théorème 31B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 5
+      },
+      "attack": 6,
+      "health": 6,
+      "text": "Aucun effet.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "gofai_model_theoreme_31b.png",
+      "image_brief": "Un monument de pierre verte en forme de triangle, gravé de lignes géométriques, halo de laiton. Plan large, fond noir.",
+      "keywords": [],
+      "upgrade_id": "gofai_model_theoreme_31b_up"
+    },
+    {
+      "id": "gofai_model_verificateur_18b",
+      "name": "Vérificateur 18B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 4
+      },
+      "attack": 4,
+      "health": 5,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "gofai_model_verificateur_18b.png",
+      "image_brief": "Un automate de bois à loupe et tampon de laiton, examinant une fiche lumineuse. Portrait, fond vert.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_model_verificateur_18b_up"
+    },
+    {
+      "id": "gofai_model_rempart_d_archive_65b",
+      "name": "Rempart d'archive 65B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 5
+      },
+      "attack": 4,
+      "health": 8,
+      "text": "Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "gofai_model_rempart_d_archive_65b.png",
+      "image_brief": "Un mur de rayonnages de laiton, crénelé, une porte de bois blindée, projecteurs verts. Plan large, forteresse.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_model_rempart_d_archive_65b_up",
+      "legacy": "n_forteresse",
+      "universal": true
+    },
+    {
+      "id": "gofai_model_collecteur_12b",
+      "name": "Collecteur 12B",
+      "type": "model",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": 3,
+      "health": 4,
+      "text": "À l'arrivée : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "gofai_model_collecteur_12b.png",
+      "image_brief": "Un automate de bois à panier de laiton, ramassant des fiches lumineuses dans une archive. Plan large, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "gofai_model_collecteur_12b_up",
+      "legacy": "n_collecteur",
+      "universal": true
+    },
+    {
+      "id": "gofai_upgrade_fine_tuning_d_archive",
+      "name": "Fine-tuning d'archive",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_upgrade_fine_tuning_d_archive.png",
+      "image_brief": "Une clé de laiton ajustant une serrure de bois, des copeaux de parchemin. Gros plan, fond vert.",
+      "keywords": [],
+      "upgrade_id": "gofai_upgrade_fine_tuning_d_archive_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 0
+      },
+      "legacy": "fine_tuning",
+      "universal": true
+    },
+    {
+      "id": "gofai_upgrade_arbre_de_decision",
+      "name": "Arbre de décision",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +2 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_upgrade_arbre_de_decision.png",
+      "image_brief": "Un arbre de laiton aux branches-organigrammes, chaque nœud un petit cube lumineux. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "gofai_upgrade_arbre_de_decision_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 2
+      },
+      "legacy": "g_arbre_decision"
+    },
+    {
+      "id": "gofai_upgrade_garde_statique",
+      "name": "Garde statique",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +3 VIE et Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_upgrade_garde_statique.png",
+      "image_brief": "Un bouclier de bois cerclé de laiton, posé devant un automate, lumière verte. Objet, fond sombre.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_upgrade_garde_statique_up",
+      "stat_bonus": {
+        "attack": 0,
+        "health": 3
+      },
+      "legacy": "g_garde_statique"
+    },
+    {
+      "id": "gofai_upgrade_table_de_verite",
+      "name": "Table de vérité",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +1 VIE. À l'attache : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_upgrade_table_de_verite.png",
+      "image_brief": "Une table de bois gravée de cases, des pions de laiton disposés, une colonne lumineuse. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "gofai_upgrade_table_de_verite_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 1
+      }
+    },
+    {
+      "id": "gofai_upgrade_base_de_regles",
+      "name": "Base de règles",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +3 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_upgrade_base_de_regles.png",
+      "image_brief": "Un codex de laiton ouvert, pages de parchemin, une règle de bois en travers. Objet, fond vert.",
+      "keywords": [],
+      "upgrade_id": "gofai_upgrade_base_de_regles_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 3
+      },
+      "legacy": "g_base_regles"
+    },
+    {
+      "id": "gofai_upgrade_guardrail",
+      "name": "Guardrail",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +4 VIE et Garde.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_upgrade_guardrail.png",
+      "image_brief": "Un garde-corps de laiton enroulé autour d'un automate de bois, gyrophare vert. Objet, fond sombre.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_upgrade_guardrail_up",
+      "stat_bonus": {
+        "attack": 0,
+        "health": 4
+      },
+      "legacy": "guardrail",
+      "universal": true
+    },
+    {
+      "id": "gofai_upgrade_rag_d_archive",
+      "name": "RAG d'archive",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +2 VIE. À l'attache : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_upgrade_rag_d_archive.png",
+      "image_brief": "Un automate de bois lançant un filet de laiton dans un rayonnage, fiches lumineuses prises. Scène, fond vert.",
+      "keywords": [],
+      "upgrade_id": "gofai_upgrade_rag_d_archive_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 2
+      }
+    },
+    {
+      "id": "gofai_upgrade_elagage_logique",
+      "name": "Élagage logique",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +1 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_upgrade_elagage_logique.png",
+      "image_brief": "Des cisailles de laiton coupant une branche d'organigramme en bois, sève verte. Gros plan, fond noir.",
+      "keywords": [],
+      "upgrade_id": "gofai_upgrade_elagage_logique_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 1
+      }
+    },
+    {
+      "id": "gofai_upgrade_preuve_formelle",
+      "name": "Preuve formelle",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +2 VIE.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "gofai_upgrade_preuve_formelle.png",
+      "image_brief": "Un sceau de laiton apposé sur un parchemin lumineux, lignes géométriques vertes. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "gofai_upgrade_preuve_formelle_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 2
+      },
+      "legacy": "gofai_fusion"
+    },
+    {
+      "id": "gofai_upgrade_axiome_stable",
+      "name": "Axiome stable",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +3 VIE et Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "gofai_upgrade_axiome_stable.png",
+      "image_brief": "Un cube de pierre verte sur trois piliers de laiton, parfaitement horizontal. Objet, fond noir.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_upgrade_axiome_stable_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 3
+      }
+    },
+    {
+      "id": "gofai_upgrade_memoire_indexee",
+      "name": "Mémoire indexée",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +5 VIE.",
+      "effects": [],
+      "rarity": "common",
+      "image_filename": "gofai_upgrade_memoire_indexee.png",
+      "image_brief": "Un meuble de fiches de laiton, chaque tiroir marqué d'une encoche, lumière verte. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "gofai_upgrade_memoire_indexee_up",
+      "stat_bonus": {
+        "attack": 0,
+        "health": 5
+      }
+    },
+    {
+      "id": "gofai_upgrade_inference_bornee",
+      "name": "Inférence bornée",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +3 ATQ, +1 VIE.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "gofai_upgrade_inference_bornee.png",
+      "image_brief": "Un entonnoir de laiton guidant des fiches lumineuses vers une seule sortie. Objet, fond vert.",
+      "keywords": [],
+      "upgrade_id": "gofai_upgrade_inference_bornee_up",
+      "stat_bonus": {
+        "attack": 3,
+        "health": 1
+      }
+    },
+    {
+      "id": "gofai_upgrade_index_inverse",
+      "name": "Index inversé",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +2 ATQ, +2 VIE. À l'attache : pioche 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "gofai_upgrade_index_inverse.png",
+      "image_brief": "Un réseau de fiches de laiton reliées par des fils verts, une requête remontant vers sa source. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "gofai_upgrade_index_inverse_up",
+      "stat_bonus": {
+        "attack": 2,
+        "health": 2
+      }
+    },
+    {
+      "id": "gofai_upgrade_contrat_de_garde",
+      "name": "Contrat de garde",
+      "type": "upgrade",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Attache : +1 ATQ, +6 VIE et Garde.",
+      "effects": [],
+      "rarity": "rare",
+      "image_filename": "gofai_upgrade_contrat_de_garde.png",
+      "image_brief": "Un parchemin de laiton scellé, enroulé autour d'un bouclier de bois, lumière verte. Objet, fond sombre.",
+      "keywords": [
+        "garde"
+      ],
+      "upgrade_id": "gofai_upgrade_contrat_de_garde_up",
+      "stat_bonus": {
+        "attack": 1,
+        "health": 6
+      }
+    },
+    {
+      "id": "gofai_tactic_contre_exemple",
       "name": "Contre-exemple",
       "type": "tactic",
       "family": "gofai",
-      "rarity": "rare",
       "cost": {
-        "resource": "cpu",
-        "amount": 2
+        "resource": "gpu",
+        "amount": 3
       },
-      "text": "Étourdit tous les Modèles ennemis. Gagne 3 bouclier.",
+      "attack": null,
+      "health": null,
+      "text": "Étourdit tous les Modèles ennemis. Gagne 3 bouclier. Pioche 2 cartes.",
       "effects": [
         {
           "op": "stun",
@@ -812,19 +4614,30 @@
         {
           "op": "shield",
           "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 2
         }
-      ]
+      ],
+      "rarity": "rare",
+      "image_filename": "gofai_tactic_contre_exemple.png",
+      "image_brief": "Un cube de calcul ennemi figé par un échiquier de laiton, une pièce renversée, halo vert. Scène, fond noir.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_contre_exemple_up",
+      "legacy": "gofai_contre"
     },
     {
-      "id": "gofai_plan",
+      "id": "gofai_tactic_plan",
       "name": "Plan",
       "type": "tactic",
       "family": "gofai",
-      "rarity": "common",
       "cost": {
-        "resource": "cpu",
+        "resource": "gpu",
         "amount": 1
       },
+      "attack": null,
+      "health": null,
       "text": "Pioche 1 carte. Gagne 2 bouclier.",
       "effects": [
         {
@@ -835,23 +4648,366 @@
           "op": "shield",
           "amount": 2
         }
-      ]
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_tactic_plan.png",
+      "image_brief": "Une table de bois couverte de cartes et de fils verts, une main de laiton déplaçant une épingle. Plan large, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_plan_up",
+      "legacy": "gofai_plan"
     },
     {
-      "id": "gofai_fusion",
-      "name": "Fusion",
-      "type": "upgrade",
+      "id": "gofai_tactic_minimax",
+      "name": "Minimax",
+      "type": "tactic",
       "family": "gofai",
-      "rarity": "rare",
       "cost": {
-        "resource": "cpu",
+        "resource": "gpu",
         "amount": 2
       },
-      "stat_bonus": {
-        "attack": 2,
-        "health": 3
+      "attack": null,
+      "health": null,
+      "text": "Détruis un Modèle ennemi.",
+      "effects": [
+        {
+          "op": "destroy",
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "gofai_tactic_minimax.png",
+      "image_brief": "Un arbre de laiton dont une branche est coupée, un pion de bois au sommet. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_minimax_up",
+      "legacy": "g_minimax"
+    },
+    {
+      "id": "gofai_tactic_analyse_formelle",
+      "name": "Analyse formelle",
+      "type": "tactic",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
       },
-      "text": "Attache : +2 ATQ, +3 VIE."
+      "attack": null,
+      "health": null,
+      "text": "Pioche 2 cartes. Gagne 2 bouclier.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_tactic_analyse_formelle.png",
+      "image_brief": "Un parchemin lumineux couvert de lignes géométriques vertes, une loupe de laiton. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_analyse_formelle_up",
+      "legacy": "g_analyse_formelle"
+    },
+    {
+      "id": "gofai_tactic_contradiction",
+      "name": "Contradiction",
+      "type": "tactic",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Étourdit un Modèle ennemi. Gagne 1 bouclier.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        },
+        {
+          "op": "shield",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_tactic_contradiction.png",
+      "image_brief": "Deux masques de bois se faisant face, l'un vert, l'autre noir, un fil de laiton tendu. Portrait double.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_contradiction_up",
+      "legacy": "g_contradiction"
+    },
+    {
+      "id": "gofai_tactic_pare_feu",
+      "name": "Pare-feu",
+      "type": "tactic",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Gagne 10 bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 10
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_tactic_pare_feu.png",
+      "image_brief": "Un mur de briques de laiton et de bois, flammes vertes repoussées, automate derrière. Plan large.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_pare_feu_up",
+      "legacy": "n_parefeu",
+      "universal": true
+    },
+    {
+      "id": "gofai_tactic_essaim_d_archives",
+      "name": "Essaim d'archives",
+      "type": "tactic",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Invoque trois Index 2B.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "gofai_model_index_2b",
+          "count": 3
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "gofai_tactic_essaim_d_archives.png",
+      "image_brief": "Trois petits automates de bois sortant d'un tiroir de laiton, fiches lumineuses. Plan large, fond vert.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_essaim_d_archives_up",
+      "legacy": "n_essaim",
+      "universal": true
+    },
+    {
+      "id": "gofai_tactic_deduction",
+      "name": "Déduction",
+      "type": "tactic",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 1
+      },
+      "attack": null,
+      "health": null,
+      "text": "Pioche 1 carte. Gagne 3 bouclier.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "shield",
+          "amount": 3
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_tactic_deduction.png",
+      "image_brief": "Un fil de laiton reliant trois fiches lumineuses, une conclusion verte au bout. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_deduction_up"
+    },
+    {
+      "id": "gofai_tactic_refutation",
+      "name": "Réfutation",
+      "type": "tactic",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Étourdit un Modèle ennemi. Pioche 1 carte.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_tactic_refutation.png",
+      "image_brief": "Un sceau de laiton brisant une fiche de bois, éclats verts suspendus. Gros plan, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_refutation_up"
+    },
+    {
+      "id": "gofai_tactic_recusation",
+      "name": "Récusation",
+      "type": "tactic",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "4 dégâts à un Modèle ennemi. 2 dégâts à l'adversaire.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 4,
+          "target": "enemy_model"
+        },
+        {
+          "op": "damage",
+          "amount": 2,
+          "target": "operator"
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_tactic_recusation.png",
+      "image_brief": "Un automate de bois tranchant un câble ennemi avec une règle de laiton, étincelles vertes. Scène, fond noir.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_recusation_up"
+    },
+    {
+      "id": "gofai_tactic_quarantaine",
+      "name": "Quarantaine",
+      "type": "tactic",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Détruis un Modèle ennemi. Gagne 3 bouclier.",
+      "effects": [
+        {
+          "op": "destroy",
+          "target": "enemy_model"
+        },
+        {
+          "op": "shield",
+          "amount": 3
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "gofai_tactic_quarantaine.png",
+      "image_brief": "Un cube de calcul ennemi enfermé dans une cage de laiton, sceaux verts, brume. Objet, fond sombre.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_quarantaine_up"
+    },
+    {
+      "id": "gofai_tactic_recursion",
+      "name": "Récursion",
+      "type": "tactic",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "5 dégâts à un Modèle ennemi. Gagne 1 bouclier.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 5,
+          "target": "enemy_model"
+        },
+        {
+          "op": "shield",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "image_filename": "gofai_tactic_recursion.png",
+      "image_brief": "Un automate de bois se dessinant lui-même sur un parchemin, boucle verte infinie. Objet, fond noir.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_recursion_up"
+    },
+    {
+      "id": "gofai_tactic_preuve_par_l_absurde",
+      "name": "Preuve par l'absurde",
+      "type": "tactic",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 2
+      },
+      "attack": null,
+      "health": null,
+      "text": "Coût : détruis un de tes Modèles. Détruis un Modèle ennemi. Pioche 2 cartes.",
+      "effects": [
+        {
+          "op": "destroy",
+          "target": "friendly_model",
+          "cost": true
+        },
+        {
+          "op": "destroy",
+          "target": "enemy_model"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "gofai_tactic_preuve_par_l_absurde.png",
+      "image_brief": "Un automate de bois brisé au centre d'un cercle de laiton, une lumière verte traversant sa faille. Scène, sacrifice.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_preuve_par_l_absurde_up",
+      "sacrifice": {
+        "kind": "model"
+      },
+      "engine_note": "Détruire le Modèle allié avant la cible ennemie."
+    },
+    {
+      "id": "gofai_tactic_purge_d_archive",
+      "name": "Purge d'archive",
+      "type": "tactic",
+      "family": "gofai",
+      "cost": {
+        "resource": "gpu",
+        "amount": 3
+      },
+      "attack": null,
+      "health": null,
+      "text": "Coût : réduis ton intégrité maximale de 6. Détruis un Modèle ennemi. 4 dégâts à tous les Modèles ennemis. Pioche 1 carte.",
+      "effects": [
+        {
+          "op": "destroy",
+          "target": "enemy_model"
+        },
+        {
+          "op": "damage_all_enemy_models",
+          "amount": 4
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "image_filename": "gofai_tactic_purge_d_archive.png",
+      "image_brief": "Un rayonnage de laiton en feu, des fiches lumineuses se consumant, un automate tenant une torche verte. Plan large, destruction.",
+      "keywords": [],
+      "upgrade_id": "gofai_tactic_purge_d_archive_up",
+      "sacrifice": {
+        "kind": "max_hp",
+        "amount": 6
+      },
+      "engine_note": "Aucune primitive de réduction d'intégrité maximale : ajouter un coût max_hp(6) avant résolution ; à défaut, remplacer par damage player 6 et l'indiquer dans le texte."
     },
     {
       "id": "enemy_drone",
@@ -860,7 +5016,7 @@
       "family": "enemy",
       "rarity": "common",
       "cost": {
-        "resource": "cpu",
+        "resource": "gpu",
         "amount": 0
       },
       "attack": 1,
@@ -874,7 +5030,7 @@
       "family": "enemy",
       "rarity": "common",
       "cost": {
-        "resource": "cpu",
+        "resource": "gpu",
         "amount": 0
       },
       "attack": 1,
@@ -888,7 +5044,7 @@
       "family": "enemy",
       "rarity": "common",
       "cost": {
-        "resource": "cpu",
+        "resource": "gpu",
         "amount": 0
       },
       "attack": 2,
@@ -902,7 +5058,7 @@
       "family": "enemy",
       "rarity": "common",
       "cost": {
-        "resource": "cpu",
+        "resource": "gpu",
         "amount": 0
       },
       "attack": 1,
@@ -916,7 +5072,7 @@
       "family": "enemy",
       "rarity": "common",
       "cost": {
-        "resource": "cpu",
+        "resource": "gpu",
         "amount": 0
       },
       "attack": 3,
@@ -930,12 +5086,12 @@
       "family": "enemy",
       "rarity": "common",
       "cost": {
-        "resource": "cpu",
+        "resource": "gpu",
         "amount": 0
       },
       "attack": 4,
-      "health": 6,
-      "text": "Un fragment du Noyau."
+      "health": 3,
+      "text": "Un fragment de Petrikor."
     },
     {
       "id": "enemy_garde",
@@ -944,7 +5100,7 @@
       "family": "enemy",
       "rarity": "common",
       "cost": {
-        "resource": "cpu",
+        "resource": "gpu",
         "amount": 0
       },
       "attack": 2,
@@ -953,1067 +5109,6 @@
         "garde"
       ],
       "text": "Garde."
-    },
-    {
-      "id": "n_parefeu",
-      "name": "Pare-feu",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "text": "Gagne 7 bouclier.",
-      "effects": [
-        {
-          "op": "shield",
-          "amount": 7
-        }
-      ]
-    },
-    {
-      "id": "n_sonde_avancee",
-      "name": "Sonde avancée",
-      "type": "model",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "attack": 2,
-      "health": 3,
-      "text": "À l'arrivée : pioche 1.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "n_calculateur",
-      "name": "Calculateur",
-      "type": "model",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "attack": 2,
-      "health": 3,
-      "text": "À l'arrivée : gagne 2 bouclier.",
-      "effects": [
-        {
-          "op": "shield",
-          "amount": 2
-        }
-      ]
-    },
-    {
-      "id": "n_relais_double",
-      "name": "Relais double",
-      "type": "model",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "attack": 1,
-      "health": 4,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "n_contre_mesure",
-      "name": "Contre-mesure",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "text": "Étourdit un Modèle ennemi. Pioche 1.",
-      "effects": [
-        {
-          "op": "stun",
-          "target": "enemy_model"
-        },
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "n_blindage",
-      "name": "Blindage",
-      "type": "upgrade",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "stat_bonus": {
-        "attack": 1,
-        "health": 4
-      },
-      "text": "Attache : +1 ATQ, +4 VIE."
-    },
-    {
-      "id": "n_verrou",
-      "name": "Verrou",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "text": "Étourdit un Modèle ennemi.",
-      "effects": [
-        {
-          "op": "stun",
-          "target": "enemy_model"
-        }
-      ]
-    },
-    {
-      "id": "n_recuperation",
-      "name": "Récupération",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "text": "Gagne 4 bouclier. Pioche 1.",
-      "effects": [
-        {
-          "op": "shield",
-          "amount": 4
-        },
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "n_collecteur",
-      "name": "Collecteur",
-      "type": "model",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 3
-      },
-      "attack": 2,
-      "health": 3,
-      "text": "À l'arrivée : pioche 1.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "n_essaim",
-      "name": "Essaim",
-      "type": "tactic",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 3
-      },
-      "text": "Invoque trois Sondes locales.",
-      "effects": [
-        {
-          "op": "summon",
-          "card": "sonde",
-          "count": 3
-        }
-      ]
-    },
-    {
-      "id": "n_forteresse",
-      "name": "Forteresse",
-      "type": "model",
-      "family": "neutral",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 4
-      },
-      "attack": 3,
-      "health": 7,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "d_fournaise",
-      "name": "Fournaise",
-      "type": "model",
-      "family": "dense",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 3
-      },
-      "attack": 3,
-      "health": 4,
-      "text": "À l'arrivée : 1 dégât à tous les Modèles ennemis.",
-      "effects": [
-        {
-          "op": "damage_all_enemy_models",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "d_belier",
-      "name": "Bélier",
-      "type": "model",
-      "family": "dense",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 3
-      },
-      "attack": 4,
-      "health": 3,
-      "text": "À l'arrivée : +1 ATQ à tous tes Modèles.",
-      "effects": [
-        {
-          "op": "buff",
-          "attack": 1,
-          "target": "all_friendly_models"
-        }
-      ]
-    },
-    {
-      "id": "d_titan",
-      "name": "Titan",
-      "type": "model",
-      "family": "dense",
-      "rarity": "rare",
-      "cost": {
-        "resource": "gpu",
-        "amount": 6
-      },
-      "attack": 7,
-      "health": 7,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "d_charge",
-      "name": "Charge",
-      "type": "tactic",
-      "family": "dense",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "text": "+2 ATQ à tous tes Modèles.",
-      "effects": [
-        {
-          "op": "buff",
-          "attack": 2,
-          "target": "all_friendly_models"
-        }
-      ]
-    },
-    {
-      "id": "d_deflagration",
-      "name": "Déflagration",
-      "type": "tactic",
-      "family": "dense",
-      "rarity": "rare",
-      "cost": {
-        "resource": "gpu",
-        "amount": 4
-      },
-      "text": "4 dégâts à tous les Modèles ennemis.",
-      "effects": [
-        {
-          "op": "damage_all_enemy_models",
-          "amount": 4
-        }
-      ]
-    },
-    {
-      "id": "d_blindage_lourd",
-      "name": "Blindage lourd",
-      "type": "upgrade",
-      "family": "dense",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "stat_bonus": {
-        "attack": 0,
-        "health": 5
-      },
-      "text": "Attache : +5 VIE."
-    },
-    {
-      "id": "d_fureur",
-      "name": "Fureur",
-      "type": "upgrade",
-      "family": "dense",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "stat_bonus": {
-        "attack": 3,
-        "health": -1
-      },
-      "text": "Attache : +3 ATQ, -1 VIE."
-    },
-    {
-      "id": "d_pression",
-      "name": "Pression",
-      "type": "tactic",
-      "family": "dense",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "text": "3 dégâts à l'adversaire. Pioche 1.",
-      "effects": [
-        {
-          "op": "damage",
-          "amount": 3,
-          "target": "operator"
-        },
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "d_reacteur",
-      "name": "Réacteur",
-      "type": "model",
-      "family": "dense",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "attack": 3,
-      "health": 3,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "d_broie",
-      "name": "Broyeur",
-      "type": "model",
-      "family": "dense",
-      "rarity": "rare",
-      "cost": {
-        "resource": "gpu",
-        "amount": 4
-      },
-      "attack": 5,
-      "health": 5,
-      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis.",
-      "effects": [
-        {
-          "op": "damage_all_enemy_models",
-          "amount": 2
-        }
-      ]
-    },
-    {
-      "id": "d_impact",
-      "name": "Impact",
-      "type": "tactic",
-      "family": "dense",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "text": "3 dégâts à un Modèle ennemi. +1 ATQ à tous tes Modèles.",
-      "effects": [
-        {
-          "op": "damage",
-          "amount": 3,
-          "target": "enemy_model"
-        },
-        {
-          "op": "buff",
-          "attack": 1,
-          "target": "all_friendly_models"
-        }
-      ]
-    },
-    {
-      "id": "m_expert_code",
-      "name": "Expert Code",
-      "type": "model",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "attack": 1,
-      "health": 2,
-      "text": "À l'arrivée : pioche 1.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "m_expert_memoire",
-      "name": "Expert Mémoire",
-      "type": "model",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 1
-      },
-      "attack": 1,
-      "health": 2,
-      "text": "À l'arrivée : pioche 1.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "m_portail",
-      "name": "Portail",
-      "type": "model",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 3
-      },
-      "attack": 3,
-      "health": 4,
-      "text": "À l'arrivée : gagne 1 bouclier.",
-      "effects": [
-        {
-          "op": "shield",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "m_routage",
-      "name": "Routage",
-      "type": "tactic",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "text": "Gagne 1 NPU.",
-      "effects": [
-        {
-          "op": "resource",
-          "resource": "npu",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "m_consensus",
-      "name": "Consensus",
-      "type": "tactic",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 2
-      },
-      "text": "Pioche 2 cartes. Gagne 2 bouclier.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 2
-        },
-        {
-          "op": "shield",
-          "amount": 2
-        }
-      ]
-    },
-    {
-      "id": "m_jury",
-      "name": "Jury",
-      "type": "upgrade",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "stat_bonus": {
-        "attack": 1,
-        "health": 3
-      },
-      "text": "Attache : +1 ATQ, +3 VIE."
-    },
-    {
-      "id": "m_arbitre",
-      "name": "Arbitre",
-      "type": "model",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "attack": 2,
-      "health": 4,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "m_echangeur",
-      "name": "Échangeur",
-      "type": "model",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 3
-      },
-      "attack": 4,
-      "health": 4,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "m_division",
-      "name": "Division",
-      "type": "tactic",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 2
-      },
-      "text": "Invoque deux Routeurs.",
-      "effects": [
-        {
-          "op": "summon",
-          "card": "moe_routeur",
-          "count": 2
-        }
-      ]
-    },
-    {
-      "id": "m_fusion_experts",
-      "name": "Fusion d'experts",
-      "type": "tactic",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 3
-      },
-      "text": "+2 ATQ à tous tes Modèles. Pioche 1.",
-      "effects": [
-        {
-          "op": "buff",
-          "attack": 2,
-          "target": "all_friendly_models"
-        },
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "m_sonde_experte",
-      "name": "Sonde experte",
-      "type": "model",
-      "family": "moe",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 1
-      },
-      "attack": 1,
-      "health": 2,
-      "text": "À l'arrivée : pioche 1.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "l_espace",
-      "name": "Espace latent",
-      "type": "model",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 3
-      },
-      "attack": 2,
-      "health": 5,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "l_interpolation",
-      "name": "Interpolation",
-      "type": "tactic",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 2
-      },
-      "text": "Pioche 3 cartes.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 3
-        }
-      ]
-    },
-    {
-      "id": "l_compression",
-      "name": "Compression",
-      "type": "upgrade",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 1
-      },
-      "stat_bonus": {
-        "attack": 0,
-        "health": 4
-      },
-      "text": "Attache : +4 VIE."
-    },
-    {
-      "id": "l_reve_lucide",
-      "name": "Rêve lucide",
-      "type": "tactic",
-      "family": "latent",
-      "rarity": "rare",
-      "cost": {
-        "resource": "npu",
-        "amount": 3
-      },
-      "text": "Étourdit tous les Modèles ennemis. Pioche 1.",
-      "effects": [
-        {
-          "op": "stun",
-          "target": "all_enemy_models"
-        },
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "l_noeud",
-      "name": "Nœud latent",
-      "type": "model",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 1
-      },
-      "attack": 1,
-      "health": 2,
-      "text": "À l'arrivée : pioche 1.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "l_projection",
-      "name": "Projection",
-      "type": "tactic",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 1
-      },
-      "text": "2 dégâts à un Modèle ennemi. Pioche 1.",
-      "effects": [
-        {
-          "op": "damage",
-          "amount": 2,
-          "target": "enemy_model"
-        },
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "l_memoire",
-      "name": "Mémoire associative",
-      "type": "upgrade",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 2
-      },
-      "stat_bonus": {
-        "attack": 1,
-        "health": 1
-      },
-      "text": "Attache : +1 ATQ, +1 VIE. Pioche 1.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "l_onde",
-      "name": "Onde",
-      "type": "tactic",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 2
-      },
-      "text": "3 dégâts à tous les Modèles ennemis.",
-      "effects": [
-        {
-          "op": "damage_all_enemy_models",
-          "amount": 3
-        }
-      ]
-    },
-    {
-      "id": "l_condenseur",
-      "name": "Condenseur",
-      "type": "model",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 4
-      },
-      "attack": 4,
-      "health": 5,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "l_filtre",
-      "name": "Filtre",
-      "type": "tactic",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "gpu",
-        "amount": 1
-      },
-      "text": "Gagne 3 bouclier. Pioche 1.",
-      "effects": [
-        {
-          "op": "shield",
-          "amount": 3
-        },
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "l_songe",
-      "name": "Songe",
-      "type": "model",
-      "family": "latent",
-      "rarity": "common",
-      "cost": {
-        "resource": "npu",
-        "amount": 2
-      },
-      "attack": 2,
-      "health": 3,
-      "text": "À l'arrivée : pioche 1.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "g_heuristique",
-      "name": "Heuristique",
-      "type": "model",
-      "family": "gofai",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 1
-      },
-      "attack": 2,
-      "health": 2,
-      "text": "À l'arrivée : gagne 2 bouclier.",
-      "effects": [
-        {
-          "op": "shield",
-          "amount": 2
-        }
-      ]
-    },
-    {
-      "id": "g_arbre_decision",
-      "name": "Arbre de décision",
-      "type": "tactic",
-      "family": "gofai",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 1
-      },
-      "text": "Pioche 1. Gagne 3 bouclier.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        },
-        {
-          "op": "shield",
-          "amount": 3
-        }
-      ]
-    },
-    {
-      "id": "g_minimax",
-      "name": "Minimax",
-      "type": "tactic",
-      "family": "gofai",
-      "rarity": "rare",
-      "cost": {
-        "resource": "cpu",
-        "amount": 2
-      },
-      "text": "Détruit un Modèle ennemi.",
-      "effects": [
-        {
-          "op": "destroy",
-          "target": "enemy_model"
-        }
-      ]
-    },
-    {
-      "id": "g_base_regles",
-      "name": "Base de règles",
-      "type": "upgrade",
-      "family": "gofai",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 2
-      },
-      "stat_bonus": {
-        "attack": 1,
-        "health": 3
-      },
-      "text": "Attache : +1 ATQ, +3 VIE."
-    },
-    {
-      "id": "g_planificateur",
-      "name": "Planificateur",
-      "type": "model",
-      "family": "gofai",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 2
-      },
-      "attack": 2,
-      "health": 4,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "g_procureur",
-      "name": "Procureur",
-      "type": "model",
-      "family": "gofai",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 2
-      },
-      "attack": 2,
-      "health": 4,
-      "text": "Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "g_analyse_formelle",
-      "name": "Analyse formelle",
-      "type": "tactic",
-      "family": "gofai",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 2
-      },
-      "text": "Pioche 2 cartes. Gagne 2 bouclier.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 2
-        },
-        {
-          "op": "shield",
-          "amount": 2
-        }
-      ]
-    },
-    {
-      "id": "g_automate",
-      "name": "Automate",
-      "type": "model",
-      "family": "gofai",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 3
-      },
-      "attack": 2,
-      "health": 5,
-      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis.",
-      "effects": [
-        {
-          "op": "damage_all_enemy_models",
-          "amount": 2
-        }
-      ]
-    },
-    {
-      "id": "g_garde_statique",
-      "name": "Garde statique",
-      "type": "upgrade",
-      "family": "gofai",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 1
-      },
-      "stat_bonus": {
-        "attack": 0,
-        "health": 3
-      },
-      "text": "Attache : +3 VIE et Garde.",
-      "keywords": [
-        "garde"
-      ]
-    },
-    {
-      "id": "g_contradiction",
-      "name": "Contradiction",
-      "type": "tactic",
-      "family": "gofai",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 1
-      },
-      "text": "Étourdit un Modèle ennemi. Gagne 1 bouclier.",
-      "effects": [
-        {
-          "op": "stun",
-          "target": "enemy_model"
-        },
-        {
-          "op": "shield",
-          "amount": 1
-        }
-      ]
-    },
-    {
-      "id": "g_memoire_fer",
-      "name": "Mémoire de fer",
-      "type": "model",
-      "family": "gofai",
-      "rarity": "common",
-      "cost": {
-        "resource": "cpu",
-        "amount": 2
-      },
-      "attack": 2,
-      "health": 3,
-      "text": "À l'arrivée : pioche 1.",
-      "effects": [
-        {
-          "op": "draw",
-          "amount": 1
-        }
-      ]
     }
   ]
 }

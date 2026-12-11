@@ -12,7 +12,7 @@ const SECTIONS := [
 	},
 	{
 		"title": "Un tour",
-		"body": "1. Tu gagnes un revenu qui monte avec les tours : GPU 3 (puis 4 au tour 4, 5 au tour 7), NPU et CPU 1 puis 2 puis 3. Le GPU non dépensé reste dans ta batterie, dans la limite de 6.\n2. Tu pioches une carte.\n3. Tu joues des cartes. Les cartes de dégâts te demandent de choisir une cible.\n4. Tu cliques FIN DU TOUR : tes Modèles qui n'ont pas attaqué frappent automatiquement (ou l'adversaire si aucun Modèle ne les bloque), puis l'ennemi joue l'action annoncée et ses Modèles attaquent.\n\nTu commences avec 4 cartes en main. La main est limitée à 7.",
+		"body": "1. Tu gagnes 1 GPU au tour 1, 2 au tour 2, puis 3, 4, 5 et 6 (plafond 6, 7 en Dense). Le GPU non dépensé reste dans ta batterie.\n2. Tu pioches une carte. Ton deck de combat fait 20 cartes.\n3. Tu joues des cartes. Les cartes de dégâts te demandent de choisir une cible ; les Améliorations demandent un Modèle allié.\n4. Tu cliques FIN DU TOUR : tes Modèles qui n'ont pas attaqué frappent automatiquement (ou l'adversaire si aucun Modèle ne les bloque), puis l'ennemi joue l'action annoncée et ses Modèles attaquent.\n\nQuand la pioche est épuisée : tu subis 10 % de tes PV max et le deck est recompilé dans la pioche.\n\nTu commences avec 4 cartes en main. La main est limitée à 7.",
 	},
 	{
 		"title": "Les trois types de cartes",
@@ -20,7 +20,11 @@ const SECTIONS := [
 	},
 	{
 		"title": "Les ressources",
-		"body": "Trois ressources, reconnaissables à leur couleur :\nGPU (orange) — la ressource principale. 3 par tour, puis 4 au tour 4 et 5 au tour 7. Le GPU non dépensé reste dans ta batterie d'un tour à l'autre, plafond 6.\nNPU (cyan) — 1 par tour, puis 2, puis 3 (plafond 3). Il ne se reporte pas.\nCPU (gris) — 1 par tour, puis 2, puis 3 (plafond 3). C'est un joker : il peut payer n'importe quelle carte GPU ou NPU, à 1 pour 1. Les cartes CPU ne se paient qu'avec du CPU.\n\nLes cartes à 3 CPU deviennent donc jouables au tour 3 (tour 2 en GOFAI), et les cartes à 3 NPU au tour 3 (tour 2 en MoE/Latent).\n\nLe chiffre en haut à gauche d'une carte est son coût, dans la ressource de sa couleur. Tes Modèles ne produisent aucune ressource.",
+		"body": "Une seule ressource : le GPU (orange).\nSa progression monte de 1 à 6 par tour : 1, 2, 3, 4, 5, 6. Le GPU non dépensé reste dans ta batterie d'un tour à l'autre, plafond 6 (7 en Dense).\n\nGOFAI : jouer une carte de cette famille ramène la progression à 3 au tour suivant. La première carte GOFAI du tour pioche 1. C'est le prix de sa puissance : elle ne montera plus vers 6 tant que tu joues GOFAI.\n\nLe chiffre en haut à gauche d'une carte est son coût en GPU. Tes Modèles ne produisent aucune ressource.",
+	},
+	{
+		"title": "Améliorer une carte",
+		"body": "Certains événements et la forge permettent d'améliorer une carte de ta collection, une seule fois par carte. Choisis la carte : elle gagne des stats/effets supérieurs, un nom amélioré et un léger halo lumineux sur son illustration. Une carte déjà améliorée ne peut plus l'être.",
 	},
 	{
 		"title": "Attaquer",
@@ -28,7 +32,7 @@ const SECTIONS := [
 	},
 	{
 		"title": "Mélanger les archétypes",
-		"body": "Ta famille de départ définit ton deck initial, pas ta limite. Les récompenses peuvent proposer des cartes de toutes les familles : Dense (gros GPU), MoE (flexible), Latent (NPU et pioche), GOFAI (défense et cartes). Tu peux bâtir un deck hybride.",
+		"body": "Tu choisis une famille au départ et tu y restes : Dense, MoE, Latent ou GOFAI. Les récompenses, le marché et les événements ne proposent que ta famille (et quelques cartes neutres).\n\nChaque famille a un catalogue d'environ 50 cartes. Tu commences avec un deck de 20 cartes et tu acquiers les autres pendant l'aventure ; ouvre DECK pour composer ton deck de 20 à partir de ta collection.\n\nChaque carte peut être améliorée une seule fois, via un événement ou la forge.",
 	},
 ]
 
@@ -37,17 +41,20 @@ func setup() -> void:
 
 func _build() -> void:
 	UiTheme.clear(self)
-	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.03, 0.04, 0.9)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(shade)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(UiTheme.background("res://assets/gen/bg_main.png"))
+	var veil := ColorRect.new()
+	veil.color = Color(UiTheme.BG.r, UiTheme.BG.g, UiTheme.BG.b, 0.42)
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(veil)
 
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
-	var frame := CombatUi.panel("panel_modal", Vector4(62, 54, 62, 54), Vector4(80, 62, 80, 62))
-	frame.custom_minimum_size = Vector2(900, 640)
+	var frame := PanelContainer.new()
+	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(UiTheme.SURFACE, UiTheme.LINE, 1, 12))
+	frame.custom_minimum_size = Vector2(960, 640)
 	center.add_child(frame)
 
 	var column := VBoxContainer.new()
@@ -55,17 +62,18 @@ func _build() -> void:
 	frame.add_child(column)
 
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 12)
+	head.add_theme_constant_override("separation", 16)
 	column.add_child(head)
-	head.add_child(CombatUi.icon("btn_rules", Vector2(30, 30)))
 	var titles := VBoxContainer.new()
 	titles.add_theme_constant_override("separation", 2)
+	titles.add_child(UiTheme.overline("Manuel de l'auditeur", UiTheme.AMBER))
 	titles.add_child(UiTheme.title("Règles", 28))
 	titles.add_child(UiTheme.label("Tout ce qu'il faut savoir pour jouer, sans jargon inutile.", 13, UiTheme.TEXT_DIM))
 	head.add_child(titles)
 	head.add_child(UiTheme.spacer())
 	var close := UiTheme.ghost_button("FERMER", 12)
 	close.custom_minimum_size = Vector2(110, 38)
+	close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	close.pressed.connect(func(): closed.emit())
 	head.add_child(close)
 	column.add_child(UiTheme.divider())
@@ -77,19 +85,23 @@ func _build() -> void:
 
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 16)
-	content.custom_minimum_size = Vector2(840, 0)
+	content.custom_minimum_size = Vector2(860, 0)
 	scroll.add_child(content)
 
 	for section in SECTIONS:
 		content.add_child(_section(str(section["title"]), str(section["body"])))
 	content.add_child(_section("Mots-clés", _glossary_text()))
+	var tail := Control.new()
+	tail.custom_minimum_size = Vector2(0, 8)
+	content.add_child(tail)
 
 func _section(title_text: String, body: String) -> Control:
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 6)
+	box.add_theme_constant_override("separation", 7)
 	box.add_child(UiTheme.heading(title_text, 18, UiTheme.AMBER))
 	var label := UiTheme.wrapped(body, 14, UiTheme.TEXT)
-	label.custom_minimum_size = Vector2(830, 0)
+	label.custom_minimum_size = Vector2(850, 0)
+	label.add_theme_constant_override("line_spacing", 4)
 	box.add_child(label)
 	box.add_child(UiTheme.divider(UiTheme.LINE_SOFT))
 	return box

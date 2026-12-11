@@ -4,10 +4,10 @@ extends Control
 signal choice_made(key: String)
 
 const OPTIONS := [
-	{ "key": "heal", "title": "Se reposer", "desc": "Récupère 30 % de ton intégrité maximale.", "color": "8bd98c" },
-	{ "key": "cool", "title": "Refroidir les serveurs", "desc": "Réduis l'Empreinte de 6.", "color": "6fd6c9" },
-	{ "key": "audit", "title": "T'auditer", "desc": "Réduis l'Emprise de 6.", "color": "b98cff" },
-	{ "key": "leave", "title": "Repartir", "desc": "Ne rien faire. Le temps presse.", "color": "a7b6c2" },
+	{ "key": "heal", "title": "Se reposer", "desc": "Récupère 40 % de ton intégrité maximale.", "color": "8fbf6a" },
+	{ "key": "cool", "title": "Refroidir les serveurs", "desc": "Réduis l'Empreinte de 6.", "color": "6fd0c2" },
+	{ "key": "audit", "title": "T'auditer", "desc": "Réduis l'Emprise de 6.", "color": "b394dc" },
+	{ "key": "leave", "title": "Repartir", "desc": "Ne rien faire. Le temps presse.", "color": "a3917a" },
 ]
 
 func setup(run: RunState) -> void:
@@ -62,14 +62,21 @@ func _option_card(option: Dictionary) -> Control:
 	var color := Color(str(option["color"]))
 	var frame := PanelContainer.new()
 	frame.custom_minimum_size = Vector2(348, 92)
-	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(UiTheme.SURFACE_2, UiTheme.LINE, 1, 8))
+	var normal := UiTheme.panel_style(UiTheme.SURFACE_2, UiTheme.LINE, 1, 8)
+	var hover := UiTheme.panel_style(UiTheme.SURFACE_3, color, 1, 8)
+	frame.add_theme_stylebox_override("panel", normal)
 
 	var button := Button.new()
 	button.flat = true
 	button.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.pressed.connect(func(): choice_made.emit(str(option["key"])))
 	for state in ["normal", "hover", "pressed", "focus"]:
 		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	button.mouse_entered.connect(func(): frame.add_theme_stylebox_override("panel", hover))
+	button.mouse_exited.connect(func(): frame.add_theme_stylebox_override("panel", normal))
+	button.focus_entered.connect(func(): frame.add_theme_stylebox_override("panel", hover))
+	button.focus_exited.connect(func(): frame.add_theme_stylebox_override("panel", normal))
 	frame.add_child(button)
 
 	var row := HBoxContainer.new()
@@ -86,6 +93,6 @@ func _option_card(option: Dictionary) -> Control:
 	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	texts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texts.add_child(UiTheme.heading(str(option["title"]), 15))
-	texts.add_child(UiTheme.wrapped(str(option["desc"]), 12, UiTheme.TEXT_DIM, 300))
+	texts.add_child(UiTheme.wrapped(str(option["desc"]), 13, UiTheme.TEXT_DIM, 300))
 	row.add_child(texts)
 	return frame
