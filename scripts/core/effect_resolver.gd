@@ -1,7 +1,10 @@
 class_name EffectResolver
 extends RefCounted
 
-## Interprets the declarative effects of cards and enemy actions.
+## Interprets the declarative effects of cards and enemy action-cards.
+## Targets are relative to the source: an enemy action that says
+## "enemy_model" hits the player's Models, while the same wording on a player
+## card hits the enemy's Models.
 
 static func resolve(effects: Array, source, target, combat) -> void:
 	if effects == null:
@@ -20,21 +23,25 @@ static func resolve_one(effect: Dictionary, source, target, combat) -> void:
 		"damage_all", "damage_all_enemy_models":
 			_op_damage_all(effect, combat, source)
 		"damage_random_enemy_model":
-			if not combat.enemy_board.is_empty():
-				combat.damage_model(combat.rng.pick(combat.enemy_board), int(effect.get("amount", 1)))
+			var hostile := _hostile_models(source, combat)
+			if not hostile.is_empty():
+				combat.damage_model(combat.rng.pick(hostile), int(effect.get("amount", 1)))
 		"heal":
 			_op_heal(effect, source, target, combat)
 		"shield":
-			if _side(source) == "enemy":
+			if _is_enemy(source):
 				combat.enemy["shield"] = int(combat.enemy.get("shield", 0)) + int(effect.get("amount", 1))
 			else:
 				combat.shield_player(int(effect.get("amount", 1)))
 		"draw":
-			combat.draw_cards(int(effect.get("amount", 1)))
+			if _is_enemy(source):
+				combat.draw_enemy_cards(int(effect.get("amount", 1)))
+			else:
+				combat.draw_cards(int(effect.get("amount", 1)))
 		"discard":
-			_op_discard(effect, combat)
+			_op_discard(effect, source, combat)
 		"resource":
-			_op_resource(effect, combat)
+			_op_resource(effect, source, combat)
 		"max_hp":
 			_op_max_hp(effect, source, combat)
 		"buff":
@@ -55,17 +62,20 @@ static func resolve_one(effect: Dictionary, source, target, combat) -> void:
 				combat.stun_model(stunned[0])
 		"summon":
 			var count := int(effect.get("count", 1))
-			for i in range(count):
+			for _i in range(count):
 				combat.summon_model(str(effect.get("card", "")), _side(source))
 		"add_card":
-			combat.add_card_to_hand(str(effect.get("card", "")))
+			if not _is_enemy(source):
+				combat.add_card_to_hand(str(effect.get("card", "")))
+		"cancel_enemy_plan":
+			combat.cancel_enemy_plan(int(effect.get("amount", 1)))
 		"if":
 			if _check(effect.get("condition", {}), source, target, combat):
 				resolve(effect.get("then", []), source, target, combat)
 			else:
 				resolve(effect.get("else", []), source, target, combat)
 		"repeat":
-			for i in range(int(effect.get("times", 1))):
+			for _i in range(int(effect.get("times", 1))):
 				if combat.ended:
 					return
 				resolve(effect.get("effects", []), source, target, combat)
@@ -77,21 +87,59 @@ static func _side(source) -> String:
 		return source.owner
 	return "player"
 
-## Randomly discards from the player hand. A cost discard simply discards as
-## many cards as possible when the hand is too small.
-static func _op_discard(effect: Dictionary, combat) -> void:
+static func _is_enemy(source) -> bool:
+	return _side(source) == "enemy"
+
+static func _friendly_models(source, combat) -> Array:
+	return combat.enemy_board if _is_enemy(source) else combat.board
+
+static func _hostile_models(source, combat) -> Array:
+	return combat.board if _is_enemy(source) else combat.enemy_board
+
+static func _damage_opponent_operator(source, combat, amount: int) -> void:
+	if _is_enemy(source):
+		combat.damage_player(amount, false, true)
+	else:
+		combat.damage_enemy_operator(amount)
+
+static func _heal_friendly_operator(source, combat, amount: int) -> void:
+	if _is_enemy(source):
+		combat.enemy["hp"] = mini(int(combat.enemy["max_hp"]), int(combat.enemy["hp"]) + amount)
+	else:
+		combat.heal_player(amount)
+
+## Randomly discards from the targeted hand. A player cost discard defaults to
+## the player's own hand; an enemy action must explicitly target "player" to
+## make the Auditeur discard.
+static func _op_discard(effect: Dictionary, source, combat) -> void:
 	var amount := maxi(0, int(effect.get("amount", 1)))
-	for _i in range(mini(amount, combat.hand.size())):
-		var inst = combat.rng.pick(combat.hand)
-		combat.hand.erase(inst)
-		combat.discard_pile.append(inst)
+	var target := str(effect.get("target", ""))
+	var victim: Array
+	var discard: Array
+	if target == "player" or (target.is_empty() and not _is_enemy(source)):
+		victim = combat.hand
+		discard = combat.discard_pile
+	elif target == "enemy":
+		victim = combat.enemy.get("hand", [])
+		discard = combat.enemy.get("discard", [])
+	else:
+		victim = combat.enemy.get("hand", [])
+		discard = combat.enemy.get("discard", [])
+	for _i in range(mini(amount, victim.size())):
+		var inst = combat.rng.pick(victim)
+		victim.erase(inst)
+		discard.append(inst)
 
 ## A negative GPU effect marked as a cost is a real payment. Missing GPU is
 ## converted to 2 direct damage per missing point, so the card never resolves
 ## its payload for free. This rule is shared by all "perds X GPU" sacrifices.
-static func _op_resource(effect: Dictionary, combat) -> void:
+static func _op_resource(effect: Dictionary, source, combat) -> void:
 	var resource := str(effect.get("resource", "gpu"))
 	var amount := int(effect.get("amount", 1))
+	if _is_enemy(source):
+		if resource == "flow":
+			combat.gain_enemy_flow(amount)
+		return
 	if amount >= 0 or not bool(effect.get("cost", false)):
 		combat.gain_resource(resource, amount)
 		return
@@ -104,13 +152,13 @@ static func _op_resource(effect: Dictionary, combat) -> void:
 	var missing := owed - have
 	combat.damage_player(missing * 2, true)
 
-## Reduces the operator's maximum integrity. Applied to the side of the source;
-## a player reduction is persisted by main.gd after the combat.
+## Reduces the source side's maximum integrity. Applied to the side of the
+## source; a player reduction is persisted by main.gd after the combat.
 static func _op_max_hp(effect: Dictionary, source, combat) -> void:
 	var amount := maxi(0, int(effect.get("amount", 0)))
 	if amount <= 0:
 		return
-	if _side(source) == "enemy":
+	if _is_enemy(source):
 		combat.enemy["max_hp"] = maxi(1, int(combat.enemy.get("max_hp", 30)) - amount)
 		combat.enemy["hp"] = mini(int(combat.enemy["hp"]), int(combat.enemy["max_hp"]))
 		return
@@ -119,81 +167,96 @@ static func _op_max_hp(effect: Dictionary, source, combat) -> void:
 
 static func _models(effect: Dictionary, source, target, combat) -> Array:
 	var target_kind := str(effect.get("target", "auto"))
+	var friendly := _friendly_models(source, combat)
+	var hostile := _hostile_models(source, combat)
 	match target_kind:
 		"enemy_model":
-			if target is ModelInstance and combat.enemy_board.has(target):
+			if target is ModelInstance and hostile.has(target):
 				return [target]
-			if not combat.enemy_board.is_empty():
-				return [combat.enemy_board[0]]
+			if not hostile.is_empty():
+				return [hostile[0]]
 			return []
 		"random_enemy_model":
-			if combat.enemy_board.is_empty():
+			if hostile.is_empty():
 				return []
-			return [combat.rng.pick(combat.enemy_board)]
+			return [combat.rng.pick(hostile)]
 		"all_enemy_models":
-			return combat.enemy_board.duplicate()
+			return hostile.duplicate()
 		"friendly_model", "self":
-			if target is ModelInstance and combat.board.has(target):
+			if target is ModelInstance and friendly.has(target):
 				return [target]
-			if source is ModelInstance and combat.board.has(source):
+			if source is ModelInstance and friendly.has(source):
 				return [source]
-			if not combat.board.is_empty():
-				return [combat.board[0]]
+			if not friendly.is_empty():
+				return [friendly[0]]
 			return []
 		"all_friendly_models":
-			return combat.board.duplicate()
+			return friendly.duplicate()
+		"any_model":
+			if target is ModelInstance and (combat.board.has(target) or combat.enemy_board.has(target)):
+				return [target]
+			if not hostile.is_empty():
+				return [hostile[0]]
+			return []
+		"player":
+			return [combat.board[0]] if not combat.board.is_empty() else []
+		"operator":
+			return []
 		"auto":
 			if target is ModelInstance:
 				return [target]
 			if source is ModelInstance:
 				return [source]
-	# auto: choose the most sensible side
-	if _side(source) == "enemy":
-		return combat.enemy_board.duplicate()
-	if combat.enemy_board.is_empty():
-		return []
-	return [combat.enemy_board[0]]
+			if not friendly.is_empty():
+				return friendly.duplicate()
+	return []
 
 static func _op_damage(effect: Dictionary, target, combat, source = null) -> void:
 	var amount := int(effect.get("amount", 0))
+	var friendly := _friendly_models(source, combat)
+	var hostile := _hostile_models(source, combat)
 	match str(effect.get("target", "operator")):
 		"operator":
-			combat.damage_enemy_operator(amount)
+			_damage_opponent_operator(source, combat, amount)
 		"enemy_model_or_operator":
 			if target is StringName and target == &"enemy_operator":
-				combat.damage_enemy_operator(amount)
-			elif target is ModelInstance and combat.enemy_board.has(target):
+				_damage_opponent_operator(source, combat, amount)
+			elif target is ModelInstance and hostile.has(target):
 				combat.damage_model(target, amount)
-			elif not combat.enemy_board.is_empty():
-				combat.damage_model(combat.enemy_board[0], amount)
+			elif not hostile.is_empty():
+				combat.damage_model(hostile[0], amount)
 			else:
-				combat.damage_enemy_operator(amount)
+				_damage_opponent_operator(source, combat, amount)
 		"enemy_model":
-			if target is ModelInstance and combat.enemy_board.has(target):
+			if target is ModelInstance and hostile.has(target):
 				combat.damage_model(target, amount)
-			elif not combat.enemy_board.is_empty():
-				combat.damage_model(combat.enemy_board[0], amount)
+			elif not hostile.is_empty():
+				combat.damage_model(hostile[0], amount)
 			else:
-				combat.damage_enemy_operator(amount)
+				_damage_opponent_operator(source, combat, amount)
 		"any_model":
-			if target is ModelInstance:
+			if target is ModelInstance and (combat.board.has(target) or combat.enemy_board.has(target)):
 				combat.damage_model(target, amount)
-			elif not combat.enemy_board.is_empty():
-				combat.damage_model(combat.enemy_board[0], amount)
+			elif not hostile.is_empty():
+				combat.damage_model(hostile[0], amount)
 			else:
-				combat.damage_enemy_operator(amount)
+				_damage_opponent_operator(source, combat, amount)
 		"player":
-			combat.damage_player(amount, bool(effect.get("ignore_shield", false)), _side(source) == "enemy")
+			combat.damage_player(amount, bool(effect.get("ignore_shield", false)), _is_enemy(source))
 		"self":
-			if target != null:
+			if source is ModelInstance and friendly.has(source):
+				combat.damage_model(source, amount)
+			elif target is ModelInstance and friendly.has(target):
 				combat.damage_model(target, amount)
+			elif not friendly.is_empty():
+				combat.damage_model(friendly[0], amount)
 		_:
-			combat.damage_enemy_operator(amount)
+			_damage_opponent_operator(source, combat, amount)
 
 static func _op_damage_all(effect: Dictionary, combat, source) -> void:
 	var amount := int(effect.get("amount", 0))
 	# An enemy action hits the auditor's board; a player card hits the enemy board.
-	var victims: Array = combat.board.duplicate() if _side(source) == "enemy" else combat.enemy_board.duplicate()
+	var victims: Array = _hostile_models(source, combat).duplicate()
 	for model in victims:
 		combat.damage_model(model, amount)
 
@@ -203,24 +266,38 @@ static func _op_heal(effect: Dictionary, source, target, combat) -> void:
 		"self":
 			if source is ModelInstance:
 				combat.heal_model(source, amount)
+			elif target is ModelInstance:
+				combat.heal_model(target, amount)
 			else:
-				combat.heal_player(amount)
+				_heal_friendly_operator(source, combat, amount)
 		"operator":
-			if _side(source) == "enemy":
-				combat.enemy["hp"] = min(int(combat.enemy["max_hp"]), int(combat.enemy["hp"]) + amount)
-			else:
-				combat.heal_player(amount)
-		_:
+			_heal_friendly_operator(source, combat, amount)
+		"player":
 			combat.heal_player(amount)
+		_:
+			_heal_friendly_operator(source, combat, amount)
 
 static func _check(condition: Dictionary, source, target, combat) -> bool:
+	var friendly := _friendly_models(source, combat)
+	var hostile := _hostile_models(source, combat)
 	match str(condition.get("kind", "")):
 		"enemy_models_at_least":
-			return combat.enemy_board.size() >= int(condition.get("value", 1))
+			return hostile.size() >= int(condition.get("value", 1))
 		"enemy_models_at_most":
-			return combat.enemy_board.size() <= int(condition.get("value", 1))
+			return hostile.size() <= int(condition.get("value", 1))
+		"own_models_at_least":
+			return friendly.size() >= int(condition.get("value", 1))
+		"own_models_at_most":
+			return friendly.size() <= int(condition.get("value", 1))
+		"player_models_at_least":
+			return combat.board.size() >= int(condition.get("value", 1))
+		"player_models_at_most":
+			return combat.board.size() <= int(condition.get("value", 1))
 		"hand_at_least":
+			var hand_size: int = (combat.enemy.get("hand", []) as Array).size() if _is_enemy(source) else combat.hand.size()
+			return hand_size >= int(condition.get("value", 1))
+		"player_hand_at_least":
 			return combat.hand.size() >= int(condition.get("value", 1))
 		"is_enemy":
-			return _side(source) == "enemy"
+			return _is_enemy(source)
 	return false

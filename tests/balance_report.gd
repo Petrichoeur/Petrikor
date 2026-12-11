@@ -1,193 +1,212 @@
 extends Node
 
-## Balance probe: plays starter decks against act-1 enemies with a greedy
-## policy and prints win rates, turns and an estimated match duration.
-## The first six fights follow the layer ramp: 2-4, 3-5, 4-6, 5-7 and 6-9
-## turns at roughly 25 seconds per turn. Act-I normals target 8-13 turns.
-## EARLY_HP is the recommended ramp for the 1->6 GPU economy; scripts/main.gd
-## must reuse the same table (that file is owned by the UI agent).
+## Balance probe for the redesigned card combat.
+##
+## The probe plays deterministic greedy decks for the four player archetypes
+## against every enemy of acts I-III. Act progression is simulated by upgrading
+## the starter deck (act II: 10 upgrades, act III: the full 20). It prints:
+## - a per-enemy table (turns and win rate by family),
+## - an act x family pacing table,
+## - the tutorial fight,
+## - a max-turn verdict for the anti-stall clock.
+##
+## This is a probe, not a perfect player: use it to catch runaway pacing and
+## unreadable damage spikes, then confirm in game.
 
-const MATCHUPS := ["drone_federation", "moderateur", "ver_donnees", "debranchee", "sycophante"]
 const FAMILIES := ["dense", "moe", "latent", "gofai"]
 const SEEDS := 8
 const SECONDS_PER_TURN := 25.0
-const EARLY_HP := { 1: 7, 2: 12, 3: 20, 4: 25, 5: 34, 6: 39 }
-const EARLY_DAMAGE := { 1: 1.0, 2: 0.75, 3: 0.85, 4: 0.95, 5: 1.0, 6: 1.05 }
-const EARLY_TARGETS := { 1: [2, 4], 2: [3, 5], 3: [4, 6], 4: [5, 7], 5: [6, 9], 6: [6, 9] }
+const PLAYER_HP := 50
 
-## Optional sweep knobs: BALANCE_HP_MULT, BALANCE_DMG_MULT, BALANCE_START_HP.
-func _hp_mult() -> float:
-	return float(OS.get_environment("BALANCE_HP_MULT")) if not OS.get_environment("BALANCE_HP_MULT").is_empty() else 1.0
+const ACT_ENEMIES := {
+	1: ["drone_federation", "moderateur", "ver_donnees", "debranchee", "sycophante"],
+	2: ["agent_autonome", "benchmarkeur", "ferme_calcul", "oracle"],
+	3: ["chien_garde", "archive_vivante", "noyau"],
+}
 
-func _dmg_mult() -> float:
-	return float(OS.get_environment("BALANCE_DMG_MULT")) if not OS.get_environment("BALANCE_DMG_MULT").is_empty() else 1.0
-
-func _start_hp() -> int:
-	return int(OS.get_environment("BALANCE_START_HP")) if not OS.get_environment("BALANCE_START_HP").is_empty() else 0
-
-func _scaled_enemy(enemy_id: String) -> Dictionary:
-	var enemy := ContentDB.enemy(enemy_id).duplicate(true)
-	enemy["hp"] = maxi(1, roundi(float(enemy.get("hp", 30)) * _hp_mult()))
-	for action in enemy.get("actions", []):
-		for effect in action.get("effects", []):
-			if effect.has("amount") and str(effect.get("op", "")) in ["damage", "damage_all", "heal", "shield"]:
-				effect["amount"] = maxi(1, roundi(float(effect["amount"]) * _dmg_mult()))
-	return enemy
-
-## Mirrors main.gd's early-act-I curve. Fights 1 is the dedicated tutorial
-## drone; fights 2-6 keep their identity but borrow the layer HP budget.
-func _early_enemy(source: Dictionary, layer: int) -> Dictionary:
-	var enemy := source.duplicate(true)
-	if layer <= 1:
-		if not ContentDB.enemy("drone_premier").is_empty():
-			enemy = ContentDB.enemy("drone_premier").duplicate(true)
-		return enemy
-	var key := clampi(layer, 2, 6)
-	enemy["hp"] = int(EARLY_HP[key])
-	_scale_early_damage(enemy.get("actions", []), float(EARLY_DAMAGE[key]))
-	return enemy
-
-## Every act-I normal enemy is a possible draw for fights 2-6. Averaging the
-## table over that pool gives the real difficulty of a layer, not one lucky
-## or unlucky matchup.
-func _early_sources(layer: int) -> Array:
-	if layer <= 1:
-		return [ContentDB.enemy("drone_premier")]
-	var pool := ContentDB.enemies_for(1, "normal")
-	return pool if not pool.is_empty() else [ContentDB.enemy("drone_federation")]
-
-func _early_label(layer: int) -> String:
-	if layer <= 1:
-		return "drone_premier"
-	return "pool acte I (%d)" % _early_sources(layer).size()
-
-func _scale_early_damage(actions: Array, scale: float) -> void:
-	for action in actions:
-		for effect in action.get("effects", []):
-			if str(effect.get("op", "")) in ["damage", "damage_all"] and effect.has("amount"):
-				effect["amount"] = maxi(1, roundi(float(effect["amount"]) * scale))
-			for key in ["then", "else"]:
-				for nested in effect.get(key, []):
-					if str(nested.get("op", "")) in ["damage", "damage_all"] and nested.has("amount"):
-						nested["amount"] = maxi(1, roundi(float(nested["amount"]) * scale))
+const TIER_TARGETS := {
+	"tutorial": [2, 4],
+	"normal": [4, 8],
+	"elite": [6, 10],
+	"boss": [9, 15],
+}
 
 func _ready() -> void:
 	CardDB.load_file("res://data/cards.json")
 	ContentDB.load_enemies("res://data/enemies.json")
-	print("BALANCE - %d combats par ligne, estimation à %.0f s/tour (HP x%.2f, dégâts x%.2f, PV joueur %d)" % [
-		SEEDS, SECONDS_PER_TURN, _hp_mult(), _dmg_mult(), _start_hp() if _start_hp() > 0 else RunState.START_HP])
-	print("Rampe premiers combats proposée : %s (main.gd doit reprendre cette table)" % [str(EARLY_HP)])
-	for family in FAMILIES:
-		for enemy_id in MATCHUPS:
-			var wins := 0
-			var turns := 0
-			var hp_left := 0
-			for seed_value in range(1, SEEDS + 1):
-				var run := RunState.new()
-				run.start_run(family, seed_value * 137 + 11)
-				if _start_hp() > 0:
-					run.hp = _start_hp()
-					run.max_hp = _start_hp()
-				var enemy := _scaled_enemy(enemy_id)
-				var combat := CombatState.new()
-				combat.setup(run.deck, enemy, run.hp, run.max_hp, seed_value, run.combat_profile())
-				var won := _auto_play(combat)
-				turns += combat.turn
-				if won:
-					wins += 1
-					hp_left += combat.player_hp
-			var avg_turns := float(turns) / SEEDS
-			print("%-7s vs %-18s victoires=%2d/%2d  tours=%.1f  duree=%3.0f-%3.0f min  PV=%.1f" % [
-				family, enemy_id, wins, SEEDS, avg_turns,
-				avg_turns * SECONDS_PER_TURN / 60.0, avg_turns * SECONDS_PER_TURN * 1.6 / 60.0,
-				float(hp_left) / max(1, wins)])
-	# First six fights: same layer curve as main.gd. Fights 2-6 average the
-	# four act-I normal enemies, because any of them can be drawn.
-	var early_turns := {}
-	var early_hp := {}
-	for family in FAMILIES:
-		early_turns[family] = {}
-		early_hp[family] = {}
-		for layer in range(1, 7):
-			var wins := 0
-			var attempts := 0
-			var turns := 0
-			var hp_left := 0
-			for source in _early_sources(layer):
-				for seed_value in range(1, SEEDS + 1):
-					var run := RunState.new()
-					run.start_run(family, seed_value * 137 + 11)
-					var combat := CombatState.new()
-					combat.setup(run.deck, _early_enemy(source, layer), run.hp, run.max_hp, seed_value, run.combat_profile())
-					var won := _auto_play(combat)
-					attempts += 1
-					turns += combat.turn
-					if won:
-						wins += 1
-						hp_left += combat.player_hp
-			early_turns[family][layer] = float(turns) / float(maxi(1, attempts))
-			early_hp[family][layer] = float(hp_left) / float(maxi(1, wins))
+	print("BALANCE REFONTE — %d combats par cellule, estimation %.0f s/tour, PV joueur %d" % [SEEDS, SECONDS_PER_TURN, PLAYER_HP])
+	print("Cibles : tutoriel 2-4 · normal 4-8 · élite 6-10 · boss 9-15 · plafond 20 tours")
+	print("")
 
-	print("PREMIERS COMBATS - rampe acte I : PV fixés par couche, dégâts x0.75 -> x1.05")
-	print("%-6s %-17s %6s %6s %6s %6s %6s %-8s %-7s %s" % [
-		"combat", "ennemi", "dense", "moe", "latent", "gofai", "moy.", "durée", "cible", "état"])
-	for layer in range(1, 7):
-		var mean := 0.0
+	var aggregate := {}
+	var max_turn := 0
+	var max_label := ""
+	for act in [1, 2, 3]:
+		aggregate[act] = {}
 		for family in FAMILIES:
-			mean += float(early_turns[family][layer])
-		mean /= float(FAMILIES.size())
-		var target: Array = EARLY_TARGETS[layer]
-		var in_target: bool = mean >= float(target[0]) and mean <= float(target[1])
-		print("%-6d %-17s %6.1f %6.1f %6.1f %6.1f %6.1f %-8s %-7s %s" % [
-			layer, _early_label(layer),
-			float(early_turns["dense"][layer]), float(early_turns["moe"][layer]),
-			float(early_turns["latent"][layer]), float(early_turns["gofai"][layer]),
-			mean, "%.0f-%.0f min" % [mean * SECONDS_PER_TURN / 60.0, mean * SECONDS_PER_TURN * 1.6 / 60.0],
-			"%d-%d" % [target[0], target[1]], "OK" if in_target else "HORS CIBLE"])
+			aggregate[act][family] = { "wins": 0, "attempts": 0, "turns": 0, "hp": 0 }
+		for enemy_id in ACT_ENEMIES[act]:
+			var enemy: Dictionary = ContentDB.enemy(enemy_id)
+			var tier := str(enemy.get("tier", "normal"))
+			print("— ACTE %d · %s (%s, %d PV) —" % [act, str(enemy.get("name", enemy_id)), tier, int(enemy.get("hp", 0))])
+			for family in FAMILIES:
+				var result := _run_matchup(family, enemy_id, act)
+				aggregate[act][family]["wins"] += result["wins"]
+				aggregate[act][family]["attempts"] += result["attempts"]
+				aggregate[act][family]["turns"] += result["turns"]
+				aggregate[act][family]["hp"] += result["hp"]
+				var avg_turns := float(result["turns"]) / float(maxi(1, result["attempts"]))
+				if avg_turns > float(max_turn):
+					max_turn = int(ceil(avg_turns))
+					max_label = "acte %d · %s · %s" % [act, enemy_id, family]
+				print("  %-7s victoires=%2d/%2d tours=%5.1f  PV restants=%4.1f  cible=%s %s" % [
+					family, result["wins"], result["attempts"], avg_turns,
+					float(result["hp"]) / float(maxi(1, result["wins"])),
+					_target_for_tier(tier), _verdict(avg_turns, tier)])
+			print("")
 
-	print("PV RESTANTS (moyenne des victoires)")
-	print("%-6s %6s %6s %6s %6s" % ["combat", "dense", "moe", "latent", "gofai"])
-	for layer in range(1, 7):
-		print("%-6d %6.1f %6.1f %6.1f %6.1f" % [
-			layer, float(early_hp["dense"][layer]), float(early_hp["moe"][layer]),
-			float(early_hp["latent"][layer]), float(early_hp["gofai"][layer])])
+	print("SYNTHÈSE PAR ACTE × FAMILLE")
+	print("%-5s %-7s %8s %8s %9s %8s %s" % ["acte", "famille", "victoires", "tours", "PV restants", "durée", "état"])
+	for act in [1, 2, 3]:
+		for family in FAMILIES:
+			var row: Dictionary = aggregate[act][family]
+			var avg_turns := float(row["turns"]) / float(maxi(1, row["attempts"]))
+			var win_rate := 100.0 * float(row["wins"]) / float(maxi(1, row["attempts"]))
+			print("%-5d %-7s %7.0f%% %8.1f %9.1f %5.0f-%3.0f min %s" % [
+				act, family, win_rate, avg_turns, float(row["hp"]) / float(maxi(1, row["wins"])),
+				avg_turns * SECONDS_PER_TURN / 60.0, avg_turns * SECONDS_PER_TURN * 1.6 / 60.0,
+				"OK" if avg_turns <= 20.0 else "TROP LONG"])
+		print("")
 
+	print("PREMIER COMBAT")
+	var tutorial := ContentDB.enemy("drone_premier")
 	for family in FAMILIES:
-		var monotone := true
-		for layer in range(2, 7):
-			if float(early_turns[family][layer]) + 0.05 < float(early_turns[family][layer - 1]):
-				monotone = false
-		print("  %-7s monotonie : %s" % [family, "OK" if monotone else "NON MONOTONE"])
+		var result := _run_matchup(family, "drone_premier", 1)
+		var avg_turns := float(result["turns"]) / float(maxi(1, result["attempts"]))
+		print("  %-7s victoires=%d/%d tours=%.1f cible=%s %s" % [
+			family, result["wins"], result["attempts"], avg_turns,
+			_target_for_tier("tutorial"), _verdict(avg_turns, "tutorial")])
+
+	print("")
+	print("PLAFOND : tour maximal moyen observé = %d (%s) → %s" % [
+		max_turn, max_label, "OK (<= 20)" if max_turn <= 20 else "À RÉDUIRE"])
 	get_tree().quit()
 
+func _run_matchup(family: String, enemy_id: String, act: int) -> Dictionary:
+	var wins := 0
+	var turns := 0
+	var hp_left := 0
+	for seed_value in range(1, SEEDS + 1):
+		var run := RunState.new()
+		run.start_run(family, seed_value * 137 + 11)
+		var deck := _deck_for_act(family, act)
+		var enemy := ContentDB.enemy(enemy_id).duplicate(true)
+		var combat := CombatState.new()
+		combat.setup(deck, enemy, PLAYER_HP, PLAYER_HP, seed_value, run.combat_profile())
+		var won := _auto_play(combat)
+		turns += combat.turn
+		if won:
+			wins += 1
+			hp_left += combat.player_hp
+	return { "wins": wins, "attempts": SEEDS, "turns": turns, "hp": hp_left }
+
+## Simulated run progression: starters are upgraded over the acts.
+func _deck_for_act(family: String, act: int) -> Array:
+	var starter: Array = RunState.STARTERS[family]
+	var upgraded := 0 if act <= 1 else (10 if act == 2 else 20)
+	var deck: Array = []
+	for index in range(starter.size()):
+		var card_id := str(starter[index])
+		deck.append(card_id + CardDB.UPGRADE_SUFFIX if index < upgraded else card_id)
+	return deck
+
+func _target_for_tier(tier: String) -> String:
+	var target: Array = TIER_TARGETS.get(tier, [4, 8])
+	return "%d-%d" % [int(target[0]), int(target[1])]
+
+func _verdict(turns: float, tier: String) -> String:
+	var target: Array = TIER_TARGETS.get(tier, [4, 8])
+	if turns < float(target[0]):
+		return "TROP COURT"
+	if turns > float(target[1]):
+		return "TROP LONG"
+	return "OK"
+
+## Greedy but coherent: deploy first, use removal before racing, attack a
+## killable Model, otherwise hit the enemy operator.
 func _auto_play(combat: CombatState) -> bool:
 	var guard := 0
-	while not combat.ended and guard < 300:
+	while not combat.ended and guard < 80:
 		guard += 1
 		var played := true
 		while played and not combat.ended:
 			played = false
+			# Development first.
 			for inst in combat.hand.duplicate():
+				if combat.ended:
+					break
+				if not (inst.is_model() or inst.is_upgrade()):
+					continue
 				if not combat.can_play(inst):
 					continue
-				var target = null
-				if inst.is_upgrade() and not combat.board.is_empty():
-					target = combat.board[0]
+				var target = combat.board[0] if inst.is_upgrade() and not combat.board.is_empty() else null
 				combat.play_card(inst, target)
+				played = true
+		# Then tactics, with sensible targeting.
+		played = true
+		while played and not combat.ended:
+			played = false
+			for inst in combat.hand.duplicate():
+				if combat.ended:
+					break
+				if inst.is_model() or inst.is_upgrade() or not combat.can_play(inst):
+					continue
+				combat.play_card(inst, _tactic_target(combat, inst))
 				played = true
 		for model in combat.board:
 			if combat.ended:
 				break
 			if not model.can_attack or model.attack <= 0:
 				continue
-			var guards := combat.enemy_guards()
-			if not guards.is_empty():
-				var index := combat.enemy_board.find(guards[0])
-				combat.attack_with(model, "model", index)
-			elif not combat.enemy_board.is_empty():
-				combat.attack_with(model, "model", 0)
-			else:
-				combat.attack_with(model, "operator")
+			_attack_best(combat, model)
 		if not combat.ended:
 			combat.end_player_turn()
 	return combat.player_won
+
+func _tactic_target(combat: CombatState, inst: CardInstance):
+	var scope := combat.target_scope_for(inst)
+	match scope:
+		"friendly_model":
+			return combat.board[0] if not combat.board.is_empty() else null
+		"enemy_model", "enemy_model_or_operator":
+			if combat.enemy_board.is_empty():
+				return &"enemy_operator"
+			var best = combat.enemy_board[0]
+			for model in combat.enemy_board:
+				if model.attack > best.attack:
+					best = model
+			return best
+		"any_model":
+			if not combat.enemy_board.is_empty():
+				return combat.enemy_board[0]
+			return combat.board[0] if not combat.board.is_empty() else null
+	return null
+
+func _attack_best(combat: CombatState, model) -> void:
+	var best_index := -1
+	var best_score := -9999.0
+	for index in range(combat.enemy_board.size()):
+		var target = combat.enemy_board[index]
+		var retaliation: int = target.attack + (CombatState.RIPOSTE_DAMAGE if target.has_keyword("riposte") else 0)
+		var score := float(target.attack) * 2.0 - float(target.health)
+		if model.attack >= target.health:
+			score += 20.0
+		if model.health <= retaliation:
+			score -= 15.0
+		if score > best_score:
+			best_score = score
+			best_index = index
+	if best_index >= 0 and best_score > 0.0:
+		combat.attack_with(model, "model", best_index)
+	else:
+		combat.attack_with(model, "operator")

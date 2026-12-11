@@ -50,7 +50,7 @@ static func viewport_size(control: Control = null) -> Vector2:
 static func safe_insets(control: Control = null) -> Dictionary:
 	var vp := viewport_size(control)
 	var out := { "left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0 }
-	if DisplayServer.get_name() == "headless":
+	if DisplayServer.get_name() == "headless" or not is_mobile():
 		return out
 	var win_size := Vector2(DisplayServer.window_get_size())
 	if win_size.x <= 1.0 or win_size.y <= 1.0:
@@ -143,10 +143,18 @@ static func build_theme() -> Theme:
 	theme.set_font("normal_font", "RichTextLabel", sans("regular"))
 	theme.set_font("bold_font", "RichTextLabel", sans("bold"))
 
-	theme.set_stylebox("panel", "TooltipPanel", panel_style(SURFACE_3, LINE, 1, 6))
+	# Native tooltips are deliberately small: a quiet dark card, 11 px, tight
+	# margins. Long-form information belongs in the side preview panel instead
+	# of a giant popup over the table.
+	var tip_style := panel_style(SURFACE_2, LINE, 1, 5)
+	tip_style.content_margin_left = 10
+	tip_style.content_margin_right = 10
+	tip_style.content_margin_top = 7
+	tip_style.content_margin_bottom = 7
+	theme.set_stylebox("panel", "TooltipPanel", tip_style)
 	theme.set_color("font_color", "TooltipLabel", TEXT)
 	theme.set_font("font", "TooltipLabel", sans("regular"))
-	theme.set_font_size("font_size", "TooltipLabel", 13)
+	theme.set_font_size("font_size", "TooltipLabel", 11)
 
 	# Scrollbars must be visible on the dark surfaces: a thin, quiet rail with a
 	# brighter grabber so long lists (forge, rules, deck) still read as scrollable.

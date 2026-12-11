@@ -15,8 +15,44 @@ func _ready() -> void:
 	await _frames(1)
 	await _run_suite("desktop", Vector2i(1280, 720), false)
 	await _run_suite("mobile", Vector2i(1600, 720), true)
+	await _run_combat_window("window_760", Vector2i(1280, 760))
+	await _run_combat_window("steam_deck", Vector2i(1280, 800))
 	UiTheme.force_mobile = false
 	get_tree().quit()
+
+## Taller desktop windows (1280x760 windowed, 1280x800 Steam Deck) must keep
+## all five hand frames above the bottom edge. This rebuilds combat only.
+func _run_combat_window(label: String, win_size: Vector2i) -> void:
+	UiTheme.force_mobile = false
+	_audit_viewport = Vector2(win_size)
+	get_tree().root.size = win_size
+	await _frames(2)
+	var main = load("res://scenes/Main.tscn").instantiate()
+	add_child(main)
+	await _frames(2)
+	main._start_run("dense")
+	await _frames(2)
+	var enemy: Dictionary = ContentDB.enemy("ferme_calcul")
+	var combat := CombatState.new()
+	combat.setup(main.run.deck, enemy, 26, 30, 4242)
+	combat.resources = { "gpu": 3 }
+	combat.board.clear()
+	for card_id in ["dense_model_rempart_65b", "gofai_model_symbolique_v1_0_2b", "latent_model_reveur_v2_3_8b"]:
+		var model := ModelInstance.create(CardInstance.create(card_id), 2)
+		model.can_attack = true
+		combat.board.append(model)
+	combat.summon_model("enemy_ferme", "enemy")
+	combat.summon_model("enemy_ver", "enemy")
+	combat.hand.clear()
+	for card_id in ["dense_tactic_rupture", "dense_upgrade_quantization_4bit", "dense_model_marteau_7b", "gofai_upgrade_guardrail", "dense_tactic_analyse"]:
+		combat.hand.append(CardInstance.create(card_id))
+	var combat_view := CombatView.new()
+	combat_view.setup(combat, enemy, 2)
+	main._set_screen(combat_view)
+	await _frames(3)
+	_audit("%s/combat" % label, main)
+	main.queue_free()
+	await _frames(1)
 
 func _run_suite(label: String, win_size: Vector2i, mobile: bool) -> void:
 	UiTheme.force_mobile = mobile

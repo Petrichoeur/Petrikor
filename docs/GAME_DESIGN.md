@@ -6,7 +6,7 @@
 
 **Roguelike de cartes à table.** Tu es l'Auditeur, envoyé à Aurore en 2099 pour décider si Petrikor — l'IA superpuissante, quasi consciente, qui orchestre tout le pays — mérite encore la confiance des Six. Trois actes, un parcours ramifié, trois fins.
 
-**Une run** : 30 à 45 minutes. Un combat normal dure 3 à 6 minutes ; le premier combat 1 à 2 minutes. Trois actes de **8 couches** en arbre de décision, des combats de cartes sur une table, des événements narratifs, des marchés, des repos et des détours optionnels.
+**Une run** : 30 à 45 minutes. Un combat normal dure 3 à 6 minutes ; le premier combat 1 à 2 minutes. Trois actes de **14 couches** en réseau expéditionnaire, des combats de cartes sur une table, des événements narratifs, des marchés, des repos et des détours optionnels.
 
 ## 2. Le système, en une page
 
@@ -14,7 +14,7 @@
 
 | Type | Rôle | Exemple |
 |---|---|---|
-| **MODÈLE** | Créature permanente sur ta table. ATQ, VIE. Attaque une fois par tour, meurt à 0 VIE. Ne produit aucune ressource. | Kren 8.4 36B A4B, 5/6 Garde, coût 4 GPU |
+| **MODÈLE** | Créature permanente sur ta table. ATQ, VIE. Attaque une fois par tour, meurt à 0 VIE. Ne produit aucune ressource. | Kren 8.4 36B A4B, 5/6 Riposte 2, coût 4 GPU |
 | **AMÉLIORATION** | S'attache à un de tes Modèles et le renforce définitivement. | Quantization 4-bit, +2 ATQ / +1 VIE |
 | **TACTIQUE** | Effet immédiat, puis défausse. | Requête, 3 dégâts |
 
@@ -26,7 +26,7 @@
 
 **Les Modèles ne produisent rien.** Ta table est ton armée, pas ton économie : le revenu dépend seulement du tour, des cartes GOFAI jouées et de l'archétype. Toutes les cartes jouables coûtent du GPU. Les decks de départ font **20 cartes**. Tu commences avec ces 20 cartes dans ta **collection** ; les récompenses, la boutique et les événements ajoutent les cartes à la collection. Le **Deck Builder** (bouton DECK) permet de composer un deck de combat de 20 cartes à partir de la collection. Le run est verrouillé sur sa famille ; les récompenses restent dans cette famille (les cartes universelles éventuelles sont admises).
 
-**La table.** Quatre emplacements de Modèles par camp. Les Modèles attaquent les Modèles adverses ou l'opérateur. Un Modèle avec **Garde** doit être attaqué en premier ; chaque Garde vivant réduit aussi les dégâts directs ennemis de 2 (maximum 4). Quand deux Modèles se frappent, chacun subit l'ATQ de l'autre.
+**La table.** Quatre emplacements de Modèles par camp. Les Modèles attaquent les Modèles adverses ou l'opérateur. Les Modèles adverses n’ont pas de taunt : vous ciblez librement. Un Modèle avec **Riposte 2** inflige 2 dégâts supplémentaires quand il est attaqué par un Modèle. Quand deux Modèles se frappent, chacun subit l'ATQ de l'autre.
 
 **Un tour.** Revenu GPU du tour (batterie reportée, plafond 6/7 ; reset GOFAI éventuel) → pioche 1 → joue des cartes → attaque avec chaque Modèle → FIN DU TOUR → l'ennemi joue son intention annoncée, puis ses Modèles attaquent.
 
@@ -34,7 +34,7 @@
 
 **Améliorations de carte.** Chaque carte du set possède une amélioration unique, obtenue via un événement ou la forge. Une copie ne peut être améliorée qu'une fois. L'amélioration change les stats/effets/texte, ajoute un nom amélioré et un **léger halo lumineux** sur l'illustration.
 
-**Mots-clés** : Garde (attaque en premier, -2 dégâts directs par Garde, max 4), Étourdi, Bouclier, Épuisement (pioche vide : 10 % des PV max, puis recompilation).
+**Mots-clés** : Riposte 2, Étourdi, Bouclier, Épuisement (pioche vide : 10 % des PV max, puis recompilation).
 
 **Dégâts directs.** Chaque famille possède au moins une tactique qui frappe directement l’Opérateur adverse : Rafale/Pression (Dense), Balayage (MoE), Onde/Purge (Latent), Récusation (GOFAI). Ces cartes sont dans les decks de départ ou les premières récompenses, pour qu’une partie ne se réduise pas à un duel de Modèles.
 
@@ -53,7 +53,7 @@ La famille choisie au départ définit le **deck de départ de 20 cartes** et re
 
 ## 4. Le parcours
 
-Huit couches par acte, **trois nœuds et deux ou trois sceaux accessibles**, un véritable arbre de décision tissé sur **quatre colonnes d’affichage** qui alternent. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss. La voie de gauche est la route principale, celle du centre le carrefour qui permet de changer de côté, celle de droite le détour le plus risqué. Un panneau de choix liste les sceaux accessibles, avec route principale/carrefour/détour, risque et récompense. Un clic sur un sceau ou sur sa carte y mène directement ; au clavier, les flèches changent la sélection et Entrée valide. Types de nœuds :
+Quatorze couches par acte, **deux à quatre sceaux par couche et deux ou trois sceaux accessibles**, dans un réseau expéditionnaire organique : aucune colonne, aucun rail. Les positions sont calculées à partir du barycentre des parents puis décalées par la seed ; les branches divergent, se rejoignent et se séparent à nouveau. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss unique. La carte illustrée est haute et défile : la caméra suit l'auditeur, démarre zoomée (×1,16) sur l'entrée et remonte en douceur jusqu'au Gardien (×1,00). Un panneau de choix liste les sceaux accessibles avec risque et récompense. Un clic sur un sceau ou sur sa carte y mène directement ; au clavier, les flèches changent la sélection et Entrée valide. Types de nœuds :
 
 - **Inférence** — combat standard.
 - **Benchmark** — élite, carte rare.
@@ -63,7 +63,7 @@ Huit couches par acte, **trois nœuds et deux ou trois sceaux accessibles**, un 
 - **Station de synthèse** — retirer une carte.
 - **Gardien** — boss d'acte, donne une Preuve.
 
-Chaque acte compte **21 nœuds**, avec des colonnes qui se décalent d’une couche à l’autre pour que les branches ne forment pas des rails parallèles. Les détours (élite, marché, forge, repos) sont optionnels ; la route principale reste continue à gauche, le carrefour permet de basculer, et les branches se rejoignent avant le boss.
+Chaque acte compte **44 nœuds** : 28 combats (**65 %** des nœuds hors boss), 3 élites, 5 événements, 2 marchés, 3 repos, 2 forges et le Gardien. Chaque couche non-boss propose au moins un combat, ce qui garantit une run nettement plus martiale que narrative. Un **tronc principal** continu (pointillés dorés) traverse l'acte de l'entrée au Gardien ; il sert de repère, pas de rail obligatoire. Les détours (élite, marché, forge, repos) restent optionnels ; les branches se rejoignent avant les deux portes finales, qui convergent sur le boss. Les arêtes sont courbes et pointillées quand la route est fermée, pleines et dorées quand elle est accessible.
 
 ## 5. Histoire et fins
 
@@ -105,7 +105,7 @@ Les deux premières sont faciles et confortables. Stability demande de refuser d
 ## 7. Interface
 
 - **Plateau** : un playmat 16:9 par acte (bronze, teal, acier), fourni par le projet. L'interface flotte dessus, sans panneaux superflus.
-- **Parcours** : une carte illustrée verticale par acte (dépotoir, canyon de serveurs, cité détruite ou éco-village selon la route). L'**auditeur est un sprite animé** (16 frames tirées de `persona.png` : face, dos, profils) qui marche de sceau en sceau ; la caméra glisse avec lui, pas de barre de défilement.
+- **Parcours** : une carte illustrée verticale par acte (dépotoir, canyon de serveurs, cité détruite ou éco-village selon la route), haute de quatorze couches et **défilante** : la caméra suit l'auditeur, démarre zoomée (×1,16) au bas de la carte en actes I–II et remonte jusqu'au Gardien (×1,00). Les nœuds sont placés organiquement (barycentre des parents + dérive seedée), reliés par des courbes pointillées ; les routes accessibles s'allument en or. L'**auditeur est un sprite animé** (16 frames tirées de `persona.png` : face, dos, profils) qui marche de sceau en sceau ; le clic direct et les flèches + Entrée restent les deux modes de sélection.
 - **Menu** : construit avec les éléments fournis (`plate_title`, `banner`, `dial`) sur la salle de serveurs envahie par la végétation.
 - **Main** : 5 cartes visibles par page, flèches de pagination, cartes compactes (166 × 196) avec le texte d’effet sur trois lignes. **Un clic joue la carte** ; si elle demande une cible, le ciblage s’ouvre directement. **Clic droit** : aperçu plein avec le texte intégral. Coût GPU/ATQ/VIE dans des badges alignés.
 - **Typographie** : Noto Serif pour les titres, Noto Sans pour le texte, JetBrains Mono pour les nombres.
@@ -141,6 +141,6 @@ La planche `animationFrame.jpeg` est découpée en 8 sprite sheets : `gofai_atta
 
 ## 9. État
 
-Fait : moteur de table complet (Modèles, Améliorations, Tactiques, Garde, Bouclier, épuisement 10 %), 200 cartes jouables + 7 jetons, 200 upgrades, 8 sacrifices, 12 ennemis, 14 événements, parcours 8 couches × 3 actes en arbre de décision (ascension I–II, descente III), collection + deck builder 20 cartes, verrouillage d'archétype, histoire en 3 actes avec la bible, 3 fins, sauvegarde, UI combat/boutique/carte/MD, tutoriel 5 étapes + tutoriel menu, règles, glossaire, tests headless, audits de mise en page et de texte.
+Fait : moteur de table complet (Modèles, Améliorations, Tactiques, Riposte, Bouclier, cartes ennemies, épuisement 10 %), 200 cartes jouables + 7 jetons, 200 upgrades, 8 sacrifices, 12 ennemis, 14 événements, parcours 14 couches × 3 actes en réseau expéditionnaire (ascension I–II, descente III), collection + deck builder 20 cartes, verrouillage d'archétype, histoire en 3 actes avec la bible, 3 fins, sauvegarde, UI combat/boutique/carte/MD, tutoriel 5 étapes + tutoriel menu, règles, glossaire, tests headless, audits de mise en page et de texte.
 
 À faire : illustrations définitives (AGY quota), portraits, animations, sons, manette, options, playtests humains.

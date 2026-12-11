@@ -30,11 +30,12 @@ const LAYOUT := {
 }
 
 # Rules text areas. Model cards keep the last lines above the stat coins;
-# tactics and upgrades can use the full lower plate.
+# tactics and upgrades can use the full lower plate. The hand plate stops just
+# above the coin sockets so no effect line ever runs under a stat medallion.
 const RULES_MODEL := Rect2(0.160, 0.660, 0.680, 0.205)
 const RULES_OTHER := Rect2(0.160, 0.660, 0.680, 0.205)
-const RULES_HAND_MODEL := Rect2(0.120, 0.640, 0.760, 0.235)
-const RULES_HAND_OTHER := Rect2(0.120, 0.640, 0.760, 0.235)
+const RULES_HAND_MODEL := Rect2(0.110, 0.625, 0.780, 0.195)
+const RULES_HAND_OTHER := Rect2(0.110, 0.625, 0.780, 0.195)
 
 var _frame: TextureRect
 var _art: TextureRect
@@ -278,11 +279,9 @@ func _build() -> void:
 		else:
 			_compact_rules = _make_label(9, Color("efe9dc"), "regular")
 			_compact_rules.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			_compact_rules.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+			_compact_rules.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			_compact_rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			_compact_rules.max_lines_visible = 3
-			_compact_rules.clip_text = true
-			_compact_rules.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			_compact_rules.max_lines_visible = 5
 			_compact_rules.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.60))
 			_compact_rules.add_theme_constant_override("outline_size", 2)
 			_compact_rules.add_theme_constant_override("line_spacing", 0)
@@ -302,18 +301,6 @@ func _build() -> void:
 		modulate = Color(0.52, 0.52, 0.55, 1.0)
 	elif bool(options.get("interactive", true)):
 		_hover_enabled = true
-	var rules_text := _display_text(inst).strip_edges()
-	var glossary_tip := Glossary.tooltip_for(rules_text)
-	var tip_parts: Array = [inst.name(), "Coût : %d GPU" % inst.cost_amount()]
-	if not rules_text.is_empty():
-		tip_parts.append(rules_text)
-	elif inst.is_model():
-		tip_parts.append("Modèle standard sans capacité spéciale.")
-	if not glossary_tip.is_empty():
-		tip_parts.append(glossary_tip)
-	if not full and not bool(options.get("board", false)):
-		tip_parts.append("Appui long : voir la carte entière." if UiTheme.is_touch() else "Clic droit : voir la carte entière.")
-	tooltip_text = "\n\n".join(tip_parts)
 	_layout()
 
 ## Fits the complete card text inside the rules plate. We measure with the
@@ -415,8 +402,9 @@ func _display_health(card: CardInstance) -> int:
 func _make_rules_backing() -> Panel:
 	var panel := Panel.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.025, 0.030, 0.022, 0.58)
-	style.border_color = Color(0.62, 0.50, 0.28, 0.34)
+	# A quiet shade over the engraved plate, not a second black card on top.
+	style.bg_color = Color(0.020, 0.025, 0.020, 0.42)
+	style.border_color = Color(0.62, 0.50, 0.28, 0.18)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(3)
 	panel.add_theme_stylebox_override("panel", style)
@@ -438,7 +426,6 @@ func _make_upgraded_badge() -> PanelContainer:
 	frame.add_theme_stylebox_override("panel", style)
 	frame.custom_minimum_size = Vector2(18, 18)
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	frame.tooltip_text = "Carte améliorée : texte et statistiques renforcés."
 	var label := UiTheme.label("+", 12, UiTheme.GOLD, "bold")
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -448,20 +435,11 @@ func _make_upgraded_badge() -> PanelContainer:
 
 func _status_color(status: String) -> Color:
 	match status:
-		"GARDE": return UiTheme.GOLD
+		"RIPOSTE": return UiTheme.CYAN
 		"INVOCATION": return UiTheme.CYAN
 		"ÉTOURDI": return UiTheme.PURPLE
 		"AMÉLIORÉE": return UiTheme.GOLD
 	return UiTheme.TEXT_MUTED
-
-func _status_tip(status: String) -> String:
-	match status:
-		"GARDE": return "Garde : ce Modèle doit être attaqué en premier ; chaque Garde vivant réduit les dégâts directs de l’adversaire (max 4)."
-		"INVOCATION": return "Invocation : ne peut pas attaquer ce tour."
-		"ÉTOURDI": return "Étourdi : ne peut pas attaquer."
-		"AMÉLIORÉE": return "Carte améliorée : texte et statistiques renforcés."
-		"BOUCLIER": return "Bouclier : absorbe les dégâts avant l'intégrité."
-	return status
 
 func _status_chip(status: String) -> PanelContainer:
 	var color := _status_color(status)
@@ -477,7 +455,6 @@ func _status_chip(status: String) -> PanelContainer:
 	style.content_margin_bottom = 0
 	frame.add_theme_stylebox_override("panel", style)
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	frame.tooltip_text = _status_tip(status)
 	var label := UiTheme.label(status, 9, color, "bold")
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -494,8 +471,10 @@ func _refresh_statuses(model) -> Array:
 	var statuses: Array = []
 	if inst != null and inst.upgraded:
 		statuses.append("AMÉLIORÉE")
-	if model.has_keyword("garde"):
-		statuses.append("GARDE")
+	if model.has_keyword("riposte"):
+		statuses.append("RIPOSTE")
+	if model.stunned:
+		statuses.append("ÉTOURDI")
 	for raw_status in extra_statuses:
 		var status := str(raw_status).to_upper()
 		if not statuses.has(status):
@@ -586,7 +565,9 @@ func _layout() -> void:
 		_compact_rules.visible = compact_visible
 		if compact_visible:
 			var hand_box: Rect2 = RULES_HAND_MODEL if inst.is_model() else RULES_HAND_OTHER
-			_compact_rules.add_theme_font_size_override("font_size", clamp(int(round(9.0 * scale)), 8, 10))
+			var box_px := Vector2(hand_box.size.x * size.x - 6.0, hand_box.size.y * size.y - 2.0)
+			var rules_size := _fit_font_size(_display_text(inst), UiTheme.sans("regular"), box_px, 11, 7, 0)
+			_compact_rules.add_theme_font_size_override("font_size", rules_size)
 			_place(_compact_rules, hand_box)
 	if _status_box != null:
 		_place(_status_box, Rect2(0.44, 0.19, 0.54, 0.32))
@@ -621,28 +602,13 @@ func show_model(model) -> void:
 		var ratio := float(model.health) / float(max(1, model.max_health))
 		_health.color = UiTheme.CYAN if ratio > 0.5 else (UiTheme.AMBER if ratio > 0.25 else UiTheme.RED)
 	var pieces: Array = []
-	if model.has_keyword("garde"):
-		pieces.append("Garde")
+	if model.has_keyword("riposte"):
+		pieces.append("Riposte 2")
 	for upgrade in model.upgrades:
 		pieces.append(upgrade.name())
 	var statuses := _refresh_statuses(model)
-	var status_tips: Array = []
-	for status in statuses:
-		status_tips.append(_status_tip(str(status)))
 	if _rules != null:
 		_rules.text = "[center]%s[/center]" % " · ".join(pieces)
-	var tips_block := ""
-	if not status_tips.is_empty():
-		tips_block = "\n".join(status_tips) + "\n\n"
-	tooltip_text = "%s — ATQ %d · VIE %d/%d\n%s\n%s%s" % [
-		model.name(),
-		model.attack,
-		model.health,
-		model.max_health,
-		" · ".join(pieces) if not pieces.is_empty() else "Aucun mot-clé.",
-		tips_block,
-		Glossary.tooltip_for(_display_text(model.card)),
-	]
 	_layout()
 	queue_redraw()
 

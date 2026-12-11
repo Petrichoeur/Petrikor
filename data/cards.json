@@ -198,13 +198,13 @@
       },
       "attack": 4,
       "health": 6,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_model_orion_70b.png",
       "image_brief": "Une statue de serveur à tête de chasseur, arc de câbles tendu, debout devant un ciel de particules ambre. Silhouette héroïque, contre-jour.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "dense_model_orion_70b_up"
     },
@@ -238,13 +238,13 @@
       },
       "attack": 7,
       "health": 7,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_model_orion_405b.png",
       "image_brief": "Un colosse à tête de constellation, chaque étoile étant une LED ambre, les pieds dans un lac de lave de refroidissement. Plan large, mythologique et industriel.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "dense_model_orion_405b_up",
       "legacy": "d_titan"
@@ -305,13 +305,13 @@
       },
       "attack": 2,
       "health": 4,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "dense_model_bastion_9b.png",
       "image_brief": "Un cube de calcul bas et large, hérissé de plaques de blindage, devant une porte de dépôt. Lumière de projecteur, poussière de ciment.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "dense_model_bastion_9b_up"
     },
@@ -326,13 +326,13 @@
       },
       "attack": 3,
       "health": 5,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "dense_model_bastion_34b.png",
       "image_brief": "Une forteresse de serveurs à quatre étages, chaque fenêtre une fente ambre, entourée de fils barbelés de fibre optique. Plan large, ambiance de siège.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "dense_model_bastion_34b_up"
     },
@@ -423,13 +423,13 @@
       },
       "attack": 3,
       "health": 8,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_model_rempart_65b.png",
       "image_brief": "Un mur de serveurs à créneaux, une seule porte de laiton, des projecteurs ambre balayant la pluie. Plan large, composition défensive.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "dense_model_rempart_65b_up",
       "legacy": "dense_frontier"
@@ -712,13 +712,13 @@
       },
       "attack": null,
       "health": null,
-      "text": "Confère +2 ATQ, +1 VIE et Garde.",
+      "text": "Confère +2 ATQ, +1 VIE et Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_upgrade_tete_de_serie.png",
       "image_brief": "Le premier cube d'une chaîne de montage, marqué d'une étoile de laiton, les autres en ombre derrière. Composition en profondeur, ambre.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "dense_upgrade_tete_de_serie_up",
       "stat_bonus": {
@@ -788,13 +788,13 @@
       },
       "attack": null,
       "health": null,
-      "text": "Confère +7 VIE et Garde.",
+      "text": "Confère +7 VIE et Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "dense_upgrade_checkpoint_de_gradient.png",
       "image_brief": "Un sentier de miettes lumineuses traversant un champ de serveurs, un drapeau de laiton au bout. Plan large, brume ambre.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "dense_upgrade_checkpoint_de_gradient_up",
       "stat_bonus": {
@@ -1362,13 +1362,13 @@
       },
       "attack": 2,
       "health": 4,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "moe_model_essaim_8x3b.png",
       "image_brief": "Huit cubes de calcul cuirassés en formation défensive, un bouclier de lumière magenta devant eux. Plan large, tension.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "moe_model_essaim_8x3b_up",
       "legacy": "n_relais_double",
@@ -1410,13 +1410,13 @@
       },
       "attack": 3,
       "health": 5,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "moe_model_gate_12x5b.png",
       "image_brief": "Une porte de laiton à douze serrures, une seule ouverte sur une lumière magenta, les autres scellées. Objet, fond noir.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "moe_model_gate_12x5b_up",
       "legacy": "moe_gate"
@@ -1432,13 +1432,13 @@
       },
       "attack": 2,
       "health": 4,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "moe_model_arbitre_7x8b.png",
       "image_brief": "Un masque de laiton à trois visages superposés, tenant une balance de câbles, halo magenta. Portrait, autorité.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "moe_model_arbitre_7x8b_up",
       "legacy": "m_arbitre"
@@ -1541,13 +1541,13 @@
       },
       "attack": 4,
       "health": 6,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_model_gate_12x9b.png",
       "image_brief": "Une arche de laiton massive, gardée par douze cubes de calcul, un portail magenta au centre. Plan large, forteresse.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "moe_model_gate_12x9b_up",
       "legacy": "moe_experts"
@@ -1685,13 +1685,13 @@
       },
       "attack": 6,
       "health": 6,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_model_aurore_moe_8x22b.png",
       "image_brief": "Une couronne de huit masques géants autour d'une sphère de calcul en feu, au-dessus de la baie. Plan très large, mythique.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "moe_model_aurore_moe_8x22b_up"
     },
@@ -1706,13 +1706,13 @@
       },
       "attack": 2,
       "health": 6,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_model_conseil_30x1b.png",
       "image_brief": "Trente masques minuscules autour d'un trône vide de laiton, une seule lumière magenta les reliant. Plan large, fond noir.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "moe_model_conseil_30x1b_up"
     },
@@ -1902,13 +1902,13 @@
       },
       "attack": null,
       "health": null,
-      "text": "Confère +2 ATQ, +1 VIE et Garde.",
+      "text": "Confère +2 ATQ, +1 VIE et Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_upgrade_consensus_pondere.png",
       "image_brief": "Une balance de laiton où chaque plateau est un cube de calcul, un fil magenta maintenant l'équilibre. Objet, fond noir.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "moe_upgrade_consensus_pondere_up",
       "stat_bonus": {
@@ -2054,13 +2054,13 @@
       },
       "attack": null,
       "health": null,
-      "text": "Confère +7 VIE et Garde.",
+      "text": "Confère +7 VIE et Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_upgrade_quorum_stable.png",
       "image_brief": "Une table ronde de laiton à trente places, chaque place un point magenta, un centre vide et calme. Plan large, fond noir.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "moe_upgrade_quorum_stable_up",
       "stat_bonus": {
@@ -2533,13 +2533,13 @@
       },
       "attack": 1,
       "health": 3,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_model_chambre_2b.png",
       "image_brief": "Une chambre de calcul minuscule, murs de verre cyan, un lit de câbles, une veilleuse. Plan large, intimité froide.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "latent_model_chambre_2b_up"
     },
@@ -2604,13 +2604,13 @@
       },
       "attack": 2,
       "health": 4,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_model_interpolateur_6b.png",
       "image_brief": "Une créature à mi-chemin entre un oiseau et un poisson, ligne pointillée cyan traversant son corps. Portrait, fond bleu.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "latent_model_interpolateur_6b_up"
     },
@@ -2625,13 +2625,13 @@
       },
       "attack": 2,
       "health": 4,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_model_reveur_v2_3_8b.png",
       "image_brief": "Un masque de verre endormi, entouré de volutes cyan, un souffle lumineux sortant de sa bouche. Portrait, fond noir.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "latent_model_reveur_v2_3_8b_up",
       "legacy": "latent_reveur"
@@ -2673,13 +2673,13 @@
       },
       "attack": 3,
       "health": 5,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_model_trame_11b.png",
       "image_brief": "Une trame de fils cyan tendue entre deux parois de verre, des nœuds lumineux aux intersections. Plan large, abstraction.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "latent_model_trame_11b_up",
       "legacy": "l_noeud"
@@ -2695,13 +2695,13 @@
       },
       "attack": 4,
       "health": 5,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "latent_model_veille_18b.png",
       "image_brief": "Une sentinelle de verre cyan debout devant une baie vitrée, la ville inondée en contrebas. Plan large, nuit bleue.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "latent_model_veille_18b_up",
       "legacy": "l_espace"
@@ -2757,13 +2757,13 @@
       },
       "attack": 4,
       "health": 6,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "latent_model_reveur_v3_0_22b.png",
       "image_brief": "Un dormeur géant de verre cyan allongé dans une salle de serveurs, des rêves en fils lumineux au-dessus. Plan large, échelle.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "latent_model_reveur_v3_0_22b_up"
     },
@@ -3210,13 +3210,13 @@
       },
       "attack": null,
       "health": null,
-      "text": "Confère +1 ATQ, +4 VIE et Garde.",
+      "text": "Confère +1 ATQ, +4 VIE et Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_upgrade_brouillard_tisse.png",
       "image_brief": "Un voile de brume cyan tissé entre deux parois de verre, des mains invisibles le tenant. Objet, fond sombre.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "latent_upgrade_brouillard_tisse_up",
       "stat_bonus": {
@@ -3283,13 +3283,13 @@
       },
       "attack": null,
       "health": null,
-      "text": "Confère +7 VIE et Garde.",
+      "text": "Confère +7 VIE et Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "latent_upgrade_voile_de_reve.png",
       "image_brief": "Un rideau de lumière cyan tombant devant une scène vide, des silhouettes endormies derrière. Plan large, théâtre onirique.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "latent_upgrade_voile_de_reve_up",
       "stat_bonus": {
@@ -3755,13 +3755,13 @@
       },
       "attack": 1,
       "health": 2,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_model_symbolique_v1_0_2b.png",
       "image_brief": "Un petit automate de bois à règles de laiton, poitrine en échiquier, une clé dans le dos. Portrait, fond vert sombre.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_model_symbolique_v1_0_2b_up",
       "legacy": "gofai_symbolique"
@@ -3853,13 +3853,13 @@
       },
       "attack": 2,
       "health": 4,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_model_axiome_4b.png",
       "image_brief": "Un cube de pierre verte gravé de lignes géométriques, posé sur un socle de laiton. Objet, fond noir.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_model_axiome_4b_up"
     },
@@ -3899,13 +3899,13 @@
       },
       "attack": 2,
       "health": 4,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_model_arbre_pi_13b.png",
       "image_brief": "Un arbre de laiton dont les branches sont des organigrammes, feuilles de parchemin, lumière verte. Plan large, fond noir.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_model_arbre_pi_13b_up",
       "legacy": "gofai_arbre"
@@ -3921,13 +3921,13 @@
       },
       "attack": 2,
       "health": 4,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_model_procureur_9b.png",
       "image_brief": "Un automate de bois en robe de laiton, un codex ouvert dans les mains, visage lisse. Portrait, fond vert.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_model_procureur_9b_up",
       "legacy": "g_procureur"
@@ -3943,13 +3943,13 @@
       },
       "attack": 2,
       "health": 4,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_model_planificateur_17b.png",
       "image_brief": "Une table de bois couverte de cartes et d'épingles de laiton, un automate penché dessus. Plan large, fond sombre.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_model_planificateur_17b_up",
       "legacy": "g_planificateur"
@@ -4015,13 +4015,13 @@
       },
       "attack": 3,
       "health": 4,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_model_sentinelle_3b.png",
-      "image_brief": "Un garde de bois et de laiton, hallebarde de câbles, immobile devant une porte d'archive. Portrait, fond vert.",
+      "image_brief": "Une sentinelle de bois et de laiton, hallebarde de câbles, immobile devant une porte d'archive. Portrait, fond vert.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_model_sentinelle_3b_up",
       "legacy": "sentinelle",
@@ -4038,13 +4038,13 @@
       },
       "attack": 2,
       "health": 5,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_model_registre_6b.png",
       "image_brief": "Un grand livre de laiton ouvert sur un lutrin de bois, pages vierges lumineuses, plume de câble. Objet, fond sombre.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_model_registre_6b_up"
     },
@@ -4078,13 +4078,13 @@
       },
       "attack": 4,
       "health": 6,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_model_arbre_pi_34b.png",
       "image_brief": "Un arbre monumental de laiton, branches-organigrammes portant des cubes de calcul, racines de câbles. Plan très large, fond noir.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_model_arbre_pi_34b_up"
     },
@@ -4099,13 +4099,13 @@
       },
       "attack": 4,
       "health": 6,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_model_procureur_27b.png",
       "image_brief": "Un automate de bois géant, robe de laiton, tenant une balance et un codex, halo vert. Plan large, autorité.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_model_procureur_27b_up"
     },
@@ -4182,13 +4182,13 @@
       },
       "attack": 4,
       "health": 5,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_model_verificateur_18b.png",
       "image_brief": "Un automate de bois à loupe et tampon de laiton, examinant une fiche lumineuse. Portrait, fond vert.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_model_verificateur_18b_up"
     },
@@ -4203,13 +4203,13 @@
       },
       "attack": 4,
       "health": 8,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_model_rempart_d_archive_65b.png",
       "image_brief": "Un mur de rayonnages de laiton, crénelé, une porte de bois blindée, projecteurs verts. Plan large, forteresse.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_model_rempart_d_archive_65b_up",
       "legacy": "n_forteresse",
@@ -4291,8 +4291,8 @@
       "legacy": "g_arbre_decision"
     },
     {
-      "id": "gofai_upgrade_garde_statique",
-      "name": "Garde statique",
+      "id": "gofai_upgrade_protocole_statique",
+      "name": "Protocole statique",
       "type": "upgrade",
       "family": "gofai",
       "cost": {
@@ -4301,20 +4301,23 @@
       },
       "attack": null,
       "health": null,
-      "text": "Confère +3 VIE et Garde.",
+      "text": "Confère +3 VIE et Riposte 2.",
       "effects": [],
       "rarity": "common",
-      "image_filename": "gofai_upgrade_garde_statique.png",
+      "image_filename": "gofai_upgrade_protocole_statique.png",
       "image_brief": "Un bouclier de bois cerclé de laiton, posé devant un automate, lumière verte. Objet, fond sombre.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
-      "upgrade_id": "gofai_upgrade_garde_statique_up",
+      "upgrade_id": "gofai_upgrade_protocole_statique_up",
       "stat_bonus": {
         "attack": 0,
         "health": 3
       },
-      "legacy": "g_garde_statique"
+      "legacy": [
+        "g_garde_statique",
+        "gofai_upgrade_garde_statique"
+      ]
     },
     {
       "id": "gofai_upgrade_table_de_verite",
@@ -4379,13 +4382,13 @@
       },
       "attack": null,
       "health": null,
-      "text": "Confère +4 VIE et Garde.",
+      "text": "Confère +4 VIE et Riposte 2.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_upgrade_guardrail.png",
-      "image_brief": "Un garde-corps de laiton enroulé autour d'un automate de bois, gyrophare vert. Objet, fond sombre.",
+      "image_brief": "Un rambarde de laiton enroulé autour d'un automate de bois, gyrophare vert. Objet, fond sombre.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_upgrade_guardrail_up",
       "stat_bonus": {
@@ -4481,13 +4484,13 @@
       },
       "attack": null,
       "health": null,
-      "text": "Confère +1 ATQ, +3 VIE et Garde.",
+      "text": "Confère +1 ATQ, +3 VIE et Riposte 2.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_upgrade_axiome_stable.png",
       "image_brief": "Un cube de pierre verte sur trois piliers de laiton, parfaitement horizontal. Objet, fond noir.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "upgrade_id": "gofai_upgrade_axiome_stable_up",
       "stat_bonus": {
@@ -4570,8 +4573,8 @@
       }
     },
     {
-      "id": "gofai_upgrade_contrat_de_garde",
-      "name": "Contrat de garde",
+      "id": "gofai_upgrade_contrat_de_riposte",
+      "name": "Contrat de riposte",
       "type": "upgrade",
       "family": "gofai",
       "cost": {
@@ -4580,19 +4583,22 @@
       },
       "attack": null,
       "health": null,
-      "text": "Confère +1 ATQ, +6 VIE et Garde.",
+      "text": "Confère +1 ATQ, +6 VIE et Riposte 2.",
       "effects": [],
       "rarity": "rare",
-      "image_filename": "gofai_upgrade_contrat_de_garde.png",
+      "image_filename": "gofai_upgrade_contrat_de_riposte.png",
       "image_brief": "Un parchemin de laiton scellé, enroulé autour d'un bouclier de bois, lumière verte. Objet, fond sombre.",
       "keywords": [
-        "garde"
+        "riposte"
       ],
-      "upgrade_id": "gofai_upgrade_contrat_de_garde_up",
+      "upgrade_id": "gofai_upgrade_contrat_de_riposte_up",
       "stat_bonus": {
         "attack": 1,
         "health": 6
-      }
+      },
+      "legacy": [
+        "gofai_upgrade_contrat_de_garde"
+      ]
     },
     {
       "id": "gofai_tactic_contre_exemple",
@@ -4721,15 +4727,15 @@
       },
       "attack": null,
       "health": null,
-      "text": "Étourdissez un Modèle ennemi. Gagnez 1 Bouclier.",
+      "text": "Annule la dernière carte du plan ennemi. Gagnez 2 Bouclier.",
       "effects": [
         {
-          "op": "stun",
-          "target": "enemy_model"
+          "op": "cancel_enemy_plan",
+          "amount": 1
         },
         {
           "op": "shield",
-          "amount": 1
+          "amount": 2
         }
       ],
       "rarity": "common",
@@ -5094,8 +5100,8 @@
       "text": "Cartouche de laiton extraite du Noyau."
     },
     {
-      "id": "enemy_garde",
-      "name": "Chien de garde",
+      "id": "enemy_cerbere",
+      "name": "Cerbère de ronde",
       "type": "model",
       "family": "enemy",
       "rarity": "common",
@@ -5106,9 +5112,9 @@
       "attack": 2,
       "health": 5,
       "keywords": [
-        "garde"
+        "riposte"
       ],
-      "text": "Garde. Sentinelle du périmètre scellé."
+      "text": "Riposte 2. Sentinelle du périmètre scellé."
     }
   ]
 }

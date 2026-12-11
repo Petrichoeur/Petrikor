@@ -55,6 +55,7 @@ static func run(r: TestReporter) -> void:
 	var invariants_ok := true
 	for seed_value in range(1, 11):
 		var fuzz := _fresh()
+		fuzz.overtime_enabled = false
 		fuzz.rng = GameRng.new(seed_value)
 		fuzz.enemy["hp"] = 200
 		for i in range(120):

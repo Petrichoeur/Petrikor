@@ -87,7 +87,9 @@ func _layout_cards() -> void:
 		return
 	var available: float = max(240.0, size.x if size.x > 1.0 else 1000.0)
 	if count > 1:
-		spacing = clamp((available - card_size.x) / float(count - 1), 46.0, card_size.x - 4.0)
+		# Prefer real gutters between cards; only overlap when the screen is
+		# genuinely too narrow. Five cards must read as five distinct cards.
+		spacing = clamp((available - card_size.x) / float(count - 1), 40.0, card_size.x + 14.0)
 	else:
 		spacing = card_size.x
 	var total: float = (count - 1) * spacing + card_size.x
@@ -95,7 +97,7 @@ func _layout_cards() -> void:
 	for i in range(count):
 		var view: CardView = card_views[i]
 		var is_sel := _selected_inst != null and view.inst == _selected_inst
-		view.position = Vector2(start_x + i * spacing, -16.0 if is_sel else 0.0)
+		view.position = Vector2(start_x + i * spacing, -10.0 if is_sel else 0.0)
 		view.z_index = (100 + i) if is_sel else i
 	custom_minimum_size = Vector2(available, card_size.y)
 
@@ -120,6 +122,6 @@ func _raise(view: CardView, raised: bool) -> void:
 	if not is_instance_valid(view):
 		return
 	var tween := create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	tween.tween_property(view, "position:y", -16.0 if raised else 0.0, 0.12)
+	tween.tween_property(view, "position:y", -10.0 if raised else 0.0, 0.12)
 	var idx := card_views.find(view)
 	view.z_index = (100 + idx) if raised else idx

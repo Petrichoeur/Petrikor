@@ -5,17 +5,18 @@ extends RefCounted
 static func _dummy_enemy() -> Dictionary:
 	return {
 		"id": "test_dummy", "name": "Mannequin", "hp": 40, "act": 1, "tier": "normal",
+		"flow": 2, "flow_cap": 2,
 		"actions": [
-			{ "name": "Attente", "kind": "buff", "text": "Rien.", "effects": [] },
-			{ "name": "Attente", "kind": "buff", "text": "Rien.", "effects": [] },
+			{ "name": "Attente", "kind": "buff", "cost": 2, "text": "Rien.", "effects": [] },
 		],
 	}
 
 static func _hitter_enemy(damage: int = 4) -> Dictionary:
 	return {
 		"id": "test_hitter", "name": "Frappeur", "hp": 30, "act": 1, "tier": "normal",
+		"flow": 2, "flow_cap": 2,
 		"actions": [
-			{ "name": "Frappe", "kind": "attack", "text": "Dégâts.", "effects": [{ "op": "damage", "amount": damage, "target": "player" }] },
+			{ "name": "Frappe", "kind": "attack", "cost": 2, "text": "Dégâts.", "effects": [{ "op": "damage", "amount": damage, "target": "player" }] },
 		],
 	}
 
@@ -185,7 +186,7 @@ static func run(r: TestReporter) -> void:
 	var attacker = ModelInstance.create(CardInstance.create("dense_model_marteau_7b"), 1)
 	attacker.can_attack = true
 	duel.board.append(attacker)
-	var defender = ModelInstance.create(CardInstance.create("gofai_model_sentinelle_3b"), 1, "enemy")
+	var defender = ModelInstance.create(CardInstance.create("latent_model_lueur_4b"), 1, "enemy")
 	duel.enemy_board.append(defender)
 	var defender_hp: int = defender.health
 	var attacker_hp: int = attacker.health
@@ -253,7 +254,8 @@ static func run(r: TestReporter) -> void:
 
 	var summoner := _make_combat({
 		"id": "test_summoner", "name": "Invokeur", "hp": 30,
-		"actions": [{ "name": "Appel", "kind": "summon", "text": "Invoque.", "effects": [{ "op": "summon", "card": "enemy_drone" }] }],
+		"flow": 2, "flow_cap": 2,
+		"actions": [{ "name": "Appel", "kind": "summon", "cost": 2, "text": "Invoque.", "effects": [{ "op": "summon", "card": "enemy_drone" }] }],
 	})
 	var player_models_before := summoner.board.size()
 	summoner.end_player_turn()
@@ -262,7 +264,8 @@ static func run(r: TestReporter) -> void:
 
 	var shielder := _make_combat({
 		"id": "test_shielder", "name": "Bouclier", "hp": 30,
-		"actions": [{ "name": "Garde", "kind": "defend", "text": "Bouclier.", "effects": [{ "op": "shield", "amount": 3 }] }],
+		"flow": 2, "flow_cap": 2,
+		"actions": [{ "name": "Filtre", "kind": "defend", "cost": 2, "text": "Bouclier.", "effects": [{ "op": "shield", "amount": 3 }] }],
 	})
 	shielder.player_shield = 0
 	shielder.end_player_turn()
@@ -271,7 +274,8 @@ static func run(r: TestReporter) -> void:
 
 	var sweeper := _make_combat({
 		"id": "test_sweeper", "name": "Balayeur", "hp": 30,
-		"actions": [{ "name": "Onde", "kind": "attack", "text": "Zone.", "effects": [{ "op": "damage_all", "amount": 2 }] }],
+		"flow": 2, "flow_cap": 2,
+		"actions": [{ "name": "Onde", "kind": "attack", "cost": 2, "text": "Zone.", "effects": [{ "op": "damage_all", "amount": 2 }] }],
 	})
 	var ally = ModelInstance.create(CardInstance.create("latent_model_lueur_4b"), 1, "enemy")
 	ally.health = 5
@@ -285,21 +289,35 @@ static func run(r: TestReporter) -> void:
 	r.equal(victim.health, 3, "les dégâts de zone ennemis touchent l'auditeur")
 	r.equal(ally.health, 5, "les dégâts de zone ennemis épargnent la table ennemie")
 
-	r.suite("Garde")
-	var guard_test := _make_combat(_dummy_enemy())
-	var guard_model = ModelInstance.create(CardInstance.create("gofai_model_sentinelle_3b"), 1, "enemy")
-	guard_test.enemy_board.append(guard_model)
+	r.suite("Riposte et ciblage libre")
+	var no_taunt := _make_combat(_dummy_enemy())
+	var riposte_guard = ModelInstance.create(CardInstance.create("gofai_model_sentinelle_3b"), 1, "enemy")
+	no_taunt.enemy_board.append(riposte_guard)
 	var striker = ModelInstance.create(CardInstance.create("dense_model_marteau_7b"), 1)
 	striker.can_attack = true
-	guard_test.board.append(striker)
-	r.check(not guard_test.attack_with(striker, "operator"), "on ne peut pas frapper l'opérateur avec un Garde en face")
-	var player_guard_test := _make_combat(_dummy_enemy())
-	var player_guard = ModelInstance.create(CardInstance.create("gofai_model_sentinelle_3b"), 1)
-	player_guard_test.board.append(player_guard)
-	var hp_before_guard: int = player_guard_test.player_hp
-	player_guard_test.damage_player(6, false, true)
-	r.equal(player_guard_test.player_hp, hp_before_guard - 4, "un Garde absorbe 2 dégâts directs (6 - 2 = 4)")
-	r.check(player_guard_test.log_lines.any(func(line): return str(line).begins_with("Garde :")), "le journal explique la réduction de Garde")
+	no_taunt.board.append(striker)
+	r.check(no_taunt.attack_with(striker, "operator"), "aucun Modèle ne force plus le ciblage de l'opérateur")
+
+	var riposte_exchange := _make_combat(_dummy_enemy())
+	var riposte_defender = ModelInstance.create(CardInstance.create("gofai_model_sentinelle_3b"), 1, "enemy")
+	riposte_exchange.enemy_board.append(riposte_defender)
+	var heavy_attacker = ModelInstance.create(CardInstance.create("dense_model_rempart_65b"), 1)
+	heavy_attacker.can_attack = true
+	riposte_exchange.board.append(heavy_attacker)
+	var heavy_hp: int = heavy_attacker.health
+	var defender_atk: int = riposte_defender.attack
+	riposte_exchange.attack_with(heavy_attacker, "model", 0)
+	r.equal(heavy_attacker.health, heavy_hp - defender_atk - CombatState.RIPOSTE_DAMAGE, "Riposte 2 ajoute 2 dégâts en retour")
+
+	var enemy_riposte := _make_combat(_dummy_enemy())
+	var player_riposte = ModelInstance.create(CardInstance.create("gofai_model_sentinelle_3b"), 1)
+	enemy_riposte.board.append(player_riposte)
+	var enemy_attacker = ModelInstance.create(CardInstance.create("dense_model_marteau_7b"), 1, "enemy")
+	enemy_riposte.enemy_board.append(enemy_attacker)
+	var enemy_hp: int = enemy_attacker.health
+	enemy_riposte.end_player_turn()
+	r.equal(enemy_attacker.health, enemy_hp - player_riposte.attack - CombatState.RIPOSTE_DAMAGE, "un Modèle adverse subit la Riposte du défenseur")
+	r.equal(int(enemy_riposte.last_hit.get("riposte", 0)), CombatState.RIPOSTE_DAMAGE, "le dernier échange expose la Riposte au HUD")
 
 	r.suite("Victoire et défaite")
 	var win := _make_combat(_dummy_enemy())

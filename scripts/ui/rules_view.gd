@@ -12,11 +12,11 @@ const SECTIONS := [
 	},
 	{
 		"title": "Un tour",
-		"body": "1. Vous gagnez 1 GPU au tour 1, 2 au tour 2, puis 3, 4, 5 et 6 (plafond 6, 7 en Dense). Le GPU non dépensé reste en batterie.\n2. Vous piochez 1 carte. Votre deck de combat compte exactement 20 cartes.\n3. Un clic sur une carte la joue. Les cartes de dégâts demandent une cible ; les Améliorations s'équipent sur un Modèle allié. Clic droit : aperçu complet.\n4. Cliquez sur FIN DU TOUR : vos Modèles qui n'ont pas attaqué frappent automatiquement (ou touchent l'Opérateur si aucun Modèle ne les bloque), puis l'adversaire résout l'action annoncée et ses Modèles attaquent.\n\nLorsque votre pioche est vide : vous perdez 10 % de votre Intégrité maximale et la défausse est recompilée.\n\nVous commencez avec 4 cartes en main (maximum 7).",
+		"body": "1. Vous gagnez 1 GPU au tour 1, 2 au tour 2, puis 3, 4, 5 et 6 (plafond 6, 7 en Dense). Le GPU non dépensé reste en batterie.\n2. Vous piochez 1 carte. Votre deck de combat compte exactement 20 cartes.\n3. Un clic sur une carte la joue. Les cartes de dégâts demandent une cible ; les Améliorations s'équipent sur un Modèle allié. Clic droit : aperçu complet.\n4. Cliquez sur FIN DU TOUR : vos Modèles qui n'ont pas attaqué frappent automatiquement, puis l'adversaire dépense son Débit pour jouer les 1–2 cartes de son plan annoncé et ses Modèles attaquent.\n\nLorsque votre pioche est vide : vous perdez 10 % de votre Intégrité maximale et la défausse est recompilée.\n\nVous commencez avec 4 cartes en main (maximum 7).",
 	},
 	{
 		"title": "Les trois types de cartes",
-		"body": "MODÈLE : une unité posée sur la table, dotée d'une ATQ et d'une VIE. Quatre Modèles maximum de votre côté.\n\nAMÉLIORATION : s'équipe sur un de vos Modèles (+ATQ, +VIE, Garde…) et reste active pour tout le combat.\n\nTACTIQUE : un ordre immédiat (dégâts, Bouclier, pioche, invocation). La carte part ensuite à la défausse.",
+		"body": "MODÈLE : une unité posée sur la table, dotée d'une ATQ et d'une VIE. Quatre Modèles maximum de votre côté.\n\nAMÉLIORATION : s'équipe sur un de vos Modèles (+ATQ, +VIE, Riposte…) et reste active pour tout le combat.\n\nTACTIQUE : un ordre immédiat (dégâts, Bouclier, pioche, invocation). La carte part ensuite à la défausse.",
 	},
 	{
 		"title": "Les ressources",
@@ -28,7 +28,7 @@ const SECTIONS := [
 	},
 	{
 		"title": "Attaquer",
-		"body": "Cliquez sur un de vos Modèles pour le sélectionner, puis sur un Modèle adverse ou sur CIBLER L'OPÉRATEUR. Vous pouvez aussi cliquer directement sur FIN DU TOUR : les Modèles qui n'ont pas encore attaqué frappent automatiquement.\n\nLes Modèles adverses dotés de Garde doivent être attaqués en premier. Quand deux Modèles s'affrontent, chacun inflige son ATQ à l'autre. À 0 VIE, un Modèle est détruit.",
+		"body": "Cliquez sur un de vos Modèles pour le sélectionner, puis sur un Modèle adverse ou sur CIBLER L'OPÉRATEUR. Vous pouvez aussi cliquer directement sur FIN DU TOUR : les Modèles qui n'ont pas encore attaqué frappent automatiquement.\n\nLe plan adverse annonce 1–2 cartes et son Débit avant votre tour : lisez-le, gardez du Bouclier ou tuez les Modèles qui préparent le coup. Vous ciblez librement les Modèles adverses et l'Opérateur. Quand deux Modèles s'affrontent, chacun inflige son ATQ à l'autre ; **Riposte 2** inflige 2 dégâts supplémentaires en retour. À 0 VIE, un Modèle est détruit.",
 	},
 	{
 		"title": "Archétypes et collection",

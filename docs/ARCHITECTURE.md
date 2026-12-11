@@ -31,7 +31,7 @@ petrikor/
       combat_state.gd         # table, tours, attaques, ennemis
       content_db.gd           # ennemis, événements, histoire
       run_state.gd            # collection, deck 20, parcours, upgrades, sauvegarde
-      map_generator.gd        # parcours 8 couches, 2 choix par couche
+      map_generator.gd        # parcours 14 couches, réseau expéditionnaire organique
     ui/
       ui_theme.gd             # jetons, polices, widgets
       card_view.gd            # carte avec cadre + régions mesurées, halo d'upgrade
@@ -74,7 +74,7 @@ petrikor/
   "cost": { "resource": "gpu", "amount": 3 },
   "attack": 6,
   "health": 6,
-  "keywords": ["garde"],
+  "keywords": ["riposte"],
   "effects": [],              // à l'arrivée
   "text": "..."
 }
@@ -110,17 +110,17 @@ Cibles : `operator`, `enemy_model`, `random_enemy_model`, `enemy_model_or_operat
 
 ### Parcours d'acte
 
-`MapGenerator.generate(act, rng)` produit un acte en **8 couches**, **3 nœuds par couche** et **4 colonnes d’affichage** (les colonnes alternent d’une couche à l’autre pour casser l’effet de rails). Chaque nœud porte un **rôle** : 0 = route principale, 1 = carrefour, 2 = détour. Les rôles latéraux peuvent rester sur leur côté ou rejoindre le carrefour ; le carrefour peut basculer à gauche, rester au centre ou passer à droite. Chaque décision change donc réellement la séquence. Les arêtes sont courbes et convergent sur le Gardien unique de la dernière couche (21 nœuds par acte).
+`MapGenerator.generate(act, rng)` produit un acte en **14 couches**, **2 à 4 sceaux par couche**, sans colonne d'affichage : un réseau expéditionnaire organique. Les nœuds sont créés par couche, les arêtes relient uniquement la couche suivante (2–3 sorties par sceau, 1 sortie pour chacune des deux portes finales), puis chaque nœud reçoit une position `x` calculée sur le barycentre de ses parents et décalée par la seed, plus un `y_jitter`. Le rendu ne consomme que `x` et `y_jitter` : la carte est donc haute, défilante et sans rails.
 
 Règles de génération :
-- arêtes uniquement vers la couche suivante ; une voie se conserve, ou ouvre **au plus une** sortie vers la voie de droite ;
-- une voie qui disparaît fusionne vers la voie la plus proche, ce qui garantit 1-2 sorties par nœud, aucune entrée orpheline et aucun cul-de-sac ;
-- la progression des colonnes reste monotone, donc **aucune arête ne croise** une autre ;
-- les branches se rejoignent sur les deux nœuds de la couche 6, qui pointent tous deux vers le Gardien ;
-- chaque acte contient au moins un détour de chaque type (élite, marché, forge, repos). Les nœuds portent `main`, `risk` et `reward` pour le panneau de détail et les cartes de choix ;
-- `map_data.direction` vaut `ascension` (actes I-II) ou `descente` (acte III). La vue place la rangée d'entrée et le boss aux extrémités correspondantes, affiche le sens dans le header et oriente les flèches dans le même sens.
+- 44 nœuds par acte : deux entrées, des couches de 2 à 4 sceaux, deux portes finales et un Gardien ;
+- chaque sceau ouvre **2 ou 3 enfants** distincts ; les portes finales n'ouvrent que le boss ;
+- chaque enfant reçoit au moins un parent (réparation des orphelins), chaque nœud atteint le Gardien, aucun cul-de-sac ;
+- **28 combats sur 43 nœuds hors boss (65 %)**, plus 3 élites, 5 événements, 2 marchés, 3 repos et 2 forges ; chaque couche non-boss contient au moins un combat ;
+- les nœuds portent `type`, `variant` (patrouille/barrage pour les combats), `risk`, `reward`, `main` et `main_next` ; le tronc principal est continu de l'entrée au Gardien ;
+- `map_data.direction` vaut `ascension` (actes I-II) ou `descente` (acte III). La vue place l'entrée et le boss aux extrémités correspondantes.
 
-`RunState` conserve `map_data`, `reachable`, `visited`, `enter_node`, `complete_node` : seul le nombre de couches change. `MapView` affiche les 8 couches d'un acte sans défilement à 1280×720, une légende compacte, un panneau de droite stable (acte, PV, Preuves, FLOPs, Empreinte/Emprise), **2–3 cartes de choix explicites** (type, badge ROUTE PRINCIPALE/DÉTOUR, risque + récompense, mention « cliquer pour y aller ») et un détail du sceau survolé/sélectionné. Survoler un sceau ou sa carte surligne toute la route jusqu'à lui (arêtes, flèches et destination) ; **un clic sur le sceau ou la carte lance directement le déplacement**, et au clavier les **flèches** changent la sélection puis **Entrée** valide. Le fond d'écran utilise `bg_map.png` et le centre affiche l'art de l'acte en pleine largeur, avec un sceau étiqueté par type. L'acte III est une descente ; les actes I–II sont des ascensions.
+`RunState` conserve `map_data`, `reachable`, `visited`, `enter_node`, `complete_node` : seul le contenu de la carte change. `MapView` affiche une carte haute dans un cadre illustré. La caméra suit le marcheur : zoom de départ **×1,16** sur l'entrée, réduction douce jusqu'à **×1,00** au Gardien, défilement vertical amorti (molette et glisser restent disponibles). Après une action, la nouvelle carte reprend la caméra de la couche précédente et monte d'une couche en douceur ; un saut de plus d'une couche (chargement, capture) replace directement la caméra. Les arêtes fermées sont des **pointillés** bronze, les routes traversées des pointillés ivoire, les choix immédiats des courbes dorées pleines. Le panneau de droite garde acte, PV, Preuves, FLOPs, Empreinte/Emprise, **2–3 cartes de choix explicites** (type + variante, risque + récompense, mention « aller ») et le détail du sceau survolé. Survoler un sceau ou sa carte surligne la route jusqu'à lui ; **un clic sur le sceau ou la carte lance directement le déplacement**, et au clavier les **flèches** changent la sélection puis **Entrée** valide. Le fond d'écran utilise `bg_map.png`, le centre l'art vertical `path_*`, et le header compact les plaques `plate_act` / `btn_sec_*` / `panel_tooltip` / `corner_ornament`. L'acte III est une descente ; les actes I–II sont des ascensions.
 
 ## 4. Combat
 
@@ -129,8 +129,9 @@ Règles de génération :
 - `start_player_turn()` : untap, progression GPU **1 → 6** (batterie reportée, plafond 6, 7 pour Dense), reset à 3 au tour suivant si une carte GOFAI a été jouée, pioche 1. Aucune production de Modèle.
 - `base_income_for_turn(turn, resource)`, `income_for_turn(turn, resource)`, `current_income(resource)` et `next_income(resource)` exposent la courbe au HUD. `gpu_progress` et `gofai_reset_pending` donnent l'état de progression et le reset armé.
 - `play_card()` : coût GPU, modèle/upgrade/tactique, déclenchement GOFAI (pioche 1 la première fois, reset de progression).
-- `attack_with(model, "operator"|"model", index)` : Garde, riposte, nettoyage.
-- `damage_player(amount, ignore_shield, from_enemy)` : les Gardes vivants absorbent jusqu’à 2 dégâts directs chacun (max 4) avant le bouclier.
+- `attack_with(model, "operator"|"model", index)` : ciblage libre, Riposte 2, nettoyage.
+- `damage_player(amount, ignore_shield, from_enemy)` : dégâts directs à l’Auditeur, bouclier seulement ; plus d’absorption par Garde.
+- L’ennemi possède un deck de cartes, une main, un Débit et un plan annoncé (`enemy_intent["cards"]`).
 - `end_player_turn()` → `enemy_turn()` : intention résolue du côté ennemi, attaques ennemies, puis nouveau tour.
 - `_draw_one()` : sur pioche vide, **Épuisement** : 10 % des PV max (min. 1) directs, puis recyclage de la défausse ou reconstruction du deck de combat stocké au setup. `exhaustions`, `last_exhaustion_loss`, `exhaustion_damage()` et `deck_size()` alimentent le HUD.
 - `RunState.combat_profile()` : archétype passé à `setup()`.

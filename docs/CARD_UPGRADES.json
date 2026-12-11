@@ -204,10 +204,10 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 7,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "dense_model_nestseek_v4_1_180b_up.png",
       "image_brief": "Même sujet, avec une seconde lentille ambrée ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -293,7 +293,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 8,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -301,7 +301,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "dense_model_orion_70b_up.png",
       "image_brief": "Même sujet, avec une plaque de blindage supplémentaire ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -356,7 +356,7 @@
       "cost_delta": 0,
       "attack": 7,
       "health": 9,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -364,7 +364,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "dense_model_orion_405b_up.png",
       "image_brief": "Même sujet, avec une seconde lentille ambrée ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -418,10 +418,10 @@
       "cost_delta": 0,
       "attack": 5,
       "health": 8,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "dense_model_aurore_2_72b_up.png",
       "image_brief": "Même sujet, avec une seconde lentille ambrée ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -445,7 +445,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -453,7 +453,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "dense_model_bastion_9b_up.png",
       "image_brief": "Même sujet, avec un anneau de laiton gravé ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -477,7 +477,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 7,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -485,7 +485,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "dense_model_bastion_34b_up.png",
       "image_brief": "Même sujet, avec une veine de cuivre incandescente ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -600,7 +600,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 10,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -608,7 +608,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "dense_model_rempart_65b_up.png",
       "image_brief": "Même sujet, avec une plaque de blindage supplémentaire ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -995,10 +995,10 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Confère +3 ATQ, +2 VIE et Garde.",
+      "text": "Confère +3 ATQ, +2 VIE et Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "dense_upgrade_tete_de_serie_up.png",
       "image_brief": "Même sujet, avec un câble de cuivre doublé ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -1101,10 +1101,10 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Confère +9 VIE et Garde.",
+      "text": "Confère +9 VIE et Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "dense_upgrade_checkpoint_de_gradient_up.png",
       "image_brief": "Même sujet, avec un boulon de laiton supplémentaire ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -1828,7 +1828,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -1836,7 +1836,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "moe_model_essaim_8x3b_up.png",
       "image_brief": "Même sujet, avec un relais supplémentaire ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -1894,7 +1894,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 7,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -1902,7 +1902,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "moe_model_gate_12x5b_up.png",
       "image_brief": "Même sujet, avec un relais supplémentaire ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -1926,7 +1926,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -1934,7 +1934,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "moe_model_arbitre_7x8b_up.png",
       "image_brief": "Même sujet, avec une couronne de câbles magenta ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -2019,10 +2019,10 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 7,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "moe_model_kren_moe_8x22b_up.png",
       "image_brief": "Même sujet, avec un relais supplémentaire ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -2080,7 +2080,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 8,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -2088,7 +2088,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "moe_model_gate_12x9b_up.png",
       "image_brief": "Même sujet, avec un second masque de laiton ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -2270,10 +2270,10 @@
       "cost_delta": 0,
       "attack": 5,
       "health": 8,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "moe_model_carrefour_8x12b_up.png",
       "image_brief": "Même sujet, avec un relais supplémentaire ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -2297,7 +2297,7 @@
       "cost_delta": 0,
       "attack": 6,
       "health": 8,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -2305,7 +2305,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "moe_model_aurore_moe_8x22b_up.png",
       "image_brief": "Même sujet, avec un relais supplémentaire ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -2329,7 +2329,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 8,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -2337,7 +2337,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "moe_model_conseil_30x1b_up.png",
       "image_brief": "Même sujet, avec un second masque de laiton ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -2602,10 +2602,10 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Confère +3 ATQ, +2 VIE et Garde.",
+      "text": "Confère +3 ATQ, +2 VIE et Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "moe_upgrade_consensus_pondere_up.png",
       "image_brief": "Même sujet, avec une seconde porte ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -2812,10 +2812,10 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Confère +9 VIE et Garde.",
+      "text": "Confère +9 VIE et Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "moe_upgrade_quorum_stable_up.png",
       "image_brief": "Même sujet, avec une seconde porte ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -3404,7 +3404,7 @@
       "cost_delta": 0,
       "attack": 1,
       "health": 5,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3412,7 +3412,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "latent_model_chambre_2b_up.png",
       "image_brief": "Même sujet, avec une volute cyan ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -3504,7 +3504,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3512,7 +3512,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "latent_model_interpolateur_6b_up.png",
       "image_brief": "Même sujet, avec une facette de verre supplémentaire ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -3536,7 +3536,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3544,7 +3544,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "latent_model_reveur_v2_3_8b_up.png",
       "image_brief": "Même sujet, avec un œil de nacre ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -3598,7 +3598,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 7,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3606,7 +3606,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "latent_model_trame_11b_up.png",
       "image_brief": "Même sujet, avec un œil de nacre ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -3630,7 +3630,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 7,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3638,7 +3638,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "latent_model_veille_18b_up.png",
       "image_brief": "Même sujet, avec un œil de nacre ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -3662,10 +3662,10 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 7,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "latent_model_compresseur_28b_up.png",
       "image_brief": "Même sujet, avec une facette de verre supplémentaire ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -3720,7 +3720,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 8,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3728,7 +3728,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "latent_model_reveur_v3_0_22b_up.png",
       "image_brief": "Même sujet, avec un œil de nacre ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -4362,10 +4362,10 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Confère +2 ATQ, +5 VIE et Garde.",
+      "text": "Confère +2 ATQ, +5 VIE et Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "latent_upgrade_brouillard_tisse_up.png",
       "image_brief": "Même sujet, avec un fil de rêve doublé ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -4463,10 +4463,10 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Confère +9 VIE et Garde.",
+      "text": "Confère +9 VIE et Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "latent_upgrade_voile_de_reve_up.png",
       "image_brief": "Même sujet, avec un fil de rêve doublé ; la lumière est plus dense et le contour gagne un liseré. Halo cyan très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -5045,7 +5045,7 @@
       "cost_delta": 0,
       "attack": 1,
       "health": 4,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5053,7 +5053,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_model_symbolique_v1_0_2b_up.png",
       "image_brief": "Même sujet, avec une page de parchemin lumineuse ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -5175,7 +5175,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5183,7 +5183,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_model_axiome_4b_up.png",
       "image_brief": "Même sujet, avec une page de parchemin lumineuse ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -5237,7 +5237,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5245,7 +5245,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_model_arbre_pi_13b_up.png",
       "image_brief": "Même sujet, avec un engrenage de laiton doublé ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -5269,7 +5269,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5277,7 +5277,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_model_procureur_9b_up.png",
       "image_brief": "Même sujet, avec un engrenage de laiton doublé ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -5301,7 +5301,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5309,7 +5309,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_model_planificateur_17b_up.png",
       "image_brief": "Même sujet, avec une page de parchemin lumineuse ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -5397,7 +5397,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 6,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5405,12 +5405,12 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_model_sentinelle_3b_up.png",
       "image_brief": "Même sujet, avec un sceau de laiton ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
       "base_image_filename": "gofai_model_sentinelle_3b.png",
-      "base_image_brief": "Un garde de bois et de laiton, hallebarde de câbles, immobile devant une porte d'archive. Portrait, fond vert.",
+      "base_image_brief": "Une sentinelle de bois et de laiton, hallebarde de câbles, immobile devant une porte d'archive. Portrait, fond vert.",
       "application": "once_per_card_instance",
       "source": "event_or_forge"
     },
@@ -5429,7 +5429,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 7,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5437,7 +5437,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_model_registre_6b_up.png",
       "image_brief": "Même sujet, avec une page de parchemin lumineuse ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -5461,10 +5461,10 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 7,
-      "text": "Garde.",
+      "text": "Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_model_base_1_17b_up.png",
       "image_brief": "Même sujet, avec une page de parchemin lumineuse ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -5488,7 +5488,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 8,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5496,7 +5496,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_model_arbre_pi_34b_up.png",
       "image_brief": "Même sujet, avec un engrenage de laiton doublé ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -5520,7 +5520,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 8,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5528,7 +5528,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_model_procureur_27b_up.png",
       "image_brief": "Même sujet, avec un engrenage de laiton doublé ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -5644,7 +5644,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 7,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5652,7 +5652,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_model_verificateur_18b_up.png",
       "image_brief": "Même sujet, avec une page de parchemin lumineuse ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -5676,7 +5676,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 10,
-      "text": "Garde. Déploiement : +1 Bouclier.",
+      "text": "Riposte 2. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5684,7 +5684,7 @@
         }
       ],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_model_rempart_d_archive_65b_up.png",
       "image_brief": "Même sujet, avec une page de parchemin lumineuse ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -5794,12 +5794,12 @@
       }
     },
     {
-      "id": "gofai_upgrade_garde_statique",
-      "base_name": "Garde statique",
+      "id": "gofai_upgrade_protocole_statique",
+      "base_name": "Protocole statique",
       "family": "gofai",
       "type": "upgrade",
-      "upgrade_id": "gofai_upgrade_garde_statique_up",
-      "upgrade_name": "Garde statique · Sceau",
+      "upgrade_id": "gofai_upgrade_protocole_statique_up",
+      "upgrade_name": "Protocole statique · Sceau",
       "rarity": "common",
       "cost": {
         "resource": "gpu",
@@ -5808,14 +5808,14 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Confère +5 VIE et Garde.",
+      "text": "Confère +5 VIE et Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
-      "image_filename": "gofai_upgrade_garde_statique_up.png",
+      "image_filename": "gofai_upgrade_protocole_statique_up.png",
       "image_brief": "Même sujet, avec une marque d'archive ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
-      "base_image_filename": "gofai_upgrade_garde_statique.png",
+      "base_image_filename": "gofai_upgrade_protocole_statique.png",
       "base_image_brief": "Un bouclier de bois cerclé de laiton, posé devant un automate, lumière verte. Objet, fond sombre.",
       "application": "once_per_card_instance",
       "source": "event_or_forge",
@@ -5914,15 +5914,15 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Confère +6 VIE et Garde.",
+      "text": "Confère +6 VIE et Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_upgrade_guardrail_up.png",
       "image_brief": "Même sujet, avec un sceau vert ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
       "base_image_filename": "gofai_upgrade_guardrail.png",
-      "base_image_brief": "Un garde-corps de laiton enroulé autour d'un automate de bois, gyrophare vert. Objet, fond sombre.",
+      "base_image_brief": "Un rambarde de laiton enroulé autour d'un automate de bois, gyrophare vert. Objet, fond sombre.",
       "application": "once_per_card_instance",
       "source": "event_or_forge",
       "stat_bonus": {
@@ -6053,10 +6053,10 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Confère +2 ATQ, +4 VIE et Garde.",
+      "text": "Confère +2 ATQ, +4 VIE et Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
       "image_filename": "gofai_upgrade_axiome_stable_up.png",
       "image_brief": "Même sujet, avec une marque d'archive ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
@@ -6178,12 +6178,12 @@
       }
     },
     {
-      "id": "gofai_upgrade_contrat_de_garde",
-      "base_name": "Contrat de garde",
+      "id": "gofai_upgrade_contrat_de_riposte",
+      "base_name": "Contrat de riposte",
       "family": "gofai",
       "type": "upgrade",
-      "upgrade_id": "gofai_upgrade_contrat_de_garde_up",
-      "upgrade_name": "Contrat de garde · Sceau",
+      "upgrade_id": "gofai_upgrade_contrat_de_riposte_up",
+      "upgrade_name": "Contrat de riposte · Sceau",
       "rarity": "rare",
       "cost": {
         "resource": "gpu",
@@ -6192,14 +6192,14 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Confère +2 ATQ, +7 VIE et Garde.",
+      "text": "Confère +2 ATQ, +7 VIE et Riposte 2.",
       "effects": [],
       "keywords": [
-        "garde"
+        "riposte"
       ],
-      "image_filename": "gofai_upgrade_contrat_de_garde_up.png",
+      "image_filename": "gofai_upgrade_contrat_de_riposte_up.png",
       "image_brief": "Même sujet, avec un sceau vert ; la lumière est plus dense et le contour gagne un liseré. Halo doré très léger autour de l'illustration ; ne pas masquer l'art.",
-      "base_image_filename": "gofai_upgrade_contrat_de_garde.png",
+      "base_image_filename": "gofai_upgrade_contrat_de_riposte.png",
       "base_image_brief": "Un parchemin de laiton scellé, enroulé autour d'un bouclier de bois, lumière verte. Objet, fond sombre.",
       "application": "once_per_card_instance",
       "source": "event_or_forge",
@@ -6358,7 +6358,7 @@
       "family": "gofai",
       "type": "tactic",
       "upgrade_id": "gofai_tactic_contradiction_up",
-      "upgrade_name": "Contradiction · Paralysie",
+      "upgrade_name": "Contradiction · Rupture de plan",
       "rarity": "common",
       "cost": {
         "resource": "gpu",
@@ -6367,11 +6367,11 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Étourdissez tous les Modèles ennemis. Piochez 1 carte. Gagnez 6 Bouclier.",
+      "text": "Annule la dernière carte du plan ennemi. Piochez 1 carte. Gagnez 3 Bouclier.",
       "effects": [
         {
-          "op": "stun",
-          "target": "all_enemy_models"
+          "op": "cancel_enemy_plan",
+          "amount": 1
         },
         {
           "op": "draw",
@@ -6379,7 +6379,7 @@
         },
         {
           "op": "shield",
-          "amount": 6
+          "amount": 3
         }
       ],
       "keywords": [],

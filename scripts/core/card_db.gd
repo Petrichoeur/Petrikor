@@ -11,6 +11,7 @@ const VALID_OPS := [
 	"damage", "damage_all", "damage_all_enemy_models", "damage_random_enemy_model",
 	"heal", "shield", "draw", "resource", "buff", "destroy", "stun",
 	"summon", "add_card", "if", "repeat", "discard", "max_hp",
+	"cancel_enemy_plan",
 ]
 const VALID_TARGETS := [
 	"operator", "enemy_model", "enemy_model_or_operator", "any_model",
@@ -47,9 +48,13 @@ static func load_file(path: String = "res://data/cards.json") -> Array:
 	# Legacy ids keep old saves and old content references loadable without
 	# duplicating a single card in the 4 pools.
 	for card_id in _order:
-		var legacy := str(_cards[card_id].get("legacy", ""))
-		if not legacy.is_empty():
-			_aliases[legacy] = card_id
+		var legacy = _cards[card_id].get("legacy", "")
+		if legacy is Array:
+			for alias in legacy:
+				if not str(alias).is_empty():
+					_aliases[str(alias)] = card_id
+		elif not str(legacy).is_empty():
+			_aliases[str(legacy)] = card_id
 	# Inline upgrades are a convenience for a card that ships its own variant.
 	# The shared catalogue in docs/CARD_UPGRADES.json (written by the content
 	# agent) takes precedence when it exists.

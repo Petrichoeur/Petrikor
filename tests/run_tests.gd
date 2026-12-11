@@ -8,6 +8,7 @@ const TestReporterScript = preload("res://tests/reporter.gd")
 const SUITES := [
 	preload("res://tests/test_rng.gd"),
 	preload("res://tests/test_combat.gd"),
+	preload("res://tests/test_combat_redesign.gd"),
 	preload("res://tests/test_run.gd"),
 	preload("res://tests/test_cards.gd"),
 	preload("res://tests/test_ui.gd"),

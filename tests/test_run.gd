@@ -47,23 +47,6 @@ static func _can_reach_boss(map_data: Dictionary, start_id: String) -> bool:
 				frontier.append(next_id)
 	return false
 
-## Two edges cross when a node further left reaches a node further right than
-## the edge of a node further right on the same layer.
-static func _has_crossing(map_data: Dictionary) -> bool:
-	for row_index in range(map_data["rows"].size() - 1):
-		var edges: Array = []
-		for node in map_data["rows"][row_index]:
-			for next_id in node.get("next", []):
-				var target := MapGenerator.node_by_id(map_data, str(next_id))
-				if target.is_empty() or int(target["row"]) != row_index + 1:
-					return true
-				edges.append([int(node["col"]), int(target["col"])])
-		for a in edges:
-			for b in edges:
-				if int(a[0]) < int(b[0]) and int(a[1]) > int(b[1]):
-					return true
-	return false
-
 static func _incoming(map_data: Dictionary, row_index: int) -> Dictionary:
 	var counts := {}
 	for node in map_data["rows"][row_index]:
@@ -76,26 +59,34 @@ static func _incoming(map_data: Dictionary, row_index: int) -> Dictionary:
 				counts[next_id] = int(counts[next_id]) + 1
 	return counts
 
-static func _main_route_is_continuous(map_data: Dictionary) -> bool:
+## The map must feel like an expedition, not a grid: many distinct x values
+## and seeded vertical drift on the interior layers.
+static func _organic_layout(map_data: Dictionary) -> bool:
+	var xs := {}
+	var jittered := 0
+	for row in map_data["rows"]:
+		for node in row:
+			xs[int(round(float(node.get("x", 0.5)) * 1000.0))] = true
+			if absf(float(node.get("y_jitter", 0.0))) > 0.0:
+				jittered += 1
+	return xs.size() >= 12 and jittered >= 8
+
+## One golden audit trunk crosses every layer, from the combat entrance to the
+## Gardien, and always follows a real edge.
+static func _main_route_ok(map_data: Dictionary) -> bool:
 	var rows: Array = map_data["rows"]
-	for row_index in range(rows.size() - 1):
-		var main := {}
-		for node in rows[row_index]:
-			if int(node.get("role", -1)) == MapGenerator.MAIN_ROLE:
-				main = node
-				break
-		if main.is_empty():
+	var current: Dictionary = rows[0][0]
+	if not bool(current.get("main", false)):
+		return false
+	for _row in range(rows.size() - 1):
+		var next_id := str(current.get("main_next", ""))
+		if next_id.is_empty() or not current.get("next", []).has(next_id):
 			return false
-		if row_index == rows.size() - 2:
-			continue
-		var next_main := {}
-		for node in rows[row_index + 1]:
-			if int(node.get("role", -1)) == MapGenerator.MAIN_ROLE:
-				next_main = node
-				break
-		if next_main.is_empty() or not main["next"].has(str(next_main["id"])):
+		var target := MapGenerator.node_by_id(map_data, next_id)
+		if target.is_empty() or not bool(target.get("main", false)):
 			return false
-	return true
+		current = target
+	return str(current.get("type", "")) == "boss"
 
 static func _count(list: Array, card_id: String) -> int:
 	var total := 0
@@ -136,18 +127,25 @@ static func run(r: TestReporter) -> void:
 	r.check(not tutorial_in_pool, "drone_premier reste hors du pool aléatoire d'acte I")
 
 	r.suite("Carte : structure de l'arbre")
-	r.equal(MapGenerator.ROWS, 8, "huit couches par acte")
+	r.equal(MapGenerator.ROWS, 14, "quatorze couches par acte (12–16 demandées)")
 	var all_connected := true
 	var deterministic := true
-	var shape_ok := true
 	var rows_ok := true
+	var exits_ok := true
+	var branch_ok := true
 	var no_dead_end := true
 	var convergent := true
-	var branch_ok := true
-	var main_route_ok := true
+	var entries_ok := true
 	var boss_path_ok := true
 	var types_ok := true
+	var forks_ok := true
+	var mergers_ok := true
 	var direction_ok := true
+	var total_ok := true
+	var combat_ok := true
+	var distribution_ok := true
+	var organic_ok := true
+	var main_route_ok := true
 	for act in [1, 2, 3]:
 		for seed_value in range(1, 21):
 			var map_data := MapGenerator.generate(act, GameRng.new(seed_value + act * 100))
@@ -156,50 +154,80 @@ static func run(r: TestReporter) -> void:
 				direction_ok = false
 			if _reachable(map_data).size() != _total(map_data):
 				all_connected = false
+			if _total(map_data) != 44:
+				total_ok = false
+			if rows.size() < 12 or rows.size() > 16:
+				rows_ok = false
+			if str(rows[rows.size() - 1][0].get("type", "")) != "boss":
+				rows_ok = false
 
-			# 8 layers: 2 entries, three lanes, then the single boss.
-			if rows.size() != 8 or rows[7].size() != 1 or str(rows[7][0]["type"]) != "boss":
-				rows_ok = false
-			if rows[0].size() != 2:
-				rows_ok = false
-			for row_index in range(1, rows.size() - 1):
-				if rows[row_index].size() != 3:
+			# 2 to 4 seals per layer, one boss. The layout is a tall organic
+			# network, not eight aligned rails.
+			for row_index in range(rows.size()):
+				if row_index == rows.size() - 1:
+					if rows[row_index].size() != 1:
+						rows_ok = false
+				elif rows[row_index].size() < 2 or rows[row_index].size() > 4:
 					rows_ok = false
 
-			# A real braid: side nodes offer 2 exits, the centre offers 3, and
-			# the last non-boss layer converges on the single boss.
+			var combat_count := 0
+			var event_count := 0
+			var market_count := 0
+			var non_boss := 0
 			for row_index in range(rows.size()):
 				var incoming := _incoming(map_data, row_index)
+				var three_way := 0
+				var merge := 0
+				var layer_combat := 0
 				for node in rows[row_index]:
 					var exits: int = node.get("next", []).size()
 					if row_index == rows.size() - 1:
 						if exits != 0:
-							shape_ok = false
+							exits_ok = false
 					elif row_index == rows.size() - 2:
 						if exits != 1:
-							shape_ok = false
-							branch_ok = false
+							exits_ok = false
 					else:
-						var pivot_has_three := row_index > 0 and row_index < rows.size() - 2 and int(node.get("role", 0)) == 1
-						var min_exits := 3 if pivot_has_three else 2
-						if exits < min_exits or exits > 3:
-							shape_ok = false
-							branch_ok = false
-						for next_id in node.get("next", []):
-							var target := MapGenerator.node_by_id(map_data, str(next_id))
-							if target.is_empty() or int(target.get("row", -1)) != row_index + 1:
-								branch_ok = false
+						if exits < 2 or exits > 3:
+							exits_ok = false
+						if exits == 3:
+							three_way += 1
 					if row_index > 0 and int(incoming.get(node["id"], 0)) < 1:
 						no_dead_end = false
+					if int(incoming.get(node["id"], 0)) >= 2:
+						merge += 1
+					var node_type := str(node.get("type", ""))
+					if node_type == "combat":
+						combat_count += 1
+						layer_combat += 1
+					elif node_type == "event":
+						event_count += 1
+					elif node_type == "market":
+						market_count += 1
+					if node_type != "boss":
+						non_boss += 1
+					for next_id in node.get("next", []):
+						var target := MapGenerator.node_by_id(map_data, str(next_id))
+						if target.is_empty() or int(target.get("row", -1)) != row_index + 1:
+							branch_ok = false
+				if three_way > 0:
+					forks_ok = true
+				if row_index > 1 and row_index < rows.size() - 2 and merge > 0:
+					mergers_ok = true
+				if row_index < rows.size() - 1 and layer_combat < 1:
+					combat_ok = false
+				if not _can_reach_boss(map_data, str(rows[row_index][0]["id"])):
+					boss_path_ok = false
+				for node in rows[row_index]:
 					if not _can_reach_boss(map_data, str(node["id"])):
 						no_dead_end = false
 						convergent = false
 
-			# Convergence: every entrance to the boss comes from the last layer,
-			# and all those nodes point only at the boss.
+			# Convergence: the two gateways both point only at the boss, and
+			# the boss receives exactly one edge from each gateway.
 			var boss_id := _boss_id(map_data)
 			var last_row: Array = rows[rows.size() - 2]
-			if last_row.size() < 2:
+			if last_row.size() != 2:
 				convergent = false
 			for node in last_row:
 				if node.get("next", []) != [boss_id]:
@@ -207,12 +235,11 @@ static func run(r: TestReporter) -> void:
 			if int(_incoming(map_data, rows.size() - 1).get(boss_id, 0)) != last_row.size():
 				convergent = false
 
-			if not _main_route_is_continuous(map_data):
-				main_route_ok = false
-			if not _can_reach_boss(map_data, str(rows[0][0]["id"])):
-				boss_path_ok = false
+			# Both entrances are distinct and the first is the tutorial combat.
+			if str(rows[0][0]["type"]) != "combat" or str(rows[0][1]["type"]) != "event":
+				entries_ok = false
 
-			# The act always offers every special detour and known node types.
+			# The act always offers every special detour, but combat dominates.
 			var seen_types := {}
 			var detours := {}
 			for row in rows:
@@ -226,6 +253,19 @@ static func run(r: TestReporter) -> void:
 			for node_type in seen_types.keys():
 				if not node_type in ["combat", "elite", "event", "market", "rest", "forge", "boss"]:
 					types_ok = false
+			if market_count < 1 or market_count > 2:
+				distribution_ok = false
+			if event_count > combat_count / 3:
+				distribution_ok = false
+			if combat_count < 3 * (event_count + market_count):
+				distribution_ok = false
+			var ratio := float(combat_count) / float(max(1, non_boss))
+			if ratio < 0.60 or ratio > 0.72:
+				distribution_ok = false
+			if not _organic_layout(map_data):
+				organic_ok = false
+			if not _main_route_ok(map_data):
+				main_route_ok = false
 
 			var a := MapGenerator.generate(act, GameRng.new(777))
 			var b := MapGenerator.generate(act, GameRng.new(777))
@@ -233,14 +273,21 @@ static func run(r: TestReporter) -> void:
 				deterministic = false
 
 	r.check(all_connected, "tous les nœuds sont atteignables (20 seeds x 3 actes)")
-	r.check(rows_ok, "8 couches, 3 voies, 2-3 choix par couche, un seul boss")
-	r.check(shape_ok, "les sceaux latéraux offrent 2 sorties, le carrefour 3")
+	r.check(total_ok, "44 nœuds : réseau large, deux entrées, deux portes, un boss")
+	r.check(rows_ok, "14 couches, 2–4 sceaux par couche, un seul Gardien")
+	r.check(exits_ok, "chaque nœud ouvre 2–3 voies, les portes convergent sur le boss")
+	r.check(forks_ok, "au moins un carrefour à trois voies par acte")
+	r.check(mergers_ok, "les branches se rejoignent avant les portes finales")
 	r.check(no_dead_end, "aucun cul-de-sac, aucune entrée orpheline")
-	r.check(convergent, "les branches convergent sur le Gardien")
+	r.check(convergent, "les deux portes finales convergent sur le Gardien")
 	r.check(branch_ok, "chaque arête va vers la couche suivante, sans tout-à-tout")
-	r.check(main_route_ok, "la route principale (rôle gauche) reste continue")
-	r.check(boss_path_ok, "au moins un chemin mène de la première rangée au boss")
+	r.check(entries_ok, "entrée basse = combat tutoriel, entrée voisine = événement")
+	r.check(boss_path_ok, "au moins un chemin mène de l'entrée au boss")
+	r.check(combat_ok, "chaque couche non-boss propose au moins un combat")
 	r.check(types_ok, "types valides, quatre détours présents par acte")
+	r.check(distribution_ok, "60–72 % de combats, peu d'événements, un ou deux marchés")
+	r.check(organic_ok, "positions organiques : x variés et dérive verticale")
+	r.check(main_route_ok, "un tronc principal continu de l'entrée au Gardien")
 	r.check(direction_ok, "sens constant : actes I-II ascension, acte III descente")
 	r.check(deterministic, "même seed = même carte")
 

@@ -19,10 +19,10 @@ Roguelike de cartes jouable de bout en bout :
 - **plateau 16:9** : un playmat par acte, main en éventail, deux rangées de Modèles ;
 - **Ressource unique : GPU** — progression 1 → 6 par tour, **batterie** (6, 7 pour Dense), cartes GOFAI qui ramènent la progression à 3 ;
 - **200 cartes jouables** (50 par archétype, toutes en GPU), 200 upgrades uniques et 12 ennemis ;
-- **cartes jouées d’un clic** dans la main (clic droit pour l’aperçu), **Garde** qui absorbe les dégâts directs et tactiques de **dégâts directs à l’Opérateur** dans chaque famille ;
+- **cartes jouées d’un clic** dans la main (clic droit pour l’aperçu), **Riposte 2** et les plans de cartes ennemies et tactiques de **dégâts directs à l’Opérateur** dans chaque famille ;
 - **animations** : carte jouée, attaque, dégâts flottants, secousse, bannières de tour ;
 - **4 archétypes verrouillés** (Dense, MoE, Latent, GOFAI), decks de départ de **20 cartes** et pools de récompense par famille ;
-- **parcours en arbre de décision** de 8 couches par acte (ascension I–II, descente III), **deux à trois choix à chaque couche, trois voies**, détours et boss ;
+- **parcours en réseau expéditionnaire** de 14 couches par acte (ascension I–II, descente III), **2 à 4 sceaux par couche, 65 % de combats**, scroll/zoom vertical, détours et boss ;
 - **histoire en trois actes** avec dialogues, 14 événements, 3 fins, le **boss final Petrikor** et une **planche de scénario** (`docs/SCENARIO.md`) ;
 - **15 micro-cinématiques** scénarisées (`docs/CINEMATICS.md`), prêtes à produire ;
 - **cadres de cartes** extraits des planches fournies (`tools/extract_frames.py`) ;
@@ -50,13 +50,15 @@ make assets    # génère les illustrations manquantes avec AGY
 make check     # import + tests + smoke + audit + texte
 ```
 
-Dernier bilan : 521 vérifications moteur, 200 cartes jouables, run complète
+Dernier bilan : 594 vérifications moteur, 200 cartes jouables, run complète
 terminée en STABILITY, audit propre sur 18 vues d’écrans, 0 erreur de texte. Détails
 dans `docs/TEST_REPORT.md`. Captures et planche-contact dans `docs/captures/`.
 
 ## Documentation
 
-- `docs/SCENARIO.md` : planche de scénario, personnages, monde, fins, guide anti-slop.
+- `docs/STORY_FRAME.md` : rame narrative complète, personnages, actes, retournements, fins.
+- `docs/SCENARIO.md` : planche détaillée, bible, voix, guide anti-slop.
+- `docs/COMBAT_REDESIGN.md` : refonte des combats, cartes ennemies, Riposte, balance.
 - `docs/GAME_DESIGN.md` : règles complètes et design.
 - `docs/ARCHITECTURE.md` : architecture du moteur.
 - `docs/ILLUSTRATIONS.md` : direction artistique et brief de chaque carte.
