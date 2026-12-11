@@ -9,9 +9,15 @@ extends Control
 signal pressed
 signal hovered
 signal unhovered
+signal swiped_up
+signal long_pressed
 
 var inst: CardInstance
 var options: Dictionary = {}
+
+const LONG_PRESS_SECONDS := 0.42
+const DRAG_THRESHOLD := 14.0
+const SWIPE_UP_THRESHOLD := 48.0
 
 const FRAME_DIR := "res://assets/cards/"
 const LAYOUT := {
@@ -27,8 +33,8 @@ const LAYOUT := {
 # tactics and upgrades can use the full lower plate.
 const RULES_MODEL := Rect2(0.160, 0.660, 0.680, 0.205)
 const RULES_OTHER := Rect2(0.160, 0.660, 0.680, 0.205)
-const RULES_HAND_MODEL := Rect2(0.120, 0.650, 0.760, 0.215)
-const RULES_HAND_OTHER := Rect2(0.120, 0.650, 0.760, 0.215)
+const RULES_HAND_MODEL := Rect2(0.120, 0.640, 0.760, 0.235)
+const RULES_HAND_OTHER := Rect2(0.120, 0.640, 0.760, 0.235)
 
 var _frame: TextureRect
 var _art: TextureRect
@@ -43,6 +49,11 @@ var _cost: Coin
 var _attack: Coin
 var _health: Coin
 var _hover_enabled := false
+var _press_active := false
+var _press_pos := Vector2.ZERO
+var _press_moved := false
+var _long_press_fired := false
+var _press_seq := 0
 ## Status strings added by the combat view: INVOCATION, ÉTOURDI, ...
 var extra_statuses: Array = []
 static var _preview_layer: CanvasLayer = null
@@ -59,16 +70,59 @@ func _ready() -> void:
 	_layout()
 
 func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		var wants_preview: bool = event.button_index == MOUSE_BUTTON_RIGHT \
-			or (event.button_index == MOUSE_BUTTON_LEFT and event.double_click)
-		if wants_preview and inst != null and not bool(options.get("full", false)):
-			_show_full_preview()
-			accept_event()
-			return
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			pressed.emit()
-			accept_event()
+	if event is InputEventMouseButton:
+		var mouse := event as InputEventMouseButton
+		if mouse.pressed:
+			var wants_preview: bool = mouse.button_index == MOUSE_BUTTON_RIGHT \
+				or (mouse.button_index == MOUSE_BUTTON_LEFT and mouse.double_click and not UiTheme.is_touch())
+			if wants_preview and inst != null and not bool(options.get("full", false)):
+				_show_full_preview()
+				accept_event()
+				return
+			if mouse.button_index == MOUSE_BUTTON_LEFT:
+				_begin_press(mouse.global_position)
+		elif mouse.button_index == MOUSE_BUTTON_LEFT and _press_active:
+			_end_press(mouse.global_position)
+	elif event is InputEventMouseMotion and _press_active:
+		var motion := event as InputEventMouseMotion
+		if motion.global_position.distance_to(_press_pos) > DRAG_THRESHOLD:
+			_press_moved = true
+
+func _begin_press(global_pos: Vector2) -> void:
+	_press_active = true
+	_press_pos = global_pos
+	_press_moved = false
+	_long_press_fired = false
+	_press_seq += 1
+	var seq := _press_seq
+	if inst != null and not bool(options.get("full", false)) and bool(options.get("long_press_preview", true)):
+		_arm_long_press(seq)
+
+func _arm_long_press(seq: int) -> void:
+	var tree := get_tree()
+	if tree == null:
+		return
+	await tree.create_timer(LONG_PRESS_SECONDS).timeout
+	if not is_inside_tree() or not _press_active or _press_seq != seq or _press_moved:
+		return
+	_long_press_fired = true
+	_press_active = false
+	long_pressed.emit()
+	_show_full_preview()
+
+func _end_press(global_pos: Vector2) -> void:
+	_press_active = false
+	_press_seq += 1
+	if _long_press_fired:
+		return
+	var delta := global_pos - _press_pos
+	if delta.y < -SWIPE_UP_THRESHOLD and absf(delta.y) > absf(delta.x) * 1.15:
+		swiped_up.emit()
+		accept_event()
+		return
+	if not _press_moved:
+		pressed.emit()
+		accept_event()
 
 ## Right-click (or double-click) opens a large, complete copy of the card
 ## without touching combat_view. Left-click keeps playing/targeting normally.
@@ -145,7 +199,7 @@ func _build() -> void:
 	var size_option: Vector2 = options.get("size", Vector2(150, 190))
 	custom_minimum_size = size_option
 	size = size_option
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_filter = Control.MOUSE_FILTER_PASS if bool(options.get("in_scroll", false)) else Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_NONE
 	clip_contents = false
 
@@ -258,7 +312,7 @@ func _build() -> void:
 	if not glossary_tip.is_empty():
 		tip_parts.append(glossary_tip)
 	if not full and not bool(options.get("board", false)):
-		tip_parts.append("Clic droit : voir la carte entière.")
+		tip_parts.append("Appui long : voir la carte entière." if UiTheme.is_touch() else "Clic droit : voir la carte entière.")
 	tooltip_text = "\n\n".join(tip_parts)
 	_layout()
 
@@ -506,8 +560,8 @@ func _layout() -> void:
 
 	if _name != null:
 		var on_board := bool(options.get("board", false))
-		var name_max: int = 9 if on_board else clamp(int(round(11.0 * scale)), 9, 14)
-		var name_min: int = 7 if on_board else 8
+		var name_max: int = 10 if on_board else clamp(int(round(12.0 * scale)), 10, 15)
+		var name_min: int = 8 if on_board else 8
 		var name_box := CardArt.name_rect(inst.family(), inst.type())
 		var fitted_name := _fit_line_size(
 			inst.name(),
@@ -521,10 +575,10 @@ func _layout() -> void:
 	if _rules != null:
 		var rules_box: Rect2 = RULES_MODEL if inst.is_model() else RULES_OTHER
 		var rules_px := Vector2(rules_box.size.x * size.x - 4.0, rules_box.size.y * size.y - 2.0)
-		var rules_max: int = min(13, max(11, int(round(12.5 * scale))))
-		var rules_size := _fit_font_size(_display_text(inst), UiTheme.sans("regular"), rules_px, rules_max, 8, 1)
+		var rules_max: int = min(15, max(12, int(round(13.5 * scale))))
+		var rules_size := _fit_font_size(_display_text(inst), UiTheme.sans("regular"), rules_px, rules_max, 9, 1)
 		_rules.add_theme_font_size_override("normal_font_size", rules_size)
-		_rules.scroll_active = _wrapped_height(_display_text(inst), UiTheme.sans("regular"), 8, rules_px.x, 1) > rules_px.y
+		_rules.scroll_active = _wrapped_height(_display_text(inst), UiTheme.sans("regular"), 9, rules_px.x, 1) > rules_px.y
 		_rules.mouse_filter = Control.MOUSE_FILTER_PASS if _rules.scroll_active else Control.MOUSE_FILTER_IGNORE
 		_place(_rules, rules_box)
 	if _compact_rules != null:
@@ -532,7 +586,7 @@ func _layout() -> void:
 		_compact_rules.visible = compact_visible
 		if compact_visible:
 			var hand_box: Rect2 = RULES_HAND_MODEL if inst.is_model() else RULES_HAND_OTHER
-			_compact_rules.add_theme_font_size_override("font_size", clamp(int(round(10.0 * scale)), 9, 11))
+			_compact_rules.add_theme_font_size_override("font_size", clamp(int(round(9.0 * scale)), 8, 10))
 			_place(_compact_rules, hand_box)
 	if _status_box != null:
 		_place(_status_box, Rect2(0.44, 0.19, 0.54, 0.32))

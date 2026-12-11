@@ -43,10 +43,8 @@ func _build() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 40)
-	margin.add_theme_constant_override("margin_right", 40)
-	margin.add_theme_constant_override("margin_top", 28)
-	margin.add_theme_constant_override("margin_bottom", 24)
+	var side := 30 if UiTheme.is_mobile() else 40
+	UiTheme.apply_safe_margins(margin, side, 22, side, 20)
 	add_child(margin)
 
 	var root := VBoxContainer.new()
@@ -63,8 +61,8 @@ func _build() -> void:
 	titles.add_child(UiTheme.title("Nouvelle run", 30))
 	titles.add_child(UiTheme.label("Choisissez votre architecture d'audit. Vos récompenses resteront dans cette famille.", 13, UiTheme.TEXT_DIM))
 	head.add_child(titles)
-	var back := UiTheme.ghost_button("Retour", 12)
-	back.custom_minimum_size = Vector2(110, 38)
+	var back := UiTheme.ghost_button("Retour", 13)
+	back.custom_minimum_size = Vector2(124, 46)
 	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	back.pressed.connect(func(): back_requested.emit())
 	head.add_child(back)
@@ -107,8 +105,8 @@ func _family_column(entry: Dictionary) -> Control:
 	starter.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(starter)
 	column.add_child(UiTheme.vspacer())
-	var choose := UiTheme.primary_button("Choisir", 13)
-	choose.custom_minimum_size = Vector2(0, 46)
+	var choose := UiTheme.primary_button("Choisir", 14)
+	choose.custom_minimum_size = Vector2(0, 50)
 	choose.pressed.connect(func(): chosen.emit(str(entry["id"])))
 	column.add_child(choose)
 	return frame

@@ -10,10 +10,10 @@ signal confirmed(deck_ids: Array)
 signal closed
 
 const DECK_SIZE := 20
-const COLLECTION_CARD_SIZE := Vector2(98, 129)
-const DECK_CARD_SIZE := Vector2(156, 206)
-const PREVIEW_CARD_SIZE := Vector2(200, 220)
-const COLLECTION_COLUMNS := 5
+const COLLECTION_CARD_SIZE := Vector2(118, 152)
+const DECK_CARD_SIZE := Vector2(156, 204)
+const PREVIEW_CARD_SIZE := Vector2(194, 214)
+const COLLECTION_COLUMNS := 4
 const TYPE_TARGETS := { "model": 11, "tactic": 6, "upgrade": 3 }
 const FILTERS := [
 	{ "id": "all", "label": "TOUS" },
@@ -76,10 +76,7 @@ func _build() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 20)
-	margin.add_theme_constant_override("margin_right", 20)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_bottom", 20)
+	UiTheme.apply_safe_margins(margin, 18, 14, 18, 14)
 	add_child(margin)
 
 	var frame := _flat_panel(UiTheme.SURFACE, UiTheme.LINE, 10, 14)
@@ -114,7 +111,7 @@ func _build_header() -> Control:
 
 	var title_row := HBoxContainer.new()
 	title_row.add_theme_constant_override("separation", 10)
-	var title := UiTheme.title("CONSTRUIRE TON DECK", 24)
+	var title := UiTheme.title("CONSTRUIRE VOTRE DECK", 24)
 	title_row.add_child(title)
 	var family_badge := UiTheme.badge(_family_label(), _family_color())
 	if not _family.is_empty():
@@ -141,7 +138,7 @@ func _build_header() -> Control:
 	counter_row.add_child(_deck_counter_label)
 	head.add_child(counter)
 
-	var close := _secondary_button("FERMER", 11, Vector2(96, 36))
+	var close := _secondary_button("FERMER", 12, Vector2(106, 44))
 	close.pressed.connect(_on_close)
 	head.add_child(close)
 	return head
@@ -149,10 +146,11 @@ func _build_header() -> Control:
 func _build_filter_bar() -> Control:
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 6)
-	bar.custom_minimum_size = Vector2(0, 34)
+	bar.custom_minimum_size = Vector2(0, 42)
 	for entry in FILTERS:
 		var id := str(entry["id"])
 		var button := _filter_button(str(entry["label"]))
+		button.custom_minimum_size.y = 40
 		button.pressed.connect(_on_filter_pressed.bind(id))
 		_filter_buttons[id] = button
 		bar.add_child(button)
@@ -161,9 +159,9 @@ func _build_filter_bar() -> Control:
 
 	_search_edit = LineEdit.new()
 	_search_edit.placeholder_text = "Rechercher une carte"
-	_search_edit.custom_minimum_size = Vector2(190, 32)
+	_search_edit.custom_minimum_size = Vector2(200, 40)
 	_search_edit.add_theme_font_override("font", UiTheme.sans("regular"))
-	_search_edit.add_theme_font_size_override("font_size", 12)
+	_search_edit.add_theme_font_size_override("font_size", 13)
 	_search_edit.add_theme_color_override("font_color", UiTheme.TEXT)
 	_search_edit.add_theme_color_override("font_placeholder_color", UiTheme.TEXT_MUTED)
 	_search_edit.add_theme_color_override("caret_color", UiTheme.AMBER)
@@ -172,14 +170,15 @@ func _build_filter_bar() -> Control:
 	_search_edit.text_changed.connect(_on_search_changed)
 	bar.add_child(_search_edit)
 
-	_sort_button = _secondary_button("TRI : COÛT ↑", 10, Vector2(142, 32))
+	_sort_button = _secondary_button("TRI : COÛT ↑", 11, Vector2(148, 40))
 	_sort_button.pressed.connect(_on_sort_pressed)
 	bar.add_child(_sort_button)
 	return bar
 
 func _build_collection_panel() -> Control:
 	var panel := _flat_panel(UiTheme.SURFACE, UiTheme.LINE, 8, 8)
-	panel.custom_minimum_size = Vector2(536, 0)
+	panel.custom_minimum_size = Vector2(520, 0)
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 	var column := VBoxContainer.new()
@@ -218,7 +217,7 @@ func _build_deck_panel() -> Control:
 
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
-	head.add_child(UiTheme.overline("TON DECK", UiTheme.AMBER))
+	head.add_child(UiTheme.overline("VOTRE DECK", UiTheme.AMBER))
 	head.add_child(UiTheme.spacer())
 	_deck_panel_count = UiTheme.number("0 / 20", 12, UiTheme.TEXT)
 	_deck_panel_count.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -238,7 +237,7 @@ func _build_deck_panel() -> Control:
 	_deck_bar.add_theme_stylebox_override("fill", UiTheme.bar_fill(UiTheme.AMBER))
 	column.add_child(_deck_bar)
 
-	var hint := UiTheme.label("Clic : aperçu puis RETIRER.", 9, UiTheme.TEXT_MUTED)
+	var hint := UiTheme.label("Touchez une carte puis RETIRER." if UiTheme.is_touch() else "Clic : aperçu puis RETIRER.", 10, UiTheme.TEXT_MUTED)
 	column.add_child(hint)
 
 	var scroll := ScrollContainer.new()
@@ -267,7 +266,7 @@ func _build_preview_panel() -> Control:
 	head.add_theme_constant_override("separation", 6)
 	head.add_child(UiTheme.overline("APERÇU", UiTheme.CYAN))
 	head.add_child(UiTheme.spacer())
-	head.add_child(UiTheme.label("Clic droit : carte entière", 9, UiTheme.TEXT_MUTED))
+	head.add_child(UiTheme.label("Appui long : agrandir" if UiTheme.is_touch() else "Clic droit : carte entière", 10, UiTheme.TEXT_MUTED))
 	column.add_child(head)
 
 	_preview_holder = VBoxContainer.new()
@@ -280,13 +279,13 @@ func _build_footer() -> Control:
 	var banner := CombatUi.panel(
 		"banner_hint", Vector4(104, 10, 104, 10), Vector4(150, 4, 150, 4)
 	)
-	banner.custom_minimum_size = Vector2(0, 48)
+	banner.custom_minimum_size = Vector2(0, 54)
 
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 8)
 	banner.add_child(footer)
 
-	var hint := UiTheme.label("Survolez pour l'aperçu · cliquez pour sélectionner.", 10, UiTheme.TEXT_MUTED)
+	var hint := UiTheme.label("Touchez pour sélectionner." if UiTheme.is_touch() else "Survolez pour l'aperçu · cliquez pour sélectionner.", 10, UiTheme.TEXT_MUTED)
 	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	footer.add_child(hint)
 	footer.add_child(UiTheme.spacer())
@@ -297,16 +296,16 @@ func _build_footer() -> Control:
 	_reason_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	footer.add_child(_reason_label)
 
-	var clear := _secondary_button("TOUT VIDER", 10, Vector2(108, 38))
+	var clear := _secondary_button("TOUT VIDER", 11, Vector2(116, 44))
 	clear.pressed.connect(_on_clear)
 	footer.add_child(clear)
 
-	var auto := _secondary_button("AUTO", 10, Vector2(88, 38))
+	var auto := _secondary_button("AUTO", 11, Vector2(96, 44))
 	auto.pressed.connect(_on_auto)
 	footer.add_child(auto)
 
 	_validate_button = UiTheme.primary_button("VALIDER", 13)
-	_validate_button.custom_minimum_size = Vector2(154, 40)
+	_validate_button.custom_minimum_size = Vector2(160, 46)
 	_validate_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_validate_button.pressed.connect(_on_validate)
 	footer.add_child(_validate_button)
@@ -358,7 +357,7 @@ func _collection_tile(card_id: String) -> Control:
 	holder.mouse_filter = Control.MOUSE_FILTER_PASS
 
 	var view := CardView.new()
-	view.setup(CardInstance.create(card_id), { "size": COLLECTION_CARD_SIZE })
+	view.setup(CardInstance.create(card_id), { "size": COLLECTION_CARD_SIZE, "in_scroll": true })
 	view.pressed.connect(_on_collection_pressed.bind(card_id))
 	view.hovered.connect(_on_collection_hovered.bind(card_id))
 	if not _allowed(card_id):
@@ -398,7 +397,7 @@ func _rebuild_deck() -> void:
 		holder.mouse_filter = Control.MOUSE_FILTER_PASS
 
 		var view := CardView.new()
-		view.setup(CardInstance.create(card_id), { "size": DECK_CARD_SIZE })
+		view.setup(CardInstance.create(card_id), { "size": DECK_CARD_SIZE, "in_scroll": true })
 		view.pressed.connect(_on_deck_pressed.bind(index))
 		view.hovered.connect(_on_deck_hovered.bind(index))
 		holder.add_child(view)
@@ -493,15 +492,15 @@ func _refresh_preview() -> void:
 	var reason := ""
 	var action: Button
 	if source == "deck":
-		action = _secondary_button("RETIRER DU DECK", 11, Vector2(0, 38))
+		action = _secondary_button("RETIRER DU DECK", 12, Vector2(0, 46))
 		action.add_theme_color_override("font_color", UiTheme.RED)
 		action.add_theme_color_override("font_hover_color", UiTheme.RED)
 		action.add_theme_color_override("font_pressed_color", UiTheme.AMBER)
 		action.pressed.connect(_remove_focus)
 		reason = "Cette carte occupe une place du deck."
 	else:
-		action = UiTheme.primary_button("AJOUTER AU DECK", 12)
-		action.custom_minimum_size = Vector2(0, 38)
+		action = UiTheme.primary_button("AJOUTER AU DECK", 13)
+		action.custom_minimum_size = Vector2(0, 46)
 		action.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		reason = _add_block_reason(card_id)
 		action.disabled = not reason.is_empty()
@@ -521,7 +520,7 @@ func _preview_placeholder() -> void:
 	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_preview_holder.add_child(mark)
 	var text := UiTheme.wrapped(
-		"Survolez une carte de votre collection ou de votre deck pour la lire entièrement.\n\nCliquez pour la sélectionner, puis AJOUTER ou RETIRER.",
+		"Touchez une carte de votre collection ou de votre deck pour la lire, puis appuyez sur AJOUTER ou RETIRER.\n\nAppui long : agrandir." if UiTheme.is_touch() else "Survolez une carte de votre collection ou de votre deck pour la lire entièrement.\n\nCliquez pour la sélectionner, puis AJOUTER ou RETIRER.",
 		11, UiTheme.TEXT_MUTED, 270
 	)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

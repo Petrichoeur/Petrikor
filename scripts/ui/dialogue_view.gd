@@ -19,13 +19,23 @@ func _build(title: String, text: String, portrait: String) -> void:
 	UiTheme.clear(self)
 	add_child(UiTheme.background("res://assets/gen/bg_main.png"))
 
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	UiTheme.apply_safe_margins(margin, 24, 16, 24, 16)
+	add_child(margin)
+
 	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_child(center)
+
+	var vp := UiTheme.viewport_size(self)
+	var frame_w := minf(860.0, maxf(vp.x - 80.0, 620.0))
+	var body_w := int(frame_w - 60.0)
 
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(UiTheme.SURFACE, UiTheme.LINE, 1, 12))
-	frame.custom_minimum_size = Vector2(860, 0)
+	frame.custom_minimum_size = Vector2(frame_w, 0)
 	center.add_child(frame)
 
 	var column := VBoxContainer.new()
@@ -47,8 +57,8 @@ func _build(title: String, text: String, portrait: String) -> void:
 
 	column.add_child(UiTheme.divider())
 
-	var body := UiTheme.wrapped(text, 16, UiTheme.TEXT, 800)
-	body.custom_minimum_size = Vector2(800, 0)
+	var body := UiTheme.wrapped(text, 16, UiTheme.TEXT, body_w)
+	body.custom_minimum_size = Vector2(body_w, 0)
 	body.add_theme_constant_override("line_spacing", 4)
 	column.add_child(body)
 	_typewrite(body)
@@ -69,13 +79,14 @@ func _build(title: String, text: String, portrait: String) -> void:
 		else:
 			choice_text = str(choice)
 		var button := UiTheme.button(choice_text, 15)
-		button.custom_minimum_size = Vector2(0, 48)
+		button.custom_minimum_size = Vector2(0, 50)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.disabled = disabled
 		button.pressed.connect(func(): choice_selected.emit(i))
 		list.add_child(button)
 	if _choices.is_empty():
-		var button := UiTheme.primary_button("Continuer", 14)
+		var button := UiTheme.primary_button("Continuer", 15)
+		button.custom_minimum_size = Vector2(0, 52)
 		button.pressed.connect(func(): choice_selected.emit(0))
 		list.add_child(button)
 

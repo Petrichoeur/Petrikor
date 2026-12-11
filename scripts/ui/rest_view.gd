@@ -17,12 +17,19 @@ func _build(run: RunState) -> void:
 	UiTheme.clear(self)
 	add_child(UiTheme.background("res://assets/gen/bg_main.png"))
 
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	UiTheme.apply_safe_margins(margin, 24, 16, 24, 16)
+	add_child(margin)
+
 	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_child(center)
+	var vp := UiTheme.viewport_size(self)
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(UiTheme.SURFACE, UiTheme.LINE, 1, 12))
-	frame.custom_minimum_size = Vector2(760, 0)
+	frame.custom_minimum_size = Vector2(minf(760.0, maxf(vp.x - 80.0, 600.0)), 0)
 	center.add_child(frame)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 12)
@@ -61,7 +68,7 @@ func _flavor(run: RunState) -> String:
 func _option_card(option: Dictionary) -> Control:
 	var color := Color(str(option["color"]))
 	var frame := PanelContainer.new()
-	frame.custom_minimum_size = Vector2(348, 92)
+	frame.custom_minimum_size = Vector2(348, 96)
 	var normal := UiTheme.panel_style(UiTheme.SURFACE_2, UiTheme.LINE, 1, 8)
 	var hover := UiTheme.panel_style(UiTheme.SURFACE_3, color, 1, 8)
 	frame.add_theme_stylebox_override("panel", normal)

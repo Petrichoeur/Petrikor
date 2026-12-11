@@ -19,10 +19,7 @@ func _build() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 24)
-	margin.add_theme_constant_override("margin_right", 24)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_bottom", 20)
+	UiTheme.apply_safe_margins(margin, 24, 18, 24, 18)
 	add_child(margin)
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(UiTheme.SURFACE, UiTheme.LINE, 1, 12))
@@ -47,8 +44,8 @@ func _build() -> void:
 	titles.add_child(UiTheme.label(summary, 12, UiTheme.TEXT_MUTED))
 	header.add_child(titles)
 	header.add_child(UiTheme.spacer())
-	var close := UiTheme.ghost_button("FERMER", 12)
-	close.custom_minimum_size = Vector2(110, 38)
+	var close := UiTheme.ghost_button("FERMER", 13)
+	close.custom_minimum_size = Vector2(124, 46)
 	close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	close.pressed.connect(func(): closed.emit())
 	header.add_child(close)
@@ -64,8 +61,11 @@ func _build() -> void:
 	var center := CenterContainer.new()
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(center)
+	var vp := UiTheme.viewport_size(self)
+	var insets := UiTheme.safe_insets(self)
+	var avail_w := vp.x - float(insets.get("left", 0) + insets.get("right", 0)) - 96.0
 	var grid := GridContainer.new()
-	grid.columns = 5
+	grid.columns = clampi(int(avail_w / 228.0), 4, 6)
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	center.add_child(grid)
@@ -81,7 +81,7 @@ func _build() -> void:
 	for card_id in ids:
 		var inst := CardInstance.create(str(card_id))
 		var view := CardView.new()
-		view.setup(inst, { "size": Vector2(204, 252), "full": true, "interactive": _selectable })
+		view.setup(inst, { "size": Vector2(204, 252), "full": true, "interactive": _selectable, "in_scroll": true })
 		if _selectable:
 			view.pressed.connect(func(): card_selected.emit(str(card_id)))
 		grid.add_child(view)

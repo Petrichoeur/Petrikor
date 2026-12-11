@@ -76,22 +76,24 @@ static func _incoming(map_data: Dictionary, row_index: int) -> Dictionary:
 				counts[next_id] = int(counts[next_id]) + 1
 	return counts
 
-static func _spine_is_continuous(map_data: Dictionary) -> bool:
+static func _main_route_is_continuous(map_data: Dictionary) -> bool:
 	var rows: Array = map_data["rows"]
-	for row_index in range(rows.size() - 2):
-		var center := {}
+	for row_index in range(rows.size() - 1):
+		var main := {}
 		for node in rows[row_index]:
-			if int(node["col"]) == MapGenerator.MAIN_COL:
-				center = node
+			if int(node.get("role", -1)) == MapGenerator.MAIN_ROLE:
+				main = node
 				break
-		if center.is_empty():
+		if main.is_empty():
 			return false
-		var next_center := {}
+		if row_index == rows.size() - 2:
+			continue
+		var next_main := {}
 		for node in rows[row_index + 1]:
-			if int(node["col"]) == MapGenerator.MAIN_COL:
-				next_center = node
+			if int(node.get("role", -1)) == MapGenerator.MAIN_ROLE:
+				next_main = node
 				break
-		if next_center.is_empty() or not center["next"].has(str(next_center["id"])):
+		if next_main.is_empty() or not main["next"].has(str(next_main["id"])):
 			return false
 	return true
 
@@ -142,7 +144,7 @@ static func run(r: TestReporter) -> void:
 	var no_dead_end := true
 	var convergent := true
 	var branch_ok := true
-	var spine_ok := true
+	var main_route_ok := true
 	var boss_path_ok := true
 	var types_ok := true
 	var direction_ok := true
@@ -178,7 +180,8 @@ static func run(r: TestReporter) -> void:
 							shape_ok = false
 							branch_ok = false
 					else:
-						var min_exits := 3 if int(node.get("col", 0)) == 1 else 2
+						var pivot_has_three := row_index > 0 and row_index < rows.size() - 2 and int(node.get("role", 0)) == 1
+						var min_exits := 3 if pivot_has_three else 2
 						if exits < min_exits or exits > 3:
 							shape_ok = false
 							branch_ok = false
@@ -204,8 +207,8 @@ static func run(r: TestReporter) -> void:
 			if int(_incoming(map_data, rows.size() - 1).get(boss_id, 0)) != last_row.size():
 				convergent = false
 
-			if not _spine_is_continuous(map_data):
-				spine_ok = false
+			if not _main_route_is_continuous(map_data):
+				main_route_ok = false
 			if not _can_reach_boss(map_data, str(rows[0][0]["id"])):
 				boss_path_ok = false
 
@@ -231,11 +234,11 @@ static func run(r: TestReporter) -> void:
 
 	r.check(all_connected, "tous les nœuds sont atteignables (20 seeds x 3 actes)")
 	r.check(rows_ok, "8 couches, 3 voies, 2-3 choix par couche, un seul boss")
-	r.check(shape_ok, "les voies latérales offrent 2 sorties, le centre 3")
+	r.check(shape_ok, "les sceaux latéraux offrent 2 sorties, le carrefour 3")
 	r.check(no_dead_end, "aucun cul-de-sac, aucune entrée orpheline")
 	r.check(convergent, "les branches convergent sur le Gardien")
 	r.check(branch_ok, "chaque arête va vers la couche suivante, sans tout-à-tout")
-	r.check(spine_ok, "la route principale (colonne de gauche) est continue")
+	r.check(main_route_ok, "la route principale (rôle gauche) reste continue")
 	r.check(boss_path_ok, "au moins un chemin mène de la première rangée au boss")
 	r.check(types_ok, "types valides, quatre détours présents par acte")
 	r.check(direction_ok, "sens constant : actes I-II ascension, acte III descente")

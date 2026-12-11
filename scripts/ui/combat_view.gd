@@ -14,6 +14,7 @@ var act := 1
 var _selected_model = null
 var _targeting_card = null
 var _targeting_scope := ""
+var _inspected_card: CardInstance = null
 var _card_modal: Control = null
 var _card_modal_card: CardView = null
 var _overlay: Control = null
@@ -52,26 +53,30 @@ var _last_gpu_income := 0
 var _journal: Array = []
 var _stunned_uids: Dictionary = {}
 var _last_seen_turn := 0
+var _last_vp := Vector2.ZERO
 
-# Single layout grid: 20 px side margins, aligned bands and a fixed right column.
-const HUD_LEFT_RECT := Rect2(20, 8, 660, 56)
-const TURN_PILL_RECT := Rect2(712, 8, 548, 56)
-const ENEMY_PANEL_RECT := Rect2(20, 70, 960, 100)
-const COMBAT_LOG_RECT := Rect2(1000, 70, 260, 100)
-const ENEMY_BOARD_RECT := Rect2(20, 180, 1240, 140)
-const PLAYER_BOARD_RECT := Rect2(20, 326, 1240, 140)
-const HINT_RECT := Rect2(20, 468, 1040, 26)
-const HAND_RECT := Rect2(20, 494, 1040, 198)
-const END_RECT := Rect2(1070, 520, 190, 60)
-const JOURNAL_BTN_RECT := Rect2(1070, 590, 190, 36)
-const RULES_BTN_RECT := Rect2(1070, 634, 190, 36)
-const HAND_PREV_RECT := Rect2(24, 694, 28, 24)
-const HAND_NEXT_RECT := Rect2(56, 694, 28, 24)
-const HAND_PAGE_RECT := Rect2(88, 694, 44, 24)
-const BOARD_CARD := Vector2(120, 132)
+# Computed responsive layout rects (works on 1280x720 desktop and 1600x720+ Android phones).
+var _arena_x := 20.0
+var _arena_w := 1240.0
+var _hud_left_rect := Rect2(20, 8, 660, 56)
+var _turn_pill_rect := Rect2(712, 8, 548, 56)
+var _enemy_panel_rect := Rect2(20, 70, 960, 100)
+var _combat_log_rect := Rect2(1000, 70, 260, 100)
+var _enemy_board_rect := Rect2(20, 178, 1240, 138)
+var _player_board_rect := Rect2(20, 320, 1240, 138)
+var _hint_rect := Rect2(20, 462, 1026, 34)
+var _hand_rect := Rect2(148, 498, 898, 214)
+var _end_rect := Rect2(1060, 498, 200, 72)
+var _journal_btn_rect := Rect2(1060, 580, 200, 46)
+var _rules_btn_rect := Rect2(1060, 634, 200, 46)
+var _hand_prev_rect := Rect2(20, 664, 44, 44)
+var _hand_next_rect := Rect2(70, 664, 44, 44)
+var _hand_page_rect := Rect2(116, 672, 34, 28)
+var _preview_rect := Rect2(1007, 178, 253, 278)
+
+const BOARD_CARD := Vector2(124, 136)
 const BOARD_GAP := 14
-const HAND_CARD := Vector2(166, 198)
-const PREVIEW_RECT := Rect2(1007, 180, 253, 278)
+const HAND_CARD := Vector2(166, 196)
 const ENEMY_HEADER_CROP := Rect2(0, 0, 2128, 544)
 
 func setup(combat_state: CombatState, data: Dictionary, act_number: int = 1) -> void:
@@ -96,12 +101,73 @@ func notify_gofai_reset() -> void:
 
 func _ready() -> void:
 	_install_theme()
+	if not resized.is_connected(_on_resized):
+		resized.connect(_on_resized)
 	if get_parent() != null and not get_parent().child_entered_tree.is_connected(_on_sibling_added):
 		get_parent().child_entered_tree.connect(_on_sibling_added)
 	if combat != null and get_child_count() == 0:
 		_rebuild()
 	if combat != null:
 		call_deferred("_show_start_banner")
+
+func _on_resized() -> void:
+	if combat == null or not is_inside_tree() or _busy:
+		return
+	var vp := UiTheme.viewport_size(self)
+	if vp.distance_to(_last_vp) > 8.0:
+		_deferred_rebuild()
+
+func _compute_rects() -> void:
+	var vp := UiTheme.viewport_size(self)
+	_last_vp = vp
+	var insets := UiTheme.safe_insets(self)
+	var left_x: float = 20.0 + float(insets["left"])
+	var right_x: float = vp.x - 20.0 - float(insets["right"])
+	var usable_w: float = maxf(1200.0, right_x - left_x)
+	_arena_w = minf(usable_w, 1420.0)
+	_arena_x = left_x + (usable_w - _arena_w) * 0.5
+	var top_y: float = 8.0 + float(insets["top"]) * 0.5
+	var bottom_pad: float = float(insets["bottom"]) * 0.5
+
+	var hud_w := minf(660.0, _arena_w * 0.53)
+	_hud_left_rect = Rect2(_arena_x, top_y, hud_w, 56.0)
+	_turn_pill_rect = Rect2(_arena_x + hud_w + 18.0, top_y, _arena_w - hud_w - 18.0, 56.0)
+
+	var log_w := clampf(_arena_w * 0.21, 260.0, 300.0)
+	_enemy_panel_rect = Rect2(_arena_x, top_y + 62.0, _arena_w - log_w - 20.0, 100.0)
+	_combat_log_rect = Rect2(_arena_x + _arena_w - log_w, top_y + 62.0, log_w, 100.0)
+
+	_enemy_board_rect = Rect2(_arena_x, top_y + 170.0, _arena_w, 138.0)
+	_player_board_rect = Rect2(_arena_x, top_y + 312.0, _arena_w, 138.0)
+	_preview_rect = Rect2(_arena_x + _arena_w - 253.0, top_y + 170.0, 253.0, 280.0)
+
+	var right_btn_w := 200.0
+	var left_span := _arena_w - right_btn_w - 16.0
+	_hint_rect = Rect2(_arena_x, top_y + 454.0, left_span, 30.0)
+	var hand_y: float = minf(top_y + 488.0, vp.y - 196.0 - 24.0 - bottom_pad)
+	_hand_prev_rect = Rect2(_arena_x, hand_y + 8.0, 30.0, 30.0)
+	_hand_next_rect = Rect2(_arena_x + 36.0, hand_y + 8.0, 30.0, 30.0)
+	_hand_page_rect = Rect2(_arena_x + 72.0, hand_y + 12.0, 36.0, 22.0)
+	_hand_rect = Rect2(_arena_x + 132.0, hand_y, left_span - 132.0, 196.0)
+
+	var btn_x := _arena_x + _arena_w - right_btn_w
+	_end_rect = Rect2(btn_x, hand_y + 2.0, right_btn_w, 72.0)
+	_journal_btn_rect = Rect2(btn_x, hand_y + 82.0, right_btn_w, 46.0)
+	_rules_btn_rect = Rect2(btn_x, hand_y + 136.0, right_btn_w, 46.0)
+
+func handle_back_request() -> bool:
+	if _card_modal != null and is_instance_valid(_card_modal):
+		_close_card_modal()
+		return true
+	for i in range(get_child_count() - 1, -1, -1):
+		var child := get_child(i)
+		if child is RulesView:
+			child.queue_free()
+			return true
+	if _targeting_card != null or _selected_model != null or _inspected_card != null:
+		_cancel_targeting()
+		return true
+	return false
 
 ## The combat tutorial is added by main.gd while the opening banners play.
 ## Hold it until the table has settled, then reveal it on top.
@@ -168,11 +234,14 @@ func _wait(seconds: float) -> void:
 func _rebuild() -> void:
 	if not is_inside_tree() or combat == null:
 		return
+	_compute_rects()
 	if _selected_model != null and not combat.board.has(_selected_model):
 		_selected_model = null
 	if _targeting_card != null and not combat.hand.has(_targeting_card):
 		_targeting_card = null
 		_targeting_scope = ""
+	if _inspected_card != null and not combat.hand.has(_inspected_card):
+		_inspected_card = null
 	if combat.turn != _last_seen_turn:
 		_stunned_uids.clear()
 		_gofai_reset_manual = false
@@ -207,7 +276,7 @@ func _rebuild() -> void:
 	_add_playmat()
 
 	_hud_left = _build_hud_left()
-	_place(_hud_left, HUD_LEFT_RECT)
+	_place(_hud_left, _hud_left_rect)
 	add_child(_hud_left)
 	if _gofai_flash_pending and _hud_gpu != null and is_instance_valid(_hud_gpu):
 		_gofai_flash_pending = false
@@ -215,71 +284,84 @@ func _rebuild() -> void:
 		flash.tween_property(_hud_gpu, "modulate", Color(1.35, 1.18, 0.9, 1.0), 0.18)
 		flash.tween_property(_hud_gpu, "modulate", Color(1, 1, 1, 1), 0.45)
 	_turn_pill = _build_turn_pill()
-	_place(_turn_pill, TURN_PILL_RECT)
+	_place(_turn_pill, _turn_pill_rect)
 	add_child(_turn_pill)
 
 	_enemy_panel = _build_enemy_panel()
-	_place(_enemy_panel, ENEMY_PANEL_RECT)
+	_place(_enemy_panel, _enemy_panel_rect)
 	add_child(_enemy_panel)
 	if _targeting_card != null and _targeting_scope == "enemy_model_or_operator":
 		_add_operator_target()
+	elif _selected_model != null and combat.enemy_guards().is_empty():
+		_add_operator_attack_target()
 
 	_journal_panel = _build_combat_log_panel()
-	_place(_journal_panel, COMBAT_LOG_RECT)
+	_place(_journal_panel, _combat_log_rect)
 	add_child(_journal_panel)
 
 	var enemy_row := _build_enemy_board()
-	_place(enemy_row, ENEMY_BOARD_RECT)
+	_place(enemy_row, _enemy_board_rect)
 	add_child(enemy_row)
 	_enemy_board_row = enemy_row
-	add_child(_board_side_label("TABLE ADVERSE", "Ses Modèles attaquent en fin de tour", UiTheme.RED, ENEMY_BOARD_RECT.position + Vector2(16, 12)))
+	add_child(_board_side_label("TABLE ADVERSE", "Ses Modèles attaquent en fin de tour", UiTheme.RED, _enemy_board_rect.position + Vector2(16, 10)))
 
 	var player_row := _build_player_board()
-	_place(player_row, PLAYER_BOARD_RECT)
+	_place(player_row, _player_board_rect)
 	add_child(player_row)
 	_player_board_row = player_row
-	add_child(_board_side_label("VOTRE TABLE", "4 emplacements · Garde protège l’opérateur", UiTheme.CYAN, PLAYER_BOARD_RECT.position + Vector2(16, 12)))
+	add_child(_board_side_label("VOTRE TABLE", "4 emplacements · Garde protège l’opérateur", UiTheme.CYAN, _player_board_rect.position + Vector2(16, 10)))
 
-	var hint := CombatUi.panel("banner_hint", Vector4(92, 6, 92, 6), Vector4(8, 1, 8, 1))
-	_place(hint, HINT_RECT)
+	var hint := CombatUi.panel("banner_hint", Vector4(92, 6, 92, 6), Vector4(8, 2, 8, 2))
+	_place(hint, _hint_rect)
 	add_child(hint)
-	var hint_backing := CombatUi.backing(Vector4(18, 1, 18, 1), 4)
-	hint.add_child(hint_backing)
+	var hint_row := HBoxContainer.new()
+	hint_row.add_theme_constant_override("separation", 8)
+	hint.add_child(hint_row)
+	var hint_backing := CombatUi.backing(Vector4(14, 1, 14, 1), 4)
+	hint_backing.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint_row.add_child(hint_backing)
 	_hint_label = UiTheme.label(_hint_text(), 12, UiTheme.AMBER, "medium")
 	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hint_label.clip_text = true
+	_hint_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	hint_backing.add_child(_hint_label)
+	if _targeting_card != null or _selected_model != null or _inspected_card != null:
+		var cancel_btn := _compact_button("ANNULER", _cancel_targeting)
+		cancel_btn.custom_minimum_size = Vector2(96, 26)
+		hint_row.add_child(cancel_btn)
 
 	var fan := HandFan.new()
 	fan.setup(combat.hand, HAND_CARD, _on_card_pressed, kept_page)
 	fan.card_pressed.connect(_on_card_pressed)
-	fan.card_hovered.connect(_show_card_preview)
+	fan.card_swiped_up.connect(_on_card_swiped_up)
+	fan.card_hovered.connect(_on_card_hovered)
 	fan.page_changed.connect(_on_hand_page_changed)
-	_place(fan, HAND_RECT)
+	_place(fan, _hand_rect)
 	add_child(fan)
 	_hand_fan = fan
 
-	_hand_prev = CombatUi.texture_button("btn_arrow_left", "btn_arrow_left", HAND_PREV_RECT.size, "Cartes précédentes")
+	_hand_prev = CombatUi.texture_button("btn_arrow_left", "btn_arrow_left", _hand_prev_rect.size, "Cartes précédentes")
 	_hand_prev.pressed.connect(func(): _hand_fan.set_page(_hand_fan.page - 1))
 	add_child(_hand_prev)
-	_place(_hand_prev, HAND_PREV_RECT)
-	_hand_next = CombatUi.texture_button("btn_arrow_right", "btn_arrow_right", HAND_NEXT_RECT.size, "Cartes suivantes")
+	_place(_hand_prev, _hand_prev_rect)
+	_hand_next = CombatUi.texture_button("btn_arrow_right", "btn_arrow_right", _hand_next_rect.size, "Cartes suivantes")
 	_hand_next.pressed.connect(func(): _hand_fan.set_page(_hand_fan.page + 1))
 	add_child(_hand_next)
-	_place(_hand_next, HAND_NEXT_RECT)
-	_hand_page_label = UiTheme.label("", 10, UiTheme.TEXT_MUTED, "medium")
+	_place(_hand_next, _hand_next_rect)
+	_hand_page_label = UiTheme.label("", 11, UiTheme.TEXT_MUTED, "bold")
 	_hand_page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hand_page_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(_hand_page_label)
-	_place(_hand_page_label, HAND_PAGE_RECT)
+	_place(_hand_page_label, _hand_page_rect)
 	_sync_hand_pager()
 
-	_end_button = CombatUi.texture_button("btn_end_turn_normal", "btn_end_turn_hover", END_RECT.size, "Termine le tour, même sans jouer de carte.")
+	_end_button = CombatUi.texture_button("btn_end_turn_normal", "btn_end_turn_hover", _end_rect.size, "Termine le tour, même sans jouer de carte.")
 	_end_button.disabled = combat.ended or _busy
 	_end_button.pressed.connect(_on_end_turn)
 	add_child(_end_button)
-	_place(_end_button, END_RECT)
-	var end_label := UiTheme.label("FIN DU TOUR", 16, Color("fff6e6"), "bold")
+	_place(_end_button, _end_rect)
+	var end_label := UiTheme.label("FIN DU TOUR", 17, Color("fff6e6"), "bold")
 	end_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	end_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	end_label.add_theme_color_override("font_outline_color", Color(0.16, 0.08, 0.02, 0.92))
@@ -294,15 +376,19 @@ func _rebuild() -> void:
 
 	var journal := _icon_plate_button("btn_journal", "JOURNAL", "Ouvre le journal des derniers faits.", _open_journal)
 	add_child(journal)
-	_place(journal, JOURNAL_BTN_RECT)
+	_place(journal, _journal_btn_rect)
 
 	var rules := _icon_plate_button("btn_rules", "RÈGLES", "Rappel des règles du combat.", _open_rules)
 	add_child(rules)
-	_place(rules, RULES_BTN_RECT)
+	_place(rules, _rules_btn_rect)
 
 	_preview_placeholder = _build_preview_placeholder()
-	_place(_preview_placeholder, PREVIEW_RECT)
+	_place(_preview_placeholder, _preview_rect)
 	add_child(_preview_placeholder)
+
+	if _targeting_card != null:
+		var target_source := _hand_card_view(_targeting_card)
+		_show_card_preview(_targeting_card, target_source)
 
 	_fx = Control.new()
 	_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -550,7 +636,7 @@ func _no_obvious_action() -> bool:
 
 func _build_enemy_panel() -> Control:
 	var root := Control.new()
-	root.custom_minimum_size = ENEMY_PANEL_RECT.size
+	root.custom_minimum_size = _enemy_panel_rect.size
 	root.mouse_filter = Control.MOUSE_FILTER_PASS
 
 	# Full restored header: main plate + intention sub-band at y 0.766-0.984.
@@ -586,14 +672,15 @@ func _build_enemy_panel() -> Control:
 		portrait.add_child(art)
 	root.add_child(portrait)
 
-	var ratio := float(combat.enemy["hp"]) / float(max(1, int(combat.enemy["max_hp"])))
-	var hp_color := UiTheme.GREEN if ratio > 0.6 else (UiTheme.AMBER if ratio > 0.3 else UiTheme.RED)
 	var tier := str(enemy_data.get("tier", "normal")).to_lower()
+	var panel_w := _enemy_panel_rect.size.x
+	var info_w := maxf(460.0, panel_w - 394.0)
+	var intent_w := maxf(500.0, panel_w - 346.0)
 
 	# Name + HP on a dark plate in the middle of the header.
 	var info_box := CombatUi.backing(Vector4(9, 4, 9, 4))
 	info_box.z_index = 10
-	_place(info_box, Rect2(206, 10, 566, 58))
+	_place(info_box, Rect2(206, 10, info_w, 58))
 	root.add_child(info_box)
 	var info := VBoxContainer.new()
 	info.z_index = 10
@@ -618,17 +705,19 @@ func _build_enemy_panel() -> Control:
 
 	var hp_row := HBoxContainer.new()
 	hp_row.add_theme_constant_override("separation", 7)
-	hp_row.add_child(CombatUi.hp(int(combat.enemy["hp"]), int(combat.enemy["max_hp"]), "hp_fill_red", Vector2(230, 16)))
+	hp_row.add_child(CombatUi.hp(int(combat.enemy["hp"]), int(combat.enemy["max_hp"]), "hp_fill_red", Vector2(210, 16)))
 	hp_row.add_child(_hud_overline("PV", UiTheme.TEXT_MUTED))
 	hp_row.add_child(UiTheme.spacer())
-	if _selected_model != null and _pending_needs_enemy():
-		hp_row.add_child(_compact_button("CIBLER L'OPÉRATEUR", _on_target_operator))
+	if _selected_model != null and _pending_needs_enemy() and combat.enemy_guards().is_empty():
+		var op_btn := _compact_button("CIBLER L'OPÉRATEUR", _on_target_operator)
+		op_btn.custom_minimum_size = Vector2(166, 26)
+		hp_row.add_child(op_btn)
 	info.add_child(hp_row)
 
 	# Complete intention, on its own dark strip inside the sub-band.
 	var intent_box := CombatUi.backing(Vector4(7, 2, 7, 2), 4)
 	intent_box.z_index = 10
-	_place(intent_box, Rect2(206, 72, 614, 24))
+	_place(intent_box, Rect2(206, 72, intent_w, 24))
 	root.add_child(intent_box)
 	var intent_row := HBoxContainer.new()
 	intent_row.z_index = 10
@@ -1004,6 +1093,27 @@ func _add_operator_target() -> void:
 	button.pressed.connect(_resolve_targeting_card.bind(&"enemy_operator"))
 	_enemy_panel.add_child(button)
 
+## Allows tapping anywhere on the enemy header when a friendly model is selected.
+func _add_operator_attack_target() -> void:
+	var outline := Panel.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0, 0, 0, 0)
+	style.border_color = UiTheme.AMBER
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(7)
+	outline.add_theme_stylebox_override("panel", style)
+	outline.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	outline.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	outline.z_index = 40
+	_enemy_panel.add_child(outline)
+	var button := Button.new()
+	button.flat = true
+	button.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	button.tooltip_text = "Attaquer l'opérateur adverse."
+	button.z_index = 41
+	button.pressed.connect(_on_target_operator)
+	_enemy_panel.add_child(button)
+
 func _empty_slot(enemy_side: bool) -> Control:
 	var slot := SlotView.new()
 	slot.setup("slot_enemy" if enemy_side else "slot_neutral", "slot_active")
@@ -1019,6 +1129,14 @@ func _play_scope_for(inst: CardInstance) -> String:
 		return combat.target_scope_for(inst)
 	return ""
 
+func _on_card_hovered(inst: CardInstance, source_view: CardView) -> void:
+	if _inspected_card != null:
+		return
+	_show_card_preview(inst, source_view)
+
+func _on_card_swiped_up(inst: CardInstance, source_view: Control) -> void:
+	_play_hand_card(inst, source_view)
+
 func _on_card_pressed(inst: CardInstance, source_view: Control) -> void:
 	if combat.ended or _busy:
 		return
@@ -1028,12 +1146,18 @@ func _on_card_pressed(inst: CardInstance, source_view: Control) -> void:
 			return
 		_targeting_card = null
 		_targeting_scope = ""
-		if not combat.can_play(inst):
-			_refuse_card(inst)
-			_rebuild()
-			return
+		_inspected_card = null
+	# One tap/click plays the card. The long press (touch) or right click
+	# (desktop) opens the full preview without adding a second confirmation.
+	_play_hand_card(inst, source_view)
+
+func _play_hand_card(inst: CardInstance, source_view: Control) -> void:
+	if combat.ended or _busy:
+		return
+	_inspected_card = null
 	if not combat.can_play(inst):
 		_refuse_card(inst)
+		_rebuild()
 		return
 	# Upgrades and target tactics always ask for a target; never default to the
 	# first Model. Nothing is paid until a valid target is clicked.
@@ -1043,8 +1167,9 @@ func _on_card_pressed(inst: CardInstance, source_view: Control) -> void:
 			_begin_targeting(inst, scope)
 		else:
 			_toast(_scope_refusal_text(scope), UiTheme.AMBER)
+			_rebuild()
 		return
-	var from_rect := Rect2(source_view.global_position, source_view.size)
+	var from_rect := Rect2(source_view.global_position, source_view.size) if source_view != null and is_instance_valid(source_view) else _hand_rect
 	var target_rect := _board_center_rect()
 	if inst.is_tactic():
 		target_rect = _enemy_area_rect()
@@ -1091,6 +1216,7 @@ func _finish_card_play(inst: CardInstance, target, from_rect: Rect2, target_rect
 			_play_vfx(family + "_upgrade", _board_center_rect().get_center())
 
 func _begin_targeting(inst: CardInstance, scope: String) -> void:
+	_inspected_card = null
 	_targeting_card = inst
 	_targeting_scope = scope
 	_selected_model = null
@@ -1100,13 +1226,16 @@ func _begin_targeting(inst: CardInstance, scope: String) -> void:
 		_show_card_preview(inst, source)
 
 func _cancel_targeting() -> void:
-	if _targeting_card == null:
+	if _targeting_card == null and _selected_model == null and _inspected_card == null:
 		return
+	var had_target := _targeting_card != null
 	_targeting_card = null
 	_targeting_scope = ""
 	_selected_model = null
+	_inspected_card = null
 	_rebuild()
-	_toast("Ciblage annulé.", UiTheme.TEXT_MUTED)
+	if had_target:
+		_toast("Ciblage annulé.", UiTheme.TEXT_MUTED)
 
 func _scope_has_targets(scope: String) -> bool:
 	match scope:
@@ -1143,14 +1272,14 @@ func _play_refusal_reason(inst: CardInstance) -> String:
 	if combat.ended:
 		return "Combat terminé."
 	if _busy:
-		return "Patiente un instant."
+		return "Patientez un instant."
 	if inst.is_model() and combat.board.size() >= CombatState.BOARD_LIMIT:
 		return "Table pleine : %d Modèles maximum." % CombatState.BOARD_LIMIT
 	if inst.is_upgrade() and combat.board.is_empty():
 		return "Aucun Modèle à améliorer."
 	var missing := maxi(0, inst.cost_amount() - int(combat.resources.get("gpu", 0)))
 	if missing > 0:
-		return "Il te manque %d GPU." % missing
+		return "Il vous manque %d GPU." % missing
 	return "Carte non jouable pour le moment."
 
 ## Left-clicking a hand card opens a large, readable card, never plays it.
@@ -1289,6 +1418,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _select_model(model) -> void:
 	if combat.ended or _busy or _targeting_card != null:
 		return
+	_inspected_card = null
 	_selected_model = model if _selected_model != model else null
 	_rebuild()
 
@@ -1519,7 +1649,7 @@ func _refuse_card(inst: CardInstance) -> void:
 	if missing <= 0:
 		_toast("Carte non jouable pour le moment.", UiTheme.AMBER)
 		return
-	_toast("GPU insuffisant : il te manque %d." % missing, UiTheme.RED)
+	_toast("GPU insuffisant : il vous manque %d." % missing, UiTheme.RED)
 	_shake_control(_hud_gpu, 4.0)
 
 ## Short side-to-side shake for one HUD group (resource feedback).
@@ -1632,14 +1762,14 @@ func _reveal_enemy_action(intent: Dictionary) -> void:
 	# Dim the table so the action card is the only thing being read.
 	var scrim := ColorRect.new()
 	scrim.color = Color(0.02, 0.02, 0.02, 0.38)
-	scrim.position = Vector2(20, 150)
-	scrim.size = Vector2(1240, 308)
+	scrim.position = Vector2(_arena_x, 150)
+	scrim.size = Vector2(_arena_w, 308)
 	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	scrim.modulate.a = 0.0
 	_fx.add_child(scrim)
 
 	var card := PanelContainer.new()
-	card.position = Vector2(640 - 180, 216)
+	card.position = Vector2(_arena_x + _arena_w * 0.5 - 180, 216)
 	card.size = Vector2(360, 176)
 	card.custom_minimum_size = card.size
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1745,7 +1875,8 @@ func _open_journal() -> void:
 	head.add_child(CombatUi.icon("btn_journal", Vector2(26, 26)))
 	head.add_child(UiTheme.heading("Journal", 20))
 	head.add_child(UiTheme.spacer())
-	var close := UiTheme.ghost_button("FERMER", 11)
+	var close := UiTheme.ghost_button("FERMER", 12)
+	close.custom_minimum_size = Vector2(110, 44)
 	close.pressed.connect(shade.queue_free)
 	head.add_child(close)
 	column.add_child(head)
@@ -1757,9 +1888,9 @@ func _open_journal() -> void:
 	column.add_child(body)
 
 	var foot := HBoxContainer.new()
-	foot.add_theme_constant_override("separation", 6)
-	var prev := CombatUi.texture_button("btn_arrow_left", "btn_arrow_left", Vector2(34, 34), "Page précédente")
-	var next := CombatUi.texture_button("btn_arrow_right", "btn_arrow_right", Vector2(34, 34), "Page suivante")
+	foot.add_theme_constant_override("separation", 8)
+	var prev := CombatUi.texture_button("btn_arrow_left", "btn_arrow_left", Vector2(44, 44), "Page précédente")
+	var next := CombatUi.texture_button("btn_arrow_right", "btn_arrow_right", Vector2(44, 44), "Page suivante")
 	foot.add_child(prev)
 	foot.add_child(next)
 	var page_label := UiTheme.label("", 10, UiTheme.TEXT_MUTED, "medium")
@@ -1806,27 +1937,32 @@ func _hint_text() -> String:
 		return "Vos Modèles qui n'ont pas attaqué frappent automatiquement ; sans défenseur, ils touchent l'Opérateur."
 	if _busy:
 		return "À vous de jouer."
+	var cancel_tip := "Touchez ANNULER pour revenir." if UiTheme.is_touch() else "Clic droit, Échap ou ANNULER."
 	if _targeting_card != null:
 		match _targeting_scope:
 			"enemy_model":
-				return "CHOISISSEZ UNE CIBLE · %s : un Modèle adverse. Clic droit ou Échap pour annuler." % _targeting_card.name()
+				return "CIBLE · %s : un Modèle adverse. %s" % [_targeting_card.name(), cancel_tip]
 			"enemy_model_or_operator":
-				return "CHOISISSEZ UNE CIBLE · %s : un Modèle adverse ou l'Opérateur. Clic droit ou Échap pour annuler." % _targeting_card.name()
+				return "CIBLE · %s : un Modèle adverse ou l'Opérateur. %s" % [_targeting_card.name(), cancel_tip]
 			"any_model":
-				return "CHOISISSEZ UNE CIBLE · %s : n'importe quel Modèle. Clic droit ou Échap pour annuler." % _targeting_card.name()
+				return "CIBLE · %s : n'importe quel Modèle. %s" % [_targeting_card.name(), cancel_tip]
 			"friendly_model":
-				return "CHOISISSEZ UNE CIBLE · %s : un de vos Modèles. Clic droit ou Échap pour annuler." % _targeting_card.name()
-		return "CHOISISSEZ UNE CIBLE · Clic droit ou Échap pour annuler."
+				return "CIBLE · %s : un de vos Modèles. %s" % [_targeting_card.name(), cancel_tip]
+		return "CIBLE · %s" % cancel_tip
+	if _inspected_card != null:
+		return "Touchez la carte pour la jouer · appui long pour l’agrandir."
 	if _selected_model != null:
 		if not combat.enemy_guards().is_empty():
 			return "Un Modèle adverse possède Garde : attaquez-le d'abord."
-		return "Cliquez sur un Modèle adverse, ou sur « CIBLER L'OPÉRATEUR »."
+		return "Touchez un Modèle adverse, ou l'Opérateur en haut." if UiTheme.is_touch() else "Cliquez sur un Modèle adverse, ou sur « CIBLER L'OPÉRATEUR »."
 	for inst in combat.hand:
 		if combat.can_play(inst):
-			return "Cliquez une carte pour la jouer · clic droit : agrandir · le GPU monte chaque tour."
+			if UiTheme.is_touch():
+				return "Touchez une carte pour la jouer · appui long pour l’agrandir · glissez la main pour tourner la page."
+			return "Cliquez une carte pour la jouer · clic droit ou appui long : agrandir · le GPU monte chaque tour."
 	for model in combat.board:
 		if model.can_attack and model.attack > 0:
-			return "Vos Modèles peuvent attaquer : cliquez sur l'un d'eux, ou passez en fin de tour pour les lancer automatiquement."
+			return "Vos Modèles peuvent attaquer : touchez-en un, ou FIN DU TOUR pour les lancer automatiquement."
 	return "FIN DU TOUR : les Modèles non utilisés frappent automatiquement ; sans défenseur, ils touchent l'Opérateur."
 
 # --- Geometry --------------------------------------------------------------
@@ -1844,10 +1980,10 @@ func _enemy_rect(index: int) -> Rect2:
 	return _enemy_area_rect()
 
 func _board_center_rect() -> Rect2:
-	return Rect2(640 - 50, 378 - 40, 100, 80)
+	return Rect2(_arena_x + _arena_w * 0.5 - 50, _player_board_rect.position.y + 30, 100, 80)
 
 func _enemy_area_rect() -> Rect2:
-	return Rect2(640 - 50, 218 - 40, 100, 80)
+	return Rect2(_arena_x + _arena_w * 0.5 - 50, _enemy_board_rect.position.y + 30, 100, 80)
 
 # --- Animations ------------------------------------------------------------
 
@@ -1944,7 +2080,7 @@ func _fx_shake(strength: float) -> void:
 func _fx_operator_damage(damage: int) -> void:
 	if combat.player_hp <= 0:
 		return
-	_fx_float("-%d" % damage, Vector2(86, 42), UiTheme.RED, 26)
+	_fx_float("-%d" % damage, _hud_left_rect.position + Vector2(66, 34), UiTheme.RED, 26)
 	var flash := ColorRect.new()
 	flash.color = Color(0.85, 0.2, 0.15, 0.20)
 	flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -2007,18 +2143,30 @@ func _show_card_preview(inst: CardInstance, source: CardView) -> void:
 	_hide_card_preview()
 	if _preview_placeholder != null and is_instance_valid(_preview_placeholder):
 		_preview_placeholder.visible = false
-	if source == null or not is_instance_valid(source):
+	if inst == null:
 		return
+
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 5)
+	box.position = _preview_rect.position
+	box.size = _preview_rect.size
+	box.custom_minimum_size = _preview_rect.size
+	box.z_index = 600
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var card_h := _preview_rect.size.y
+	var card_w := minf(_preview_rect.size.x, card_h * (253.0 / 278.0))
 	var preview := CardView.new()
-	preview.setup(inst, { "size": PREVIEW_RECT.size, "full": true, "interactive": false })
+	preview.setup(inst, { "size": Vector2(card_w, card_h), "full": true, "interactive": false })
+	preview.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	preview.position = PREVIEW_RECT.position
-	preview.z_index = 600
-	add_child(preview)
-	preview.modulate.a = 0.0
+	box.add_child(preview)
+
+	add_child(box)
+	box.modulate.a = 0.0
 	var tween := create_tween()
-	tween.tween_property(preview, "modulate:a", 1.0, 0.10)
-	_preview = preview
+	tween.tween_property(box, "modulate:a", 1.0, 0.10)
+	_preview = box
 
 func _hide_card_preview() -> void:
 	if _preview != null and is_instance_valid(_preview):
@@ -2028,15 +2176,16 @@ func _hide_card_preview() -> void:
 		_preview_placeholder.visible = true
 
 func _build_preview_placeholder() -> Control:
-	var frame := CombatUi.panel("panel_tooltip", Vector4(34, 30, 34, 30), Vector4(46, 42, 46, 42))
+	var frame := CombatUi.panel("panel_tooltip", Vector4(34, 30, 34, 30), Vector4(42, 38, 42, 38))
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 5)
 	frame.add_child(column)
 	column.add_child(UiTheme.overline("APERÇU", UiTheme.GOLD))
-	column.add_child(UiTheme.heading("Survolez une carte", 15))
+	column.add_child(UiTheme.heading("Touchez une carte" if UiTheme.is_touch() else "Survolez une carte", 15))
 	column.add_child(UiTheme.divider())
-	var hint := UiTheme.wrapped("Clic : jouer · droit : agrandir.", 10, UiTheme.TEXT_DIM, PREVIEW_RECT.size.x - 100)
-	hint.max_lines_visible = 3
+	var hint_copy := "Touchez : jouer · appui long : agrandir." if UiTheme.is_touch() else "Clic : jouer · droit ou appui long : agrandir."
+	var hint := UiTheme.wrapped(hint_copy, 11, UiTheme.TEXT_DIM, _preview_rect.size.x - 96)
+	hint.max_lines_visible = 4
 	column.add_child(hint)
 	column.add_child(UiTheme.vspacer())
 	var guard := 0

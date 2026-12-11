@@ -11,9 +11,15 @@ func _build(card_ids: Array, gold: int, defeat_line: String) -> void:
 	UiTheme.clear(self)
 	add_child(UiTheme.background("res://assets/gen/bg_main.png"))
 
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	UiTheme.apply_safe_margins(margin, 24, 16, 24, 16)
+	add_child(margin)
+
 	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_child(center)
 
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel", UiTheme.panel_style(UiTheme.SURFACE, UiTheme.LINE, 1, 12))
@@ -29,7 +35,8 @@ func _build(card_ids: Array, gold: int, defeat_line: String) -> void:
 	var titles := VBoxContainer.new()
 	titles.add_theme_constant_override("separation", 3)
 	titles.add_child(UiTheme.title("Choisissez une carte", 26))
-	titles.add_child(UiTheme.label("Ajoutée à votre collection — ouvrez DECK pour l'intégrer.", 13, UiTheme.TEXT_DIM))
+	var sub := "Tapez une carte pour l'ajouter (appui long : aperçu)." if UiTheme.is_touch() else "Ajoutée à votre collection — ouvrez DECK pour l'intégrer."
+	titles.add_child(UiTheme.label(sub, 13, UiTheme.TEXT_DIM))
 	head.add_child(titles)
 	head.add_child(UiTheme.spacer())
 	head.add_child(UiTheme.badge("+ %d FLOPS" % gold, UiTheme.AMBER))
@@ -49,8 +56,8 @@ func _build(card_ids: Array, gold: int, defeat_line: String) -> void:
 		view.pressed.connect(func(): chosen.emit(str(card_id)))
 		row.add_child(view)
 
-	var skip := UiTheme.ghost_button("Passer cette récompense", 12)
-	skip.custom_minimum_size = Vector2(280, 38)
+	var skip := UiTheme.ghost_button("Passer cette récompense", 13)
+	skip.custom_minimum_size = Vector2(280, 48)
 	skip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	skip.pressed.connect(func(): skipped.emit())
 	column.add_child(skip)

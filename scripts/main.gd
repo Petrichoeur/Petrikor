@@ -13,6 +13,7 @@ var _story: Dictionary = {}
 var _deck_builder: Control = null
 
 func _ready() -> void:
+	get_tree().set_quit_on_go_back(false)
 	theme = UiTheme.build_theme()
 	RenderingServer.set_default_clear_color(UiTheme.BG)
 	var card_errors := CardDB.load_file("res://data/cards.json")
@@ -22,7 +23,98 @@ func _ready() -> void:
 	ContentDB.load_events("res://data/events.json")
 	_story = ContentDB.load_story("res://data/story.json")
 	_settings = SaveManager.load_settings()
+	var muted := bool(_settings.get("audio_muted", false))
+	Music.set_muted(muted)
+	Sfx.set_muted(muted)
 	_show_menu()
+
+func toggle_audio_muted() -> bool:
+	var muted := not bool(_settings.get("audio_muted", false))
+	_settings["audio_muted"] = muted
+	SaveManager.save_settings(_settings)
+	Music.set_muted(muted)
+	Sfx.set_muted(muted)
+	return muted
+
+func is_audio_muted() -> bool:
+	return bool(_settings.get("audio_muted", false))
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT:
+			if run != null:
+				SaveManager.save_run(run)
+			Music.set_app_paused(true)
+		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN:
+			Music.set_app_paused(false)
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			_handle_back_request()
+
+func _handle_back_request() -> void:
+	if _deck_builder != null and is_instance_valid(_deck_builder):
+		_close_deck_builder()
+		return
+	for i in range(get_child_count() - 1, -1, -1):
+		var child := get_child(i)
+		if child is TutorialView or child is RulesView or child is DeckView:
+			child.queue_free()
+			return
+	var current := get_child(0) if get_child_count() > 0 else null
+	if current is MenuView:
+		get_tree().quit()
+	elif current is ArchetypeView:
+		_show_menu()
+	elif current is CombatView:
+		if current.has_method("handle_back_request") and current.call("handle_back_request"):
+			return
+		_confirm_leave_combat()
+	elif current is MapView or current is ShopView or current is RestView or current is DialogueView:
+		_on_menu_requested()
+
+func _confirm_leave_combat() -> void:
+	var existing := get_node_or_null("BackConfirmOverlay")
+	if existing != null:
+		existing.queue_free()
+		return
+	var shade := ColorRect.new()
+	shade.name = "BackConfirmOverlay"
+	shade.color = Color(0.02, 0.02, 0.02, 0.82)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	shade.z_index = 2500
+	add_child(shade)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.add_child(center)
+
+	var panel := UiTheme.panel(UiTheme.SURFACE, UiTheme.AMBER)
+	panel.custom_minimum_size = Vector2(460, 0)
+	center.add_child(panel)
+
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 12)
+	panel.add_child(col)
+	col.add_child(UiTheme.title("Revenir au menu ?", 22))
+	col.add_child(UiTheme.wrapped("La partie reste sauvegardée au début de ce combat. Votre tour en cours ne sera pas conservé.", 14, UiTheme.TEXT_DIM, 400))
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	col.add_child(row)
+
+	var stay := UiTheme.ghost_button("CONTINUER LE COMBAT", 13)
+	stay.custom_minimum_size = Vector2(200, 48)
+	stay.pressed.connect(shade.queue_free)
+	row.add_child(stay)
+
+	var leave := UiTheme.primary_button("MENU", 13)
+	leave.custom_minimum_size = Vector2(130, 48)
+	leave.pressed.connect(func():
+		shade.queue_free()
+		_on_menu_requested()
+	)
+	row.add_child(leave)
 
 func _set_screen(view: Control) -> void:
 	UiTheme.clear(self)
@@ -36,6 +128,7 @@ func _set_screen(view: Control) -> void:
 func _show_menu() -> void:
 	run = null
 	combat = null
+	Music.play("menu", 1.2, -11.0)
 	var view := MenuView.new()
 	view.setup(SaveManager.has_run())
 	view.play_requested.connect(_show_archetypes)
@@ -86,6 +179,7 @@ func _continue_run() -> void:
 		_show_map()
 
 func _show_intro() -> void:
+	Music.play("intro", 1.2, -10.0)
 	var opening: Dictionary = _story.get("opening", {})
 	if opening.is_empty():
 		_play_story(_story.get("intro", {}).get("lines", []), func(): _show_map(), "Acte I · Les quartiers bas")
@@ -117,6 +211,7 @@ func _show_map() -> void:
 	if run.awaiting_final_choice:
 		_show_final_choice()
 		return
+	Music.play("map", 1.4, -12.0)
 	var view := MapView.new()
 	var beats: Array = _story.get("beats", {}).get(str(run.act), [])
 	view.setup(run, beats)
@@ -200,6 +295,12 @@ func _start_combat(tier: String) -> void:
 		_finish_node()
 		return
 	_last_enemy_data = enemy_data
+	if tier == "boss" and (run.act >= 3 or str(enemy_data.get("id", "")) == "noyau"):
+		Music.play("boss_final", 1.0, -10.0)
+	elif tier == "boss" or tier == "elite":
+		Music.play("elite", 1.0, -10.0)
+	else:
+		Music.play("combat", 1.0, -11.0)
 	combat = CombatState.new()
 	combat.setup(run.deck, enemy_data, run.hp, run.max_hp, run.rng.next(), run.combat_profile())
 	var view := CombatView.new()
@@ -289,12 +390,12 @@ func _maybe_tutorial(view: CombatView) -> void:
 		{
 			"rect": targets.get("hand", Rect2()),
 			"title": "Votre main",
-			"text": "Un clic sur une carte la joue ; si elle demande une cible, cliquez ensuite un Modèle ou l'Opérateur. Clic droit : aperçu complet.",
+			"text": "Tapez une carte pour l'inspecter, puis JOUER (ou glissez vers le haut). Appui long : aperçu complet." if UiTheme.is_touch() else "Un clic sur une carte la joue ; si elle demande une cible, cliquez ensuite un Modèle ou l'Opérateur. Clic droit : aperçu complet.",
 		},
 		{
 			"rect": targets.get("end", Rect2()),
 			"title": "Fin de tour",
-			"text": "FIN DU TOUR reste actif même sans jouer de carte. Cliquez dessus pour résoudre les attaques.",
+			"text": "FIN DU TOUR reste actif même sans jouer de carte. %s dessus pour résoudre les attaques." % ("Tapez" if UiTheme.is_touch() else "Cliquez"),
 		},
 	]
 	var overlay := TutorialOverlay.new()
@@ -369,6 +470,7 @@ func _show_act_transition() -> void:
 	if lines.is_empty():
 		_show_map()
 		return
+	Music.play("story", 1.2, -11.0)
 	_play_story(lines, func(): _show_map(), act_title)
 
 # ---------------------------------------------------------------------------
@@ -383,6 +485,7 @@ func _start_event() -> void:
 	_show_event(event)
 
 func _show_event(event: Dictionary) -> void:
+	Music.play("event", 1.2, -13.0)
 	var choices: Array = []
 	for choice in event.get("choices", []):
 		choices.append({ "text": str(choice.get("text", "")) })
@@ -505,6 +608,7 @@ func _finish_node() -> void:
 
 func _show_first_ending() -> void:
 	SaveManager.delete_run()
+	Music.play("ending_dark", 1.4, -10.0)
 	var data: Dictionary = _story.get("first_ending", {})
 	var text := str(data.get("text", "Le Protocole Délégation est signé. Le dossier revient sur le bureau."))
 	var note := str(data.get("note", "ACTE III DÉBLOQUÉ"))
@@ -515,6 +619,7 @@ func _show_first_ending() -> void:
 	_set_screen(view)
 
 func _show_final_choice() -> void:
+	Music.play("finale", 1.4, -10.0)
 	var finale: Dictionary = _story.get("finale", {})
 	var recap := "Preuves versées au dossier : %d / 3. Empreinte %d. Emprise %d." % [run.proofs, run.empreinte, run.emprise]
 	if run.can_unlock_stability():
@@ -549,6 +654,13 @@ func _on_final_choice(index: int) -> void:
 	_set_screen(_ending_view(run.ending, run))
 
 func _ending_view(ending: String, state: RunState) -> EndingView:
+	match ending:
+		"STABILITY":
+			Music.play("ending_hope", 1.6, -9.5)
+		"DEFEAT":
+			Music.play("defeat", 1.4, -10.0)
+		_:
+			Music.play("ending_dark", 1.4, -10.0)
 	var view := EndingView.new()
 	var epilogue := str(_story.get("endings", {}).get(ending, ""))
 	view.setup(ending, state, epilogue)

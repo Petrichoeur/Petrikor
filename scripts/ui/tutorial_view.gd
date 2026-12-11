@@ -118,10 +118,8 @@ func _shade(offsets: PackedFloat32Array, colors: PackedColorArray, horizontal: b
 func _build_content() -> void:
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 60)
-	margin.add_theme_constant_override("margin_right", 60)
-	margin.add_theme_constant_override("margin_top", 26)
-	margin.add_theme_constant_override("margin_bottom", 104)
+	var side := 44 if UiTheme.is_mobile() else 60
+	UiTheme.apply_safe_margins(margin, side, 22, side, 102)
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(margin)
 
@@ -133,8 +131,9 @@ func _build_content() -> void:
 	margin.add_child(_page_box)
 
 func _build_page(index: int) -> Control:
+	var vp := UiTheme.viewport_size(self)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(CONTENT_WIDTH, 0)
+	panel.custom_minimum_size = Vector2(minf(CONTENT_WIDTH, maxf(vp.x - 120.0, 680.0)), 0)
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	panel.add_theme_stylebox_override("panel", _content_style())
 
@@ -450,12 +449,13 @@ func _gap(height: float) -> Control:
 # ---------------------------------------------------------------------------
 
 func _build_footer() -> void:
+	var insets := UiTheme.safe_insets(self)
 	var footer := MarginContainer.new()
 	footer.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	footer.offset_left = 60
-	footer.offset_right = -60
-	footer.offset_top = -94
-	footer.offset_bottom = -24
+	footer.offset_left = 60 + int(insets.get("left", 0))
+	footer.offset_right = -(60 + int(insets.get("right", 0)))
+	footer.offset_top = -(94 + int(insets.get("bottom", 0)))
+	footer.offset_bottom = -(20 + int(insets.get("bottom", 0)))
 	footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(footer)
 
@@ -468,8 +468,8 @@ func _build_footer() -> void:
 	left.alignment = BoxContainer.ALIGNMENT_BEGIN
 	row.add_child(left)
 
-	var skip := UiTheme.ghost_button("PASSER", 12)
-	skip.custom_minimum_size = Vector2(120, 40)
+	var skip := UiTheme.ghost_button("PASSER", 13)
+	skip.custom_minimum_size = Vector2(130, 46)
 	skip.pressed.connect(_close)
 	left.add_child(skip)
 
@@ -495,13 +495,13 @@ func _build_footer() -> void:
 	right.add_theme_constant_override("separation", 10)
 	row.add_child(right)
 
-	_prev = UiTheme.ghost_button("PRÉCÉDENT", 12)
-	_prev.custom_minimum_size = Vector2(142, 40)
+	_prev = UiTheme.ghost_button("PRÉCÉDENT", 13)
+	_prev.custom_minimum_size = Vector2(148, 46)
 	_prev.pressed.connect(_previous_page)
 	right.add_child(_prev)
 
-	_next = UiTheme.primary_button("SUIVANT", 13)
-	_next.custom_minimum_size = Vector2(168, 44)
+	_next = UiTheme.primary_button("SUIVANT", 14)
+	_next.custom_minimum_size = Vector2(176, 48)
 	_next.pressed.connect(_next_page)
 	right.add_child(_next)
 

@@ -5,24 +5,37 @@ extends Node
 ##   godot --headless --path . res://tests/LayoutAudit.tscn
 
 const VIEWPORT := Vector2(1280, 720)
+var _audit_viewport := VIEWPORT
 
 func _ready() -> void:
 	CardDB.load_file("res://data/cards.json")
 	ContentDB.load_enemies("res://data/enemies.json")
 	ContentDB.load_events("res://data/events.json")
 
+	await _frames(1)
+	await _run_suite("desktop", Vector2i(1280, 720), false)
+	await _run_suite("mobile", Vector2i(1600, 720), true)
+	UiTheme.force_mobile = false
+	get_tree().quit()
+
+func _run_suite(label: String, win_size: Vector2i, mobile: bool) -> void:
+	UiTheme.force_mobile = mobile
+	_audit_viewport = Vector2(win_size)
+	get_tree().root.size = win_size
+	await _frames(2)
+
 	var main = load("res://scenes/Main.tscn").instantiate()
 	add_child(main)
 	await _frames(2)
-	_audit("menu", main)
+	_audit("%s/menu" % label, main)
 
 	main._show_archetypes()
 	await _frames(2)
-	_audit("archetype", main)
+	_audit("%s/archetype" % label, main)
 
 	main._start_run("dense")
 	await _frames(2)
-	_audit("intro", main)
+	_audit("%s/intro" % label, main)
 
 	var story_lines: Array = main._story.get("intro", {}).get("lines", [])
 	if not story_lines.is_empty():
@@ -30,16 +43,16 @@ func _ready() -> void:
 		story.setup(story_lines, "Acte I · Le pré-entraînement")
 		main._set_screen(story)
 		await _frames(2)
-		_audit("story", main)
+		_audit("%s/story" % label, main)
 		for i in range(2):
 			story._advance()
 		await _frames(2)
-		_audit("story (historique)", main)
+		_audit("%s/story (hist)" % label, main)
 
 	main.run.reachable = [main.run.map_data["rows"][0][0]["id"]]
 	main._show_map()
 	await _frames(2)
-	_audit("map", main)
+	_audit("%s/map" % label, main)
 
 	var enemy: Dictionary = ContentDB.enemy("ferme_calcul")
 	var combat := CombatState.new()
@@ -48,7 +61,7 @@ func _ready() -> void:
 	combat_view.setup(combat, enemy, 1)
 	main._set_screen(combat_view)
 	await _frames(2)
-	_audit("combat (départ)", main)
+	_audit("%s/combat (dep)" % label, main)
 
 	combat.resources = { "gpu": 3 }
 	combat.board.clear()
@@ -67,42 +80,42 @@ func _ready() -> void:
 	combat.log_message("Rupture jouée sur le Ventilateur.")
 	combat.changed.emit()
 	await _frames(2)
-	_audit("combat (plein)", main)
+	_audit("%s/combat (plein)" % label, main)
 
 	var reward := RewardView.new()
 	reward.setup(main.run.reward_cards(3, true), 90, "Vous avez gagné... un peu de chaleur en moins.")
 	main._set_screen(reward)
 	await _frames(2)
-	_audit("reward", main)
+	_audit("%s/reward" % label, main)
 
 	main._start_shop()
 	await _frames(2)
-	_audit("shop", main)
+	_audit("%s/shop" % label, main)
 
 	main._start_rest()
 	await _frames(2)
-	_audit("rest", main)
+	_audit("%s/rest" % label, main)
 
 	main._show_deck()
 	await _frames(2)
-	_audit("archive", main)
+	_audit("%s/archive" % label, main)
 
 	main._start_forge()
 	await _frames(2)
-	_audit("forge (retrait)", main)
+	_audit("%s/forge (ret)" % label, main)
 
 	var upgrade := ForgeView.new()
 	upgrade.setup(main.run.collection)
 	main._set_screen(upgrade)
 	await _frames(2)
-	_audit("forge (amélioration)", main)
+	_audit("%s/forge (amel)" % label, main)
 
 	var event: Dictionary = ContentDB.events[0]
 	var dialogue := DialogueView.new()
 	dialogue.setup(str(event["title"]), str(event["text"]), event["choices"], str(event.get("portrait", "")))
 	main._set_screen(dialogue)
 	await _frames(2)
-	_audit("event", main)
+	_audit("%s/event" % label, main)
 
 	main.run.awaiting_final_choice = true
 	main.run.proofs = 3
@@ -110,19 +123,20 @@ func _ready() -> void:
 	main.run.emprise = 38
 	main._show_final_choice()
 	await _frames(2)
-	_audit("final_choice", main)
+	_audit("%s/final_choice" % label, main)
 
 	main._set_screen(main._ending_view("STABILITY", main.run))
 	await _frames(2)
-	_audit("ending", main)
+	_audit("%s/ending" % label, main)
 
 	var rules := RulesView.new()
 	rules.setup()
 	main._set_screen(rules)
 	await _frames(2)
-	_audit("rules", main)
+	_audit("%s/rules" % label, main)
 
-	get_tree().quit()
+	main.queue_free()
+	await _frames(1)
 
 func _frames(count: int) -> void:
 	for i in range(count):
@@ -155,7 +169,7 @@ func _walk(node: Node, path: String, report: Dictionary, issues: Array, ctx: Dic
 			if rect.size.x <= 0.5 or rect.size.y <= 0.5:
 				report["zero"] += 1
 				issues.append("ZERO %s [%s] %s" % [child_path, control.get_class(), str(rect)])
-			elif not in_scroll and not in_clip and (rect.position.x < -2 or rect.position.y < -2 or rect.end.x > VIEWPORT.x + 2 or rect.end.y > VIEWPORT.y + 2):
+			elif not in_scroll and not in_clip and (rect.position.x < -2 or rect.position.y < -2 or rect.end.x > _audit_viewport.x + 2 or rect.end.y > _audit_viewport.y + 2):
 				report["overflow"] += 1
 				issues.append("OVERFLOW %s [%s] %s" % [child_path, control.get_class(), str(rect)])
 			if control is Label and not in_card:

@@ -26,6 +26,52 @@ const GOLD := Color("e8c877")
 
 const SANS_DIR := "res://assets/fonts/"
 static var _fonts: Dictionary = {}
+static var force_mobile := false
+
+static func is_mobile() -> bool:
+	return force_mobile or OS.has_feature("android") or OS.has_feature("ios") or OS.has_feature("mobile")
+
+static func is_touch() -> bool:
+	return is_mobile() or DisplayServer.is_touchscreen_available()
+
+static func viewport_size(control: Control = null) -> Vector2:
+	if control != null and control.is_inside_tree():
+		var rect := control.get_viewport_rect().size
+		if rect.x > 1.0 and rect.y > 1.0:
+			return rect
+	var loop := Engine.get_main_loop()
+	if loop is SceneTree and (loop as SceneTree).root != null:
+		var root_size := (loop as SceneTree).root.get_visible_rect().size
+		if root_size.x > 1.0 and root_size.y > 1.0:
+			return root_size
+	return Vector2(1280.0, 720.0)
+
+## Logical safe-area insets (notches / rounded corners / gesture bar) in UI coordinates.
+static func safe_insets(control: Control = null) -> Dictionary:
+	var vp := viewport_size(control)
+	var out := { "left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0 }
+	if DisplayServer.get_name() == "headless":
+		return out
+	var win_size := Vector2(DisplayServer.window_get_size())
+	if win_size.x <= 1.0 or win_size.y <= 1.0:
+		return out
+	var safe := Rect2(DisplayServer.get_display_safe_area())
+	if safe.size.x <= 1.0 or safe.size.y <= 1.0:
+		return out
+	var sx: float = vp.x / win_size.x
+	var sy: float = vp.y / win_size.y
+	out["left"] = clampf(safe.position.x * sx, 0.0, 48.0)
+	out["top"] = clampf(safe.position.y * sy, 0.0, 32.0)
+	out["right"] = clampf((win_size.x - safe.end.x) * sx, 0.0, 48.0)
+	out["bottom"] = clampf((win_size.y - safe.end.y) * sy, 0.0, 32.0)
+	return out
+
+static func apply_safe_margins(margin: MarginContainer, base_left: int, base_top: int, base_right: int, base_bottom: int) -> void:
+	var insets := safe_insets(margin)
+	margin.add_theme_constant_override("margin_left", base_left + int(round(float(insets["left"]))))
+	margin.add_theme_constant_override("margin_top", base_top + int(round(float(insets["top"]))))
+	margin.add_theme_constant_override("margin_right", base_right + int(round(float(insets["right"]))))
+	margin.add_theme_constant_override("margin_bottom", base_bottom + int(round(float(insets["bottom"]))))
 
 static func sans(weight: String = "regular") -> FontFile:
 	var key := "sans_" + weight
@@ -106,19 +152,19 @@ static func build_theme() -> Theme:
 	# brighter grabber so long lists (forge, rules, deck) still read as scrollable.
 	for axis in ["VScrollBar", "HScrollBar"]:
 		var grab := StyleBoxFlat.new()
-		grab.bg_color = Color(TEXT_MUTED.r, TEXT_MUTED.g, TEXT_MUTED.b, 0.62)
-		grab.set_corner_radius_all(4)
-		grab.content_margin_left = 4
-		grab.content_margin_right = 4
-		grab.content_margin_top = 4
-		grab.content_margin_bottom = 4
+		grab.bg_color = Color(TEXT_MUTED.r, TEXT_MUTED.g, TEXT_MUTED.b, 0.65)
+		grab.set_corner_radius_all(5)
+		grab.content_margin_left = 6
+		grab.content_margin_right = 6
+		grab.content_margin_top = 6
+		grab.content_margin_bottom = 6
 		var grab_hot := grab.duplicate() as StyleBoxFlat
-		grab_hot.bg_color = Color(AMBER.r, AMBER.g, AMBER.b, 0.72)
+		grab_hot.bg_color = Color(AMBER.r, AMBER.g, AMBER.b, 0.78)
 		var scroll_bg := StyleBoxFlat.new()
 		scroll_bg.bg_color = Color(LINE_SOFT.r, LINE_SOFT.g, LINE_SOFT.b, 0.45)
-		scroll_bg.set_corner_radius_all(4)
-		scroll_bg.content_margin_left = 4
-		scroll_bg.content_margin_right = 4
+		scroll_bg.set_corner_radius_all(5)
+		scroll_bg.content_margin_left = 6
+		scroll_bg.content_margin_right = 6
 		theme.set_stylebox("grabber", axis, grab)
 		theme.set_stylebox("grabber_highlight", axis, grab_hot)
 		theme.set_stylebox("grabber_pressed", axis, grab_hot)
@@ -238,14 +284,14 @@ static func button(text_value: String, size: int = 14) -> Button:
 	node.text = text_value
 	node.add_theme_font_override("font", sans("medium"))
 	node.add_theme_font_size_override("font_size", size)
-	node.custom_minimum_size = Vector2(0, 38)
+	node.custom_minimum_size = Vector2(0, 44)
 	node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	return node
 
 static func primary_button(text_value: String, size: int = 15) -> Button:
 	var node := button(text_value.to_upper(), size)
 	node.add_theme_font_override("font", sans("bold"))
-	node.custom_minimum_size = Vector2(0, 52)
+	node.custom_minimum_size = Vector2(0, 54)
 	var normal := button_style(AMBER, AMBER, Color("141a21"))
 	normal.set_corner_radius_all(8)
 	var hover := button_style(Color("ffc477"), Color("ffc477"), Color("141a21"))

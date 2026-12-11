@@ -53,7 +53,7 @@ La famille choisie au départ définit le **deck de départ de 20 cartes** et re
 
 ## 4. Le parcours
 
-Huit couches par acte, **trois voies et deux ou trois sceaux accessibles**, un véritable arbre de décision tissé. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss. La voie de gauche est la route principale, celle du centre le carrefour qui permet de changer de côté, celle de droite le détour le plus risqué. Un panneau de choix liste les sceaux accessibles, avec route principale/carrefour/détour, risque et récompense. Un clic sur un sceau ou sur sa carte y mène directement ; au clavier, les flèches changent la sélection et Entrée valide. Types de nœuds :
+Huit couches par acte, **trois nœuds et deux ou trois sceaux accessibles**, un véritable arbre de décision tissé sur **quatre colonnes d’affichage** qui alternent. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss. La voie de gauche est la route principale, celle du centre le carrefour qui permet de changer de côté, celle de droite le détour le plus risqué. Un panneau de choix liste les sceaux accessibles, avec route principale/carrefour/détour, risque et récompense. Un clic sur un sceau ou sur sa carte y mène directement ; au clavier, les flèches changent la sélection et Entrée valide. Types de nœuds :
 
 - **Inférence** — combat standard.
 - **Benchmark** — élite, carte rare.
@@ -63,7 +63,7 @@ Huit couches par acte, **trois voies et deux ou trois sceaux accessibles**, un v
 - **Station de synthèse** — retirer une carte.
 - **Gardien** — boss d'acte, donne une Preuve.
 
-Chaque acte compte **21 nœuds**. Les détours (élite, marché, forge, repos) sont optionnels ; la route principale reste continue à gauche, le carrefour permet de basculer, et les branches se rejoignent avant le boss.
+Chaque acte compte **21 nœuds**, avec des colonnes qui se décalent d’une couche à l’autre pour que les branches ne forment pas des rails parallèles. Les détours (élite, marché, forge, repos) sont optionnels ; la route principale reste continue à gauche, le carrefour permet de basculer, et les branches se rejoignent avant le boss.
 
 ## 5. Histoire et fins
 
@@ -107,7 +107,7 @@ Les deux premières sont faciles et confortables. Stability demande de refuser d
 - **Plateau** : un playmat 16:9 par acte (bronze, teal, acier), fourni par le projet. L'interface flotte dessus, sans panneaux superflus.
 - **Parcours** : une carte illustrée verticale par acte (dépotoir, canyon de serveurs, cité détruite ou éco-village selon la route). L'**auditeur est un sprite animé** (16 frames tirées de `persona.png` : face, dos, profils) qui marche de sceau en sceau ; la caméra glisse avec lui, pas de barre de défilement.
 - **Menu** : construit avec les éléments fournis (`plate_title`, `banner`, `dial`) sur la salle de serveurs envahie par la végétation.
-- **Main** : 5 cartes visibles par page, flèches de pagination, cartes compactes (166 × 198) avec le texte d’effet sur trois lignes. **Un clic joue la carte** ; si elle demande une cible, le ciblage s’ouvre directement. **Clic droit** : aperçu plein avec le texte intégral. Coût GPU/ATQ/VIE dans des badges alignés.
+- **Main** : 5 cartes visibles par page, flèches de pagination, cartes compactes (166 × 196) avec le texte d’effet sur trois lignes. **Un clic joue la carte** ; si elle demande une cible, le ciblage s’ouvre directement. **Clic droit** : aperçu plein avec le texte intégral. Coût GPU/ATQ/VIE dans des badges alignés.
 - **Typographie** : Noto Serif pour les titres, Noto Sans pour le texte, JetBrains Mono pour les nombres.
 - **Table** : adversaire en haut avec son intention, deux rangées de Modèles, main en bas, une seule action principale.
 

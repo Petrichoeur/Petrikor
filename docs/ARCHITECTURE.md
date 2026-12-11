@@ -110,7 +110,7 @@ Cibles : `operator`, `enemy_model`, `random_enemy_model`, `enemy_model_or_operat
 
 ### Parcours d'acte
 
-`MapGenerator.generate(act, rng)` produit un acte en **8 couches** et **3 voies** (0 = route principale, 1 = carrefour, 2 = détour). Les voies latérales peuvent rester sur leur côté ou rejoindre le carrefour ; le carrefour peut basculer à gauche, rester au centre ou passer à droite. Chaque décision change donc réellement la séquence. Les arêtes sont courbes et convergent sur le Gardien unique de la dernière couche (21 nœuds par acte).
+`MapGenerator.generate(act, rng)` produit un acte en **8 couches**, **3 nœuds par couche** et **4 colonnes d’affichage** (les colonnes alternent d’une couche à l’autre pour casser l’effet de rails). Chaque nœud porte un **rôle** : 0 = route principale, 1 = carrefour, 2 = détour. Les rôles latéraux peuvent rester sur leur côté ou rejoindre le carrefour ; le carrefour peut basculer à gauche, rester au centre ou passer à droite. Chaque décision change donc réellement la séquence. Les arêtes sont courbes et convergent sur le Gardien unique de la dernière couche (21 nœuds par acte).
 
 Règles de génération :
 - arêtes uniquement vers la couche suivante ; une voie se conserve, ou ouvre **au plus une** sortie vers la voie de droite ;

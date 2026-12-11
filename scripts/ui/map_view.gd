@@ -10,8 +10,8 @@ signal node_selected(node_id: String)
 signal deck_requested
 signal menu_requested
 
-const LEFT_W := 192
-const RIGHT_W := 292
+const LEFT_W := 196
+const RIGHT_W := 312
 const CAMERA_DEADZONE := 32.0
 const CAMERA_FOLLOW := 5.5
 
@@ -28,6 +28,11 @@ var _canvas: MapCanvas
 var _cam_y := 0.0
 var _cam_target_y := 0.0
 var _cam_ready := false
+var _manual_pan := false
+var _pan_active := false
+var _pan_last_y := 0.0
+var _audio_btn: Button = null
+var _legend_modal: Control = null
 
 func setup(run_state: RunState, beats: Array = []) -> void:
 	run = run_state
@@ -51,10 +56,7 @@ func _build() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 12)
-	margin.add_theme_constant_override("margin_right", 12)
-	margin.add_theme_constant_override("margin_top", 8)
-	margin.add_theme_constant_override("margin_bottom", 8)
+	UiTheme.apply_safe_margins(margin, 12, 8, 12, 8)
 	add_child(margin)
 
 	var root := VBoxContainer.new()
@@ -66,7 +68,8 @@ func _build() -> void:
 	body.add_theme_constant_override("separation", 10)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(body)
-	body.add_child(_build_left())
+	if not UiTheme.is_mobile():
+		body.add_child(_build_left())
 	var center := VBoxContainer.new()
 	center.add_theme_constant_override("separation", 8)
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -158,17 +161,72 @@ func _build_header() -> Control:
 	direction.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(direction)
 
-	var deck := UiTheme.button("DECK · %d" % run.deck.size(), 12)
-	deck.custom_minimum_size = Vector2(110, 36)
+	if UiTheme.is_mobile():
+		var legend_btn := UiTheme.ghost_button("LÉGENDE", 12)
+		legend_btn.custom_minimum_size = Vector2(106, 44)
+		legend_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		legend_btn.pressed.connect(_open_legend_modal)
+		row.add_child(legend_btn)
+
+	_audio_btn = UiTheme.ghost_button("SON : MUET" if Music.is_muted() else "SON : ACTIF", 11)
+	_audio_btn.custom_minimum_size = Vector2(114, 44)
+	_audio_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_audio_btn.pressed.connect(_on_toggle_audio)
+	row.add_child(_audio_btn)
+
+	var deck := UiTheme.button("DECK · %d" % run.deck.size(), 13)
+	deck.custom_minimum_size = Vector2(124, 44)
 	deck.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	deck.pressed.connect(func(): deck_requested.emit())
 	row.add_child(deck)
 	var menu := UiTheme.ghost_button("MENU", 12)
-	menu.custom_minimum_size = Vector2(86, 36)
+	menu.custom_minimum_size = Vector2(96, 44)
 	menu.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	menu.pressed.connect(func(): menu_requested.emit())
 	row.add_child(menu)
 	return bar
+
+func _on_toggle_audio() -> void:
+	var main := get_parent()
+	var muted := false
+	if main != null and main.has_method("toggle_audio_muted"):
+		muted = bool(main.call("toggle_audio_muted"))
+	else:
+		muted = not Music.is_muted()
+		Music.set_muted(muted)
+		Sfx.set_muted(muted)
+	if is_instance_valid(_audio_btn):
+		_audio_btn.text = "SON : MUET" if muted else "SON : ACTIF"
+
+func _open_legend_modal() -> void:
+	if is_instance_valid(_legend_modal):
+		_legend_modal.queue_free()
+		_legend_modal = null
+		return
+	var shade := ColorRect.new()
+	shade.color = Color(0.02, 0.02, 0.02, 0.84)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	shade.z_index = 1200
+	add_child(shade)
+	_legend_modal = shade
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.add_child(center)
+	var box := _build_left()
+	box.custom_minimum_size = Vector2(360, 420)
+	var col := box.get_child(0) as VBoxContainer
+	if col != null:
+		var close := UiTheme.primary_button("FERMER", 13)
+		close.custom_minimum_size = Vector2(0, 46)
+		close.pressed.connect(shade.queue_free)
+		col.add_child(close)
+	center.add_child(box)
+	shade.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed:
+			shade.queue_free()
+	)
 
 func _build_left() -> Control:
 	var frame := PanelContainer.new()
@@ -220,6 +278,7 @@ func _build_path() -> Control:
 	_viewport.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_viewport.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_viewport.mouse_filter = Control.MOUSE_FILTER_PASS
+	_viewport.gui_input.connect(_on_viewport_gui_input)
 	frame.add_child(_viewport)
 	_canvas = MapCanvas.new()
 	_canvas.setup(run, self)
@@ -371,9 +430,10 @@ func _build_choice_card(node: Dictionary) -> PanelContainer:
 	title.clip_text = true
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(title)
-	var col := int(node.get("col", 1))
-	var badge_text := "ROUTE PRINCIPALE" if col == 0 else ("CARREFOUR" if col == 1 else "DÉTOUR")
-	var badge_color := UiTheme.GOLD if col == 0 else (UiTheme.CYAN if col == 1 else UiTheme.AMBER)
+	var role := int(node.get("role", 1))
+	var is_boss := str(node.get("type", "")) == "boss"
+	var badge_text := "GARDIEN" if is_boss else ("ROUTE PRINCIPALE" if role == 0 else ("CARREFOUR" if role == 1 else "DÉTOUR"))
+	var badge_color := UiTheme.RED if is_boss else (UiTheme.GOLD if role == 0 else (UiTheme.CYAN if role == 1 else UiTheme.AMBER))
 	var badge := UiTheme.badge(badge_text, badge_color, 9)
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for child in badge.get_children():
@@ -388,7 +448,7 @@ func _build_choice_card(node: Dictionary) -> PanelContainer:
 	summary.clip_text = true
 	column.add_child(summary)
 
-	var go := UiTheme.label("CLIQUER POUR Y ALLER  →", 10, UiTheme.GOLD, "bold")
+	var go := UiTheme.label("TOUCHER POUR Y ALLER  →" if UiTheme.is_touch() else "CLIQUER POUR Y ALLER  →", 11, UiTheme.GOLD, "bold")
 	go.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(go)
 	return card
@@ -418,7 +478,7 @@ func _update_choice_styles() -> void:
 		if not is_instance_valid(card):
 			continue
 		var node := MapGenerator.node_by_id(run.map_data, str(node_id))
-		var main_route := bool(node.get("main", int(node.get("col", 1)) == MapGenerator.MAIN_COL))
+		var main_route := bool(node.get("main", int(node.get("role", 1)) == 0))
 		var selected := str(node_id) == _selected
 		var hovered := str(node_id) == _hovered_id
 		var bg := Color(0.06, 0.05, 0.04, 0.94)
@@ -550,15 +610,16 @@ func _refresh_details() -> void:
 	head.add_child(title)
 	_details.add_child(head)
 
-	var col := int(node.get("col", 1))
-	var role_text := "ROUTE PRINCIPALE" if col == 0 else ("CARREFOUR" if col == 1 else "DÉTOUR")
-	var role_color := UiTheme.GOLD if col == 0 else (UiTheme.CYAN if col == 1 else UiTheme.AMBER)
+	var role := int(node.get("role", 1))
+	var is_boss := str(node.get("type", "")) == "boss"
+	var role_text := "GARDIEN" if is_boss else ("ROUTE PRINCIPALE" if role == 0 else ("CARREFOUR" if role == 1 else "DÉTOUR"))
+	var role_color := UiTheme.RED if is_boss else (UiTheme.GOLD if role == 0 else (UiTheme.CYAN if role == 1 else UiTheme.AMBER))
 	if int(node.get("row", 0)) == 0:
 		role_text = "ENTRÉE"
 		role_color = UiTheme.CYAN
-	var role := UiTheme.badge(role_text, role_color, 8)
-	role.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_details.add_child(role)
+	var role_badge := UiTheme.badge(role_text, role_color, 8)
+	role_badge.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_details.add_child(role_badge)
 	var desc := UiTheme.wrapped(_node_description(node_type), 10, UiTheme.TEXT_DIM, RIGHT_W - 40)
 	desc.max_lines_visible = 2
 	_details.add_child(desc)
@@ -576,7 +637,7 @@ func _refresh_details() -> void:
 		status_text = "Vous êtes ici."
 		status_color = UiTheme.GOLD
 	elif reachable:
-		status_text = "Accessible · cliquez ou appuyez sur Entrée."
+		status_text = "Accessible · touchez un sceau ou un choix." if UiTheme.is_touch() else "Accessible · cliquez ou appuyez sur Entrée."
 		status_color = UiTheme.GREEN
 	elif run.visited.has(node_id):
 		status_text = "Déjà traversé."
@@ -600,6 +661,7 @@ func _walk_and_enter(node_id: String) -> void:
 		return
 	if run == null or not run.reachable.has(node_id):
 		return
+	_manual_pan = false
 	_selected = node_id
 	_hovered_id = ""
 	_canvas.set_selected(node_id)
@@ -608,6 +670,35 @@ func _walk_and_enter(node_id: String) -> void:
 	_canvas.walk_to(node_id, func(): node_selected.emit(node_id))
 	if _canvas.walking:
 		_refresh_details()
+
+func _on_viewport_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		var mouse := event as InputEventMouseButton
+		if mouse.button_index == MOUSE_BUTTON_LEFT:
+			if mouse.pressed:
+				_pan_active = true
+				_pan_last_y = mouse.global_position.y
+			else:
+				_pan_active = false
+		elif mouse.button_index == MOUSE_BUTTON_WHEEL_UP and mouse.pressed:
+			_pan_by(36.0)
+		elif mouse.button_index == MOUSE_BUTTON_WHEEL_DOWN and mouse.pressed:
+			_pan_by(-36.0)
+	elif event is InputEventMouseMotion and _pan_active:
+		var motion := event as InputEventMouseMotion
+		var dy := motion.global_position.y - _pan_last_y
+		if absf(dy) > 1.0:
+			_pan_by(dy)
+			_pan_last_y = motion.global_position.y
+
+func _pan_by(delta_y: float) -> void:
+	if _viewport == null or _canvas == null:
+		return
+	_manual_pan = true
+	var bounds := _camera_bounds()
+	_cam_target_y = clampf(_cam_target_y + delta_y, bounds.x, bounds.y)
+	_cam_y = clampf(_cam_y + delta_y, bounds.x, bounds.y)
+	_canvas.position = Vector2(_camera_x(), _cam_y)
 
 # ---------------------------------------------------------------------------
 # Camera: a soft dead zone, per-frame damping, no queued tweens.
@@ -669,11 +760,12 @@ func _process(delta: float) -> void:
 	var vp := _viewport.size
 	if vp.x <= 1.0 or vp.y <= 1.0:
 		return
-	var desired := _camera_desired_y(_canvas.walker.position.y)
-	if desired > _cam_target_y + CAMERA_DEADZONE:
-		_cam_target_y = desired - CAMERA_DEADZONE
-	elif desired < _cam_target_y - CAMERA_DEADZONE:
-		_cam_target_y = desired + CAMERA_DEADZONE
+	if not _manual_pan:
+		var desired := _camera_desired_y(_canvas.walker.position.y)
+		if desired > _cam_target_y + CAMERA_DEADZONE:
+			_cam_target_y = desired - CAMERA_DEADZONE
+		elif desired < _cam_target_y - CAMERA_DEADZONE:
+			_cam_target_y = desired + CAMERA_DEADZONE
 	var bounds := _camera_bounds()
 	_cam_target_y = clamp(_cam_target_y, bounds.x, bounds.y)
 	var alpha: float = 1.0 - exp(-CAMERA_FOLLOW * delta)
@@ -737,9 +829,9 @@ class MapCanvas extends Control:
 	signal node_selected(node_id: String)
 
 	const W := 740.0
-	const TOP := 44.0
-	const BOTTOM := 34.0
-	const ROW_GAP := 66.0
+	const TOP := 36.0
+	const BOTTOM := 32.0
+	const ROW_GAP := 64.0
 	const COL_OFFSET := 132.0
 
 	var run: RunState
@@ -761,7 +853,7 @@ class MapCanvas extends Control:
 		var direction := str(run.map_data.get("direction", "descente" if run.act >= 3 else "ascension"))
 		_descending = direction == "descente"
 		_row_count = max(1, run.map_data.get("rows", []).size())
-		_height = max(540.0, TOP + float(_row_count - 1) * ROW_GAP + BOTTOM)
+		_height = max(500.0, TOP + float(_row_count - 1) * ROW_GAP + BOTTOM)
 		custom_minimum_size = Vector2(W, _height)
 		var image := TextureRect.new()
 		image.texture = load(view._path_texture())
@@ -808,16 +900,17 @@ class MapCanvas extends Control:
 			for node in row:
 				var node_id := str(node["id"])
 				var seal := Seal.new()
-				seal.setup(str(node["type"]), 23)
-				seal.position = _position_for(node) - Vector2(28, 28)
-				seal.size = Vector2(56, 56)
+				seal.setup(str(node["type"]), 25)
+				seal.position = _position_for(node) - Vector2(31, 31)
+				seal.size = Vector2(62, 62)
 				seal.node_id = node_id
 				seal.state = _state_for(node_id)
 				seal.pressed.connect(func(): view._on_node_selected(node_id))
 				seal.hovered.connect(func(): view._on_node_hovered(node_id))
 				seal.unhovered.connect(func(): view._on_node_unhovered(node_id))
+				seal.tooltip_text = _node_tag(str(node["type"]))
 				add_child(seal)
-				if node_id != run.current_node_id:
+				if node_id != run.current_node_id and seal.state == "reachable":
 					var tag := Label.new()
 					tag.text = _node_tag(str(node["type"]))
 					tag.position = _position_for(node) + Vector2(-52, 30)
@@ -1079,11 +1172,13 @@ class Seal extends Control:
 	var selected := false
 	var route_highlight := false
 	var _hover := false
+	var _press_active := false
+	var _press_pos := Vector2.ZERO
 
 	func setup(p_type: String, p_radius: float) -> void:
 		node_type = p_type
 		radius = p_radius
-		mouse_filter = Control.MOUSE_FILTER_STOP
+		mouse_filter = Control.MOUSE_FILTER_PASS
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		mouse_entered.connect(func(): _hover = true; hovered.emit(); queue_redraw())
 		mouse_exited.connect(func(): _hover = false; unhovered.emit(); queue_redraw())
@@ -1105,10 +1200,16 @@ class Seal extends Control:
 			queue_redraw()
 
 	func _gui_input(event: InputEvent) -> void:
-		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			hovered.emit()
-			pressed.emit()
-			accept_event()
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				_press_pos = event.global_position
+				_press_active = true
+			elif _press_active:
+				_press_active = false
+				if event.global_position.distance_to(_press_pos) <= 14.0:
+					hovered.emit()
+					pressed.emit()
+					accept_event()
 
 	func _draw() -> void:
 		var color: Color = Color(COLORS.get(node_type, "d9a441"))

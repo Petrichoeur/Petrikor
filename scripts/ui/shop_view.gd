@@ -31,10 +31,7 @@ func _build() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 24)
-	margin.add_theme_constant_override("margin_right", 24)
-	margin.add_theme_constant_override("margin_top", 16)
-	margin.add_theme_constant_override("margin_bottom", 16)
+	UiTheme.apply_safe_margins(margin, 24, 14, 24, 14)
 	add_child(margin)
 
 	var page := VBoxContainer.new()
@@ -319,7 +316,7 @@ func _service_offer(index: int, offer: Dictionary) -> Control:
 	column.add_child(_price_row(price, 24, 20))
 
 	var button := _action_button("VENDU" if sold else "ACHETER", true, 15)
-	button.custom_minimum_size = Vector2(0, 42)
+	button.custom_minimum_size = Vector2(0, 46)
 	button.disabled = unavailable
 	button.pressed.connect(func(): _on_buy_pressed(index, column))
 	_buy_buttons.append(button)
@@ -370,7 +367,7 @@ func _footer() -> Control:
 	quit.custom_minimum_size = Vector2(262, 46)
 	quit.add_theme_color_override("font_color", UiTheme.TEXT)
 	quit.add_theme_color_override("font_hover_color", UiTheme.TEXT)
-	quit.tooltip_text = "Quitte le marché et revient à la carte. Raccourci : Échap."
+	quit.tooltip_text = "Quitte le marché et revient à la carte." if UiTheme.is_touch() else "Quitte le marché et revient à la carte. Raccourci : Échap."
 	quit.pressed.connect(_leave)
 	row.add_child(quit)
 	return row

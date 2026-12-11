@@ -34,10 +34,7 @@ func _build() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 24)
-	margin.add_theme_constant_override("margin_right", 24)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_bottom", 20)
+	UiTheme.apply_safe_margins(margin, 24, 18, 24, 18)
 	add_child(margin)
 
 	var frame := PanelContainer.new()
@@ -66,8 +63,8 @@ func _build() -> void:
 	var count := UiTheme.label(count_text, 12, UiTheme.TEXT_MUTED)
 	count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	header.add_child(count)
-	var close := UiTheme.ghost_button("ANNULER", 12)
-	close.custom_minimum_size = Vector2(120, 38)
+	var close := UiTheme.ghost_button("ANNULER", 13)
+	close.custom_minimum_size = Vector2(124, 46)
 	close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	close.pressed.connect(func(): closed.emit())
 	header.add_child(close)
@@ -112,7 +109,7 @@ func _card_pick(card_id: String) -> Control:
 
 	var inst := CardInstance.create(card_id + CardDB.UPGRADE_SUFFIX)
 	var view := CardView.new()
-	view.setup(inst, { "size": Vector2(204, 252), "full": true, "interactive": true })
+	view.setup(inst, { "size": Vector2(204, 252), "full": true, "interactive": true, "in_scroll": true })
 	view.pressed.connect(func(): card_chosen.emit(card_id))
 	holder.add_child(view)
 

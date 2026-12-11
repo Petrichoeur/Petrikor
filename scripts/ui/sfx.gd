@@ -26,9 +26,20 @@ const JITTER := {
 }
 
 static var _streams: Dictionary = {}
+static var _muted := false
+
+
+static func set_muted(muted: bool) -> void:
+	_muted = muted
+
+
+static func is_muted() -> bool:
+	return _muted
 
 
 static func play(name: String, volume_db: float = -8.0, pitch: float = 1.0) -> void:
+	if _muted:
+		return
 	var stream: AudioStream = _load_stream(name)
 	if stream == null:
 		return

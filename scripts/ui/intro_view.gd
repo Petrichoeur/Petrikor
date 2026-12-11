@@ -154,6 +154,11 @@ var _current_image: TextureRect = null
 var _fades: Array[Tween] = []
 var _title_tween: Tween = null
 
+var _scrim: ColorRect = null
+var _bottom_fade: TextureRect = null
+var _scene_header_bg: TextureRect = null
+var _scene_header: Control = null
+var _text_fade_material: ShaderMaterial = null
 var _light_shader: Shader
 var _title_layer: Control
 var _credits_root: Control
@@ -202,9 +207,17 @@ func _start_intro() -> void:
 
 func _build() -> void:
 	UiTheme.clear(self)
+	_scrim = null
+	_bottom_fade = null
+	_scene_header_bg = null
+	_scene_header = null
+	_text_fade_material = null
+	_dots.clear()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	clip_contents = true
+	if not resized.is_connected(_relayout):
+		resized.connect(_relayout)
 
 	_build_space()
 	_build_title_layer()
@@ -214,6 +227,7 @@ func _build() -> void:
 
 	_make_click_through(_title_layer)
 	_make_click_through(_credits_root)
+	_relayout()
 
 func _build_space() -> void:
 	_light_shader = Shader.new()
@@ -281,13 +295,12 @@ func _build_credits_root() -> void:
 	column_shader.code = COLUMN_SHADER
 	var scrim_material := ShaderMaterial.new()
 	scrim_material.shader = column_shader
-	var scrim := ColorRect.new()
-	scrim.material = scrim_material
-	scrim.color = Color(1.0, 1.0, 1.0, 1.0)
-	scrim.position = Vector2.ZERO
-	scrim.size = SCREEN
-	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_credits_root.add_child(scrim)
+	_scrim = ColorRect.new()
+	_scrim.material = scrim_material
+	_scrim.color = Color(1.0, 1.0, 1.0, 1.0)
+	_scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_credits_root.add_child(_scrim)
 
 	_text_column = Control.new()
 	_text_column.position = Vector2(TEXT_X, TEXT_COLUMN_TOP)
@@ -315,18 +328,20 @@ func _build_credits_root() -> void:
 
 	var fade_shader := Shader.new()
 	fade_shader.code = TEXT_FADE_SHADER
-	var fade_material := ShaderMaterial.new()
-	fade_material.shader = fade_shader
-	fade_material.set_shader_parameter("screen_h", SCREEN.y)
-	fade_material.set_shader_parameter("fade_top_start", TEXT_COLUMN_TOP)
-	fade_material.set_shader_parameter("fade_top_end", TEXT_COLUMN_TOP + TEXT_TOP_FADE)
-	fade_material.set_shader_parameter("fade_bottom_start", SCREEN.y - TEXT_BOTTOM_FADE)
-	fade_material.set_shader_parameter("fade_bottom_end", SCREEN.y)
-	_credits_label.material = fade_material
+	_text_fade_material = ShaderMaterial.new()
+	_text_fade_material.shader = fade_shader
+	_text_fade_material.set_shader_parameter("screen_h", SCREEN.y)
+	_text_fade_material.set_shader_parameter("fade_top_start", TEXT_COLUMN_TOP)
+	_text_fade_material.set_shader_parameter("fade_top_end", TEXT_COLUMN_TOP + TEXT_TOP_FADE)
+	_text_fade_material.set_shader_parameter("fade_bottom_start", SCREEN.y - TEXT_BOTTOM_FADE)
+	_text_fade_material.set_shader_parameter("fade_bottom_end", SCREEN.y)
+	_credits_label.material = _text_fade_material
 	_text_column.add_child(_credits_label)
 
-	_credits_root.add_child(_build_bottom_fade())
-	_credits_root.add_child(_build_scene_header_backdrop())
+	_bottom_fade = _build_bottom_fade()
+	_credits_root.add_child(_bottom_fade)
+	_scene_header_bg = _build_scene_header_backdrop()
+	_credits_root.add_child(_scene_header_bg)
 	_build_scene_header()
 
 func _build_bottom_fade() -> TextureRect:
@@ -378,6 +393,7 @@ func _build_scene_header() -> void:
 	header.size = Vector2(560.0, 130.0)
 	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_credits_root.add_child(header)
+	_scene_header = header
 
 	var align := VBoxContainer.new()
 	align.position = Vector2(0.0, 0.0)
@@ -442,8 +458,8 @@ func _build_controls() -> void:
 	_speed_button = _build_speed_button()
 	row.add_child(_speed_button)
 
-	_skip_button = UiTheme.ghost_button("PASSER L'INTRO", 11)
-	_skip_button.custom_minimum_size = Vector2(190, 40)
+	_skip_button = UiTheme.ghost_button("PASSER L'INTRO", 12)
+	_skip_button.custom_minimum_size = Vector2(190, 46)
 	_skip_button.focus_mode = Control.FOCUS_NONE
 	_skip_button.pressed.connect(_close_intro)
 	row.add_child(_skip_button)
@@ -451,7 +467,7 @@ func _build_controls() -> void:
 func _build_speed_button() -> Button:
 	var button := Button.new()
 	button.text = "×1"
-	button.custom_minimum_size = Vector2(62, 40)
+	button.custom_minimum_size = Vector2(68, 46)
 	button.focus_mode = Control.FOCUS_NONE
 	button.add_theme_font_override("font", UiTheme.sans("bold"))
 	button.add_theme_font_size_override("font_size", 15)
@@ -461,7 +477,7 @@ func _build_speed_button() -> Button:
 	button.add_theme_color_override("font_color", UiTheme.AMBER)
 	button.add_theme_color_override("font_hover_color", UiTheme.GOLD)
 	button.add_theme_color_override("font_pressed_color", UiTheme.GOLD)
-	button.tooltip_text = "Maintenir Espace ou clic pour accélérer"
+	button.tooltip_text = "Maintenir le doigt pour accélérer" if UiTheme.is_touch() else "Maintenir Espace ou clic pour accélérer"
 	button.pressed.connect(_cycle_speed)
 	return button
 
@@ -505,8 +521,9 @@ func _start_credits() -> void:
 	if _closing or _phase != Phase.CREDITS:
 		return
 
+	var col_w := _text_column.size.x if _text_column != null and _text_column.size.x > 0.0 else TEXT_WIDTH
 	var content_h: float = maxf(float(_credits_label.get_content_height()), 200.0)
-	_credits_label.size = Vector2(TEXT_WIDTH, content_h)
+	_credits_label.size = Vector2(col_w, content_h)
 	_credits_label.position = Vector2(0.0, CREDITS_START_Y - TEXT_COLUMN_TOP)
 	_scroll_distance = (CREDITS_START_Y - TEXT_COLUMN_TOP) + content_h
 	_scrolled = 0.0
@@ -573,7 +590,8 @@ func _set_scene(index: int, instant: bool) -> void:
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	image.pivot_offset = SCREEN * 0.5
+	var vp := UiTheme.viewport_size(self)
+	image.pivot_offset = vp * 0.5
 	layer.add_child(image)
 	_current_image = image
 
@@ -715,6 +733,17 @@ func _input(event: InputEvent) -> void:
 			_holding = true
 		else:
 			_holding = false
+	elif event is InputEventScreenTouch:
+		var touch := event as InputEventScreenTouch
+		if touch.pressed:
+			_holding = false
+			if _over_controls(touch.position):
+				return
+			if _phase == Phase.TITLE:
+				_start_credits()
+			_holding = true
+		else:
+			_holding = false
 	elif event is InputEventKey:
 		var key := event as InputEventKey
 		if key.keycode != KEY_SPACE:
@@ -734,8 +763,43 @@ func _over_controls(pos: Vector2) -> bool:
 	return false
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
 		_holding = false
+
+func _relayout() -> void:
+	var vp := UiTheme.viewport_size(self)
+	var insets := UiTheme.safe_insets(self)
+	var col_width := minf(TEXT_WIDTH, vp.x - float(insets.get("left", 0) + insets.get("right", 0)) - 96.0)
+	col_width = maxf(col_width, 520.0)
+	var col_top := TEXT_COLUMN_TOP + float(insets.get("top", 0)) * 0.5
+	var col_height := maxf(vp.y - col_top, 360.0)
+	if _text_column != null:
+		_text_column.position = Vector2((vp.x - col_width) * 0.5, col_top)
+		_text_column.size = Vector2(col_width, col_height)
+	if _credits_label != null:
+		_credits_label.size.x = col_width
+	if _text_fade_material != null:
+		_text_fade_material.set_shader_parameter("screen_h", vp.y)
+		_text_fade_material.set_shader_parameter("fade_top_start", col_top)
+		_text_fade_material.set_shader_parameter("fade_top_end", col_top + TEXT_TOP_FADE)
+		_text_fade_material.set_shader_parameter("fade_bottom_start", vp.y - TEXT_BOTTOM_FADE)
+		_text_fade_material.set_shader_parameter("fade_bottom_end", vp.y)
+	if _bottom_fade != null:
+		_bottom_fade.position = Vector2(0.0, vp.y - 280.0)
+		_bottom_fade.size = Vector2(vp.x, 280.0)
+	if _scene_header != null:
+		_scene_header.position = Vector2(48.0 + float(insets.get("left", 0)), 54.0 + float(insets.get("top", 0)))
+	if _scene_header_bg != null:
+		_scene_header_bg.position = Vector2(float(insets.get("left", 0)), float(insets.get("top", 0)))
+	if _controls != null:
+		var right_m := 16.0 + float(insets.get("right", 0))
+		var top_m := 16.0 + float(insets.get("top", 0))
+		_controls.offset_right = -right_m
+		_controls.offset_top = top_m
+		_controls.offset_left = -(right_m + 390.0)
+		_controls.offset_bottom = top_m + 52.0
+	if _current_image != null and is_instance_valid(_current_image):
+		_current_image.pivot_offset = vp * 0.5
 
 ## Compatibility with the screenshot tour and older callers.
 func _advance_phase() -> void:

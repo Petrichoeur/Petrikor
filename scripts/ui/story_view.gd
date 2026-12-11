@@ -63,10 +63,8 @@ func _build() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 56)
-	margin.add_theme_constant_override("margin_right", 56)
-	margin.add_theme_constant_override("margin_top", 32)
-	margin.add_theme_constant_override("margin_bottom", 28)
+	var side_pad := 40 if UiTheme.is_mobile() else 56
+	UiTheme.apply_safe_margins(margin, side_pad, 26, side_pad, 24)
 	add_child(margin)
 
 	var page := VBoxContainer.new()
@@ -79,8 +77,10 @@ func _build() -> void:
 	middle.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(middle)
 
+	var vp := UiTheme.viewport_size(self)
+	var panel_w := minf(PANEL_WIDTH, maxf(vp.x - 112.0, 680.0))
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(PANEL_WIDTH, 0)
+	panel.custom_minimum_size = Vector2(panel_w, 0)
 	panel.add_theme_stylebox_override("panel", UiTheme.panel_style(UiTheme.SURFACE, UiTheme.LINE, 1, 14))
 	middle.add_child(panel)
 
@@ -114,8 +114,8 @@ func _build_header() -> Control:
 	titles.add_child(UiTheme.overline("Récit", UiTheme.TEXT_MUTED))
 	titles.add_child(UiTheme.title(_title, 24))
 
-	var skip := UiTheme.ghost_button("Passer", 12)
-	skip.custom_minimum_size = Vector2(132, 38)
+	var skip := UiTheme.ghost_button("Passer", 13)
+	skip.custom_minimum_size = Vector2(140, 46)
 	skip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	skip.pressed.connect(_finish)
 	head.add_child(skip)
@@ -173,7 +173,8 @@ func _build_footer() -> Control:
 	row.add_theme_constant_override("separation", 14)
 	footer.add_child(row)
 
-	var hint := UiTheme.label("Clic, Entrée ou Espace pour continuer", 12, UiTheme.TEXT_MUTED)
+	var hint_text := "Touchez n'importe où pour continuer" if UiTheme.is_touch() else "Clic, Entrée ou Espace pour continuer"
+	var hint := UiTheme.label(hint_text, 12, UiTheme.TEXT_MUTED)
 	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(hint)
 	row.add_child(UiTheme.spacer())
@@ -183,7 +184,7 @@ func _build_footer() -> Control:
 	row.add_child(_counter)
 
 	var next := UiTheme.primary_button("Continuer", 15)
-	next.custom_minimum_size = Vector2(210, 50)
+	next.custom_minimum_size = Vector2(210, 52)
 	next.pressed.connect(_advance)
 	row.add_child(next)
 
@@ -348,6 +349,9 @@ func _make_click_through(node: Node) -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_advance()
+		accept_event()
+	elif event is InputEventScreenTouch and event.pressed:
 		_advance()
 		accept_event()
 

@@ -19,6 +19,11 @@ const BUTTON_WIDTH := 325.0
 const BUTTON_HEIGHT := 76.0
 
 var _has_save := false
+var _seal: TextureRect = null
+var _corners: Array[Dictionary] = []
+var _column_margin: MarginContainer = null
+var _controls_margin: MarginContainer = null
+var _audio_button: Button = null
 
 func setup(has_save: bool) -> void:
 	_has_save = has_save
@@ -26,9 +31,18 @@ func setup(has_save: bool) -> void:
 
 func _build() -> void:
 	UiTheme.clear(self)
+	_corners.clear()
+	_seal = null
+	_column_margin = null
+	_controls_margin = null
+	_audio_button = null
+	if not resized.is_connected(_relayout):
+		resized.connect(_relayout)
 	_build_backdrop()
 	_build_ornaments()
 	_build_column()
+	_build_top_controls()
+	_relayout()
 
 # ---------------------------------------------------------------------------
 # Backdrop
@@ -81,15 +95,14 @@ func _build_backdrop() -> void:
 
 	# Faint Aurore seal behind the whole column, so the four supplied pieces
 	# read as one set rather than separate stickers.
-	var seal := TextureRect.new()
-	seal.texture = load(SEAL)
-	seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	seal.stretch_mode = TextureRect.STRETCH_SCALE
-	seal.position = Vector2(640.0 - 240.0, 292.0)
-	seal.size = Vector2(480.0, 276.0)
-	seal.modulate = Color(1.0, 0.94, 0.82, 0.16)
-	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(seal)
+	_seal = TextureRect.new()
+	_seal.texture = load(SEAL)
+	_seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_seal.stretch_mode = TextureRect.STRETCH_SCALE
+	_seal.size = Vector2(480.0, 276.0)
+	_seal.modulate = Color(1.0, 0.94, 0.82, 0.16)
+	_seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_seal)
 
 func _linear_shade(offsets: PackedFloat32Array, colors: PackedColorArray, horizontal: bool) -> TextureRect:
 	var gradient := Gradient.new()
@@ -113,23 +126,28 @@ func _linear_shade(offsets: PackedFloat32Array, colors: PackedColorArray, horizo
 func _build_ornaments() -> void:
 	var ornament_size := Vector2(220.0, 107.0)
 	var alpha := 0.52
-	_add_corner(Vector2(16.0, 16.0), ornament_size, false, true, alpha)
-	_add_corner(Vector2(1280.0 - 16.0 - ornament_size.x, 16.0), ornament_size, true, true, alpha)
-	_add_corner(Vector2(16.0, 720.0 - 16.0 - ornament_size.y), ornament_size, false, false, alpha)
-	_add_corner(Vector2(1280.0 - 16.0 - ornament_size.x, 720.0 - 16.0 - ornament_size.y), ornament_size, true, false, alpha)
+	_add_corner(ornament_size, false, false, false, true, alpha)
+	_add_corner(ornament_size, true, false, true, true, alpha)
+	_add_corner(ornament_size, false, true, false, false, alpha)
+	_add_corner(ornament_size, true, true, true, false, alpha)
 
-func _add_corner(pos: Vector2, corner_size: Vector2, flip_h: bool, flip_v: bool, alpha: float) -> void:
+func _add_corner(corner_size: Vector2, align_right: bool, align_bottom: bool, flip_h: bool, flip_v: bool, alpha: float) -> void:
 	var corner := TextureRect.new()
 	corner.texture = load(CORNER)
 	corner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	corner.stretch_mode = TextureRect.STRETCH_SCALE
 	corner.flip_h = flip_h
 	corner.flip_v = flip_v
-	corner.position = pos
 	corner.size = corner_size
 	corner.modulate = Color(1.0, 0.98, 0.94, alpha)
 	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(corner)
+	_corners.append({
+		"node": corner,
+		"right": align_right,
+		"bottom": align_bottom,
+		"size": corner_size,
+	})
 
 # ---------------------------------------------------------------------------
 # Centred column
@@ -138,12 +156,10 @@ func _add_corner(pos: Vector2, corner_size: Vector2, flip_h: bool, flip_v: bool,
 func _build_column() -> void:
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 24)
-	margin.add_theme_constant_override("margin_right", 24)
-	margin.add_theme_constant_override("margin_top", 10)
-	margin.add_theme_constant_override("margin_bottom", 10)
+	UiTheme.apply_safe_margins(margin, 24, 8, 24, 8)
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(margin)
+	_column_margin = margin
 
 	var column := VBoxContainer.new()
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -244,6 +260,69 @@ func _build_column() -> void:
 
 	var play_button: Button = play.get_node("MenuButton")
 	play_button.call_deferred("grab_focus")
+
+func _build_top_controls() -> void:
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	margin.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(margin)
+	_controls_margin = margin
+
+	_audio_button = UiTheme.ghost_button("", 12)
+	_audio_button.custom_minimum_size = Vector2(138, 44)
+	_audio_button.focus_mode = Control.FOCUS_NONE
+	_audio_button.pressed.connect(_on_audio_toggled)
+	margin.add_child(_audio_button)
+	_refresh_audio_button()
+
+func _on_audio_toggled() -> void:
+	var host := get_parent()
+	if host != null and host.has_method("toggle_audio_muted"):
+		host.toggle_audio_muted()
+	else:
+		var next := not Sfx.is_muted()
+		Sfx.set_muted(next)
+		Music.set_muted(next)
+	_refresh_audio_button()
+
+func _refresh_audio_button() -> void:
+	if _audio_button == null:
+		return
+	var host := get_parent()
+	var muted := false
+	if host != null and host.has_method("is_audio_muted"):
+		muted = bool(host.is_audio_muted())
+	else:
+		muted = Sfx.is_muted()
+	_audio_button.text = "SON : MUET" if muted else "SON : ACTIF"
+
+func _relayout() -> void:
+	var vp := UiTheme.viewport_size(self)
+	var insets := UiTheme.safe_insets(self)
+	if _seal != null:
+		_seal.position = Vector2((vp.x - _seal.size.x) * 0.5, maxf(vp.y * 0.40, 220.0))
+	for entry: Dictionary in _corners:
+		var corner := entry.get("node") as TextureRect
+		if corner == null:
+			continue
+		var csize: Vector2 = entry.get("size", Vector2(220.0, 107.0))
+		var left_pad := 16.0 + float(insets.get("left", 0))
+		var right_pad := 16.0 + float(insets.get("right", 0))
+		var top_pad := 16.0 + float(insets.get("top", 0))
+		var bottom_pad := 16.0 + float(insets.get("bottom", 0))
+		var x := vp.x - right_pad - csize.x if bool(entry.get("right", false)) else left_pad
+		var y := vp.y - bottom_pad - csize.y if bool(entry.get("bottom", false)) else top_pad
+		corner.position = Vector2(x, y)
+	if _column_margin != null:
+		UiTheme.apply_safe_margins(_column_margin, 24, 8, 24, 8)
+	if _controls_margin != null:
+		var right_m := 24 + int(insets.get("right", 0))
+		var top_m := 20 + int(insets.get("top", 0))
+		_controls_margin.offset_right = -float(right_m)
+		_controls_margin.offset_top = float(top_m)
+		_controls_margin.offset_left = -float(right_m + 150)
+		_controls_margin.offset_bottom = float(top_m + 48)
 
 # ---------------------------------------------------------------------------
 # Helpers
