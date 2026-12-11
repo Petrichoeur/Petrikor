@@ -312,7 +312,7 @@ La route ne juge pas le joueur. Elle constate ce que sa run a coûté.
 
 ## 6. La planche, acte par acte
 
-La carte est générée : trois colonnes, huit couches, des types aléatoires. La planche décrit des **bandes narratives**, pas un chemin fixe. Les deux premières couches sont des combats, l'avant-dernière un repos, la dernière un boss. Les autres reçoivent le contenu de leur bande, quel que soit le type tiré. Une run dure 30 à 45 minutes : chaque scène doit porter un fait, un personnage ou un choix, sans sous-intrigue.
+La carte est générée : deux sceaux par couche, huit couches, un vrai choix à chaque palier. La planche décrit des **bandes narratives**, pas un chemin fixe. La première couche est un combat, la dernière un boss ; la route principale (gauche) et le détour (droite) ont des types dédiés. Les autres reçoivent le contenu de leur bande, quel que soit le type tiré. Une run dure 30 à 45 minutes : chaque scène doit porter un fait, un personnage ou un choix, sans sous-intrigue.
 
 ### 6.1 Acte I — Le pré-entraînement
 

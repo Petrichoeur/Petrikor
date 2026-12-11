@@ -48,7 +48,7 @@ const STARTERS := {
 		"moe_upgrade_routage_expert",
 		"moe_upgrade_jury_de_pairs",
 		"moe_tactic_requete_distribuee",
-		"moe_tactic_consensus",
+		"moe_tactic_balayage",
 		"moe_tactic_division",
 		"moe_tactic_tribune",
 		"moe_tactic_triage",

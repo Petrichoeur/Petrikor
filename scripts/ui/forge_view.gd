@@ -55,7 +55,7 @@ func _build() -> void:
 	titles.add_theme_constant_override("separation", 2)
 	titles.add_child(UiTheme.overline("Forge", UiTheme.AMBER))
 	titles.add_child(UiTheme.title("Améliorer une carte", 26))
-	titles.add_child(UiTheme.label("Choisis une copie de ta collection. Elle devient « + » et gagne ses améliorations.", 12, UiTheme.TEXT_MUTED))
+	titles.add_child(UiTheme.label("Choisissez une carte de votre collection. Elle passe en version « + » avec des effets renforcés.", 12, UiTheme.TEXT_MUTED))
 	header.add_child(titles)
 	header.add_child(UiTheme.spacer())
 	var count_text := "%d carte%s améliorable%s" % [

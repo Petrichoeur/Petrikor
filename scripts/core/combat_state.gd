@@ -437,9 +437,21 @@ func damage_enemy_operator(amount: int) -> void:
 	enemy["hp"] = max(0, int(enemy["hp"]) - (amount - blocked))
 	_check_end()
 
-func damage_player(amount: int, ignore_shield: bool = false) -> void:
+func damage_player(amount: int, ignore_shield: bool = false, from_enemy: bool = false) -> void:
 	if amount <= 0:
 		return
+	# Guard is the visible defensive identity: each living Garde soaks up to
+	# 2 points of direct enemy damage (minimum 1 still gets through).
+	if from_enemy and not ignore_shield:
+		var guard_count := 0
+		for model in board:
+			if model.has_keyword("garde"):
+				guard_count += 1
+		if guard_count > 0:
+			var soaked: int = mini(amount - 1, mini(guard_count * 2, 4))
+			if soaked > 0:
+				amount -= soaked
+				log_lines.append("Garde : -%d dégât%s direct%s." % [soaked, "s" if soaked > 1 else "", "s" if soaked > 1 else ""])
 	if not ignore_shield:
 		var blocked: int = min(amount, player_shield)
 		player_shield -= blocked
@@ -644,10 +656,10 @@ static func family_short(value: String) -> String:
 
 static func family_passive(value: String) -> String:
 	match value:
-		"dense": return "Surparamétrage · chaque Modèle gagne +1 PV · batterie 7"
-		"moe": return "Routage · le premier Modèle du tour pioche 1 et rembourse 1 GPU"
-		"latent": return "Cache latent · le GPU non dépensé devient bouclier au lieu de rester en batterie"
-		"gofai": return "Arbre de décision · la première carte GOFAI du tour pioche 1 ; jouer GOFAI ramène la progression GPU à 3"
+		"dense": return "Surparamétrage · chaque Modèle posé gagne +1 VIE · batterie 7 GPU"
+		"moe": return "Routage · le premier Modèle du tour pioche 1 carte et rembourse 1 GPU"
+		"latent": return "Cache latent · le GPU non dépensé devient Bouclier en fin de tour"
+		"gofai": return "Arbre de décision · la première carte GOFAI du tour pioche 1 carte ; jouer GOFAI ramène la progression GPU à 3"
 	return "Aucun passif d'archétype"
 
 static func resource_short(resource: String) -> String:

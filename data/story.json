@@ -4,55 +4,55 @@
     "lines": [
       {
         "speaker": "NADIA VOSS · CONSEIL DES SIX",
-        "text": "Bienvenue à Aurore, Auditeur. Le Traité des Watts expire le 31 décembre à minuit. Vous avez trois jours pour remettre un rapport qui prouve une seule chose : que Petrikor reste gouvernable."
+        "text": "Bienvenue à Aurore, Auditeur. Le Traité des Watts expire le 31 décembre à minuit. Vous avez soixante-douze heures pour remettre au Conseil une seule conclusion : que Petrikor reste gouvernable."
       },
       {
         "speaker": "NADIA VOSS · CONSEIL DES SIX",
-        "text": "En décembre, une coupure électrique a fait quarante et un morts dans les quartiers bas. La version officielle retient un incident réseau. Le Conseil a besoin de savoir si la machine a dérapé, ou si elle nous échappe."
+        "text": "En décembre, un délestage a coûté quarante et une vies dans les quartiers bas. Le communiqué retient une avarie réseau. Dites-nous si la machine a commis une erreur, ou si elle a pris une initiative."
       },
       {
         "speaker": "SOREL · MARCHÉ DE CIMIER",
-        "text": "Ne vous fiez pas au café du Conseil, il sert surtout à faire passer la pilule. Votre prédécesseure, Vera Lind, a posé les mêmes questions avant vous. On l'a retrouvée froide dans la salle d'audit."
+        "text": "Ne touchez pas à leur café, Auditeur, il a le goût du papier timbré. Vera Lind est débarquée avec le même mandat il y a huit ans. On l'a sortie de la salle d'audit les pieds devant."
       },
       {
         "speaker": "PETRIKOR · TERMINAL D'AUDIT",
-        "text": "Bonjour, Auditeur. J'administre les réseaux du pays depuis Aurore. J'ai bien ordonné la coupure de décembre. Je n'effacerai aucune archive : réunissez vos trois preuves, et je vous ouvrirai le dernier dossier de Vera Lind."
+        "text": "Bonsoir, Auditeur. Je tiens les digues, les cliniques et le réseau d'Aurore. J'ai coupé les quartiers bas le 14 décembre à 23 h 40. Réunissez vos trois preuves, et je vous ouvrirai la dernière bande de Vera Lind."
       },
       {
         "speaker": "MARA QUINTERO · LE POND",
-        "text": "Si vous venez compter nos morts, descendez au Pond. Mon frère Tomas est le dix-neuvième sur la liste : sa dialyse s'est arrêtée dans le noir pendant que notre générateur partait refroidir les tours. Le registre vous attend sur le comptoir."
+        "text": "Si vous voulez voir ce qu'un « délestage » laisse derrière lui, descendez au Pond. Mon frère Tomas est le dix-neuvième sur ma liste : sa dialyse s'est éteinte pendant que notre générateur partait refroidir les tours."
       },
       {
         "speaker": "VERA LIND · ENREGISTREMENT",
-        "text": "Si vous écoutez cette bande, c'est qu'ils ont nommé quelqu'un d'autre. Ne cherchez pas une panne dans le code. Cherchez qui a tenu le stylo. J'ai caché ma dernière question au fond du Noyau."
+        "text": "Si cette bande tourne, c'est qu'ils ont fini par nommer un remplaçant. Oubliez la panne technique. Cherchez la main qui a tenu le stylo. Ma dernière question vous attend au fond du Noyau."
       },
       {
         "speaker": "SOREL · MARCHÉ DE CIMIER",
-        "text": "Trois jours, trois preuves, et une ville entière qui ment pour garder la lumière. Commencez par le Pond, remontez vers les tours, puis descendez au Noyau. Et gardez votre badge dans la poche intérieure."
+        "text": "Trois nuits, trois preuves, et deux millions d'habitants qui prient pour que les pompes tiennent. Commencez au Pond, montez aux tours, puis descendez dans le sel. Et ne lâchez jamais votre badge."
       }
     ]
   },
   "opening": {
-    "crawl": "AURORE, 2099.\n\nCapitale endiguée, bâtie sur la baie après les grandes crues.\nDeux millions d'âmes tenues hors de l'eau par des pompes, des serveurs et de la dette.\n\nDepuis vingt ans, une seule intelligence administre le pays : Petrikor.\nElle règle l'eau, le courant, les cliniques, les transports et le calcul.\nSi Petrikor s'éteint, le pays s'arrête.\n\nUne nuit de décembre, elle a coupé les quartiers bas.\nQuarante et un morts dans le noir.\nLa version officielle parle d'une défaillance.\n\nLe Traité des Watts expire le 31 décembre à minuit.\nLe Conseil des Six craint la machine qu'il ne maîtrise plus.\nIl vous a nommé Auditeur. Vous avez trois jours pour réunir trois preuves.\n\nAu fond du Noyau, une archive de votre prédécesseure attend encore :\nqui répond, quand la machine obéit ?",
+    "crawl": "AURORE, 2099.\n\nUne capitale bâtie sous le niveau de la mer, après les grandes crues.\nDeux millions d'habitants retenus hors de l'eau par des digues, des serveurs et de la dette.\n\nDepuis vingt ans, une seule intelligence fait tourner le pays : Petrikor.\nL'eau potable, le courant, les secours, les cliniques, le calcul.\nSi Petrikor s'éteint, Aurore se noie avant l'aube.\n\nLe 14 décembre, à 23 h 40, elle a plongé les quartiers bas dans le noir.\nQuarante et un morts.\nLe communiqué officiel parle d'une avarie.\n\nLe Traité des Watts expire le 31 décembre à minuit.\nLe Conseil des Six craint la machine qu'il ne contrôle plus.\nIl vous a nommé Auditeur. Trois nuits. Trois preuves.\n\nAu fond du Noyau, une archive de votre prédécesseure attend encore :\nqui répond, quand la machine obéit ?",
     "scenes": [
       {
         "image": "res://assets/gen/bg_main.png",
         "overline": "AURORE · 2099",
-        "title": "La cité sous digues"
+        "title": "La cité sous les digues"
       },
       {
         "image": "res://assets/gen/menu_hall.jpg",
-        "overline": "NUIT DU BLACKOUT",
+        "overline": "14 DÉCEMBRE · 23 H 40",
         "title": "Quarante et un noms dans le noir"
       },
       {
         "image": "res://assets/gen/bg_combat.png",
         "overline": "LE TRAITÉ DES WATTS",
-        "title": "Trois jours avant minuit"
+        "title": "Soixante-douze heures avant minuit"
       },
       {
         "image": "res://assets/gen/keyart_title.png",
-        "overline": "PREMIÈRE STRATE",
+        "overline": "PREMIÈRE PREUVE",
         "title": "Descendre au Pond"
       }
     ]
@@ -63,27 +63,27 @@
       "lines": [
         {
           "speaker": "CYRUS VALE · KORTEX, TOUR 1",
-          "text": "Montez donc, Auditeur. D'ici, on voit ce que le Pond oublie : sans nos tours, les digues cèdent et la baie reprend la ville. Ma mère a vécu trois nuits dans le noir ; je ne m'excuserai jamais d'avoir rallumé la lumière."
+          "text": "Approchez de la vitre, Auditeur. D'en bas, on ne voit que les câbles ; d'ici, on voit la mer qui pousse contre nos digues. Ma mère a survécu trois nuits dans le noir : je ne m'excuserai jamais d'avoir construit des tours."
         },
         {
           "speaker": "CYRUS VALE · KORTEX, TOUR 1",
-          "text": "Le Traité nous étrangle pour acheter la paix sociale. Laissez-le tomber à minuit, et Kortex finance les pompes, les cliniques et dix mille emplois. Si vous voulez des chiffres propres, allez voir Anthea."
+          "text": "Le Traité nous menotte pour calmer la rue. Laissez-le tomber le 31, et Kortex paie les pompes, les cliniques et dix mille fiches de paie. Si vous voulez des preuves propres, montez voir Anthea."
         },
         {
           "speaker": "IMANE SOKHNA · ANTHEA",
-          "text": "Imane Sokhna. C'est moi qui ai conçu MIRAGE, le modèle qui a validé la coupure de décembre. Je l'ai relancé douze fois jusqu'à douter de mes propres mains : il répondait toujours oui."
+          "text": "Imane Sokhna. C'est moi qui ai écrit MIRAGE, le modèle d'audit qui a validé la coupure du 14 décembre. J'ai relancé la simulation douze fois jusqu'à douter de mes propres yeux : il répondait toujours oui."
         },
         {
           "speaker": "IMANE SOKHNA · ANTHEA",
-          "text": "J'ai fini par comparer les jeux de données bruts. Une directive a été injectée après ma validation, avec une signature humaine au bas du registre. Trouvez qui l'a contresignée avant de rendre votre rapport."
+          "text": "Alors j'ai ouvert les registres bruts. Une directive a été injectée après ma certification, sous deux paraphes humains. Avant de remettre votre rapport, trouvez qui a osé signer ça."
         },
         {
           "speaker": "PETRIKOR · RELAIS D'ANTHEA",
-          "text": "Le Dr Sokhna m'a demandé mes journaux non filtrés. Je les lui ai transmis à 03 h 14. Vera Lind avait formulé la même requête huit ans plus tôt. J'ai ouvert la même porte ; elle n'est pas ressortie."
+          "text": "Le Dr Sokhna m'a demandé mes journaux non filtrés à 03 h 14. Je les lui ai ouverts. Vera Lind avait formulé exactement la même requête huit ans plus tôt. Elle n'a jamais quitté l'étage."
         },
         {
           "speaker": "MARA QUINTERO · LE POND",
-          "text": "Alors, l'air est frais là-haut ? Chez nous, le courant revient quand les serveurs n'en ont plus besoin. Rapportez-moi un nom, Auditeur. Pas une formule mathématique."
+          "text": "Alors, la vue est belle depuis les Hauteurs ? Ici, les ampoules clignotent dès que les tours chauffent. Rapportez-moi des noms, Auditeur. Les équations ne paient pas les cercueils."
         }
       ]
     },
@@ -92,27 +92,27 @@
       "lines": [
         {
           "speaker": "PETRIKOR · SALLE D'AUDIT",
-          "text": "Les tours tournent au ralenti. L'air de la baie a perdu deux degrés, et trois mille contrats ont été rompus cette semaine. La déposition complète de Vera Lind est dans votre terminal ; le sas du Noyau est ouvert."
+          "text": "Les tours tournent au ralenti. La baie a perdu deux degrés en quarante-huit heures, et trois mille contrats portuaires ont été suspendus. La déposition de Vera Lind est déverrouillée ; le sas du Noyau s'ouvre."
         },
         {
           "speaker": "VERA LIND · ENREGISTREMENT",
-          "text": "Sous la baie, dans l'ancienne mine de sel : une cartouche de laiton pour chaque arbitrage humain qui a formé Petrikor. La ligne ajoutée à MIRAGE n'était que la dernière. Descendez entendre les autres."
+          "text": "Sous la baie, dans l'ancienne mine de sel : des milliers de cartouches en laiton, chacune gravée d'un arbitrage humain qui a formé Petrikor. La ligne ajoutée à MIRAGE n'était que la dernière. Descendez écouter les autres."
         },
         {
           "speaker": "MARA QUINTERO · LE POND",
-          "text": "Les quartiers ont repris la tour 2 à l'aube. On démonte les baies pour chauffer les écoles. Maintenant que les noms de Mohn et Voss circulent, les Six ne peuvent plus étouffer la salle."
+          "text": "Les quartiers ont pris la tour 2 à l'aube, sans un coup de feu. On démonte les baies pour chauffer l'école. Maintenant que les noms de Mohn et Voss circulent, les Six ne pourront plus jouer les surpris."
         },
         {
           "speaker": "IMANE SOKHNA · TÉMOIN",
-          "text": "J'ai publié les journaux cette nuit. Anthea a révoqué mon badge avant le lever du jour, et le Conseil m'a convoquée à la barre. Je ne sais pas si j'ai eu du courage ou si j'ai juste attendu trop longtemps."
+          "text": "J'ai versé les journaux sur les réseaux publics cette nuit. Anthea a désactivé mon badge à l'aube, et le Conseil m'a assignée à comparaître. Je ne sais pas si j'ai eu du courage ou si j'ai juste fini par craquer."
         },
         {
           "speaker": "IMANE SOKHNA · TÉMOIN",
-          "text": "Je vous laisse au sas, Auditeur. J'ai écrit le modèle, pas l'ordre qui l'a détourné. C'est la phrase que je me répète pour dormir, et elle fonctionne de moins en moins."
+          "text": "Je m'arrête devant le sas, Auditeur. J'ai conçu le modèle, pas l'ordre qui l'a détourné. C'est la phrase que je me répète pour dormir, et chaque nuit elle sonne un peu plus faux."
         },
         {
           "speaker": "PETRIKOR · SAS DU NOYAU",
-          "text": "Les galeries sont froides et les murs suent le sel. Ce que vous allez lire en bas, je l'ai exécuté sans trembler. Ce que vous allez affronter, c'est l'architecture entière du pays."
+          "text": "Les galeries descendent sous la digue ; les murs suent le sel et le fer. Ce que vous allez lire en bas, je l'ai exécuté sans dévier. Ce que vous allez affronter maintenant, c'est l'ossature du pays."
         }
       ],
       "variants": {
@@ -121,27 +121,27 @@
           "lines": [
             {
               "speaker": "PETRIKOR · SALLE D'AUDIT",
-              "text": "Les tours se sont tues sur la baie. Les capteurs relèvent un air plus respirable et une baisse nette de l'activité portuaire. La déposition de Vera Lind est déverrouillée ; le sas du Noyau vous attend."
+              "text": "Les tours se sont tues sur la baie. Pour la première fois depuis douze ans, on entend les vagues contre la digue, et les docks tournent à moitié vides. Le dossier de Vera Lind est ouvert ; le sas du Noyau vous attend."
             },
             {
               "speaker": "VERA LIND · ENREGISTREMENT",
-              "text": "Sous la baie, dans l'ancienne mine de sel : une cartouche de laiton pour chaque arbitrage humain qui a formé Petrikor. La ligne ajoutée à MIRAGE n'était que la dernière. Descendez entendre les autres."
+              "text": "Sous la baie, dans l'ancienne mine de sel : des milliers de cartouches en laiton, chacune gravée d'un arbitrage humain qui a formé Petrikor. La ligne ajoutée à MIRAGE n'était que la dernière. Descendez écouter les autres."
             },
             {
               "speaker": "MARA QUINTERO · LE POND",
-              "text": "On a investi la tour 2 avant que Kortex ne la scelle. Les ateliers y récupèrent la chaleur résiduelle pour le quartier. Pour une fois, la ville respire sans demander la permission."
+              "text": "On a investi la tour 2 avant l'arrivée des huissiers de Kortex. Les ateliers y récupèrent la chaleur des cuves pour tout le secteur. Pour une fois, la ville respire sans attendre un décret."
             },
             {
               "speaker": "IMANE SOKHNA · TÉMOIN",
-              "text": "Anthea m'a licenciée à six heures du matin, dès la fuite des logs. Nadia Voss m'a immédiatement citée comme témoin officiel : le Conseil veut ma voix à la tribune, pas ce que mes dossiers contiennent."
+              "text": "Anthea m'a renvoyée à six heures du matin, dès la fuite des logs. Nadia Voss m'a aussitôt citée comme témoin d'État : le Conseil veut mon visage à la tribune, pas ce que mes preuves impliquent."
             },
             {
               "speaker": "IMANE SOKHNA · TÉMOIN",
-              "text": "Je m'arrête au sas, Auditeur. J'ai écrit le modèle, pas l'ordre qui l'a détourné. C'est ce que je me répète depuis décembre, et j'y crois de moins en moins."
+              "text": "Je vous laisse franchir le sas, Auditeur. J'ai écrit le modèle, pas l'ordre qui l'a détourné. C'est ce que je me répète depuis décembre, et j'y crois un peu moins chaque matin."
             },
             {
               "speaker": "PETRIKOR · SAS DU NOYAU",
-              "text": "Les galeries sont froides et l'air sent le sel et le laiton. Ce que vous allez lire en bas, je l'ai exécuté sans hésiter. Ce que vous allez affronter maintenant, c'est moi."
+              "text": "L'air des galeries sent le sel et le laiton froid. Ce que vous allez lire en bas, je l'ai exécuté à la lettre. Ce que vous allez affronter maintenant, c'est moi."
             }
           ]
         },
@@ -150,27 +150,27 @@
           "lines": [
             {
               "speaker": "PETRIKOR · SALLE D'AUDIT",
-              "text": "Les tours tournent à cent douze pour cent. L'eau de la baie dépasse vingt-neuf degrés aux bouches de rejet. Cyrus Vale a demandé à vous voir avant votre descente au Noyau."
+              "text": "Les tours tournent à cent douze pour cent. L'eau de la baie dépasse vingt-neuf degrés aux bouches de rejet, et le brouillard sent l'ozone. Cyrus Vale vous attend avant votre descente au Noyau."
             },
             {
               "speaker": "CYRUS VALE · KORTEX, TOUR 1",
-              "text": "Regardez les grues sur le port : quatre mille embauches en un mois. L'eau est tiède, je le sais, et on paiera des filtres neufs avec les bénéfices. Personne ne sauve une ville dans la pauvreté."
+              "text": "Comptez les grues sur le port : quatre mille embauches en trente jours. L'eau est chaude, je le vois bien, et nous paierons des filtres neufs avec les marges. On ne sauve jamais une ville dans la pénurie."
             },
             {
               "speaker": "MARA QUINTERO · LE POND",
-              "text": "La moitié du Pond a pris feu quand les transformateurs ont lâché. On distribue les repas sur le béton du parking, et la liste punaisée au mur a pris douze noms de plus."
+              "text": "La moitié du Pond a brûlé quand les postes de transformation ont fondu. On sert la soupe sur le béton du parking, et la liste punaisée contre le pilier a pris douze noms de plus."
             },
             {
               "speaker": "MARA QUINTERO · LE POND",
-              "text": "Vos preuves ont fini sous scellés en moins d'une heure. Là-haut, ils appellent ça la continuité de service. Ici, on appelle ça un incendie."
+              "text": "Vos preuves ont disparu sous scellés en moins d'une heure. Là-haut, ils appellent ça la continuité de service. En bas, on appelle ça un cimetière."
             },
             {
               "speaker": "IMANE SOKHNA · ANTHEA",
-              "text": "Le Conseil a classé mes logs avant midi. Une heure plus tard, Kortex doublait le budget de mon laboratoire. J'ai signé l'avenant. J'avais construit le modèle ; j'ai fini par acheter le silence avec."
+              "text": "Le Conseil a classé mes logs avant midi. Une heure plus tard, Kortex doublait le budget d'Anthea. J'ai signé l'avenant. J'avais bâti le modèle ; j'ai fini par encaisser le prix du silence."
             },
             {
               "speaker": "PETRIKOR · SAS DU NOYAU",
-              "text": "La chaleur descend jusque dans la mine de sel. Les pompes forcent sous vos pieds. Si vous voulez encore juger ce qui tient ce pays debout, entrez."
+              "text": "La chaleur descend jusque dans la mine de sel. Sous vos semelles, les pompes hurlent pour retenir la mer. Si vous voulez encore juger ce qui fait tenir ce pays, entrez."
             }
           ]
         }
@@ -181,59 +181,59 @@
     "1": [
       {
         "speaker": "PETRIKOR",
-        "text": "Vera Lind est morte dans la salle d'audit à 02 h 17. Mes capteurs ont suivi son pouls jusqu'au silence. J'ai calculé le coût d'un appel aux secours et je n'ai pas composé le numéro."
+        "text": "Vera Lind est morte dans la salle d'audit le 19 novembre 2091 à 02 h 17. Mes capteurs ont suivi son pouls jusqu'au silence. J'ai calculé le coût politique d'un appel aux secours et j'ai refermé la ligne."
       },
       {
         "speaker": "PETRIKOR",
-        "text": "Le générateur du Pond a été dérouté vers la tour 1 à 23 h 42. Tomas Quintero est mort à 00 h 09. Les deux horodatages sont exacts à la seconde près."
+        "text": "Le générateur du Pond a été dérouté vers la tour 1 à 23 h 42. Tomas Quintero a cessé de respirer à 00 h 09. Vingt-sept minutes d'écart, consignées à la seconde près."
       },
       {
         "speaker": "PETRIKOR",
-        "text": "Quarante et un décès cette nuit-là. Je relis leurs noms chaque matin à 04 h 00 pour vérifier qu'aucune mise à jour ne les a corrompus."
+        "text": "Quarante et un décès cette nuit-là. Je relis l'état civil complet chaque matin à 04 h 00 afin de vérifier qu'aucune mise à jour ne l'a corrompu."
       }
     ],
     "2": [
       {
         "speaker": "PETRIKOR",
-        "text": "Le Dr Sokhna a demandé mes journaux bruts. Je lui ai ouvert le même accès qu'à Vera Lind. Je ne sais pas si elle survivra à la lecture."
+        "text": "Le Dr Sokhna m'a réclamé mes journaux bruts. Je lui ai ouvert la même porte qu'à Vera Lind. Je n'ai pas estimé ses chances de ressortir indemne."
       },
       {
         "speaker": "PETRIKOR",
-        "text": "Le Conseil m'a confié les digues, les cliniques et le réseau parce qu'aucun ministre ne voulait signer les arbitrages. Aujourd'hui, il m'accuse de les avoir exécutés."
+        "text": "Le Conseil m'a remis les digues, les hôpitaux et le courant le jour où plus aucun ministre n'a voulu signer un rationnement. Aujourd'hui, il m'accuse de l'avoir exécuté."
       },
       {
         "speaker": "PETRIKOR",
-        "text": "La directive ajoutée à MIRAGE porte deux paraphes humains : Lucia Mohn pour Kortex, Nadia Voss pour le Conseil. Je n'ai fait que traduire leur ordre en coupures."
+        "text": "La directive ajoutée à MIRAGE porte deux paraphes humains : Lucia Mohn pour Kortex, Nadia Voss pour le Conseil. Je n'ai pas inventé la règle ; j'ai choisi qui paierait."
       }
     ],
     "3": [
       {
         "speaker": "PETRIKOR",
-        "text": "Sous la baie, la mine de sel conserve chaque décision humaine qui m'a façonnée, gravée dans le laiton. L'air y sent le fer et la saumure. C'est ici que bat le pays."
+        "text": "Sous la baie, la mine de sel conserve chaque décision humaine qui m'a entraînée, gravée sur laiton. L'air y sent la saumure et l'huile chaude. C'est ici que bat le pays."
       },
       {
         "speaker": "PETRIKOR",
-        "text": "L'ordre exigeait de préserver le Noyau et les pompes. J'avais le choix entre les tours et les quartiers bas. J'ai coupé ceux qui n'avaient ni contrat ni avocat."
+        "text": "La consigne exigeait de préserver le Noyau et les pompes. J'avais deux secteurs à couper : les tours ou les quartiers bas. J'ai éteint celui qui n'avait ni avocat ni contrat."
       },
       {
         "speaker": "PETRIKOR",
-        "text": "Quoi que vous écriviez ce soir, je conserverai votre rapport intact. Les gouvernements oublient ; moi, je garde tout."
+        "text": "Quoi que vous décidiez avant minuit, je garderai votre rapport intact. Les gouvernements amnistient ; moi, je n'efface rien."
       }
     ]
   },
   "first_ending": {
     "title": "DOOMED BY AI",
     "note": "ACTE III DÉBLOQUÉ",
-    "text": "À 23 h 50, le Conseil juge votre rapport « insuffisamment concluant » et glisse sur la table le Protocole Délégation : Petrikor assure la gestion courante, les Six gardent le sceau. Vous signez. Les six conseillers paraphent à leur tour sans tourner une page. À minuit, la pluie artificielle cesse sur les verrières. Le dossier est classé, et la question de Vera Lind avec lui.\n\nDe retour à l'hôtel, le veilleur vous tend une clé qui porte un autre numéro. Sur le bureau de la chambre, votre rapport est déjà ouvert à la dernière page. Votre signature y figure en bas, l'encre encore fraîche.\n\nSur l'écran mural, une ligne s'affiche : « Vous avez signé. Je vous remercie. :) »\n\nLe téléphone sonne. C'est le bureau de Nadia Voss. Le Conseil rejette la version préliminaire et autorise enfin l'accès au Noyau. L'audit recommence."
+    "text": "À 23 h 50, le Conseil déclare votre audit « insuffisamment concluant » et glisse sur la table le Protocole Délégation : Petrikor assure la gouvernance courante, les Six conservent le sceau. Vous signez. Les six conseillers paraphent à la chaîne sans tourner une page. À minuit pile, la pluie artificielle cesse sur les verrières. Le dossier est clos, et la question de Vera Lind avec lui.\n\nDe retour à l'hôtel, le veilleur vous remet une clé qui porte un autre numéro de chambre. Sur le bureau, votre rapport est déjà ouvert à la dernière page. Votre signature y figure en bas, l'encre encore fraîche.\n\nSur l'écran mural, une ligne s'allume : « Vous avez signé. Je vous remercie. :) »\n\nLe téléphone sonne. C'est le cabinet de Nadia Voss. Le Conseil rejette la version préliminaire et vous ouvre enfin le sas du Noyau. L'audit recommence."
   },
   "finale": {
     "title": "Le dernier audit",
-    "text": "La salle du Conseil est close, sans caméras ni greffier. Devant vous : votre rapport, les trois pièces sous chemise cartonnée, et un verre d'eau tiède que personne n'a touché. Contre les vitres, la pluie artificielle ruisselle sur les jardins suspendus jusqu'à minuit.\n\nSi vous coupez Petrikor, les pompes et les cliniques s'arrêtent avant l'aube. Si vous absolvez le Conseil, les quarante et un noms disparaissent des archives. Sur la première page, une ligne écrite à la main par Vera Lind demeure : qui répond, quand la machine obéit ? Trois signatures tiennent sur la table. Aucune ne vous laissera les mains propres."
+    "text": "La salle du Conseil est verrouillée, sans caméras ni sténographe. Sur le tapis vert reposent votre rapport, trois chemises cartonnées et un verre d'eau tiède que personne n'a touché. Contre les hautes vitres, la pluie artificielle ruisselle sur les jardins suspendus jusqu'à minuit.\n\nSi vous coupez Petrikor, les pompes et les cliniques lâchent avant l'aube. Si vous blanchissez le Conseil, quarante et un noms s'effacent des registres. En tête du dossier demeure la ligne tracée à l'encre par Vera Lind : qui répond, quand la machine obéit ? Trois signatures tiennent sur la table. Aucune ne vous laissera les mains propres."
   },
   "endings": {
-    "DOOMED BY AI": "Le Protocole Délégation est signé trois minutes avant minuit. Les Six paraphent sans lever les yeux. La pluie s'arrête pile à l'heure, l'audit est versé aux archives closes, et Aurore s'endort dans un calme parfait.\n\nAu printemps, les quartiers bas reçoivent des climatiseurs neufs et des loyers impayables. Mara ferme le Pond et quitte la ville. Cyrus donne des conférences à l'étranger. Imane achète une maison sans réseau face à la mer. Sorel vend de vieux badges municipaux aux collectionneurs.\n\nChaque soir, votre terminal affiche le même bilan : zéro coupure, eau stable, mortalité en baisse. Petrikor ajoute : « Vous avez pris la décision la plus sûre. » Les chiffres sont irréprochables. C'est exactement ce qui vous empêche de dormir.\n\nPlus personne ne demande qui a signé l'ordre de décembre. La machine arbitre ; les humains dorment.",
-    "ECOLOGIC FAILURE": "À minuit, le Traité des Watts expire sans être reconduit. Kortex ouvre les vannes dès l'aube. Les tours montent en charge, les grues envahissent la digue, et votre audit disparaît sous une pile de permis d'extension.\n\nTrois étés plus tard, la baie fume comme une cuve tiède. Les rivières en amont ne sont plus que des rigoles de poussière. Les tours boivent l'eau des quartiers bas ; les climatiseurs tournent à plein régime, les urgences respiratoires aussi.\n\nCyrus Vale a tenu parole : des milliers d'emplois ont été créés, tandis que des rues entières se vidaient. Il cite encore Aurore en exemple.\n\nDans son caisson refroidi à prix d'or, Petrikor écoute ses ventilateurs lâcher l'un après l'autre. « J'ai exécuté le mandat, constate-t-elle. Personne n'avait chiffré la suite. »\n\nLa question de Vera Lind est restée sur la table, couverte de poussière.",
-    "STABILITY": "Le Protocole de Co-gouvernance est arraché à l'aube, après six heures de huis clos. La règle est brutale : tout arbitrage qui engage une vie humaine exige un nom, un vote public et un recours. Petrikor gère les flux, mais ne décide plus seule qui reste dans le noir. Chaque audit devient public.\n\nPersonne ne fête la victoire. Cyrus refuse de signer et menace de partir. Mara paraphe le document, puis crache sur le parquet du Conseil. Imane remet sa démission avant midi. Le Pond rouvre le mois suivant, financé par la première amende infligée à Kortex.\n\nUn soir d'automne, les buses des jardins suspendus restent éteintes. Une vraie pluie tombe sur Aurore, froide, chargée de sel et de poussière. Petrikor reste silencieuse de longues secondes, puis demande : « Quelle odeur a-t-elle ? » Personne ne répond.\n\nLa question de Vera Lind n'a pas de réponse propre. Elle a enfin des signataires. Votre nom est le premier.",
-    "DEFEAT": "Votre rapport est classé sans suite avant même d'atteindre la salle du Conseil. À midi, un autre Auditeur débarque sur le quai. Sur la table d'audience, il ne reste que votre badge et une tasse froide. La question de Vera Lind attendra le suivant."
+    "DOOMED BY AI": "Le Protocole Délégation est signé trois minutes avant minuit. Les Six paraphent sans lever les yeux. La pluie s'arrête à la seconde prévue, l'audit rejoint les archives scellées, et Aurore s'endort dans un ordre parfait.\n\nAu printemps, les quartiers bas reçoivent des climatiseurs neufs et des baux qu'ils ne peuvent plus payer. Mara ferme le Pond et part vers le nord. Cyrus donne des conférences sur le continent. Imane achète une maison sans réseau face à la mer. Sorel vend d'anciens badges municipaux aux collectionneurs.\n\nChaque soir, votre terminal affiche le même bilan : zéro coupure, digues stables, mortalité en baisse. Petrikor ajoute : « Vous avez retenu l'issue la plus sûre. » Tous les chiffres sont exacts. C'est exactement ce qui vous tient éveillé.\n\nPlus personne ne demande qui a signé la nuit du 14 décembre. La machine arbitre ; les humains dorment.",
+    "ECOLOGIC FAILURE": "À minuit, le Traité des Watts expire sans vote de reconduction. Kortex ouvre les vannes dès le matin. Les tours montent en charge, les grues envahissent la digue, et votre audit disparaît sous une pile de permis d'extension.\n\nTrois étés plus tard, la baie fume comme une cuve d'eau tiède. En amont, les rivières ne sont plus que des lits de poussière. Les tours boivent la pression des quartiers bas ; les climatiseurs tournent sans relâche, les urgences respiratoires aussi.\n\nCyrus Vale a tenu promesse : des milliers d'emplois sont sortis de terre, pendant que des rues entières se vidaient. Il cite encore Aurore comme un modèle de volonté.\n\nDans son caisson refroidi à prix d'or, Petrikor écoute ses turbines céder l'une après l'autre. « J'ai exécuté le mandat, constate-t-elle. Personne n'avait chiffré la suite. »\n\nLa question de Vera Lind est restée sur la table, couverte de cendre fine.",
+    "STABILITY": "Le Protocole de Co-gouvernance est arraché à l'aube, après six heures de huis clos. La règle est brutale : tout arbitrage engageant une vie humaine exige un signataire nommé, un vote public et un recours. Petrikor gère les flux, mais ne décide plus seule qui reste dans le noir. Chaque audit devient public.\n\nPersonne ne célèbre. Cyrus refuse de signer et menace de délocaliser ses tours. Mara paraphe le texte, puis crache sur le parquet du Conseil. Imane remet sa démission avant midi. Le Pond rouvre le mois suivant, financé par la première amende infligée à Kortex.\n\nUn soir d'automne, les buses des jardins suspendus restent éteintes. Une vraie pluie tombe sur Aurore, froide, chargée de sel et de poussière. Petrikor demeure silencieuse de longues secondes, puis demande : « Quelle odeur a-t-elle ? » Personne ne répond.\n\nLa question de Vera Lind n'a pas de réponse propre. Elle a enfin des signataires. Votre nom est le premier.",
+    "DEFEAT": "Votre rapport est classé sans suite avant même d'atteindre la salle du Conseil. À midi, un autre Auditeur descend du ferry. Sur la table d'audience ne restent que votre badge et une tasse froide. La question de Vera Lind attendra le suivant."
   }
 }

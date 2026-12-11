@@ -273,28 +273,28 @@ func _maybe_tutorial(view: CombatView) -> void:
 	var steps: Array = [
 		{
 			"rect": targets.get("turn", Rect2()),
-			"title": "Ton tour",
-			"text": "La pastille du haut indique À VOUS DE JOUER ou TOUR ADVERSE. Ton archétype : %s." % passive,
+			"title": "Votre tour",
+			"text": "La pastille du haut indique À VOUS DE JOUER ou TOUR ADVERSE. Votre architecture : %s." % passive,
 		},
 		{
 			"rect": targets.get("enemy", Rect2()),
-			"title": "Ton adversaire",
-			"text": "Cette bande annonce son action. En fin de tour, ses Modèles attaquent automatiquement.",
+			"title": "Votre adversaire",
+			"text": "Cette bande annonce sa prochaine action. En fin de tour, ses Modèles attaquent automatiquement.",
 		},
 		{
 			"rect": targets.get("board", Rect2()),
-			"title": "Ta table",
-			"text": "Tu poses jusqu'à 4 Modèles. En fin de tour, ils attaquent automatiquement et touchent l'adversaire si rien ne les bloque.",
+			"title": "Votre table",
+			"text": "Vous pouvez poser jusqu'à 4 Modèles. En fin de tour, ils attaquent automatiquement et touchent l'Opérateur si rien ne les bloque.",
 		},
 		{
 			"rect": targets.get("hand", Rect2()),
-			"title": "Ta main",
-			"text": "Modèle, Amélioration ou Tactique. Les cartes de dégâts demandent une cible : un Modèle adverse, ou l'Opérateur.",
+			"title": "Votre main",
+			"text": "Un clic sur une carte la joue ; si elle demande une cible, cliquez ensuite un Modèle ou l'Opérateur. Clic droit : aperçu complet.",
 		},
 		{
 			"rect": targets.get("end", Rect2()),
 			"title": "Fin de tour",
-			"text": "FIN DU TOUR reste actif même sans jouer de carte. Clique dessus pour résoudre les attaques.",
+			"text": "FIN DU TOUR reste actif même sans jouer de carte. Cliquez dessus pour résoudre les attaques.",
 		},
 	]
 	var overlay := TutorialOverlay.new()

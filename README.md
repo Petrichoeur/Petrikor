@@ -19,9 +19,10 @@ Roguelike de cartes jouable de bout en bout :
 - **plateau 16:9** : un playmat par acte, main en éventail, deux rangées de Modèles ;
 - **Ressource unique : GPU** — progression 1 → 6 par tour, **batterie** (6, 7 pour Dense), cartes GOFAI qui ramènent la progression à 3 ;
 - **200 cartes jouables** (50 par archétype, toutes en GPU), 200 upgrades uniques et 12 ennemis ;
+- **cartes jouées d’un clic** dans la main (clic droit pour l’aperçu), **Garde** qui absorbe les dégâts directs et tactiques de **dégâts directs à l’Opérateur** dans chaque famille ;
 - **animations** : carte jouée, attaque, dégâts flottants, secousse, bannières de tour ;
 - **4 archétypes verrouillés** (Dense, MoE, Latent, GOFAI), decks de départ de **20 cartes** et pools de récompense par famille ;
-- **parcours en arbre de décision** de 8 couches par acte (ascension I–II, descente III), choix explicites, détours et boss ;
+- **parcours en arbre de décision** de 8 couches par acte (ascension I–II, descente III), **deux choix à chaque couche**, détours et boss ;
 - **histoire en trois actes** avec dialogues, 14 événements, 3 fins, le **boss final Petrikor** et une **planche de scénario** (`docs/SCENARIO.md`) ;
 - **15 micro-cinématiques** scénarisées (`docs/CINEMATICS.md`), prêtes à produire ;
 - **cadres de cartes** extraits des planches fournies (`tools/extract_frames.py`) ;
@@ -49,7 +50,7 @@ make assets    # génère les illustrations manquantes avec AGY
 make check     # import + tests + smoke + audit + texte
 ```
 
-Dernier bilan : 519 vérifications moteur, 200 cartes jouables, run complète
+Dernier bilan : 521 vérifications moteur, 200 cartes jouables, run complète
 terminée en STABILITY, audit propre sur 18 vues d’écrans, 0 erreur de texte. Détails
 dans `docs/TEST_REPORT.md`. Captures et planche-contact dans `docs/captures/`.
 

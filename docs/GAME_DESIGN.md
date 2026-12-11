@@ -26,7 +26,7 @@
 
 **Les Modèles ne produisent rien.** Ta table est ton armée, pas ton économie : le revenu dépend seulement du tour, des cartes GOFAI jouées et de l'archétype. Toutes les cartes jouables coûtent du GPU. Les decks de départ font **20 cartes**. Tu commences avec ces 20 cartes dans ta **collection** ; les récompenses, la boutique et les événements ajoutent les cartes à la collection. Le **Deck Builder** (bouton DECK) permet de composer un deck de combat de 20 cartes à partir de la collection. Le run est verrouillé sur sa famille ; les récompenses restent dans cette famille (les cartes universelles éventuelles sont admises).
 
-**La table.** Quatre emplacements de Modèles par camp. Les Modèles attaquent les Modèles adverses ou l'opérateur. Un Modèle avec **Garde** doit être attaqué en premier. Quand deux Modèles se frappent, chacun subit l'ATQ de l'autre.
+**La table.** Quatre emplacements de Modèles par camp. Les Modèles attaquent les Modèles adverses ou l'opérateur. Un Modèle avec **Garde** doit être attaqué en premier ; chaque Garde vivant réduit aussi les dégâts directs ennemis de 2 (maximum 4). Quand deux Modèles se frappent, chacun subit l'ATQ de l'autre.
 
 **Un tour.** Revenu GPU du tour (batterie reportée, plafond 6/7 ; reset GOFAI éventuel) → pioche 1 → joue des cartes → attaque avec chaque Modèle → FIN DU TOUR → l'ennemi joue son intention annoncée, puis ses Modèles attaquent.
 
@@ -34,7 +34,9 @@
 
 **Améliorations de carte.** Chaque carte du set possède une amélioration unique, obtenue via un événement ou la forge. Une copie ne peut être améliorée qu'une fois. L'amélioration change les stats/effets/texte, ajoute un nom amélioré et un **léger halo lumineux** sur l'illustration.
 
-**Mots-clés** : Garde, Étourdi, Bouclier, Épuisement (pioche vide : 10 % des PV max, puis recompilation).
+**Mots-clés** : Garde (attaque en premier, -2 dégâts directs par Garde, max 4), Étourdi, Bouclier, Épuisement (pioche vide : 10 % des PV max, puis recompilation).
+
+**Dégâts directs.** Chaque famille possède au moins une tactique qui frappe directement l’Opérateur adverse : Rafale/Pression (Dense), Balayage (MoE), Onde/Purge (Latent), Récusation (GOFAI). Ces cartes sont dans les decks de départ ou les premières récompenses, pour qu’une partie ne se réduise pas à un duel de Modèles.
 
 ## 3. Les quatre familles (verrouillées)
 
@@ -51,7 +53,7 @@ La famille choisie au départ définit le **deck de départ de 20 cartes** et re
 
 ## 4. Le parcours
 
-Huit couches par acte, trois colonnes, un arbre de décision sans croisement. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss. Un panneau de choix liste les 2–3 sceaux accessibles, avec route principale/détour, risque et récompense. Un clic sur un sceau ou sur sa carte y mène directement ; au clavier, les flèches changent la sélection et Entrée valide. Types de nœuds :
+Huit couches par acte, **deux sceaux à chaque couche**, un véritable arbre de décision. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss. Chaque sceau ouvre sur les deux sceaux suivants : la route principale est à gauche, le détour plus risqué à droite. Un panneau de choix liste les deux sceaux accessibles, avec route principale/détour, risque et récompense. Un clic sur un sceau ou sur sa carte y mène directement ; au clavier, les flèches changent la sélection et Entrée valide. Types de nœuds :
 
 - **Inférence** — combat standard.
 - **Benchmark** — élite, carte rare.
@@ -61,7 +63,7 @@ Huit couches par acte, trois colonnes, un arbre de décision sans croisement. Le
 - **Station de synthèse** — retirer une carte.
 - **Gardien** — boss d'acte, donne une Preuve.
 
-Chaque acte compte 18 à 21 nœuds. Les détours (élite, marché, forge, repos) sont optionnels ; la colonne centrale est la route principale continue. Les branches se rejoignent avant le boss.
+Chaque acte compte **15 nœuds**. Les détours (élite, marché, forge, repos) sont optionnels ; la route principale reste continue à gauche et les branches se rejoignent avant le boss.
 
 ## 5. Histoire et fins
 
@@ -105,7 +107,7 @@ Les deux premières sont faciles et confortables. Stability demande de refuser d
 - **Plateau** : un playmat 16:9 par acte (bronze, teal, acier), fourni par le projet. L'interface flotte dessus, sans panneaux superflus.
 - **Parcours** : une carte illustrée verticale par acte (dépotoir, canyon de serveurs, cité détruite ou éco-village selon la route). L'**auditeur est un sprite animé** (16 frames tirées de `persona.png` : face, dos, profils) qui marche de sceau en sceau ; la caméra glisse avec lui, pas de barre de défilement.
 - **Menu** : construit avec les éléments fournis (`plate_title`, `banner`, `dial`) sur la salle de serveurs envahie par la végétation.
-- **Main** : 5 cartes visibles par page, flèches de pagination, cartes compactes (160 × 212) ; un clic ouvre un **modal 460 × 620** avec le texte intégral, et un aperçu plein reste disponible. Coût GPU/ATQ/VIE dans des badges alignés.
+- **Main** : 5 cartes visibles par page, flèches de pagination, cartes compactes (166 × 198) avec le texte d’effet sur trois lignes. **Un clic joue la carte** ; si elle demande une cible, le ciblage s’ouvre directement. **Clic droit** : aperçu plein avec le texte intégral. Coût GPU/ATQ/VIE dans des badges alignés.
 - **Typographie** : Noto Serif pour les titres, Noto Sans pour le texte, JetBrains Mono pour les nombres.
 - **Table** : adversaire en haut avec son intention, deux rangées de Modèles, main en bas, une seule action principale.
 
@@ -135,7 +137,7 @@ La planche `animationFrame.jpeg` est découpée en 8 sprite sheets : `gofai_atta
 
 **Premiers combats.** Le premier combat de l'acte I est forcé : c'est le **Drone de reconnaissance** (`drone_premier`), rue des Tanneurs. Il a **7 PV** et seulement deux attaques légères (1 puis 2 dégâts, aucune invocation ni défense) : les quatre familles le bouclent en 2 à 4 tours. Les couches 2 à 6 forment une rampe monotone : les PV sont **fixés par couche** (12, 20, 25, 34, 39), indépendamment de l'ennemi tiré, et les dégâts montent de ×0,75 à ×1,05. Cibles de durée : 2–4, 3–5, 4–6, 5–7, puis 6–9 tours pour les couches 5 et 6. À partir de la couche 7, les stats normales d'acte I reprennent (Drone 56 PV, Ver 70, Débranchée 76, Modérateur 78 ; Sycophante 115 en boss).
 
-**Mesure.** `make balance` simule 8 combats par famille et par ennemi, deck de départ de 20 cartes, bot glouton, à pleine santé. Le tableau « premiers combats » moyenne les couches 2–6 sur les quatre normaux d'acte I (tirage réel) et affiche tours, durée estimée, PV restants et monotonie par famille. C'est un plancher : l'attrition entre combats et les actes II–III font la difficulté réelle. Cibles acte I : aucune famille en dessous de 4/8 sur un ennemi normal, boss jouable pour les quatre familles. Dernière mesure : combat 1 à 3,3 tours ; moyennes des couches 1–6 à 3,3 / 4,2 / 5,2 / 5,7 / 6,3 / 6,8 tours, courbes monotones ; normaux d'acte I à 8,0–10,5 tours ; boss d'acte I à 11,8–13,5 tours. Le plancher GOFAI à 3 est nécessaire : sans lui, un deck composé uniquement de cartes GOFAI reste bloqué à 1 GPU par tour et ne peut pas jouer ses gros Modèles.
+**Mesure.** `make balance` simule 8 combats par famille et par ennemi, deck de départ de 20 cartes, bot glouton, à pleine santé. Le tableau « premiers combats » moyenne les couches 2–6 sur les quatre normaux d'acte I (tirage réel) et affiche tours, durée estimée, PV restants et monotonie par famille. C'est un plancher : l'attrition entre combats et les actes II–III font la difficulté réelle. Cibles acte I : aucune famille en dessous de 4/8 sur un ennemi normal, boss jouable pour les quatre familles. Dernière mesure : combat 1 à 3,2 tours ; moyennes des couches 1–6 à 3,2 / 4,1 / 5,2 / 5,6 / 6,2 / 6,6 tours, courbes monotones ; normaux d'acte I à 8,0–10,5 tours ; boss d'acte I à 11,6–12,9 tours. Le plancher GOFAI à 3 est nécessaire : sans lui, un deck composé uniquement de cartes GOFAI reste bloqué à 1 GPU par tour et ne peut pas jouer ses gros Modèles.
 
 ## 9. État
 

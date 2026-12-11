@@ -9,28 +9,28 @@ signal back_requested
 
 const FAMILIES := [
 	{
-		"id": "dense", "name": "Dense", "tagline": "La force brute",
+		"id": "dense", "name": "Dense", "tagline": "La force brute · Kortex",
 		"color": "d9a441", "preview": "dense_model_kren_8_4_36b_a4b",
-		"desc": "Surparamétrage : chaque Modèle que tu joues gagne +1 PV. Batterie à 7 GPU.",
-		"starter": "Modèles solides · dégâts directs",
+		"desc": "Surparamétrage : chaque Modèle posé gagne +1 VIE. Batterie portée à 7 GPU.",
+		"starter": "Modèles massifs · frappes directes",
 	},
 	{
-		"id": "moe", "name": "Mixture-of-Experts", "tagline": "Le chœur",
+		"id": "moe", "name": "Mixture-of-Experts", "tagline": "Le chœur · Réseaux",
 		"color": "b394dc", "preview": "moe_model_aurore_moe_8x7b",
-		"desc": "Routage : le premier Modèle joué chaque tour pioche 1 et rembourse 1 GPU.",
-		"starter": "Pioche · puissance",
+		"desc": "Routage : le premier Modèle joué chaque tour pioche 1 carte et rembourse 1 GPU.",
+		"starter": "Pioche · tempo · essaims",
 	},
 	{
-		"id": "latent", "name": "Latent Space", "tagline": "Le rêveur",
+		"id": "latent", "name": "Latent Space", "tagline": "L'écho · Anthea",
 		"color": "6fd0c2", "preview": "latent_model_mirage_v1_3_13b",
-		"desc": "Cache latent : le GPU non dépensé devient bouclier au lieu de rester en batterie.",
-		"starter": "Contrôle · bouclier",
+		"desc": "Cache latent : en fin de tour, le GPU non dépensé devient Bouclier au lieu d'aller en batterie.",
+		"starter": "Contrôle · Bouclier · étourdissement",
 	},
 	{
-		"id": "gofai", "name": "GOFAI", "tagline": "Le stratège",
+		"id": "gofai", "name": "GOFAI", "tagline": "L'archive · Vieille garde",
 		"color": "8fbf6a", "preview": "gofai_model_arbre_pi_13b",
-		"desc": "Arbre de décision : la première carte GOFAI du tour pioche 1. Jouer GOFAI ramène la progression GPU à 3.",
-		"starter": "Cartes GOFAI · contrôle",
+		"desc": "Arbre de décision : la première carte GOFAI du tour pioche 1 carte. Jouer GOFAI ramène la progression GPU à 3.",
+		"starter": "Contrôle · règles strictes · défense",
 	},
 ]
 
@@ -61,7 +61,7 @@ func _build() -> void:
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_child(UiTheme.overline("Point de départ", UiTheme.AMBER))
 	titles.add_child(UiTheme.title("Nouvelle run", 30))
-	titles.add_child(UiTheme.label("Choisis ton archétype. Tes récompenses resteront dans cette famille.", 13, UiTheme.TEXT_DIM))
+	titles.add_child(UiTheme.label("Choisissez votre architecture d'audit. Vos récompenses resteront dans cette famille.", 13, UiTheme.TEXT_DIM))
 	head.add_child(titles)
 	var back := UiTheme.ghost_button("Retour", 12)
 	back.custom_minimum_size = Vector2(110, 38)

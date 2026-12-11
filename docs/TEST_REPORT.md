@@ -4,10 +4,10 @@
 
 | Vérification | Commande | Résultat |
 |---|---|---|
-| Moteur + UI | `make test` | **519 vérifications, 0 échec** |
+| Moteur + UI | `make test` | **521 vérifications, 0 échec** |
 | Run complète | `make smoke` | 207 cartes, deck builder, upgrade picker, run complète |
 | Mise en page | `make audit` | 18 vues d'écrans (dont archétype, récit, règles et sélecteur d'amélioration) : **0 débordement, 0 texte coupé, 0 chevauchement, contraste ≥ 4,5:1** |
-| Textes | `make text` | **645 chaînes (39 342 caractères), 0 erreur, 0 avertissement** |
+| Textes | `make text` | **618 chaînes (39 977 caractères), 0 erreur, 0 avertissement** |
 | Équilibrage | `make balance` | combat 1 à 3,3 tours de moyenne, rampe monotone, boss acte I 8/8 pour les 4 familles (11,8–13,5 tours) |
 | Captures | `make shots` | **23 captures + planche-contact** dans `docs/captures/` |
 
@@ -17,7 +17,7 @@
 - Validation des **207 cartes** (200 jouables + 7 jetons) : 3 types, coûts GPU, familles, primitives, cibles, **200 upgrades**.
 - Combat : démarrage, revenu progressif, batterie GPU, jeu de Modèle, attaque, duel de Modèles, destruction, Amélioration, Tactique ciblée, tour ennemi, Garde, victoire/défaite, cycle de pioche, épuisement/recompilation, passifs d'archétype, decks de 20 cartes, pools verrouillés.
 - Contenu : 12 ennemis, 14 événements, histoire (intro, actes II–III, 3 fins).
-- Parcours : 8 couches × 3 actes, 2–3 nœuds/couche, choix explicites, 20 seeds, déterminisme, directions ascension/descente.
+- Parcours : 8 couches × 3 actes, 2 choix par couche (15 nœuds), chaque sceau ouvre sur les deux suivants, convergence boss, 20 seeds, déterminisme, directions ascension/descente.
 - Run : decks de départ, nœuds, effets, conditions de fin, sauvegarde/relecture.
 - Chaque carte jouée une fois ; chaque action ennemie résolue une fois ; fuzz ≥ 1000 actions.
 - Cadres de cartes : les 15 fichiers existent ; chaque carte résout une illustration.
@@ -34,7 +34,7 @@
 - **Combat** : auto-attaques, ciblage des dégâts/Améliorations, modal carte complet, journal, HUD GPU, reset GOFAI visible, tutoriel 5 étapes.
 - **Boutique** refondue, tutoriel menu 3 pages, **intro cinématique continue** avec vitesse, scénario bible/retournements, palette SFX.
 - **VFX** : 8 animations par famille aux bords adoucis, halo d'upgrade.
-- **Audits** : mise en page 0 overflow/clipped/overlap ; textes 0 erreur ; 519 tests.
+- **Audits** : mise en page 0 overflow/clipped/overlap ; textes 0 erreur ; 521 tests.
 
 ## 3. Refonte de la table et du parcours
 
@@ -44,7 +44,7 @@ Le système précédent était illisible : huit panneaux, deux ressources abstra
 - **Table de combat** : adversaire en haut avec ses Modèles, ta table au milieu, main en bas, FIN DU TOUR à droite.
 - **Ressource unique GPU** : progression 1 → 6, batterie 6/7, reset GOFAI, épuisement 10 % + recompilation.
 - **Cadres de cartes fournis** découpés et utilisés (15 cadres, 5 planches × 3 types).
-- **Parcours en arbre** de 8 couches, 3 colonnes, sans croisement, choix explicites et convergence vers le boss ; ascension en actes I–II, descente en acte III.
+- **Parcours en arbre** de 8 couches, deux choix à chaque couche, arêtes en losange, convergence vers le boss ; ascension en actes I–II, descente en acte III.
 - **200 cartes** (50 par famille), 200 upgrades, 8 sacrifices, 4 decks de 20 cartes, collection et Deck Builder.
 - **Histoire** en trois actes (prologue, interludes, finale), 14 événements, boss final Petrikor, 3 fins.
 - **Archétypes verrouillés** : récompenses et boutique limitées à la famille du run.
@@ -78,10 +78,10 @@ Les quatre familles franchissent les combats normaux et le boss d'acte I. GOFAI 
 ### Actes II–III — sonde finale
 
 - **Normaux et élite** : 8/8 pour les quatre familles, 8,2 à 14,1 tours, max 18.
-- **Oracle (boss acte II)** : 8/8 en base et en midrun après Décodage 7 et Brouillage 3 ; 14,5 à 16,4 tours, max 21. Le combat reste une épreuve de construction, pas une formalité.
-- **Petrikor (boss final, 125 PV)** : Dense 7/8 · 16,8 tours · max 21 ; MoE 8/8 · 16,4 · max 20 ; Latent 8/8 · 18,1–18,4 · max 22 ; GOFAI 8/8 · 16,2–16,4 · max 21. Souvenir 4/3, Mémoire 8, Décision 5.
+- **Oracle (boss acte II)** : 8/8 en base ; 14,0 à 16,4 tours selon la famille. Le combat reste une épreuve de construction, pas une formalité.
+- **Petrikor (boss final, 125 PV)** : Dense 7/8 · 16,8 tours ; MoE 8/8 · 15,5 ; Latent 8/8 · 18,1 ; GOFAI 8/8 · 15,8. Souvenir 4/3, Mémoire 8, Décision 5, Garde -2 dégâts directs par Garde (max 4).
 - **Upgrades** : 3 améliorations + 2 récompenses accélèrent les combats de 0,5 à 1,5 tour et ajoutent 1 à 3 victoires sur les boss, sans les rendre triviaux.
-- **Acte I** : premier combat 3,3 tours ; couches 1–6 à 3,3 / 4,2 / 5,2 / 5,7 / 6,3 / 6,8 ; Sycophante 11,8–13,5 tours ; courbes monotones.
+- **Acte I** : premier combat 3,2 tours ; couches 1–6 à 3,2 / 4,1 / 5,2 / 5,6 / 6,2 / 6,6 ; Sycophante 11,6–12,9 tours ; courbes monotones.
 
 ## 6. Limites honnêtes
 
@@ -119,4 +119,4 @@ Passe dédiée aux écrans encore hors du langage visuel commun (récompense, re
 - **`deck_view`** (station de synthèse / archive de repli) : même fond, même en-tête, cartes 204×252.
 - **Global** : barres de défilement lisibles (grabber ambre au survol), curseur main sur les boutons.
 
-Vérifications : `make audit` sur **18 vues d'écrans** (menu, archétype, intro, récit et historique, carte, combat, récompense, marché, repos, deck, forge retrait/amélioration, événement, choix final, fin, règles), **0 overflow / 0 clipped / 0 overlap / contraste OK** ; `make smoke` OK ; `make text` **645 chaînes, 0 erreur** ; `make test` **519 vérifications, 0 échec**. Captures 1280×720 dans `docs/captures/` (menu, archétype, tutoriel, intro, récit, carte, combat, récompense, marché, repos, deck builder, forge, événement, choix final, fins, règles).
+Vérifications : `make audit` sur **18 vues d'écrans** (menu, archétype, intro, récit et historique, carte, combat, récompense, marché, repos, deck, forge retrait/amélioration, événement, choix final, fin, règles), **0 overflow / 0 clipped / 0 overlap / contraste OK** ; `make smoke` OK ; `make text` **618 chaînes, 0 erreur** ; `make test` **521 vérifications, 0 échec**. Captures 1280×720 dans `docs/captures/` (menu, archétype, tutoriel, intro, récit, carte, combat, récompense, marché, repos, deck builder, forge, événement, choix final, fins, règles).

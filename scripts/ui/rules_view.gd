@@ -7,32 +7,32 @@ signal closed
 
 const SECTIONS := [
 	{
-		"title": "Le but",
-		"body": "Tu es l'Auditeur. Traverse trois actes, affronte les Opérateurs et les modèles qui gardent les tours, et réunis trois Preuves pour que ton rapport pèse au Conseil.\n\nTrois sorties : DÉLÉGATION (confier les clés à Petrikor), EXPANSION (lever le Traité des Watts), CO-GOUVERNANCE (partager le pouvoir). La dernière exige trois Preuves, une Empreinte ≤ 50 et une Emprise ≤ 50.",
+		"title": "Le mandat",
+		"body": "Vous êtes l'Auditeur. Traversez trois actes, affrontez les Opérateurs et les modèles qui protègent les tours, et réunissez trois Preuves pour faire peser votre rapport devant le Conseil des Six.\n\nTrois issues : DÉLÉGATION (confier les clés à Petrikor), EXPANSION (lever le Traité des Watts), CO-GOUVERNANCE (partager le pouvoir). La dernière exige trois Preuves, une Empreinte ≤ 50 et une Emprise ≤ 50.",
 	},
 	{
 		"title": "Un tour",
-		"body": "1. Tu gagnes 1 GPU au tour 1, 2 au tour 2, puis 3, 4, 5 et 6 (plafond 6, 7 en Dense). Le GPU non dépensé reste dans ta batterie.\n2. Tu pioches une carte. Ton deck de combat fait 20 cartes.\n3. Tu joues des cartes. Les cartes de dégâts te demandent de choisir une cible ; les Améliorations demandent un Modèle allié.\n4. Tu cliques FIN DU TOUR : tes Modèles qui n'ont pas attaqué frappent automatiquement (ou l'adversaire si aucun Modèle ne les bloque), puis l'ennemi joue l'action annoncée et ses Modèles attaquent.\n\nQuand la pioche est épuisée : tu subis 10 % de tes PV max et le deck est recompilé dans la pioche.\n\nTu commences avec 4 cartes en main. La main est limitée à 7.",
+		"body": "1. Vous gagnez 1 GPU au tour 1, 2 au tour 2, puis 3, 4, 5 et 6 (plafond 6, 7 en Dense). Le GPU non dépensé reste en batterie.\n2. Vous piochez 1 carte. Votre deck de combat compte exactement 20 cartes.\n3. Un clic sur une carte la joue. Les cartes de dégâts demandent une cible ; les Améliorations s'équipent sur un Modèle allié. Clic droit : aperçu complet.\n4. Cliquez sur FIN DU TOUR : vos Modèles qui n'ont pas attaqué frappent automatiquement (ou touchent l'Opérateur si aucun Modèle ne les bloque), puis l'adversaire résout l'action annoncée et ses Modèles attaquent.\n\nLorsque votre pioche est vide : vous perdez 10 % de votre Intégrité maximale et la défausse est recompilée.\n\nVous commencez avec 4 cartes en main (maximum 7).",
 	},
 	{
 		"title": "Les trois types de cartes",
-		"body": "MODÈLE : une créature. Elle a une ATQ et une VIE. Quatre Modèles maximum sur ta table.\n\nAMÉLIORATION : s'attache à un de tes Modèles. +ATQ, +VIE, Garde, etc. Elle reste pour tout le combat.\n\nTACTIQUE : un effet immédiat. Dégâts, bouclier, pioche, invoquer. La carte part ensuite à la défausse.",
+		"body": "MODÈLE : une unité posée sur la table, dotée d'une ATQ et d'une VIE. Quatre Modèles maximum de votre côté.\n\nAMÉLIORATION : s'équipe sur un de vos Modèles (+ATQ, +VIE, Garde…) et reste active pour tout le combat.\n\nTACTIQUE : un ordre immédiat (dégâts, Bouclier, pioche, invocation). La carte part ensuite à la défausse.",
 	},
 	{
 		"title": "Les ressources",
-		"body": "Une seule ressource : le GPU (orange).\nSa progression monte de 1 à 6 par tour : 1, 2, 3, 4, 5, 6. Le GPU non dépensé reste dans ta batterie d'un tour à l'autre, plafond 6 (7 en Dense).\n\nGOFAI : jouer une carte de cette famille ramène la progression à 3 au tour suivant. La première carte GOFAI du tour pioche 1. C'est le prix de sa puissance : elle ne montera plus vers 6 tant que tu joues GOFAI.\n\nLe chiffre en haut à gauche d'une carte est son coût en GPU. Tes Modèles ne produisent aucune ressource.",
+		"body": "Une seule ressource : le GPU (ambre).\nVotre revenu progresse de 1 à 6 par tour : 1, 2, 3, 4, 5, 6. Le GPU non dépensé est conservé en batterie d'un tour à l'autre, plafond 6 (7 en Dense).\n\nGOFAI : jouer une carte de cette famille ramène votre progression GPU à 3 au tour suivant. La première carte GOFAI du tour pioche 1 carte. C'est le prix de son contrôle : votre revenu ne remonte vers 6 que si vous cessez de jouer GOFAI.\n\nLe chiffre en haut à gauche d'une carte indique son coût en GPU. Vos Modèles ne produisent aucune ressource.",
 	},
 	{
 		"title": "Améliorer une carte",
-		"body": "Certains événements et la forge permettent d'améliorer une carte de ta collection, une seule fois par carte. Choisis la carte : elle gagne des stats/effets supérieurs, un nom amélioré et un léger halo lumineux sur son illustration. Une carte déjà améliorée ne peut plus l'être.",
+		"body": "Certains événements et la forge permettent d'améliorer une carte de votre collection, une seule fois par exemplaire. Elle gagne des statistiques ou effets renforcés, le suffixe « + » et un halo doré. Une carte déjà améliorée ne peut plus l'être.",
 	},
 	{
 		"title": "Attaquer",
-		"body": "Clique un de tes Modèles : il est sélectionné. Clique ensuite un Modèle adverse, ou le bouton ATTAQUER L'OPÉRATEUR. Tu peux aussi laisser faire : en fin de tour, les Modèles qui n'ont pas attaqué frappent automatiquement. S'il n'y a aucun Modèle adverse pour les bloquer, ils touchent directement l'adversaire.\n\nLes Modèles adverses avec Garde doivent être attaqués en premier. Quand deux Modèles se frappent, chacun subit l'ATQ de l'autre. Un Modèle à 0 VIE est détruit.",
+		"body": "Cliquez sur un de vos Modèles pour le sélectionner, puis sur un Modèle adverse ou sur CIBLER L'OPÉRATEUR. Vous pouvez aussi cliquer directement sur FIN DU TOUR : les Modèles qui n'ont pas encore attaqué frappent automatiquement.\n\nLes Modèles adverses dotés de Garde doivent être attaqués en premier. Quand deux Modèles s'affrontent, chacun inflige son ATQ à l'autre. À 0 VIE, un Modèle est détruit.",
 	},
 	{
-		"title": "Mélanger les archétypes",
-		"body": "Tu choisis une famille au départ et tu y restes : Dense, MoE, Latent ou GOFAI. Les récompenses, le marché et les événements ne proposent que ta famille (et quelques cartes neutres).\n\nChaque famille a un catalogue d'environ 50 cartes. Tu commences avec un deck de 20 cartes et tu acquiers les autres pendant l'aventure ; ouvre DECK pour composer ton deck de 20 à partir de ta collection.\n\nChaque carte peut être améliorée une seule fois, via un événement ou la forge.",
+		"title": "Archétypes et collection",
+		"body": "Vous choisissez une famille au départ et vous vous y tenez : Dense, Mixture-of-Experts, Latent Space ou GOFAI. Les récompenses, le marché et les événements proposent des cartes de votre famille (et quelques cartes neutres).\n\nChaque famille possède un catalogue de 50 cartes. Vous démarrez avec un deck de 20 cartes ; ouvrez DECK à tout moment sur la carte pour recomposer vos 20 cartes depuis votre collection.",
 	},
 ]
 

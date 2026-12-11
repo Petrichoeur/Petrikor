@@ -293,6 +293,13 @@ static func run(r: TestReporter) -> void:
 	striker.can_attack = true
 	guard_test.board.append(striker)
 	r.check(not guard_test.attack_with(striker, "operator"), "on ne peut pas frapper l'opérateur avec un Garde en face")
+	var player_guard_test := _make_combat(_dummy_enemy())
+	var player_guard = ModelInstance.create(CardInstance.create("gofai_model_sentinelle_3b"), 1)
+	player_guard_test.board.append(player_guard)
+	var hp_before_guard: int = player_guard_test.player_hp
+	player_guard_test.damage_player(6, false, true)
+	r.equal(player_guard_test.player_hp, hp_before_guard - 4, "un Garde absorbe 2 dégâts directs (6 - 2 = 4)")
+	r.check(player_guard_test.log_lines.any(func(line): return str(line).begins_with("Garde :")), "le journal explique la réduction de Garde")
 
 	r.suite("Victoire et défaite")
 	var win := _make_combat(_dummy_enemy())

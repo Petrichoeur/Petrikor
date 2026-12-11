@@ -4,10 +4,10 @@ extends Control
 signal choice_made(key: String)
 
 const OPTIONS := [
-	{ "key": "heal", "title": "Se reposer", "desc": "Récupère 40 % de ton intégrité maximale.", "color": "8fbf6a" },
-	{ "key": "cool", "title": "Refroidir les serveurs", "desc": "Réduis l'Empreinte de 6.", "color": "6fd0c2" },
-	{ "key": "audit", "title": "T'auditer", "desc": "Réduis l'Emprise de 6.", "color": "b394dc" },
-	{ "key": "leave", "title": "Repartir", "desc": "Ne rien faire. Le temps presse.", "color": "a3917a" },
+	{ "key": "heal", "title": "Reprendre souffle", "desc": "Récupérez 40 % de votre Intégrité maximale.", "color": "8fbf6a" },
+	{ "key": "cool", "title": "Refroidir les serveurs", "desc": "Réduisez votre Empreinte de 6.", "color": "6fd0c2" },
+	{ "key": "audit", "title": "Vérifier vos protocoles", "desc": "Réduisez votre Emprise de 6.", "color": "b394dc" },
+	{ "key": "leave", "title": "Reprendre la route", "desc": "Ne rien faire. Minuit approche.", "color": "a3917a" },
 ]
 
 func setup(run: RunState) -> void:

@@ -19,7 +19,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 1,
-      "text": "À l'arrivée : 2 dégâts à un Modèle ennemi.",
+      "text": "Déploiement : 2 dégâts à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -50,7 +50,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 3,
-      "text": "À l'arrivée : gagne 3 bouclier.",
+      "text": "Déploiement : +3 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -80,7 +80,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 3,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -111,7 +111,7 @@
       "cost_delta": 0,
       "attack": 5,
       "health": 2,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -142,7 +142,7 @@
       "cost_delta": 0,
       "attack": 5,
       "health": 4,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -173,7 +173,7 @@
       "cost_delta": 0,
       "attack": 6,
       "health": 5,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -231,7 +231,7 @@
       "cost_delta": 0,
       "attack": 8,
       "health": 7,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -262,7 +262,7 @@
       "cost_delta": 0,
       "attack": 7,
       "health": 6,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -293,7 +293,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 8,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -325,7 +325,7 @@
       "cost_delta": 0,
       "attack": 7,
       "health": 6,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -356,7 +356,7 @@
       "cost_delta": 0,
       "attack": 7,
       "health": 9,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -388,7 +388,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 5,
-      "text": "À l'arrivée : gagne 3 bouclier.",
+      "text": "Déploiement : +3 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -445,7 +445,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -477,7 +477,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 7,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -509,7 +509,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 3,
-      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis.",
+      "text": "Déploiement : 2 dégâts aux Modèles ennemis.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -539,7 +539,7 @@
       "cost_delta": 0,
       "attack": 5,
       "health": 5,
-      "text": "À l'arrivée : 3 dégâts à tous les Modèles ennemis.",
+      "text": "Déploiement : 3 dégâts aux Modèles ennemis.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -569,7 +569,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 4,
-      "text": "À l'arrivée : +2 ATQ à tous tes Modèles.",
+      "text": "Déploiement : +2 ATQ à tous vos Modèles.",
       "effects": [
         {
           "op": "buff",
@@ -600,7 +600,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 10,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -632,7 +632,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 3,
-      "text": "À l'arrivée : 2 dégâts à un Modèle ennemi.",
+      "text": "Déploiement : 2 dégâts à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -663,7 +663,7 @@
       "cost_delta": 0,
       "attack": 8,
       "health": 7,
-      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis.",
+      "text": "Déploiement : 2 dégâts aux Modèles ennemis.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -693,7 +693,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +3 VIE.",
+      "text": "Confère +2 ATQ et +3 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "dense_upgrade_quantization_4bit_up.png",
@@ -726,7 +726,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +1 VIE.",
+      "text": "Confère +3 ATQ et +1 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "dense_upgrade_fine_tuning_supervise_up.png",
@@ -759,7 +759,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +4 ATQ.",
+      "text": "Confère +4 ATQ.",
       "effects": [],
       "keywords": [],
       "image_filename": "dense_upgrade_surchauffe_controlee_up.png",
@@ -792,7 +792,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +5 VIE. À l'attache : gagne 2 bouclier.",
+      "text": "Confère +5 VIE. Déploiement : +2 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -830,7 +830,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +4 ATQ, +1 VIE.",
+      "text": "Confère +4 ATQ et +1 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "dense_upgrade_distillation_up.png",
@@ -863,7 +863,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +5 VIE.",
+      "text": "Confère +2 ATQ et +5 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "dense_upgrade_elagage_structure_up.png",
@@ -896,7 +896,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +3 VIE.",
+      "text": "Confère +3 ATQ et +3 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "dense_upgrade_fusion_de_noyaux_up.png",
@@ -929,7 +929,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +3 VIE.",
+      "text": "Confère +3 ATQ et +3 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "dense_upgrade_lora_de_combat_up.png",
@@ -962,7 +962,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +5 VIE.",
+      "text": "Confère +2 ATQ et +5 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "dense_upgrade_blindage_lourd_up.png",
@@ -995,7 +995,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +2 VIE et Garde.",
+      "text": "Confère +3 ATQ, +2 VIE et Garde.",
       "effects": [],
       "keywords": [
         "garde"
@@ -1030,7 +1030,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +4 VIE. À l'attache : pioche 1 carte.",
+      "text": "Confère +2 ATQ et +4 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -1068,7 +1068,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +4 ATQ, +3 VIE.",
+      "text": "Confère +4 ATQ et +3 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "dense_upgrade_parallelisme_tensoriel_up.png",
@@ -1101,7 +1101,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +9 VIE et Garde.",
+      "text": "Confère +9 VIE et Garde.",
       "effects": [],
       "keywords": [
         "garde"
@@ -1136,7 +1136,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +5 VIE.",
+      "text": "Confère +3 ATQ et +5 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "dense_upgrade_cache_de_poids_up.png",
@@ -1169,7 +1169,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "5 dégâts à un Modèle ennemi ou à l'adversaire.",
+      "text": "Infligez 5 dégâts (Modèle ou Opérateur).",
       "effects": [
         {
           "op": "damage",
@@ -1200,7 +1200,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Gagne 9 bouclier.",
+      "text": "Gagnez 9 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -1230,7 +1230,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Pioche 3 cartes.",
+      "text": "Piochez 3 cartes.",
       "effects": [
         {
           "op": "draw",
@@ -1260,7 +1260,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "8 dégâts à l'adversaire.",
+      "text": "Infligez 8 dégâts à l'Opérateur ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -1291,7 +1291,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "+4 ATQ et +1 VIE à tous tes Modèles.",
+      "text": "+4 ATQ et +1 VIE à tous vos Modèles.",
       "effects": [
         {
           "op": "buff",
@@ -1323,7 +1323,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Gagne 3 GPU.",
+      "text": "Gagnez 3 GPU.",
       "effects": [
         {
           "op": "resource",
@@ -1354,7 +1354,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "6 dégâts à l'adversaire. Pioche 2 cartes.",
+      "text": "Infligez 6 dégâts à l'Opérateur ennemi. Piochez 2 cartes.",
       "effects": [
         {
           "op": "damage",
@@ -1389,7 +1389,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "6 dégâts à un Modèle ennemi ou à l'adversaire. +2 ATQ et +1 VIE à tous tes Modèles.",
+      "text": "Infligez 6 dégâts (Modèle ou Opérateur). +2 ATQ et +1 VIE à tous vos Modèles.",
       "effects": [
         {
           "op": "damage",
@@ -1426,7 +1426,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Pioche 3 cartes. Gagne 2 GPU.",
+      "text": "Piochez 3 cartes. Gagnez 2 GPU.",
       "effects": [
         {
           "op": "draw",
@@ -1461,7 +1461,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "8 dégâts à un Modèle ennemi. 4 dégâts à l'adversaire.",
+      "text": "Infligez 8 dégâts à un Modèle ennemi et 4 à l'Opérateur.",
       "effects": [
         {
           "op": "damage",
@@ -1497,7 +1497,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "7 dégâts à tous les Modèles ennemis. 5 dégâts à l'adversaire.",
+      "text": "Infligez 7 dégâts aux Modèles ennemis et 5 à l'Opérateur.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -1532,7 +1532,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Détruis un Modèle ennemi. Pioche 1 carte. 4 dégâts à l'adversaire.",
+      "text": "Détruisez un Modèle ennemi. Piochez 1 carte. Infligez 4 dégâts à l'Opérateur ennemi.",
       "effects": [
         {
           "op": "destroy",
@@ -1571,7 +1571,7 @@
       "cost_delta": -1,
       "attack": null,
       "health": null,
-      "text": "Coût : perds 2 PV. 5 dégâts à tous les Modèles ennemis. 2 dégâts à l'adversaire. Pioche 1 carte.",
+      "text": "Sacrifice : perdez 2 Intégrité. Infligez 5 dégâts aux Modèles ennemis et 2 à l'Opérateur. Piochez 1 carte.",
       "effects": [
         {
           "op": "damage",
@@ -1622,7 +1622,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Coût : détruis un de tes Modèles. +4 ATQ et +2 VIE à tous tes Modèles. Pioche 1 carte.",
+      "text": "Sacrifice : détruisez un Modèle allié. +4 ATQ et +2 VIE à vos autres Modèles. Piochez 1 carte.",
       "effects": [
         {
           "op": "destroy",
@@ -1667,7 +1667,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 2,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -1701,7 +1701,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 2,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -1732,7 +1732,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 3,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -1763,7 +1763,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 3,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -1797,7 +1797,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 3,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -1828,7 +1828,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -1860,7 +1860,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 4,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -1894,7 +1894,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 7,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -1926,7 +1926,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -1958,7 +1958,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 4,
-      "text": "À l'arrivée : gagne 3 bouclier.",
+      "text": "Déploiement : +3 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -1988,7 +1988,7 @@
       "cost_delta": 0,
       "attack": 6,
       "health": 5,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -2046,7 +2046,7 @@
       "cost_delta": 0,
       "attack": 5,
       "health": 5,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -2080,7 +2080,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 8,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -2112,7 +2112,7 @@
       "cost_delta": 0,
       "attack": 6,
       "health": 5,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -2143,7 +2143,7 @@
       "cost_delta": 0,
       "attack": 6,
       "health": 5,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -2174,7 +2174,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 4,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -2208,7 +2208,7 @@
       "cost_delta": 0,
       "attack": 6,
       "health": 5,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -2239,7 +2239,7 @@
       "cost_delta": 0,
       "attack": 7,
       "health": 6,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -2297,7 +2297,7 @@
       "cost_delta": 0,
       "attack": 6,
       "health": 8,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -2329,7 +2329,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 8,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -2361,7 +2361,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +3 VIE.",
+      "text": "Confère +2 ATQ et +3 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "moe_upgrade_routage_top_2_up.png",
@@ -2394,7 +2394,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +5 VIE. À l'attache : gagne 2 bouclier.",
+      "text": "Confère +5 VIE. Déploiement : +2 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -2432,7 +2432,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +2 VIE. À l'attache : pioche 1 carte.",
+      "text": "Confère +2 ATQ et +2 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -2470,7 +2470,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +3 VIE.",
+      "text": "Confère +2 ATQ et +3 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "moe_upgrade_bascule_de_gate_up.png",
@@ -2503,7 +2503,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +3 VIE.",
+      "text": "Confère +3 ATQ et +3 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "moe_upgrade_routage_expert_up.png",
@@ -2536,7 +2536,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +4 ATQ, +1 VIE.",
+      "text": "Confère +4 ATQ et +1 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "moe_upgrade_charge_d_experts_up.png",
@@ -2569,7 +2569,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +5 VIE.",
+      "text": "Confère +2 ATQ et +5 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "moe_upgrade_jury_de_pairs_up.png",
@@ -2602,7 +2602,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +2 VIE et Garde.",
+      "text": "Confère +3 ATQ, +2 VIE et Garde.",
       "effects": [],
       "keywords": [
         "garde"
@@ -2637,7 +2637,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +3 VIE.",
+      "text": "Confère +3 ATQ et +3 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "moe_upgrade_attention_multi_tetes_up.png",
@@ -2670,7 +2670,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +4 ATQ, +2 VIE.",
+      "text": "Confère +4 ATQ et +2 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "moe_upgrade_parallelisme_d_experts_up.png",
@@ -2703,7 +2703,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +3 VIE. À l'attache : pioche 1 carte.",
+      "text": "Confère +2 ATQ et +3 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -2741,7 +2741,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +4 VIE.",
+      "text": "Confère +3 ATQ et +4 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "moe_upgrade_sparsite_conditionnelle_up.png",
@@ -2774,7 +2774,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +3 VIE. À l'attache : pioche 1 carte.",
+      "text": "Confère +3 ATQ et +3 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -2812,7 +2812,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +9 VIE et Garde.",
+      "text": "Confère +9 VIE et Garde.",
       "effects": [],
       "keywords": [
         "garde"
@@ -2847,7 +2847,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Pioche 3 cartes. Gagne 5 bouclier.",
+      "text": "Piochez 3 cartes. Gagnez 5 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -2881,7 +2881,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Invoque 3 × Essaim 8x1.5B.",
+      "text": "Invoquez 3 Essaim 8x1.5B (2/2).",
       "effects": [
         {
           "op": "summon",
@@ -2912,7 +2912,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "+4 ATQ et +1 VIE à tous tes Modèles. Pioche 2 cartes.",
+      "text": "+4 ATQ et +1 VIE à tous vos Modèles. Piochez 2 cartes.",
       "effects": [
         {
           "op": "buff",
@@ -2948,7 +2948,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Invoque 3 × Quorum 32x2B.",
+      "text": "Invoquez 3 Quorum 32x2B (1/2).",
       "effects": [
         {
           "op": "summon",
@@ -3011,7 +3011,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "6 dégâts à tous les Modèles ennemis. 4 dégâts à l'adversaire.",
+      "text": "Infligez 6 dégâts aux Modèles ennemis et 5 à l'Opérateur.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -3019,7 +3019,7 @@
         },
         {
           "op": "damage",
-          "amount": 4,
+          "amount": 5,
           "target": "operator"
         }
       ],
@@ -3046,7 +3046,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Étourdis tous les Modèles ennemis. Pioche 3 cartes. Gagne 2 bouclier.",
+      "text": "Étourdissez tous les Modèles ennemis. Piochez 3 cartes. Gagnez 2 Bouclier.",
       "effects": [
         {
           "op": "stun",
@@ -3084,7 +3084,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "5 dégâts à un Modèle ennemi ou à l'adversaire.",
+      "text": "Infligez 5 dégâts (Modèle ou Opérateur).",
       "effects": [
         {
           "op": "damage",
@@ -3115,7 +3115,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Pioche 4 cartes.",
+      "text": "Piochez 4 cartes.",
       "effects": [
         {
           "op": "draw",
@@ -3145,7 +3145,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Étourdis tous les Modèles ennemis. Pioche 3 cartes.",
+      "text": "Étourdissez tous les Modèles ennemis. Piochez 3 cartes.",
       "effects": [
         {
           "op": "stun",
@@ -3179,7 +3179,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Détruis un Modèle ennemi. Pioche 2 cartes.",
+      "text": "Détruisez un Modèle ennemi. Piochez 2 cartes.",
       "effects": [
         {
           "op": "destroy",
@@ -3213,7 +3213,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "7 dégâts à un Modèle ennemi. 3 dégâts à tous les Modèles ennemis.",
+      "text": "Infligez 7 dégâts à un Modèle ennemi, puis 3 à tous les Modèles ennemis.",
       "effects": [
         {
           "op": "damage",
@@ -3248,7 +3248,7 @@
       "cost_delta": -1,
       "attack": null,
       "health": null,
-      "text": "Coût : défausse 1 carte. Pioche 2 cartes. Gagne 1 GPU. Gagne 1 bouclier.",
+      "text": "Sacrifice : défaussez 1 carte. Piochez 2 cartes. Gagnez 1 GPU et 1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -3292,7 +3292,7 @@
       "cost_delta": -1,
       "attack": null,
       "health": null,
-      "text": "Coût : détruis un de tes Modèles. Détruis un Modèle ennemi. Pioche 1 carte. 1 dégât à tous les Modèles ennemis.",
+      "text": "Sacrifice : détruisez un Modèle allié. Détruisez un Modèle ennemi. Piochez 1 carte. Infligez 1 dégât aux Modèles ennemis.",
       "effects": [
         {
           "op": "destroy",
@@ -3339,7 +3339,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 2,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -3373,7 +3373,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 2,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -3404,7 +3404,7 @@
       "cost_delta": 0,
       "attack": 1,
       "health": 5,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3436,7 +3436,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 3,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -3470,7 +3470,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 3,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -3504,7 +3504,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3536,7 +3536,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3568,7 +3568,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 3,
-      "text": "À l'arrivée : gagne 3 bouclier.",
+      "text": "Déploiement : +3 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3598,7 +3598,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 7,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3630,7 +3630,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 7,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3689,7 +3689,7 @@
       "cost_delta": 0,
       "attack": 7,
       "health": 6,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -3720,7 +3720,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 8,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3752,7 +3752,7 @@
       "cost_delta": 0,
       "attack": 6,
       "health": 5,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -3783,7 +3783,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 3,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -3814,7 +3814,7 @@
       "cost_delta": 0,
       "attack": 5,
       "health": 4,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -3845,7 +3845,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 4,
-      "text": "À l'arrivée : étourdis un Modèle ennemi.",
+      "text": "Déploiement : étourdissez un Modèle ennemi.",
       "effects": [
         {
           "op": "stun",
@@ -3875,7 +3875,7 @@
       "cost_delta": 0,
       "attack": 6,
       "health": 5,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -3906,7 +3906,7 @@
       "cost_delta": 0,
       "attack": 7,
       "health": 6,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -3937,7 +3937,7 @@
       "cost_delta": 0,
       "attack": 5,
       "health": 5,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -3971,7 +3971,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 4,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -4005,7 +4005,7 @@
       "cost_delta": 0,
       "attack": 6,
       "health": 6,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -4039,7 +4039,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +5 VIE. À l'attache : gagne 2 bouclier.",
+      "text": "Confère +5 VIE. Déploiement : +2 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -4077,7 +4077,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +3 VIE.",
+      "text": "Confère +2 ATQ et +3 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "latent_upgrade_quantization_8bit_up.png",
@@ -4110,7 +4110,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +6 VIE.",
+      "text": "Confère +6 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "latent_upgrade_compression_residuelle_up.png",
@@ -4143,7 +4143,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +2 VIE. À l'attache : pioche 1 carte.",
+      "text": "Confère +2 ATQ et +2 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -4181,7 +4181,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +4 ATQ, +1 VIE.",
+      "text": "Confère +4 ATQ et +1 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "latent_upgrade_distillation_latente_up.png",
@@ -4214,7 +4214,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +3 VIE.",
+      "text": "Confère +3 ATQ et +3 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "latent_upgrade_lora_onirique_up.png",
@@ -4247,7 +4247,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +4 VIE. À l'attache : pioche 1 carte.",
+      "text": "Confère +2 ATQ et +4 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -4285,7 +4285,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +2 VIE. À l'attache : pioche 1 carte.",
+      "text": "Confère +3 ATQ et +2 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -4323,7 +4323,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +3 VIE. À l'attache : 1 dégât à un Modèle ennemi.",
+      "text": "Confère +3 ATQ et +3 VIE. Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -4362,7 +4362,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +5 VIE et Garde.",
+      "text": "Confère +2 ATQ, +5 VIE et Garde.",
       "effects": [],
       "keywords": [
         "garde"
@@ -4397,7 +4397,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +5 VIE.",
+      "text": "Confère +2 ATQ et +5 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "latent_upgrade_blindage_residuel_up.png",
@@ -4430,7 +4430,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +5 VIE.",
+      "text": "Confère +3 ATQ et +5 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "latent_upgrade_memoire_de_reve_up.png",
@@ -4463,7 +4463,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +9 VIE et Garde.",
+      "text": "Confère +9 VIE et Garde.",
       "effects": [],
       "keywords": [
         "garde"
@@ -4498,7 +4498,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +5 VIE. À l'attache : gagne 1 bouclier.",
+      "text": "Confère +5 VIE. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -4536,7 +4536,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "8 dégâts à un Modèle ennemi.",
+      "text": "Infligez 8 dégâts à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -4567,7 +4567,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Étourdis tous les Modèles ennemis. Pioche 1 carte. Gagne 2 bouclier.",
+      "text": "Étourdissez tous les Modèles ennemis. Piochez 1 carte. Gagnez 2 Bouclier.",
       "effects": [
         {
           "op": "stun",
@@ -4605,7 +4605,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Pioche 3 cartes. Gagne 2 bouclier.",
+      "text": "Piochez 3 cartes. Gagnez 2 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -4639,7 +4639,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Pioche 4 cartes.",
+      "text": "Piochez 4 cartes.",
       "effects": [
         {
           "op": "draw",
@@ -4669,7 +4669,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Étourdis tous les Modèles ennemis. Pioche 3 cartes.",
+      "text": "Étourdissez tous les Modèles ennemis. Piochez 3 cartes.",
       "effects": [
         {
           "op": "stun",
@@ -4703,7 +4703,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "4 dégâts à un Modèle ennemi ou à l'adversaire. Pioche 2 cartes.",
+      "text": "Infligez 4 dégâts (Modèle ou Opérateur). Piochez 2 cartes.",
       "effects": [
         {
           "op": "damage",
@@ -4738,7 +4738,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "6 dégâts à tous les Modèles ennemis. 5 dégâts à l'adversaire.",
+      "text": "Infligez 6 dégâts aux Modèles ennemis et 5 à l'Opérateur.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -4773,7 +4773,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Gagne 3 bouclier. Pioche 2 cartes.",
+      "text": "Gagnez 3 Bouclier. Piochez 2 cartes.",
       "effects": [
         {
           "op": "shield",
@@ -4807,7 +4807,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Détruis un Modèle ennemi. Pioche 1 carte. 4 dégâts à l'adversaire.",
+      "text": "Détruisez un Modèle ennemi. Piochez 1 carte. Infligez 4 dégâts à l'Opérateur ennemi.",
       "effects": [
         {
           "op": "destroy",
@@ -4846,7 +4846,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Étourdis tous les Modèles ennemis. Pioche 1 carte. Gagne 2 bouclier.",
+      "text": "Étourdissez tous les Modèles ennemis. Piochez 1 carte. Gagnez 2 Bouclier.",
       "effects": [
         {
           "op": "stun",
@@ -4884,7 +4884,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Gagne 9 bouclier. Pioche 2 cartes.",
+      "text": "Gagnez 9 Bouclier. Piochez 2 cartes.",
       "effects": [
         {
           "op": "shield",
@@ -4918,7 +4918,7 @@
       "cost_delta": -1,
       "attack": null,
       "health": null,
-      "text": "Coût : perds 3 PV. Pioche 2 cartes. Gagne 6 bouclier.",
+      "text": "Sacrifice : perdez 3 Intégrité. Piochez 2 cartes. Gagnez 6 Bouclier.",
       "effects": [
         {
           "op": "damage",
@@ -4964,7 +4964,7 @@
       "cost_delta": -1,
       "attack": null,
       "health": null,
-      "text": "Coût : perds 1 GPU. 7 dégâts à tous les Modèles ennemis. 4 dégâts à l'adversaire.",
+      "text": "Sacrifice : perdez 1 GPU. Infligez 7 dégâts aux Modèles ennemis et 4 à l'Opérateur.",
       "effects": [
         {
           "op": "resource",
@@ -5010,7 +5010,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "6 dégâts à un Modèle ennemi ou à l'adversaire. 3 dégâts à tous les Modèles ennemis.",
+      "text": "Infligez 6 dégâts (Modèle ou Opérateur). Infligez 3 dégâts aux Modèles ennemis.",
       "effects": [
         {
           "op": "damage",
@@ -5045,7 +5045,7 @@
       "cost_delta": 0,
       "attack": 1,
       "health": 4,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5077,7 +5077,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 2,
-      "text": "À l'arrivée : gagne 3 bouclier.",
+      "text": "Déploiement : +3 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5107,7 +5107,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 2,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -5141,7 +5141,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 2,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -5175,7 +5175,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5207,7 +5207,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 3,
-      "text": "À l'arrivée : gagne 3 bouclier.",
+      "text": "Déploiement : +3 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5237,7 +5237,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5269,7 +5269,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5301,7 +5301,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 6,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5333,7 +5333,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 3,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -5367,7 +5367,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 5,
-      "text": "À l'arrivée : 3 dégâts à tous les Modèles ennemis.",
+      "text": "Déploiement : 3 dégâts aux Modèles ennemis.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -5397,7 +5397,7 @@
       "cost_delta": 0,
       "attack": 3,
       "health": 6,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5429,7 +5429,7 @@
       "cost_delta": 0,
       "attack": 2,
       "health": 7,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5488,7 +5488,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 8,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5520,7 +5520,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 8,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5552,7 +5552,7 @@
       "cost_delta": 0,
       "attack": 5,
       "health": 6,
-      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis.",
+      "text": "Déploiement : 2 dégâts aux Modèles ennemis.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -5582,7 +5582,7 @@
       "cost_delta": 0,
       "attack": 6,
       "health": 5,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -5613,7 +5613,7 @@
       "cost_delta": 0,
       "attack": 7,
       "health": 6,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -5644,7 +5644,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 7,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5676,7 +5676,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 10,
-      "text": "Garde. À l'arrivée : gagne 1 bouclier.",
+      "text": "Garde. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -5708,7 +5708,7 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 4,
-      "text": "À l'arrivée : pioche 1 carte. Gagne 1 bouclier.",
+      "text": "Déploiement : piochez 1 carte. +1 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -5742,7 +5742,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +1 VIE.",
+      "text": "Confère +3 ATQ et +1 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "gofai_upgrade_fine_tuning_d_archive_up.png",
@@ -5775,7 +5775,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +3 VIE.",
+      "text": "Confère +2 ATQ et +3 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "gofai_upgrade_arbre_de_decision_up.png",
@@ -5808,7 +5808,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +5 VIE et Garde.",
+      "text": "Confère +5 VIE et Garde.",
       "effects": [],
       "keywords": [
         "garde"
@@ -5843,7 +5843,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +2 VIE. À l'attache : pioche 1 carte.",
+      "text": "Confère +2 ATQ et +2 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -5881,7 +5881,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +4 VIE.",
+      "text": "Confère +2 ATQ et +4 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "gofai_upgrade_base_de_regles_up.png",
@@ -5914,7 +5914,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +6 VIE et Garde.",
+      "text": "Confère +6 VIE et Garde.",
       "effects": [],
       "keywords": [
         "garde"
@@ -5949,7 +5949,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +3 VIE. À l'attache : pioche 1 carte.",
+      "text": "Confère +2 ATQ et +3 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -5987,7 +5987,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +2 VIE.",
+      "text": "Confère +3 ATQ et +2 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "gofai_upgrade_elagage_logique_up.png",
@@ -6020,7 +6020,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +3 VIE.",
+      "text": "Confère +3 ATQ et +3 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "gofai_upgrade_preuve_formelle_up.png",
@@ -6053,7 +6053,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +4 VIE et Garde.",
+      "text": "Confère +2 ATQ, +4 VIE et Garde.",
       "effects": [],
       "keywords": [
         "garde"
@@ -6088,7 +6088,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +7 VIE.",
+      "text": "Confère +7 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "gofai_upgrade_memoire_indexee_up.png",
@@ -6121,7 +6121,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +4 ATQ, +2 VIE.",
+      "text": "Confère +4 ATQ et +2 VIE.",
       "effects": [],
       "keywords": [],
       "image_filename": "gofai_upgrade_inference_bornee_up.png",
@@ -6154,7 +6154,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +3 VIE. À l'attache : pioche 1 carte.",
+      "text": "Confère +3 ATQ et +3 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -6192,7 +6192,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +7 VIE et Garde.",
+      "text": "Confère +2 ATQ, +7 VIE et Garde.",
       "effects": [],
       "keywords": [
         "garde"
@@ -6227,7 +6227,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Étourdis tous les Modèles ennemis. Gagne 6 bouclier. Pioche 3 cartes.",
+      "text": "Étourdissez tous les Modèles ennemis. Gagnez 6 Bouclier. Piochez 3 cartes.",
       "effects": [
         {
           "op": "stun",
@@ -6265,7 +6265,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Pioche 2 cartes. Gagne 2 bouclier.",
+      "text": "Piochez 2 cartes. Gagnez 2 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -6299,7 +6299,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Détruis un Modèle ennemi. Pioche 1 carte.",
+      "text": "Détruisez un Modèle ennemi. Piochez 1 carte.",
       "effects": [
         {
           "op": "destroy",
@@ -6333,7 +6333,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Pioche 3 cartes. Gagne 5 bouclier.",
+      "text": "Piochez 3 cartes. Gagnez 5 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -6367,7 +6367,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Étourdis tous les Modèles ennemis. Pioche 1 carte. Gagne 6 bouclier.",
+      "text": "Étourdissez tous les Modèles ennemis. Piochez 1 carte. Gagnez 6 Bouclier.",
       "effects": [
         {
           "op": "stun",
@@ -6405,7 +6405,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Gagne 13 bouclier.",
+      "text": "Gagnez 13 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -6435,7 +6435,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Invoque 4 × Index 2B.",
+      "text": "Invoquez 4 Index 2B (1/2).",
       "effects": [
         {
           "op": "summon",
@@ -6466,7 +6466,7 @@
       "cost_delta": 0,
       "attack": null,
       "health": null,
-      "text": "Pioche 2 cartes. Gagne 3 bouclier.",
+      "text": "Piochez 2 cartes. Gagnez 3 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -6500,7 +6500,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Étourdis tous les Modèles ennemis. Pioche 3 cartes. Gagne 2 bouclier.",
+      "text": "Étourdissez tous les Modèles ennemis. Piochez 3 cartes. Gagnez 2 Bouclier.",
       "effects": [
         {
           "op": "stun",
@@ -6538,7 +6538,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "6 dégâts à un Modèle ennemi ou à l'adversaire. 4 dégâts à l'adversaire.",
+      "text": "Infligez 6 dégâts (Modèle ou Opérateur). Infligez 6 dégâts à l'Opérateur ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -6547,7 +6547,7 @@
         },
         {
           "op": "damage",
-          "amount": 4,
+          "amount": 6,
           "target": "operator"
         }
       ],
@@ -6574,7 +6574,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "Détruis un Modèle ennemi. Pioche 1 carte. Gagne 6 bouclier.",
+      "text": "Détruisez un Modèle ennemi. Piochez 1 carte. Gagnez 6 Bouclier.",
       "effects": [
         {
           "op": "destroy",
@@ -6612,7 +6612,7 @@
       "cost_delta": 1,
       "attack": null,
       "health": null,
-      "text": "7 dégâts à un Modèle ennemi. Gagne 4 bouclier.",
+      "text": "Infligez 7 dégâts à un Modèle ennemi. Gagnez 4 Bouclier.",
       "effects": [
         {
           "op": "damage",
@@ -6647,7 +6647,7 @@
       "cost_delta": -1,
       "attack": null,
       "health": null,
-      "text": "Coût : détruis un de tes Modèles. Détruis un Modèle ennemi. Pioche 1 carte. 1 dégât à tous les Modèles ennemis.",
+      "text": "Sacrifice : détruisez un Modèle allié. Détruisez un Modèle ennemi. Piochez 1 carte. Infligez 1 dégât aux Modèles ennemis.",
       "effects": [
         {
           "op": "destroy",
@@ -6694,7 +6694,7 @@
       "cost_delta": -1,
       "attack": null,
       "health": null,
-      "text": "Coût : réduis ton intégrité maximale de 3. Détruis un Modèle ennemi. 4 dégâts à tous les Modèles ennemis. Pioche 1 carte.",
+      "text": "Sacrifice : -3 Intégrité max. Détruisez un Modèle ennemi. Infligez 4 dégâts aux Modèles ennemis. Piochez 1 carte.",
       "effects": [
         {
           "op": "destroy",

@@ -16,7 +16,7 @@ static func resolve_one(effect: Dictionary, source, target, combat) -> void:
 	var kind := str(effect.get("op", ""))
 	match kind:
 		"damage":
-			_op_damage(effect, target, combat)
+			_op_damage(effect, target, combat, source)
 		"damage_all", "damage_all_enemy_models":
 			_op_damage_all(effect, combat, source)
 		"damage_random_enemy_model":
@@ -154,7 +154,7 @@ static func _models(effect: Dictionary, source, target, combat) -> Array:
 		return []
 	return [combat.enemy_board[0]]
 
-static func _op_damage(effect: Dictionary, target, combat) -> void:
+static func _op_damage(effect: Dictionary, target, combat, source = null) -> void:
 	var amount := int(effect.get("amount", 0))
 	match str(effect.get("target", "operator")):
 		"operator":
@@ -183,7 +183,7 @@ static func _op_damage(effect: Dictionary, target, combat) -> void:
 			else:
 				combat.damage_enemy_operator(amount)
 		"player":
-			combat.damage_player(amount, bool(effect.get("ignore_shield", false)))
+			combat.damage_player(amount, bool(effect.get("ignore_shield", false)), _side(source) == "enemy")
 		"self":
 			if target != null:
 				combat.damage_model(target, amount)

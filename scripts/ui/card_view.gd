@@ -25,15 +25,16 @@ const LAYOUT := {
 
 # Rules text areas. Model cards keep the last lines above the stat coins;
 # tactics and upgrades can use the full lower plate.
-const RULES_MODEL := Rect2(0.170, 0.622, 0.660, 0.174)
-const RULES_OTHER := Rect2(0.170, 0.622, 0.660, 0.308)
-const RULES_HAND_MODEL := Rect2(0.085, 0.622, 0.830, 0.176)
-const RULES_HAND_OTHER := Rect2(0.085, 0.622, 0.830, 0.304)
+const RULES_MODEL := Rect2(0.160, 0.660, 0.680, 0.205)
+const RULES_OTHER := Rect2(0.160, 0.660, 0.680, 0.205)
+const RULES_HAND_MODEL := Rect2(0.120, 0.650, 0.760, 0.215)
+const RULES_HAND_OTHER := Rect2(0.120, 0.650, 0.760, 0.215)
 
 var _frame: TextureRect
 var _art: TextureRect
 var _name: Label
 var _rules: RichTextLabel
+var _rules_backing: Panel
 var _compact_rules: Label
 var _status_box: VBoxContainer
 var _upgrade_halo: Control
@@ -130,6 +131,7 @@ func _build() -> void:
 	_art = null
 	_name = null
 	_rules = null
+	_rules_backing = null
 	_compact_rules = null
 	_status_box = null
 	_upgrade_halo = null
@@ -168,6 +170,9 @@ func _build() -> void:
 		if not on_board:
 			_upgraded_badge = _make_upgraded_badge()
 			add_child(_upgraded_badge)
+
+	_rules_backing = _make_rules_backing()
+	add_child(_rules_backing)
 
 	_cost = Coin.new()
 	_cost.setup(str(inst.cost_amount()), UiTheme.AMBER, false, "stat_cost", Color("2b1907"))
@@ -220,15 +225,15 @@ func _build() -> void:
 			_compact_rules = _make_label(9, Color("efe9dc"), "regular")
 			_compact_rules.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			_compact_rules.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-			_compact_rules.autowrap_mode = TextServer.AUTOWRAP_OFF
-			_compact_rules.max_lines_visible = 1
+			_compact_rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			_compact_rules.max_lines_visible = 3
 			_compact_rules.clip_text = true
 			_compact_rules.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			_compact_rules.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.60))
 			_compact_rules.add_theme_constant_override("outline_size", 2)
 			_compact_rules.add_theme_constant_override("line_spacing", 0)
 			_compact_rules.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_compact_rules.text = _short_effect(_display_text(inst))
+			_compact_rules.text = _display_text(inst)
 			add_child(_compact_rules)
 
 	if inst.is_model():
@@ -243,9 +248,18 @@ func _build() -> void:
 		modulate = Color(0.52, 0.52, 0.55, 1.0)
 	elif bool(options.get("interactive", true)):
 		_hover_enabled = true
-	tooltip_text = "%s\n\nCoût : %d GPU\n\n%s" % [inst.name(), inst.cost_amount(), Glossary.tooltip_for(_display_text(inst))]
+	var rules_text := _display_text(inst).strip_edges()
+	var glossary_tip := Glossary.tooltip_for(rules_text)
+	var tip_parts: Array = [inst.name(), "Coût : %d GPU" % inst.cost_amount()]
+	if not rules_text.is_empty():
+		tip_parts.append(rules_text)
+	elif inst.is_model():
+		tip_parts.append("Modèle standard sans capacité spéciale.")
+	if not glossary_tip.is_empty():
+		tip_parts.append(glossary_tip)
 	if not full and not bool(options.get("board", false)):
-		tooltip_text += "\n\nClic droit : voir la carte entière."
+		tip_parts.append("Clic droit : voir la carte entière.")
+	tooltip_text = "\n\n".join(tip_parts)
 	_layout()
 
 ## Fits the complete card text inside the rules plate. We measure with the
@@ -313,11 +327,18 @@ func _display_text(card: CardInstance) -> String:
 		return ""
 	if card.upgraded:
 		if card.has_method("upgraded_text"):
-			return str(card.call("upgraded_text"))
+			var upgraded := str(card.call("upgraded_text")).strip_edges()
+			if not upgraded.is_empty():
+				return upgraded
 		for key in ["upgraded_text", "text_upgraded", "improved_text"]:
 			if card.data.has(key):
-				return str(card.data[key])
-	return card.text()
+				var value := str(card.data[key]).strip_edges()
+				if not value.is_empty():
+					return value
+	var text_value := card.text().strip_edges()
+	if text_value.is_empty() and card.is_model():
+		return "Modèle standard."
+	return text_value
 
 func _display_attack(card: CardInstance) -> int:
 	if card != null and card.upgraded:
@@ -336,6 +357,18 @@ func _display_health(card: CardInstance) -> int:
 			if card.data.has(key):
 				return int(card.data[key])
 	return card.health() if card != null else 1
+
+func _make_rules_backing() -> Panel:
+	var panel := Panel.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.025, 0.030, 0.022, 0.58)
+	style.border_color = Color(0.62, 0.50, 0.28, 0.34)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(3)
+	panel.add_theme_stylebox_override("panel", style)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.visible = false
+	return panel
 
 func _make_upgraded_badge() -> PanelContainer:
 	var frame := PanelContainer.new()
@@ -369,7 +402,7 @@ func _status_color(status: String) -> Color:
 
 func _status_tip(status: String) -> String:
 	match status:
-		"GARDE": return "Garde : ce Modèle doit être attaqué en premier."
+		"GARDE": return "Garde : ce Modèle doit être attaqué en premier ; chaque Garde vivant réduit les dégâts directs de l’adversaire (max 4)."
 		"INVOCATION": return "Invocation : ne peut pas attaquer ce tour."
 		"ÉTOURDI": return "Étourdi : ne peut pas attaquer."
 		"AMÉLIORÉE": return "Carte améliorée : texte et statistiques renforcés."
@@ -456,6 +489,16 @@ func _layout() -> void:
 	if _upgraded_badge != null:
 		_place(_upgraded_badge, Rect2(0.72, 0.21, 0.11, 0.075))
 
+	var rules_box_for_backing := Rect2()
+	if _rules != null:
+		rules_box_for_backing = RULES_MODEL if inst.is_model() else RULES_OTHER
+	elif _compact_rules != null and size.x >= 132.0 and size.y >= 168.0:
+		rules_box_for_backing = RULES_HAND_MODEL if inst.is_model() else RULES_HAND_OTHER
+	if _rules_backing != null and rules_box_for_backing.size.x > 0.0:
+		_rules_backing.visible = true
+		_place(_rules_backing, rules_box_for_backing.grow_individual(-0.004, -0.002, -0.004, -0.002))
+	else:
+		_rules_backing.visible = false
 	var coin_ratio: float = 0.20 if _rules != null or size.y > 240.0 else 0.215
 	var coin_diameter: float = min(size.x, size.y) * coin_ratio
 	_place_coin(_cost, LAYOUT["cost"], coin_diameter)
@@ -485,9 +528,12 @@ func _layout() -> void:
 		_rules.mouse_filter = Control.MOUSE_FILTER_PASS if _rules.scroll_active else Control.MOUSE_FILTER_IGNORE
 		_place(_rules, rules_box)
 	if _compact_rules != null:
-		var hand_box: Rect2 = RULES_HAND_MODEL if inst.is_model() else RULES_HAND_OTHER
-		_compact_rules.add_theme_font_size_override("font_size", 9)
-		_place(_compact_rules, hand_box)
+		var compact_visible := size.x >= 132.0 and size.y >= 168.0
+		_compact_rules.visible = compact_visible
+		if compact_visible:
+			var hand_box: Rect2 = RULES_HAND_MODEL if inst.is_model() else RULES_HAND_OTHER
+			_compact_rules.add_theme_font_size_override("font_size", clamp(int(round(10.0 * scale)), 9, 11))
+			_place(_compact_rules, hand_box)
 	if _status_box != null:
 		_place(_status_box, Rect2(0.44, 0.19, 0.54, 0.32))
 

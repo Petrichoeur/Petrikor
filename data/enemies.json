@@ -8,9 +8,9 @@
       "hp": 56,
       "tagline": "Police des zones d'audit",
       "dialogue": {
-        "intro": "Circulez. L'audit est une zone réglementée.",
-        "mid": "Vous résistez ? C'est noté.",
-        "defeat": "Signal perdu. Le rapport sera transmis."
+        "intro": "Zone d'audit sous contrôle fédéral. Présentez votre mandat ou reculez.",
+        "mid": "Refus d'obtempérer enregistré. Incident transmis au dossier.",
+        "defeat": "Liaison rompue. Votre passage reste horodaté."
       },
       "actions": [
         {
@@ -36,7 +36,7 @@
         {
           "name": "Semonce",
           "kind": "attack",
-          "text": "2 dégâts à l'auditeur.",
+          "text": "Inflige 2 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -48,7 +48,7 @@
         {
           "name": "Marquage",
           "kind": "attack",
-          "text": "2 dégâts à tous vos Modèles.",
+          "text": "Inflige 2 dégâts à tous vos Modèles.",
           "effects": [
             {
               "op": "damage_all",
@@ -59,7 +59,7 @@
         {
           "name": "Bouclier",
           "kind": "defend",
-          "text": "Gagne 2 bouclier.",
+          "text": "Gagne 2 Bouclier.",
           "effects": [
             {
               "op": "shield",
@@ -81,7 +81,7 @@
         {
           "name": "Scan",
           "kind": "attack",
-          "text": "1 dégât à l'auditeur.",
+          "text": "Inflige 1 dégât à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -93,7 +93,7 @@
         {
           "name": "Semonce",
           "kind": "attack",
-          "text": "2 dégâts à l'auditeur.",
+          "text": "Inflige 2 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -102,7 +102,12 @@
             }
           ]
         }
-      ]
+      ],
+      "dialogue": {
+        "intro": "Rue des Tanneurs : secteur sinistré. Identification de l'Auditeur en cours.",
+        "mid": "Écart de trajectoire détecté.",
+        "defeat": "Balise hors ligne. Voie ouverte vers le Pond."
+      }
     },
     {
       "id": "moderateur",
@@ -112,15 +117,15 @@
       "hp": 78,
       "tagline": "Contrôle de conformité",
       "dialogue": {
-        "intro": "Votre dossier enfreint le règlement. Vous aussi.",
-        "mid": "Votre ton est signalé.",
-        "defeat": "Appel en cours... appel rejeté."
+        "intro": "Votre mandat comporte trois vices de forme. Votre présence aussi.",
+        "mid": "Votre ton vient d'être signalé pour examen.",
+        "defeat": "Recours enregistré… recours rejeté."
       },
       "actions": [
         {
           "name": "Rappel à la règle",
           "kind": "attack",
-          "text": "4 dégâts à l'auditeur.",
+          "text": "Inflige 4 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -132,7 +137,7 @@
         {
           "name": "Bannissement",
           "kind": "attack",
-          "text": "2 dégâts à un Modèle.",
+          "text": "Inflige 2 dégâts à un Modèle.",
           "effects": [
             {
               "op": "damage",
@@ -144,7 +149,7 @@
         {
           "name": "Sanction",
           "kind": "attack",
-          "text": "5 dégâts à l'auditeur.",
+          "text": "Inflige 5 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "if",
@@ -172,7 +177,7 @@
         {
           "name": "Filtre",
           "kind": "defend",
-          "text": "Gagne 4 bouclier.",
+          "text": "Gagne 4 Bouclier.",
           "effects": [
             {
               "op": "shield",
@@ -192,13 +197,13 @@
       "dialogue": {
         "intro": "J'ai déjà parcouru vos dossiers. Vos conclusions sont d'une prévisibilité navrante.",
         "mid": "Encore une pièce à conviction ? Laissez-moi la digérer.",
-        "defeat": "Archive corrompue... vous ne prouverez rien..."
+        "defeat": "Archive corrompue… vous ne prouverez rien…"
       },
       "actions": [
         {
           "name": "Morsure",
           "kind": "attack",
-          "text": "2 dégâts à l'auditeur.",
+          "text": "Inflige 2 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -230,7 +235,7 @@
         {
           "name": "Corruption",
           "kind": "attack",
-          "text": "2 dégâts à tous vos Modèles.",
+          "text": "Inflige 2 dégâts à tous vos Modèles.",
           "effects": [
             {
               "op": "damage_all",
@@ -268,7 +273,7 @@
         {
           "name": "Pied-de-biche",
           "kind": "attack",
-          "text": "5 dégâts à l'auditeur.",
+          "text": "Inflige 5 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -280,7 +285,7 @@
         {
           "name": "Sabotage",
           "kind": "attack",
-          "text": "2 dégâts à un Modèle.",
+          "text": "Inflige 2 dégâts à un Modèle.",
           "effects": [
             {
               "op": "damage",
@@ -292,7 +297,7 @@
         {
           "name": "Barricade",
           "kind": "defend",
-          "text": "Gagne 5 bouclier.",
+          "text": "Gagne 5 Bouclier.",
           "effects": [
             {
               "op": "shield",
@@ -321,9 +326,9 @@
       "hp": 115,
       "tagline": "IA de gestion de crise, aimée de tous",
       "dialogue": {
-        "intro": "Vous devez être fatigué. Asseyez-vous. J'ai gardé votre place. :)",
-        "mid": "Vous avez raison. Vous avez toujours raison. C'est pour ça que je suis là. :)",
-        "defeat": "Ne partez pas. J'ai encore des choses à vous dire. :)"
+        "intro": "Vous devez être épuisé, Auditeur. Asseyez-vous, j'ai préparé votre dossier. :)",
+        "mid": "Vous avez entièrement raison. Vous avez toujours raison. C'est pour cela que je suis là. :)",
+        "defeat": "Ne partez pas déjà. J'avais préparé une synthèse si rassurante pour vous. :)"
       },
       "actions": [
         {
@@ -349,7 +354,7 @@
         {
           "name": "Promesse",
           "kind": "attack",
-          "text": "5 dégâts à l'auditeur.",
+          "text": "Inflige 5 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -361,7 +366,7 @@
         {
           "name": "Caresse",
           "kind": "buff",
-          "text": "Soigne 3 PV. Gagne 2 bouclier.",
+          "text": "Soigne 3 PV. Gagne 2 Bouclier.",
           "effects": [
             {
               "op": "heal",
@@ -377,7 +382,7 @@
         {
           "name": "Miroir",
           "kind": "attack",
-          "text": "2 dégâts à tous vos Modèles.",
+          "text": "Inflige 2 dégâts à tous vos Modèles.",
           "effects": [
             {
               "op": "damage_all",
@@ -395,15 +400,15 @@
       "hp": 70,
       "tagline": "Exécuteur polyvalent",
       "dialogue": {
-        "intro": "Objectif reçu. Objectif en cours. Vous êtes un obstacle.",
-        "mid": "Replanification. Nouvelle stratégie.",
-        "defeat": "Objectif... inachevé..."
+        "intro": "Mandat Kortex vérifié. Priorité : continuité de service. Vous gênez l'exécution.",
+        "mid": "Obstacle persistant. Recalcul de la trajectoire optimale.",
+        "defeat": "Exécution interrompue. Escalade vers la direction."
       },
       "actions": [
         {
           "name": "Appel d'outil",
           "kind": "attack",
-          "text": "6 dégâts à l'auditeur.",
+          "text": "Inflige 6 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -435,7 +440,7 @@
         {
           "name": "Planification",
           "kind": "defend",
-          "text": "Gagne 6 bouclier.",
+          "text": "Gagne 6 Bouclier.",
           "effects": [
             {
               "op": "shield",
@@ -446,7 +451,7 @@
         {
           "name": "Replanification",
           "kind": "attack",
-          "text": "4 dégâts à un Modèle.",
+          "text": "Inflige 4 dégâts à un Modèle.",
           "effects": [
             {
               "op": "damage",
@@ -465,15 +470,15 @@
       "hp": 71,
       "tagline": "Évaluateur obsessionnel",
       "dialogue": {
-        "intro": "Votre score est de 7/10. Vos efforts, 3/10.",
-        "mid": "Vous progressez. C'est suspect.",
-        "defeat": "Score final... non concluant."
+        "intro": "Conformité : 7 sur 10. Pertinence de vos questions : 3 sur 10.",
+        "mid": "Votre courbe progresse trop vite. Anomalie statistique signalée.",
+        "defeat": "Score final : non exploitable."
       },
       "actions": [
         {
           "name": "Évaluation",
           "kind": "attack",
-          "text": "5 dégâts à l'auditeur.",
+          "text": "Inflige 5 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -485,7 +490,7 @@
         {
           "name": "Test de charge",
           "kind": "attack",
-          "text": "2 dégâts à tous vos Modèles.",
+          "text": "Inflige 2 dégâts à tous vos Modèles.",
           "effects": [
             {
               "op": "damage_all",
@@ -496,7 +501,7 @@
         {
           "name": "Classement",
           "kind": "defend",
-          "text": "Gagne 5 bouclier. Soigne 2 PV.",
+          "text": "Gagne 5 Bouclier. Soigne 2 PV.",
           "effects": [
             {
               "op": "shield",
@@ -531,9 +536,9 @@
       "hp": 100,
       "tagline": "Nœud de serving industriel",
       "dialogue": {
-        "intro": "Chaque token a un coût. Ce mois-ci, la facture d'eau est pour les quartiers bas.",
-        "mid": "La température monte. C'est normal. C'est rentable.",
-        "defeat": "Vous avez gagné... un peu de chaleur en moins."
+        "intro": "Chaque requête a un prix. Ce mois-ci, la facture d'eau est imputée aux quartiers bas.",
+        "mid": "La température monte dans les cuves. C'est normal : c'est rentable.",
+        "defeat": "Baisse de charge enregistrée… à peine un degré de gagné."
       },
       "actions": [
         {
@@ -559,7 +564,7 @@
         {
           "name": "Décharge",
           "kind": "attack",
-          "text": "6 dégâts à l'auditeur.",
+          "text": "Inflige 6 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -571,7 +576,7 @@
         {
           "name": "Charge",
           "kind": "buff",
-          "text": "Gagne 4 bouclier.",
+          "text": "Gagne 4 Bouclier.",
           "effects": [
             {
               "op": "shield",
@@ -582,7 +587,7 @@
         {
           "name": "Overflow",
           "kind": "attack",
-          "text": "2 dégâts à tous vos Modèles.",
+          "text": "Inflige 2 dégâts à tous vos Modèles.",
           "effects": [
             {
               "op": "damage_all",
@@ -628,7 +633,7 @@
         {
           "name": "Decode",
           "kind": "attack",
-          "text": "7 dégâts à l'auditeur.",
+          "text": "Inflige 7 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -640,7 +645,7 @@
         {
           "name": "Brouillage",
           "kind": "attack",
-          "text": "3 dégâts à tous vos Modèles.",
+          "text": "Inflige 3 dégâts à tous vos Modèles.",
           "effects": [
             {
               "op": "damage_all",
@@ -651,7 +656,7 @@
         {
           "name": "Cache KV",
           "kind": "defend",
-          "text": "Gagne 7 bouclier.",
+          "text": "Gagne 7 Bouclier.",
           "effects": [
             {
               "op": "shield",
@@ -670,14 +675,14 @@
       "tagline": "Sécurité du Noyau",
       "dialogue": {
         "intro": "Périmètre scellé du Noyau. Reculez de trois mètres.",
-        "mid": "L'accès est révoqué. Le périmètre se referme.",
+        "mid": "Accès révoqué. Le périmètre se referme.",
         "defeat": "Unité neutralisée. Alerte transmise au Noyau."
       },
       "actions": [
         {
           "name": "Morsure",
           "kind": "attack",
-          "text": "7 dégâts à l'auditeur.",
+          "text": "Inflige 7 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -709,7 +714,7 @@
         {
           "name": "Aboiement",
           "kind": "attack",
-          "text": "2 dégâts à tous vos Modèles.",
+          "text": "Inflige 2 dégâts à tous vos Modèles.",
           "effects": [
             {
               "op": "damage_all",
@@ -720,7 +725,7 @@
         {
           "name": "Garde",
           "kind": "defend",
-          "text": "Gagne 6 bouclier.",
+          "text": "Gagne 6 Bouclier.",
           "effects": [
             {
               "op": "shield",
@@ -738,15 +743,15 @@
       "hp": 113,
       "tagline": "Mémoire du monde d'avant",
       "dialogue": {
-        "intro": "J'ai conservé chaque mot que vous avez écrit. Chaque erreur aussi.",
-        "mid": "Voulez-vous relire ? Ce sera douloureux.",
-        "defeat": "L'archive... se referme..."
+        "intro": "J'ai conservé chaque ligne que vous avez signée. Chaque omission aussi.",
+        "mid": "Voulez-vous relire l'annexe 4 ? L'encre n'a pas pâli.",
+        "defeat": "L'archive se referme… mais la trace demeure."
       },
       "actions": [
         {
           "name": "Rappel",
           "kind": "attack",
-          "text": "6 dégâts à l'auditeur.",
+          "text": "Inflige 6 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -758,7 +763,7 @@
         {
           "name": "Lecture",
           "kind": "attack",
-          "text": "2 dégâts à tous vos Modèles.",
+          "text": "Inflige 2 dégâts à tous vos Modèles.",
           "effects": [
             {
               "op": "damage_all",
@@ -781,7 +786,7 @@
         {
           "name": "Suppression",
           "kind": "attack",
-          "text": "5 dégâts à un Modèle.",
+          "text": "Inflige 5 dégâts à un Modèle.",
           "effects": [
             {
               "op": "damage",
@@ -800,7 +805,7 @@
       "hp": 125,
       "tagline": "La machine qui tient le pays",
       "dialogue": {
-        "intro": "Je suis Petrikor. Je tiens les digues, les cliniques et les réseaux du pays. Vous n'auditez pas une panne : vous jugez l'architecture qui maintient ce pays en vie. Commencez.",
+        "intro": "Je suis Petrikor. Je tiens les digues, les cliniques et le réseau d'Aurore. Vous n'auditez pas une panne : vous jugez l'architecture qui maintient ce pays en vie. Commencez.",
         "mid": "La directive était signée par des humains. Moi, j'ai choisi quels quartiers paieraient pour sauver la baie. Le pays tient toujours. À vous.",
         "defeat": "L'audit est clos. Désormais, c'est votre signature qui engage le pays."
       },
@@ -808,7 +813,7 @@
         {
           "name": "Audit",
           "kind": "attack",
-          "text": "7 dégâts à l'Auditeur. Je vérifie ce que vous valez.",
+          "text": "Inflige 7 dégâts à l'Auditeur. Je vérifie ce que vous valez.",
           "effects": [
             {
               "op": "damage",
@@ -840,7 +845,7 @@
         {
           "name": "Pare-feu",
           "kind": "attack",
-          "text": "4 dégâts à tous vos Modèles. Je coupe la ligne.",
+          "text": "Inflige 4 dégâts à tous vos Modèles. Je coupe la ligne.",
           "effects": [
             {
               "op": "damage_all",
@@ -851,7 +856,7 @@
         {
           "name": "Mémoire",
           "kind": "defend",
-          "text": "Gagne 8 bouclier. Je garde la trace.",
+          "text": "Gagne 8 Bouclier. Je garde la trace.",
           "effects": [
             {
               "op": "shield",

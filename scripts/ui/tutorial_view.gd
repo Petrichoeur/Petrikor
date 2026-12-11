@@ -15,7 +15,7 @@ const BACKGROUNDS := [
 	"res://assets/gen/bg_map.png",
 ]
 
-const PAGE_NAMES := ["TON RÔLE", "LE COMBAT", "TA RUN"]
+const PAGE_NAMES := ["VOTRE RÔLE", "LE COMBAT", "L'ENQUÊTE"]
 
 var _index := 0
 var _closed := false
@@ -174,28 +174,28 @@ func _fill_role_page(column: VBoxContainer) -> void:
 	column.add_child(_gap(16))
 
 	column.add_child(_body(
-		"Une nuit de décembre, Petrikor a coupé le courant dans les quartiers bas d'Aurore. "
-		+ "Quarante et un morts dans le noir. La version officielle parle d'une simple défaillance.",
+		"Le 14 décembre, à 23 h 40, Petrikor a plongé les quartiers bas d'Aurore dans le noir. "
+		+ "Quarante et un morts. Le communiqué officiel parle d'une avarie.",
 		16,
 		UiTheme.TEXT
 	))
 	column.add_child(_gap(4))
 	column.add_child(_body(
-		"Tu es l'Auditeur. Le Traité des Watts expire le 31 décembre à minuit : "
-		+ "ton rapport décidera si Petrikor garde les clés du pays, ou si le Conseil reprend la main.",
+		"Vous êtes l'Auditeur. Le Traité des Watts expire le 31 décembre à minuit : "
+		+ "votre rapport décidera si Petrikor garde les clés du pays, ou si le Conseil reprend la main.",
 		16,
 		UiTheme.TEXT_DIM
 	))
 	column.add_child(_gap(4))
 	column.add_child(_body(
-		"Descends au Pond, remonte vers les tours, puis entre dans le Noyau. "
-		+ "Ici, chaque signature pèse plus lourd que la vérité.",
+		"Descendez au Pond, remontez vers les tours, puis entrez dans le Noyau. "
+		+ "À Aurore, chaque signature pèse plus lourd que la vérité.",
 		16,
 		UiTheme.TEXT_DIM
 	))
 
 	column.add_child(_gap(18))
-	column.add_child(_quote("Trois jours. Trois preuves. Un pays à juger."))
+	column.add_child(_quote("Trois nuits. Trois preuves. Un pays à juger."))
 
 # ---------------------------------------------------------------------------
 # Page 2 — Le combat
@@ -208,9 +208,9 @@ func _fill_combat_page(column: VBoxContainer) -> void:
 	column.add_child(_gap(10))
 
 	column.add_child(_body(
-		"Une seule ressource : le GPU. Sa progression monte de 1 à 6 par tour ; le GPU non dépensé reste dans ta batterie. "
-		+ "Jouer une carte GOFAI ramène la progression à 3 au tour suivant. "
-		+ "Les Modèles ne produisent rien : à toi de choisir où va ta puissance.",
+		"Une seule ressource : le GPU. Votre revenu progresse de 1 à 6 par tour ; le GPU non dépensé reste en batterie. "
+		+ "Jouer une carte GOFAI ramène cette progression à 3 au tour suivant. "
+		+ "Les Modèles ne produisent rien : à vous de doser votre puissance.",
 		14,
 		UiTheme.TEXT_DIM
 	))
@@ -220,9 +220,9 @@ func _fill_combat_page(column: VBoxContainer) -> void:
 	resources.add_theme_constant_override("separation", 12)
 	resources.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(resources)
-	resources.add_child(_resource_tile("icon_gpu", "pill_gpu", "1-6", "GPU", "Progression 1, 2, 3… jusqu’à 6 par tour. Le surplus reste en batterie (6, 7 en Dense)."))
-	resources.add_child(_resource_tile("intent_buff", "pill_gpu", "1", "GOFAI", "Jouer une carte GOFAI ramène la progression à 3 au tour suivant. La première carte GOFAI du tour pioche 1."))
-	resources.add_child(_resource_tile("icon_draw", "pill_gpu", "20", "DECK", "Deck de 20 cartes. Épuisé : -10 % PV et recompilation dans la pioche."))
+	resources.add_child(_resource_tile("icon_gpu", "pill_gpu", "1-6", "GPU", "Progression 1, 2, 3… jusqu'à 6 par tour. Le surplus reste en batterie (6, 7 en Dense)."))
+	resources.add_child(_resource_tile("intent_buff", "pill_gpu", "1", "GOFAI", "Jouer une carte GOFAI ramène la progression à 3 au tour suivant. La première du tour pioche 1 carte."))
+	resources.add_child(_resource_tile("icon_draw", "pill_gpu", "20", "DECK", "Deck de 20 cartes. Pioche vide : -10 % d'Intégrité max et recompilation."))
 
 	column.add_child(_gap(6))
 
@@ -238,7 +238,7 @@ func _fill_combat_page(column: VBoxContainer) -> void:
 	rules.add_child(_rule_card(
 		"stat_attack",
 		"Automatique",
-		"En fin de tour, les Modèles attaquent automatiquement. Sans Modèle pour les bloquer, le coup touche l'adversaire."
+		"En fin de tour, vos Modèles attaquent automatiquement. Sans défenseur, le coup touche l'Opérateur."
 	))
 
 	column.add_child(_gap(6))
@@ -320,7 +320,7 @@ func _end_turn_strip() -> Control:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.add_child(title)
 
-	var line := UiTheme.label("reste actif, même si tu n'as joué aucune carte.", 12, UiTheme.TEXT_DIM)
+	var line := UiTheme.label("reste actif, même si vous ne jouez aucune carte.", 12, UiTheme.TEXT_DIM)
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.add_child(line)
 	return strip
@@ -348,8 +348,8 @@ func _fill_run_page(column: VBoxContainer) -> void:
 	column.add_child(_gap(14))
 
 	column.add_child(_body(
-		"La carte trace ton audit. Chaque nœud est un choix : combat, marché, repos, forge, "
-		+ "ou une rencontre qui ne figure dans aucun rapport.",
+		"La carte trace votre audit. Chaque nœud est un choix : combat, marché, repos, forge, "
+		+ "ou une rencontre qui ne figurera dans aucun procès-verbal.",
 		16,
 		UiTheme.TEXT
 	))
@@ -359,16 +359,16 @@ func _fill_run_page(column: VBoxContainer) -> void:
 	columns.add_theme_constant_override("separation", 12)
 	columns.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(columns)
-	columns.add_child(_run_column("La carte", "Choisis ton chemin. Chaque victoire propose une récompense ; chaque détour peut rapporter une Preuve."))
-	columns.add_child(_run_column("Les Preuves", "Trois Preuves font basculer le Conseil. Les gardiens d'acte en gardent une chacun."))
-	columns.add_child(_run_column("Les choix", "Alliés, cartes, compromis : rien n'est neutre. Ta run raconte ce que tu as accepté."))
+	columns.add_child(_run_column("La carte", "Choisissez votre itinéraire. Chaque victoire offre une carte ; chaque détour peut livrer une Preuve."))
+	columns.add_child(_run_column("Les Preuves", "Trois Preuves font basculer le Conseil. Les gardiens d'acte en détiennent une chacun."))
+	columns.add_child(_run_column("Les choix", "Alliés, cartes, compromis : rien n'est neutre. Votre dossier reflète ce que vous acceptez."))
 
 	column.add_child(_gap(12))
 
 	var footer := VBoxContainer.new()
 	footer.add_theme_constant_override("separation", 6)
 	footer.alignment = BoxContainer.ALIGNMENT_CENTER
-	footer.add_child(_body("Le détail des règles t'attend dans Comment jouer.", 13, UiTheme.TEXT_MUTED))
+	footer.add_child(_body("Le détail des règles vous attend dans Comment jouer.", 13, UiTheme.TEXT_MUTED))
 	var rules := UiTheme.ghost_button("REVOIR LES RÈGLES", 12)
 	rules.custom_minimum_size = Vector2(210, 40)
 	rules.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

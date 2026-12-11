@@ -171,7 +171,7 @@ Services distribués, masques et magenta.
 | `moe_tactic_fusion_d_experts` | Fusion d'experts | 2 | — | commune | 5 / 6 | +3 ATQ à tous tes Modèles. Pioche 1 carte. | `m_fusion_experts` |
 | `moe_tactic_recrutement` | Recrutement | 2 | — | commune | 6 / 6 | Invoque deux Quorum 32x2B. | `recrutement` |
 | `moe_tactic_surcharge` | Surcharge | 1 | — | commune | 3.5 / 4 | +2 ATQ et +2 VIE à un Modèle allié. | `surcharge` |
-| `moe_tactic_balayage` | Balayage | 2 | — | commune | 4.8 / 6 | 4 dégâts à tous les Modèles ennemis. 2 dégâts à l'adversaire. | `balayage` |
+| `moe_tactic_balayage` | Balayage | 2 | — | commune | 5.3 / 6 | 4 dégâts à tous les Modèles ennemis. 3 dégâts à l'adversaire. | `balayage` |
 | `moe_tactic_contre_mesure` | Contre-mesure | 2 | — | commune | 4.5 / 6 | Étourdit un Modèle ennemi. Pioche 1 carte. | `n_contre_mesure` |
 | `moe_tactic_requete_distribuee` | Requête distribuée | 1 | — | commune | 3 / 4 | 3 dégâts à un Modèle ennemi ou à l'adversaire. | `—` |
 | `moe_tactic_tribune` | Prise de parole | 2 | — | rare | 6 / 6 | Pioche 3 cartes. | `—` |
@@ -313,7 +313,7 @@ Archives, bois, laiton et vert.
 | `gofai_tactic_essaim_d_archives` | Essaim d'archives | 3 | — | rare | 9 / 8 | Invoque trois Index 2B. | `n_essaim` |
 | `gofai_tactic_deduction` | Déduction | 1 | — | commune | 3.5 / 4 | Pioche 1 carte. Gagne 3 bouclier. | `—` |
 | `gofai_tactic_refutation` | Réfutation | 2 | — | commune | 4.5 / 6 | Étourdit un Modèle ennemi. Pioche 1 carte. | `—` |
-| `gofai_tactic_recusation` | Récusation | 2 | — | commune | 6 / 6 | 4 dégâts à un Modèle ennemi. 2 dégâts à l'adversaire. | `—` |
+| `gofai_tactic_recusation` | Récusation | 2 | — | commune | 7 / 6 | 4 dégâts à un Modèle ennemi. 4 dégâts à l'adversaire. | `—` |
 | `gofai_tactic_quarantaine` | Quarantaine | 2 | — | rare | 6.5 / 6 | Détruis un Modèle ennemi. Gagne 3 bouclier. | `—` |
 | `gofai_tactic_recursion` | Récursion | 2 | — | commune | 5.5 / 6 | 5 dégâts à un Modèle ennemi. Gagne 1 bouclier. | `—` |
 | `gofai_tactic_preuve_par_l_absurde` | Preuve par l'absurde | 2 | — | rare | 9 / 6 * | Coût : détruis un de tes Modèles. Détruis un Modèle ennemi. Pioche 2 cartes. | `—` |
@@ -470,7 +470,7 @@ Répartition : 11 Modèles, 4 Améliorations, 5 Tactiques. Coûts : 7 cartes à 
 | 1 | Routage expert | Amélioration | 2 |
 | 1 | Jury de pairs | Amélioration | 2 |
 | 1 | Requête distribuée | Tactique | 1 |
-| 1 | Consensus | Tactique | 2 |
+| 1 | Balayage | Tactique | 2 |
 | 1 | Division | Tactique | 2 |
 | 1 | Prise de parole | Tactique | 2 |
 | 1 | Triage | Tactique | 2 |

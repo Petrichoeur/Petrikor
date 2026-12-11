@@ -8,7 +8,7 @@ extends Control
 signal buy(index: int)
 signal leave
 
-const HELPFUL_LINE := "Les FLOPS servent uniquement au marché. Achète des cartes pour ton deck, ou paie un service."
+const HELPFUL_LINE := "Les FLOPs se dépensent au marché de Cimier. Achetez des cartes pour votre collection ou un service au comptoir."
 
 var _run: RunState
 var _offers: Array = []
@@ -100,7 +100,7 @@ func _balance_plate() -> Control:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", -1)
 	column.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	column.add_child(UiTheme.label("TON SOLDE", 11, UiTheme.TEXT_MUTED, "bold"))
+	column.add_child(UiTheme.label("VOTRE SOLDE", 11, UiTheme.TEXT_MUTED, "bold"))
 	var value := HBoxContainer.new()
 	value.add_theme_constant_override("separation", 7)
 	value.add_child(UiTheme.number(str(_run.flops), 32, UiTheme.AMBER))
@@ -227,7 +227,7 @@ func _card_offer(index: int, number: int, offer: Dictionary) -> Control:
 	if sold:
 		reason_text = "Déjà vendu."
 	elif missing > 0:
-		reason_text = "Il te manque %d FLOPS." % missing
+		reason_text = "Il vous manque %d FLOPs." % missing
 		reason_color = UiTheme.RED
 	else:
 		reason_text = "Après achat : %d FLOPS." % (_run.flops - price)
@@ -248,7 +248,7 @@ func _services_panel() -> Control:
 
 	column.add_child(_section_label("Services", UiTheme.AMBER))
 	column.add_child(UiTheme.heading("Le comptoir", 22))
-	column.add_child(UiTheme.wrapped("Sorel répare ton intégrité et allège ton deck.", 12, UiTheme.TEXT_MUTED))
+	column.add_child(UiTheme.wrapped("Sorel répare votre Intégrité et allège votre deck.", 12, UiTheme.TEXT_MUTED))
 	column.add_child(UiTheme.divider(Color(0.72, 0.56, 0.30, 0.36)))
 
 	var scroll := ScrollContainer.new()
@@ -293,7 +293,7 @@ func _service_offer(index: int, offer: Dictionary) -> Control:
 	elif sold:
 		reason_text = "Déjà vendu."
 	elif missing > 0:
-		reason_text = "Il te manque %d FLOPS." % missing
+		reason_text = "Il vous manque %d FLOPs." % missing
 		reason_color = UiTheme.RED
 
 	var column := VBoxContainer.new()
@@ -345,7 +345,7 @@ func _service_copy(kind: String, offer: Dictionary) -> Dictionary:
 		"remove", "remove_card", "purge":
 			return {
 				"title": "Retrait de carte",
-				"effect": "Retire une carte de ton deck.",
+				"effect": "Retire une carte de votre deck.",
 				"icon": "icon_discard",
 			}
 	var fallback_title := str(offer.get("name", "Service du dépôt"))
@@ -361,7 +361,7 @@ func _footer() -> Control:
 	var status := VBoxContainer.new()
 	status.add_theme_constant_override("separation", 1)
 	status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	status.add_child(UiTheme.label("Il te reste %d FLOPS." % _run.flops, 15, UiTheme.TEXT_DIM, "medium"))
+	status.add_child(UiTheme.label("Il vous reste %d FLOPs." % _run.flops, 15, UiTheme.TEXT_DIM, "medium"))
 	status.add_child(UiTheme.label("Les achats sont immédiats et définitifs.", 12, UiTheme.TEXT_MUTED))
 	row.add_child(status)
 	row.add_child(UiTheme.spacer())

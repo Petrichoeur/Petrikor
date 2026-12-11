@@ -205,7 +205,7 @@ func _build_left() -> Control:
 		column.add_child(row)
 	column.add_child(UiTheme.vspacer())
 	column.add_child(UiTheme.divider())
-	var hint := UiTheme.wrapped("Clique un sceau ou une carte pour t'y rendre. Flèches + Entrée au clavier. Le centre mène au Gardien ; les anneaux extérieurs sont des détours plus risqués, mieux payés.", 10, UiTheme.TEXT_MUTED, LEFT_W - 40)
+	var hint := UiTheme.wrapped("Cliquez un sceau ou une carte pour avancer (flèches + Entrée). La route de gauche est la principale ; celle de droite est un détour plus risqué, mieux payé.", 10, UiTheme.TEXT_MUTED, LEFT_W - 40)
 	hint.max_lines_visible = 7
 	column.add_child(hint)
 	return frame
@@ -710,13 +710,13 @@ func _node_label(node_type: String) -> String:
 
 func _node_description(node_type: String) -> String:
 	match node_type:
-		"combat": return "Un Opérateur ennemi garde cette couche. Combat standard."
-		"elite": return "Un adversaire d'élite. Combat difficile, mais meilleure paie."
-		"event": return "Un choix narratif. Il déplace ton Empreinte, ton Emprise ou tes Preuves."
-		"market": return "Dépenser des FLOPs en cartes et en artefacts."
-		"rest": return "Récupérer de la santé, refroidir l'Empreinte ou réduire l'Emprise."
-		"forge": return "Retirer définitivement une carte de ton deck."
-		"boss": return "Le gardien de l'acte. Le vaincre révèle une Preuve."
+		"combat": return "Un Opérateur ennemi garde ce secteur. Combat standard."
+		"elite": return "Un adversaire d'élite. Combat exigeant, mais carte rare et FLOPs accrus."
+		"event": return "Une rencontre d'enquête. Vos choix pèsent sur votre Empreinte, votre Emprise ou vos Preuves."
+		"market": return "Le comptoir de Sorel : dépensez vos FLOPs en cartes ou en soins."
+		"rest": return "Reprenez souffle, réduisez votre Empreinte ou allégez votre Emprise."
+		"forge": return "Retirez définitivement une carte de votre deck."
+		"boss": return "Le gardien de l'acte. Le vaincre verse une Preuve au dossier."
 	return ""
 
 func _node_color(node_type: String) -> Color:
@@ -1001,10 +1001,11 @@ class MapCanvas extends Control:
 					continue
 				var from: Vector2 = entry["pos"]
 				var to: Vector2 = target["pos"]
+				var points := _edge_points(from, to)
 				var on_route := _route_edges.has(_edge_key(str(entry["id"]), str(next_id)))
 				var main_edge := bool(node.get("main", false)) and bool(target["node"].get("main", false))
 				if main_edge:
-					draw_line(from, to, Color(0.62, 0.47, 0.20, 0.30), 7.0, true)
+					draw_polyline(points, Color(0.62, 0.47, 0.20, 0.30), 7.0, true)
 				var color := Color(0.32, 0.25, 0.16, 0.55)
 				var width := 2.0
 				if run.visited.has(str(entry["id"])):
@@ -1012,24 +1013,40 @@ class MapCanvas extends Control:
 				if run.reachable.has(str(entry["id"])):
 					color = Color(0.92, 0.74, 0.38, 1.0)
 					width = 3.0
-					draw_line(from, to, Color(0.95, 0.72, 0.30, 0.16), 7.0, true)
+					draw_polyline(points, Color(0.95, 0.72, 0.30, 0.16), 7.0, true)
 				if on_route:
-					draw_line(from, to, Color(1.0, 0.88, 0.52, 0.20), 11.0, true)
+					draw_polyline(points, Color(1.0, 0.88, 0.52, 0.20), 11.0, true)
 					color = Color(1.0, 0.93, 0.66, 1.0)
 					width = 3.8
-				draw_line(from, to, color, width, true)
-				_draw_arrow(from, to, color, 1.25 if on_route else 1.0)
+				draw_polyline(points, color, width, true)
+				_draw_arrow(points, color, 1.25 if on_route else 1.0)
 				draw_circle(to, 3.0, color)
 
-	func _draw_arrow(from: Vector2, to: Vector2, color: Color, scale: float = 1.0) -> void:
-		var direction := (to - from).normalized()
+	func _edge_points(from: Vector2, to: Vector2) -> PackedVector2Array:
+		if abs(from.x - to.x) < 2.0:
+			return PackedVector2Array([from, to])
+		# The two cross-edges of a diamond bow in opposite directions, so the
+		# choice reads as two distinct routes instead of a single X.
+		var bow := -17.0 if from.x < to.x else 17.0
+		var control := from.lerp(to, 0.5) + Vector2(0, bow)
+		var points := PackedVector2Array()
+		for step in range(13):
+			var t := float(step) / 12.0
+			var inv := 1.0 - t
+			points.append(from * inv * inv + control * 2.0 * inv * t + to * t * t)
+		return points
+
+	func _draw_arrow(points: PackedVector2Array, color: Color, arrow_scale: float = 1.0) -> void:
+		if points.size() < 2:
+			return
+		var index := clampi(int(round(float(points.size() - 1) * 0.62)), 1, points.size() - 1)
+		var direction := (points[index] - points[index - 1]).normalized()
 		if direction == Vector2.ZERO:
 			return
 		var side := Vector2(-direction.y, direction.x)
-		var mid := from.lerp(to, 0.60)
-		var tip := mid + direction * 5.5 * scale
-		var base := mid - direction * 3.5 * scale
-		var triangle := PackedVector2Array([tip, base + side * 4.0 * scale, base - side * 4.0 * scale])
+		var tip := points[index] + direction * 5.5 * arrow_scale
+		var base := points[index] - direction * 3.5 * arrow_scale
+		var triangle := PackedVector2Array([tip, base + side * 4.0 * arrow_scale, base - side * 4.0 * arrow_scale])
 		draw_colored_polygon(triangle, color)
 
 	func _find(node_id):

@@ -286,7 +286,7 @@ func _build_footer() -> Control:
 	footer.add_theme_constant_override("separation", 8)
 	banner.add_child(footer)
 
-	var hint := UiTheme.label("Survole pour l'aperçu · clique pour sélectionner.", 10, UiTheme.TEXT_MUTED)
+	var hint := UiTheme.label("Survolez pour l'aperçu · cliquez pour sélectionner.", 10, UiTheme.TEXT_MUTED)
 	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	footer.add_child(hint)
 	footer.add_child(UiTheme.spacer())
@@ -381,7 +381,7 @@ func _rebuild_deck() -> void:
 	if _deck.is_empty():
 		_deck_grid.columns = 1
 		var empty := UiTheme.wrapped(
-			"Ton deck est vide.\nSélectionne des cartes dans la collection puis utilise AJOUTER.",
+			"Votre deck est vide.\nSélectionnez des cartes dans votre collection puis cliquez sur AJOUTER.",
 			12, UiTheme.TEXT_MUTED, 300
 		)
 		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -480,7 +480,10 @@ func _refresh_preview() -> void:
 		stats.add_child(UiTheme.badge("VIE %d" % inst.health(), UiTheme.CYAN, 9))
 		_preview_holder.add_child(stats)
 
-	var rules := UiTheme.wrapped(inst.text(), 12, UiTheme.TEXT_DIM, 270)
+	var rule_body := inst.text().strip_edges()
+	if rule_body.is_empty() and inst.is_model():
+		rule_body = "Modèle standard."
+	var rules := UiTheme.wrapped(rule_body, 12, UiTheme.TEXT_DIM, 270)
 	rules.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rules.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	rules.custom_minimum_size = Vector2(0, 60)
@@ -518,7 +521,7 @@ func _preview_placeholder() -> void:
 	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_preview_holder.add_child(mark)
 	var text := UiTheme.wrapped(
-		"Survole une carte de la collection ou de ton deck pour la lire entièrement.\n\nClique pour la sélectionner, puis AJOUTER ou RETIRER.",
+		"Survolez une carte de votre collection ou de votre deck pour la lire entièrement.\n\nCliquez pour la sélectionner, puis AJOUTER ou RETIRER.",
 		11, UiTheme.TEXT_MUTED, 270
 	)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

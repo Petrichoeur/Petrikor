@@ -31,7 +31,7 @@ petrikor/
       combat_state.gd         # table, tours, attaques, ennemis
       content_db.gd           # ennemis, événements, histoire
       run_state.gd            # collection, deck 20, parcours, upgrades, sauvegarde
-      map_generator.gd        # parcours 8 couches, 3 voies, sans croisement
+      map_generator.gd        # parcours 8 couches, 2 choix par couche
     ui/
       ui_theme.gd             # jetons, polices, widgets
       card_view.gd            # carte avec cadre + régions mesurées, halo d'upgrade
@@ -110,7 +110,7 @@ Cibles : `operator`, `enemy_model`, `random_enemy_model`, `enemy_model_or_operat
 
 ### Parcours d'acte
 
-`MapGenerator.generate(act, rng)` produit un acte en **8 couches** et **3 voies** (colonnes 0, 1, 2). Chaque couche contient 2 ou 3 nœuds, sauf la dernière (un seul Gardien). La colonne centrale existe sur toutes les couches et forme la route principale ; les voies extérieures sont des détours optionnels (élite, marché, forge, repos) qui se replient sur le centre.
+`MapGenerator.generate(act, rng)` produit un acte en **8 couches** et **2 sceaux** par couche (colonnes 0 = route principale, 2 = détour). Chaque nœud ouvre sur les **deux sceaux de la couche suivante** : le joueur choisit réellement à chaque palier. Les arêtes croisées sont dessinées en losange (deux courbes opposées) et convergent sur le Gardien unique de la dernière couche (15 nœuds par acte).
 
 Règles de génération :
 - arêtes uniquement vers la couche suivante ; une voie se conserve, ou ouvre **au plus une** sortie vers la voie de droite ;
@@ -130,6 +130,7 @@ Règles de génération :
 - `base_income_for_turn(turn, resource)`, `income_for_turn(turn, resource)`, `current_income(resource)` et `next_income(resource)` exposent la courbe au HUD. `gpu_progress` et `gofai_reset_pending` donnent l'état de progression et le reset armé.
 - `play_card()` : coût GPU, modèle/upgrade/tactique, déclenchement GOFAI (pioche 1 la première fois, reset de progression).
 - `attack_with(model, "operator"|"model", index)` : Garde, riposte, nettoyage.
+- `damage_player(amount, ignore_shield, from_enemy)` : les Gardes vivants absorbent jusqu’à 2 dégâts directs chacun (max 4) avant le bouclier.
 - `end_player_turn()` → `enemy_turn()` : intention résolue du côté ennemi, attaques ennemies, puis nouveau tour.
 - `_draw_one()` : sur pioche vide, **Épuisement** : 10 % des PV max (min. 1) directs, puis recyclage de la défausse ou reconstruction du deck de combat stocké au setup. `exhaustions`, `last_exhaustion_loss`, `exhaustion_damage()` et `deck_size()` alimentent le HUD.
 - `RunState.combat_profile()` : archétype passé à `setup()`.

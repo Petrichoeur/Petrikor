@@ -11,7 +11,7 @@
       },
       "attack": 2,
       "health": 1,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -37,7 +37,7 @@
       },
       "attack": 2,
       "health": 3,
-      "text": "À l'arrivée : gagne 2 bouclier.",
+      "text": "Déploiement : +2 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -63,7 +63,7 @@
       },
       "attack": 3,
       "health": 3,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "common",
       "image_filename": "dense_model_vela_13b.png",
@@ -82,7 +82,7 @@
       },
       "attack": 4,
       "health": 2,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "common",
       "image_filename": "dense_model_kren_8_4_8b.png",
@@ -101,7 +101,7 @@
       },
       "attack": 4,
       "health": 4,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_model_kren_8_4_36b_a4b.png",
@@ -121,7 +121,7 @@
       },
       "attack": 5,
       "health": 5,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_model_kren_8_4_70b.png",
@@ -141,7 +141,7 @@
       },
       "attack": 4,
       "health": 6,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_model_nestseek_v4_1_180b.png",
@@ -160,7 +160,7 @@
       },
       "attack": 7,
       "health": 7,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_model_nestseek_v4_1_1t.png",
@@ -179,7 +179,7 @@
       },
       "attack": 6,
       "health": 6,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_model_nestseek_v3_2_70b.png",
@@ -219,7 +219,7 @@
       },
       "attack": 6,
       "health": 6,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_model_orion_180b.png",
@@ -260,7 +260,7 @@
       },
       "attack": 3,
       "health": 5,
-      "text": "À l'arrivée : gagne 2 bouclier.",
+      "text": "Déploiement : +2 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -286,7 +286,7 @@
       },
       "attack": 5,
       "health": 7,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_model_aurore_2_72b.png",
@@ -347,7 +347,7 @@
       },
       "attack": 3,
       "health": 3,
-      "text": "À l'arrivée : 1 dégât à tous les Modèles ennemis.",
+      "text": "Déploiement : 1 dégât aux Modèles ennemis.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -372,7 +372,7 @@
       },
       "attack": 4,
       "health": 5,
-      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis.",
+      "text": "Déploiement : 2 dégâts aux Modèles ennemis.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -397,7 +397,7 @@
       },
       "attack": 3,
       "health": 4,
-      "text": "À l'arrivée : +1 ATQ à tous tes Modèles.",
+      "text": "Déploiement : +1 ATQ à tous vos Modèles.",
       "effects": [
         {
           "op": "buff",
@@ -445,7 +445,7 @@
       },
       "attack": 3,
       "health": 3,
-      "text": "À l'arrivée : 1 dégât à un Modèle ennemi.",
+      "text": "Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -471,7 +471,7 @@
       },
       "attack": 7,
       "health": 7,
-      "text": "À l'arrivée : 1 dégât à tous les Modèles ennemis.",
+      "text": "Déploiement : 1 dégât aux Modèles ennemis.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -496,7 +496,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +2 VIE.",
+      "text": "Confère +1 ATQ et +2 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "dense_upgrade_quantization_4bit.png",
@@ -521,7 +521,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ.",
+      "text": "Confère +2 ATQ.",
       "effects": [],
       "rarity": "common",
       "image_filename": "dense_upgrade_fine_tuning_supervise.png",
@@ -544,7 +544,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, -1 VIE.",
+      "text": "Confère +3 ATQ et -1 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "dense_upgrade_surchauffe_controlee.png",
@@ -568,7 +568,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +3 VIE. À l'attache : gagne 2 bouclier.",
+      "text": "Confère +3 VIE. Déploiement : +2 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -596,7 +596,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ.",
+      "text": "Confère +3 ATQ.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_upgrade_distillation.png",
@@ -619,7 +619,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +4 VIE.",
+      "text": "Confère +1 ATQ et +4 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "dense_upgrade_elagage_structure.png",
@@ -642,7 +642,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +2 VIE.",
+      "text": "Confère +2 ATQ et +2 VIE.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_upgrade_fusion_de_noyaux.png",
@@ -665,7 +665,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +2 VIE.",
+      "text": "Confère +2 ATQ et +2 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "dense_upgrade_lora_de_combat.png",
@@ -688,7 +688,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +4 VIE.",
+      "text": "Confère +1 ATQ et +4 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "dense_upgrade_blindage_lourd.png",
@@ -712,7 +712,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +1 VIE et Garde.",
+      "text": "Confère +2 ATQ, +1 VIE et Garde.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_upgrade_tete_de_serie.png",
@@ -737,7 +737,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +3 VIE. À l'attache : pioche 1.",
+      "text": "Confère +1 ATQ et +3 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -765,7 +765,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +2 VIE.",
+      "text": "Confère +3 ATQ et +2 VIE.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_upgrade_parallelisme_tensoriel.png",
@@ -788,7 +788,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +7 VIE et Garde.",
+      "text": "Confère +7 VIE et Garde.",
       "effects": [],
       "rarity": "common",
       "image_filename": "dense_upgrade_checkpoint_de_gradient.png",
@@ -813,7 +813,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +4 VIE.",
+      "text": "Confère +2 ATQ et +4 VIE.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "dense_upgrade_cache_de_poids.png",
@@ -836,7 +836,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "3 dégâts à un Modèle ennemi ou à l'adversaire.",
+      "text": "Infligez 3 dégâts (Modèle ou Opérateur).",
       "effects": [
         {
           "op": "damage",
@@ -863,7 +863,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Gagne 6 bouclier.",
+      "text": "Gagnez 6 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -889,7 +889,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Pioche 2 cartes.",
+      "text": "Piochez 2 cartes.",
       "effects": [
         {
           "op": "draw",
@@ -915,7 +915,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "6 dégâts à l'adversaire.",
+      "text": "Infligez 6 dégâts à l'Opérateur ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -942,7 +942,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "+3 ATQ à tous tes Modèles.",
+      "text": "+3 ATQ à tous vos Modèles.",
       "effects": [
         {
           "op": "buff",
@@ -968,7 +968,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Gagne 2 GPU.",
+      "text": "Gagnez 2 GPU.",
       "effects": [
         {
           "op": "resource",
@@ -993,7 +993,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "4 dégâts à l'adversaire. Pioche 1 carte.",
+      "text": "Infligez 4 dégâts à l'Opérateur ennemi. Piochez 1 carte.",
       "effects": [
         {
           "op": "damage",
@@ -1023,7 +1023,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "4 dégâts à un Modèle ennemi. +1 ATQ à tous tes Modèles.",
+      "text": "Infligez 4 dégâts à un Modèle ennemi. +1 ATQ à tous vos Modèles.",
       "effects": [
         {
           "op": "damage",
@@ -1054,7 +1054,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Pioche 2 cartes. Gagne 1 GPU.",
+      "text": "Piochez 2 cartes. Gagnez 1 GPU.",
       "effects": [
         {
           "op": "draw",
@@ -1083,7 +1083,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "6 dégâts à un Modèle ennemi. 2 dégâts à l'adversaire.",
+      "text": "Infligez 6 dégâts à un Modèle ennemi et 2 à l'Opérateur.",
       "effects": [
         {
           "op": "damage",
@@ -1114,7 +1114,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "5 dégâts à tous les Modèles ennemis. 3 dégâts à l'adversaire.",
+      "text": "Infligez 5 dégâts aux Modèles ennemis et 3 à l'Opérateur.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -1144,7 +1144,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Détruis un Modèle ennemi. 2 dégâts à l'adversaire.",
+      "text": "Détruisez un Modèle ennemi et infligez 2 dégâts à l'Opérateur.",
       "effects": [
         {
           "op": "destroy",
@@ -1173,7 +1173,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Coût : perds 4 PV. 5 dégâts à tous les Modèles ennemis. 2 dégâts à l'adversaire.",
+      "text": "Sacrifice : perdez 4 Intégrité. Infligez 5 dégâts aux Modèles ennemis et 2 à l'Opérateur.",
       "effects": [
         {
           "op": "damage",
@@ -1214,7 +1214,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Coût : détruis un de tes Modèles. +4 ATQ et +1 VIE à tous tes autres Modèles. Pioche 1 carte.",
+      "text": "Sacrifice : détruisez un Modèle allié. +4 ATQ et +1 VIE à vos autres Modèles. Piochez 1 carte.",
       "effects": [
         {
           "op": "destroy",
@@ -1253,7 +1253,7 @@
       },
       "attack": 1,
       "health": 2,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -1278,7 +1278,7 @@
       },
       "attack": 2,
       "health": 2,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "common",
       "image_filename": "moe_model_essaim_8x1_5b.png",
@@ -1298,7 +1298,7 @@
       },
       "attack": 3,
       "health": 3,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "common",
       "image_filename": "moe_model_kren_moe_8x8b.png",
@@ -1318,7 +1318,7 @@
       },
       "attack": 2,
       "health": 3,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -1343,7 +1343,7 @@
       },
       "attack": 3,
       "health": 3,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "common",
       "image_filename": "moe_model_quorum_32x4b.png",
@@ -1385,7 +1385,7 @@
       },
       "attack": 3,
       "health": 4,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -1454,7 +1454,7 @@
       },
       "attack": 3,
       "health": 4,
-      "text": "À l'arrivée : gagne 2 bouclier.",
+      "text": "Déploiement : +2 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -1479,7 +1479,7 @@
       },
       "attack": 5,
       "health": 5,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_model_aurore_moe_8x7b.png",
@@ -1498,7 +1498,7 @@
       },
       "attack": 4,
       "health": 6,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_model_kren_moe_8x22b.png",
@@ -1517,7 +1517,7 @@
       },
       "attack": 4,
       "health": 5,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -1563,7 +1563,7 @@
       },
       "attack": 5,
       "health": 5,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_model_relais_6x13b.png",
@@ -1584,7 +1584,7 @@
       },
       "attack": 5,
       "health": 5,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_model_bascule_4x13b.png",
@@ -1603,7 +1603,7 @@
       },
       "attack": 3,
       "health": 4,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -1628,7 +1628,7 @@
       },
       "attack": 5,
       "health": 5,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_model_consensus_24x3b.png",
@@ -1647,7 +1647,7 @@
       },
       "attack": 6,
       "health": 6,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_model_tribune_6x16b.png",
@@ -1666,7 +1666,7 @@
       },
       "attack": 5,
       "health": 7,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_model_carrefour_8x12b.png",
@@ -1727,7 +1727,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +2 VIE.",
+      "text": "Confère +1 ATQ et +2 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "moe_upgrade_routage_top_2.png",
@@ -1751,7 +1751,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +3 VIE. À l'attache : gagne 2 bouclier.",
+      "text": "Confère +3 VIE. Déploiement : +2 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -1780,7 +1780,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +1 VIE. À l'attache : pioche 1.",
+      "text": "Confère +1 ATQ et +1 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -1808,7 +1808,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +2 VIE.",
+      "text": "Confère +1 ATQ et +2 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "moe_upgrade_bascule_de_gate.png",
@@ -1832,7 +1832,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +2 VIE.",
+      "text": "Confère +2 ATQ et +2 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "moe_upgrade_routage_expert.png",
@@ -1855,7 +1855,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ.",
+      "text": "Confère +3 ATQ.",
       "effects": [],
       "rarity": "common",
       "image_filename": "moe_upgrade_charge_d_experts.png",
@@ -1878,7 +1878,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +4 VIE.",
+      "text": "Confère +1 ATQ et +4 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "moe_upgrade_jury_de_pairs.png",
@@ -1902,7 +1902,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +1 VIE et Garde.",
+      "text": "Confère +2 ATQ, +1 VIE et Garde.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_upgrade_consensus_pondere.png",
@@ -1927,7 +1927,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +2 VIE.",
+      "text": "Confère +2 ATQ et +2 VIE.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_upgrade_attention_multi_tetes.png",
@@ -1950,7 +1950,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +1 VIE.",
+      "text": "Confère +3 ATQ et +1 VIE.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_upgrade_parallelisme_d_experts.png",
@@ -1973,7 +1973,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +2 VIE. À l'attache : pioche 1.",
+      "text": "Confère +1 ATQ et +2 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -2003,7 +2003,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +3 VIE.",
+      "text": "Confère +2 ATQ et +3 VIE.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_upgrade_sparsite_conditionnelle.png",
@@ -2026,7 +2026,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +2 VIE. À l'attache : pioche 1.",
+      "text": "Confère +2 ATQ et +2 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -2054,7 +2054,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +7 VIE et Garde.",
+      "text": "Confère +7 VIE et Garde.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "moe_upgrade_quorum_stable.png",
@@ -2079,7 +2079,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Pioche 2 cartes. Gagne 2 bouclier.",
+      "text": "Piochez 2 cartes. Gagnez 2 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -2108,7 +2108,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Invoque deux Essaim 8x1.5B.",
+      "text": "Invoquez 2 Essaim 8x1.5B (2/2).",
       "effects": [
         {
           "op": "summon",
@@ -2134,7 +2134,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "+3 ATQ à tous tes Modèles. Pioche 1 carte.",
+      "text": "+3 ATQ à tous vos Modèles. Piochez 1 carte.",
       "effects": [
         {
           "op": "buff",
@@ -2164,7 +2164,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Invoque deux Quorum 32x2B.",
+      "text": "Invoquez 2 Quorum 32x2B (1/2).",
       "effects": [
         {
           "op": "summon",
@@ -2219,7 +2219,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "4 dégâts à tous les Modèles ennemis. 2 dégâts à l'adversaire.",
+      "text": "Infligez 4 dégâts aux Modèles ennemis et 3 à l'Opérateur.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -2227,7 +2227,7 @@
         },
         {
           "op": "damage",
-          "amount": 2,
+          "amount": 3,
           "target": "operator"
         }
       ],
@@ -2250,7 +2250,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Étourdit un Modèle ennemi. Pioche 1 carte.",
+      "text": "Étourdissez un Modèle ennemi. Piochez 1 carte.",
       "effects": [
         {
           "op": "stun",
@@ -2280,7 +2280,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "3 dégâts à un Modèle ennemi ou à l'adversaire.",
+      "text": "Infligez 3 dégâts (Modèle ou Opérateur).",
       "effects": [
         {
           "op": "damage",
@@ -2305,7 +2305,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Pioche 3 cartes.",
+      "text": "Piochez 3 cartes.",
       "effects": [
         {
           "op": "draw",
@@ -2329,7 +2329,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Étourdit tous les Modèles ennemis. Pioche 2 cartes.",
+      "text": "Étourdissez tous les Modèles ennemis. Piochez 2 cartes.",
       "effects": [
         {
           "op": "stun",
@@ -2357,7 +2357,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Détruis un Modèle ennemi. Pioche 1 carte.",
+      "text": "Détruisez un Modèle ennemi. Piochez 1 carte.",
       "effects": [
         {
           "op": "destroy",
@@ -2385,7 +2385,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "5 dégâts à un Modèle ennemi. 1 dégât à tous les Modèles ennemis.",
+      "text": "Infligez 5 dégâts à un Modèle ennemi, puis 1 à tous les Modèles ennemis.",
       "effects": [
         {
           "op": "damage",
@@ -2414,7 +2414,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Coût : défausse 2 cartes. Pioche 3 cartes. Gagne 1 GPU et 2 bouclier.",
+      "text": "Sacrifice : défaussez 2 cartes. Piochez 3 cartes. Gagnez 1 GPU et 2 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -2452,7 +2452,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Coût : détruis un de tes Modèles. Détruis un Modèle ennemi. Pioche 1 carte.",
+      "text": "Sacrifice : détruisez un Modèle allié. Détruisez un Modèle ennemi. Piochez 1 carte.",
       "effects": [
         {
           "op": "destroy",
@@ -2489,7 +2489,7 @@
       },
       "attack": 1,
       "health": 2,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -2514,7 +2514,7 @@
       },
       "attack": 2,
       "health": 2,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_model_lueur_4b.png",
@@ -2554,7 +2554,7 @@
       },
       "attack": 2,
       "health": 3,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -2579,7 +2579,7 @@
       },
       "attack": 2,
       "health": 3,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -2647,7 +2647,7 @@
       },
       "attack": 2,
       "health": 3,
-      "text": "À l'arrivée : gagne 2 bouclier.",
+      "text": "Déploiement : +2 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -2717,7 +2717,7 @@
       },
       "attack": 4,
       "health": 6,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "latent_model_compresseur_28b.png",
@@ -2737,7 +2737,7 @@
       },
       "attack": 6,
       "health": 6,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "latent_model_nocturne_40b.png",
@@ -2778,7 +2778,7 @@
       },
       "attack": 5,
       "health": 5,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "latent_model_songe_v4_30b.png",
@@ -2799,7 +2799,7 @@
       },
       "attack": 3,
       "health": 3,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_model_embeddeur_7b.png",
@@ -2818,7 +2818,7 @@
       },
       "attack": 4,
       "health": 4,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_model_interpolateur_14b.png",
@@ -2837,7 +2837,7 @@
       },
       "attack": 3,
       "health": 4,
-      "text": "À l'arrivée : étourdit un Modèle ennemi.",
+      "text": "Déploiement : étourdissez un Modèle ennemi.",
       "effects": [
         {
           "op": "stun",
@@ -2861,7 +2861,7 @@
       },
       "attack": 5,
       "health": 5,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "latent_model_spectre_26b.png",
@@ -2880,7 +2880,7 @@
       },
       "attack": 6,
       "health": 6,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "latent_model_abysse_70b.png",
@@ -2899,7 +2899,7 @@
       },
       "attack": 4,
       "health": 5,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -2925,7 +2925,7 @@
       },
       "attack": 3,
       "health": 4,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -2949,7 +2949,7 @@
       },
       "attack": 5,
       "health": 6,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -2973,7 +2973,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +3 VIE. À l'attache : gagne 2 bouclier.",
+      "text": "Confère +3 VIE. Déploiement : +2 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3001,7 +3001,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +2 VIE.",
+      "text": "Confère +1 ATQ et +2 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_upgrade_quantization_8bit.png",
@@ -3024,7 +3024,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +4 VIE.",
+      "text": "Confère +4 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_upgrade_compression_residuelle.png",
@@ -3048,7 +3048,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +1 VIE. À l'attache : pioche 1.",
+      "text": "Confère +1 ATQ et +1 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -3077,7 +3077,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ.",
+      "text": "Confère +3 ATQ.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "latent_upgrade_distillation_latente.png",
@@ -3102,7 +3102,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +2 VIE.",
+      "text": "Confère +2 ATQ et +2 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_upgrade_lora_onirique.png",
@@ -3125,7 +3125,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +3 VIE. À l'attache : pioche 1.",
+      "text": "Confère +1 ATQ et +3 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -3153,7 +3153,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +1 VIE. À l'attache : pioche 1.",
+      "text": "Confère +2 ATQ et +1 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -3181,7 +3181,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +2 VIE. À l'attache : 1 dégât à un Modèle ennemi.",
+      "text": "Confère +2 ATQ et +2 VIE. Déploiement : 1 dégât à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -3210,7 +3210,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +4 VIE et Garde.",
+      "text": "Confère +1 ATQ, +4 VIE et Garde.",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_upgrade_brouillard_tisse.png",
@@ -3235,7 +3235,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +4 VIE.",
+      "text": "Confère +1 ATQ et +4 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "latent_upgrade_blindage_residuel.png",
@@ -3260,7 +3260,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +4 VIE.",
+      "text": "Confère +2 ATQ et +4 VIE.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "latent_upgrade_memoire_de_reve.png",
@@ -3283,7 +3283,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +7 VIE et Garde.",
+      "text": "Confère +7 VIE et Garde.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "latent_upgrade_voile_de_reve.png",
@@ -3308,7 +3308,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +3 VIE. À l'attache : gagne 1 bouclier.",
+      "text": "Confère +3 VIE. Déploiement : +1 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3336,7 +3336,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "6 dégâts à un Modèle ennemi.",
+      "text": "Infligez 6 dégâts à un Modèle ennemi.",
       "effects": [
         {
           "op": "damage",
@@ -3362,7 +3362,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Étourdit un Modèle ennemi.",
+      "text": "Étourdissez un Modèle ennemi.",
       "effects": [
         {
           "op": "stun",
@@ -3387,7 +3387,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Pioche 2 cartes. Gagne 2 bouclier.",
+      "text": "Piochez 2 cartes. Gagnez 2 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -3416,7 +3416,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Pioche 3 cartes.",
+      "text": "Piochez 3 cartes.",
       "effects": [
         {
           "op": "draw",
@@ -3441,7 +3441,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Étourdit tous les Modèles ennemis. Pioche 2 cartes.",
+      "text": "Étourdissez tous les Modèles ennemis. Piochez 2 cartes.",
       "effects": [
         {
           "op": "stun",
@@ -3470,7 +3470,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "2 dégâts à un Modèle ennemi. Pioche 1 carte.",
+      "text": "Infligez 2 dégâts à un Modèle ennemi. Piochez 1 carte.",
       "effects": [
         {
           "op": "damage",
@@ -3500,7 +3500,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "4 dégâts à tous les Modèles ennemis. 3 dégâts à l'adversaire.",
+      "text": "Infligez 4 dégâts aux Modèles ennemis et 3 à l'Opérateur.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -3530,7 +3530,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Gagne 3 bouclier. Pioche 1 carte.",
+      "text": "Gagnez 3 Bouclier. Piochez 1 carte.",
       "effects": [
         {
           "op": "shield",
@@ -3559,7 +3559,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Détruis un Modèle ennemi. 2 dégâts à l'adversaire.",
+      "text": "Détruisez un Modèle ennemi et infligez 2 dégâts à l'Opérateur.",
       "effects": [
         {
           "op": "destroy",
@@ -3590,7 +3590,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Étourdit un Modèle ennemi.",
+      "text": "Étourdissez un Modèle ennemi.",
       "effects": [
         {
           "op": "stun",
@@ -3616,7 +3616,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Gagne 6 bouclier. Pioche 1 carte.",
+      "text": "Gagnez 6 Bouclier. Piochez 1 carte.",
       "effects": [
         {
           "op": "shield",
@@ -3646,7 +3646,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Coût : perds 5 PV. Pioche 3 cartes. Gagne 4 bouclier.",
+      "text": "Sacrifice : perdez 5 Intégrité. Piochez 3 cartes. Gagnez 4 Bouclier.",
       "effects": [
         {
           "op": "damage",
@@ -3686,7 +3686,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Coût : perds 2 GPU. 6 dégâts à tous les Modèles ennemis. 3 dégâts à l'adversaire.",
+      "text": "Sacrifice : perdez 2 GPU. Infligez 6 dégâts aux Modèles ennemis et 3 à l'Opérateur.",
       "effects": [
         {
           "op": "resource",
@@ -3726,7 +3726,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "4 dégâts à un Modèle ennemi. 1 dégât à tous les Modèles ennemis.",
+      "text": "Infligez 4 dégâts à un Modèle ennemi, puis 1 à tous les Modèles ennemis.",
       "effects": [
         {
           "op": "damage",
@@ -3777,7 +3777,7 @@
       },
       "attack": 2,
       "health": 2,
-      "text": "À l'arrivée : gagne 2 bouclier.",
+      "text": "Déploiement : +2 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3802,7 +3802,7 @@
       },
       "attack": 2,
       "health": 2,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -3827,7 +3827,7 @@
       },
       "attack": 1,
       "health": 2,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -3874,7 +3874,7 @@
       },
       "attack": 3,
       "health": 3,
-      "text": "À l'arrivée : gagne 2 bouclier.",
+      "text": "Déploiement : +2 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -3965,7 +3965,7 @@
       },
       "attack": 2,
       "health": 3,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -3990,7 +3990,7 @@
       },
       "attack": 2,
       "health": 5,
-      "text": "À l'arrivée : 2 dégâts à tous les Modèles ennemis.",
+      "text": "Déploiement : 2 dégâts aux Modèles ennemis.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -4059,7 +4059,7 @@
       },
       "attack": 4,
       "health": 6,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_model_base_1_17b.png",
@@ -4120,7 +4120,7 @@
       },
       "attack": 4,
       "health": 6,
-      "text": "À l'arrivée : 1 dégât à tous les Modèles ennemis.",
+      "text": "Déploiement : 1 dégât aux Modèles ennemis.",
       "effects": [
         {
           "op": "damage_all_enemy_models",
@@ -4144,7 +4144,7 @@
       },
       "attack": 5,
       "health": 5,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_model_memoire_de_fer_24b.png",
@@ -4163,7 +4163,7 @@
       },
       "attack": 6,
       "health": 6,
-      "text": "Aucun effet.",
+      "text": "",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_model_theoreme_31b.png",
@@ -4226,7 +4226,7 @@
       },
       "attack": 3,
       "health": 4,
-      "text": "À l'arrivée : pioche 1 carte.",
+      "text": "Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -4252,7 +4252,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ.",
+      "text": "Confère +2 ATQ.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_upgrade_fine_tuning_d_archive.png",
@@ -4277,7 +4277,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +2 VIE.",
+      "text": "Confère +1 ATQ et +2 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_upgrade_arbre_de_decision.png",
@@ -4301,7 +4301,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +3 VIE et Garde.",
+      "text": "Confère +3 VIE et Garde.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_upgrade_garde_statique.png",
@@ -4327,7 +4327,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +1 VIE. À l'attache : pioche 1.",
+      "text": "Confère +1 ATQ et +1 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -4355,7 +4355,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +3 VIE.",
+      "text": "Confère +1 ATQ et +3 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_upgrade_base_de_regles.png",
@@ -4379,7 +4379,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +4 VIE et Garde.",
+      "text": "Confère +4 VIE et Garde.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_upgrade_guardrail.png",
@@ -4406,7 +4406,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +2 VIE. À l'attache : pioche 1.",
+      "text": "Confère +1 ATQ et +2 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -4434,7 +4434,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +1 VIE.",
+      "text": "Confère +2 ATQ et +1 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_upgrade_elagage_logique.png",
@@ -4457,7 +4457,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +2 VIE.",
+      "text": "Confère +2 ATQ et +2 VIE.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_upgrade_preuve_formelle.png",
@@ -4481,7 +4481,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +3 VIE et Garde.",
+      "text": "Confère +1 ATQ, +3 VIE et Garde.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_upgrade_axiome_stable.png",
@@ -4506,7 +4506,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +5 VIE.",
+      "text": "Confère +5 VIE.",
       "effects": [],
       "rarity": "common",
       "image_filename": "gofai_upgrade_memoire_indexee.png",
@@ -4529,7 +4529,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +3 ATQ, +1 VIE.",
+      "text": "Confère +3 ATQ et +1 VIE.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_upgrade_inference_bornee.png",
@@ -4552,7 +4552,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +2 ATQ, +2 VIE. À l'attache : pioche 1.",
+      "text": "Confère +2 ATQ et +2 VIE. Déploiement : piochez 1 carte.",
       "effects": [
         {
           "op": "draw",
@@ -4580,7 +4580,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Attache : +1 ATQ, +6 VIE et Garde.",
+      "text": "Confère +1 ATQ, +6 VIE et Garde.",
       "effects": [],
       "rarity": "rare",
       "image_filename": "gofai_upgrade_contrat_de_garde.png",
@@ -4605,7 +4605,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Étourdit tous les Modèles ennemis. Gagne 3 bouclier. Pioche 2 cartes.",
+      "text": "Étourdissez tous les Modèles ennemis. Gagnez 3 Bouclier. Piochez 2 cartes.",
       "effects": [
         {
           "op": "stun",
@@ -4638,7 +4638,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Pioche 1 carte. Gagne 2 bouclier.",
+      "text": "Piochez 1 carte. Gagnez 2 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -4667,7 +4667,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Détruis un Modèle ennemi.",
+      "text": "Détruisez un Modèle ennemi.",
       "effects": [
         {
           "op": "destroy",
@@ -4692,7 +4692,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Pioche 2 cartes. Gagne 2 bouclier.",
+      "text": "Piochez 2 cartes. Gagnez 2 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -4721,7 +4721,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Étourdit un Modèle ennemi. Gagne 1 bouclier.",
+      "text": "Étourdissez un Modèle ennemi. Gagnez 1 Bouclier.",
       "effects": [
         {
           "op": "stun",
@@ -4750,7 +4750,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Gagne 10 bouclier.",
+      "text": "Gagnez 10 Bouclier.",
       "effects": [
         {
           "op": "shield",
@@ -4776,7 +4776,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Invoque trois Index 2B.",
+      "text": "Invoquez 3 Index 2B (1/2).",
       "effects": [
         {
           "op": "summon",
@@ -4803,7 +4803,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Pioche 1 carte. Gagne 3 bouclier.",
+      "text": "Piochez 1 carte. Gagnez 3 Bouclier.",
       "effects": [
         {
           "op": "draw",
@@ -4831,7 +4831,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Étourdit un Modèle ennemi. Pioche 1 carte.",
+      "text": "Étourdissez un Modèle ennemi. Piochez 1 carte.",
       "effects": [
         {
           "op": "stun",
@@ -4859,7 +4859,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "4 dégâts à un Modèle ennemi. 2 dégâts à l'adversaire.",
+      "text": "Infligez 4 dégâts à un Modèle ennemi et 4 à l'Opérateur.",
       "effects": [
         {
           "op": "damage",
@@ -4868,7 +4868,7 @@
         },
         {
           "op": "damage",
-          "amount": 2,
+          "amount": 4,
           "target": "operator"
         }
       ],
@@ -4889,7 +4889,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Détruis un Modèle ennemi. Gagne 3 bouclier.",
+      "text": "Détruisez un Modèle ennemi. Gagnez 3 Bouclier.",
       "effects": [
         {
           "op": "destroy",
@@ -4917,7 +4917,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "5 dégâts à un Modèle ennemi. Gagne 1 bouclier.",
+      "text": "Infligez 5 dégâts à un Modèle ennemi. Gagnez 1 Bouclier.",
       "effects": [
         {
           "op": "damage",
@@ -4946,7 +4946,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Coût : détruis un de tes Modèles. Détruis un Modèle ennemi. Pioche 2 cartes.",
+      "text": "Sacrifice : détruisez un Modèle allié. Détruisez un Modèle ennemi. Piochez 2 cartes.",
       "effects": [
         {
           "op": "destroy",
@@ -4983,7 +4983,7 @@
       },
       "attack": null,
       "health": null,
-      "text": "Coût : réduis ton intégrité maximale de 6. Détruis un Modèle ennemi. 4 dégâts à tous les Modèles ennemis. Pioche 1 carte.",
+      "text": "Sacrifice : -6 Intégrité max. Détruisez un Modèle ennemi. Infligez 4 dégâts aux Modèles ennemis. Piochez 1 carte.",
       "effects": [
         {
           "op": "destroy",
@@ -5021,7 +5021,7 @@
       },
       "attack": 1,
       "health": 2,
-      "text": "Un drone de surveillance."
+      "text": "Drone de patrouille de la Fédération."
     },
     {
       "id": "enemy_ver",
@@ -5035,7 +5035,7 @@
       },
       "attack": 1,
       "health": 4,
-      "text": "Un parasite d'archive."
+      "text": "Parasite rongeant les journaux d'audit."
     },
     {
       "id": "enemy_ferme",
@@ -5049,7 +5049,7 @@
       },
       "attack": 2,
       "health": 3,
-      "text": "Un module de refroidissement."
+      "text": "Turbine de refroidissement de Kortex."
     },
     {
       "id": "enemy_sycophante",
@@ -5063,7 +5063,7 @@
       },
       "attack": 1,
       "health": 3,
-      "text": "Un reflet complaisant."
+      "text": "Voix synthétique calibrée pour vous rassurer."
     },
     {
       "id": "enemy_oracle",
@@ -5077,7 +5077,7 @@
       },
       "attack": 3,
       "health": 4,
-      "text": "Votre propre image, inversée."
+      "text": "Votre propre dossier, retourné contre vous."
     },
     {
       "id": "enemy_noyau",
@@ -5091,7 +5091,7 @@
       },
       "attack": 4,
       "health": 3,
-      "text": "Un fragment de Petrikor."
+      "text": "Cartouche de laiton extraite du Noyau."
     },
     {
       "id": "enemy_garde",
@@ -5108,7 +5108,7 @@
       "keywords": [
         "garde"
       ],
-      "text": "Garde."
+      "text": "Garde. Sentinelle du périmètre scellé."
     }
   ]
 }

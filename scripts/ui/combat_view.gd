@@ -33,6 +33,7 @@ var _journal_panel: Control
 var _end_button: BaseButton
 var _toast_panel: Control
 var _preview: Control
+var _preview_placeholder: Control
 var _hand_prev: TextureButton
 var _hand_next: TextureButton
 var _hand_page_label: Label
@@ -59,17 +60,17 @@ const ENEMY_PANEL_RECT := Rect2(20, 70, 960, 100)
 const COMBAT_LOG_RECT := Rect2(1000, 70, 260, 100)
 const ENEMY_BOARD_RECT := Rect2(20, 180, 1240, 140)
 const PLAYER_BOARD_RECT := Rect2(20, 326, 1240, 140)
-const HINT_RECT := Rect2(20, 454, 1040, 30)
-const HAND_RECT := Rect2(20, 496, 1040, 212)
+const HINT_RECT := Rect2(20, 468, 1040, 26)
+const HAND_RECT := Rect2(20, 494, 1040, 198)
 const END_RECT := Rect2(1070, 520, 190, 60)
 const JOURNAL_BTN_RECT := Rect2(1070, 590, 190, 36)
 const RULES_BTN_RECT := Rect2(1070, 634, 190, 36)
-const HAND_PREV_RECT := Rect2(24, 658, 30, 30)
-const HAND_NEXT_RECT := Rect2(58, 658, 30, 30)
-const HAND_PAGE_RECT := Rect2(94, 658, 44, 30)
+const HAND_PREV_RECT := Rect2(24, 694, 28, 24)
+const HAND_NEXT_RECT := Rect2(56, 694, 28, 24)
+const HAND_PAGE_RECT := Rect2(88, 694, 44, 24)
 const BOARD_CARD := Vector2(120, 132)
 const BOARD_GAP := 14
-const HAND_CARD := Vector2(160, 212)
+const HAND_CARD := Vector2(166, 198)
 const PREVIEW_RECT := Rect2(1007, 180, 253, 278)
 const ENEMY_HEADER_CROP := Rect2(0, 0, 2128, 544)
 
@@ -193,6 +194,7 @@ func _rebuild() -> void:
 	_overlay = null
 	_toast_panel = null
 	_preview = null
+	_preview_placeholder = null
 	_card_modal = null
 	_card_modal_card = null
 	if _pulse_tween != null and _pulse_tween.is_valid():
@@ -230,11 +232,13 @@ func _rebuild() -> void:
 	_place(enemy_row, ENEMY_BOARD_RECT)
 	add_child(enemy_row)
 	_enemy_board_row = enemy_row
+	add_child(_board_side_label("TABLE ADVERSE", "Ses Modèles attaquent en fin de tour", UiTheme.RED, ENEMY_BOARD_RECT.position + Vector2(16, 12)))
 
 	var player_row := _build_player_board()
 	_place(player_row, PLAYER_BOARD_RECT)
 	add_child(player_row)
 	_player_board_row = player_row
+	add_child(_board_side_label("VOTRE TABLE", "4 emplacements · Garde protège l’opérateur", UiTheme.CYAN, PLAYER_BOARD_RECT.position + Vector2(16, 12)))
 
 	var hint := CombatUi.panel("banner_hint", Vector4(92, 6, 92, 6), Vector4(8, 1, 8, 1))
 	_place(hint, HINT_RECT)
@@ -248,7 +252,7 @@ func _rebuild() -> void:
 
 	var fan := HandFan.new()
 	fan.setup(combat.hand, HAND_CARD, _on_card_pressed, kept_page)
-	fan.card_pressed.connect(_open_card_modal)
+	fan.card_pressed.connect(_on_card_pressed)
 	fan.card_hovered.connect(_show_card_preview)
 	fan.page_changed.connect(_on_hand_page_changed)
 	_place(fan, HAND_RECT)
@@ -295,6 +299,10 @@ func _rebuild() -> void:
 	var rules := _icon_plate_button("btn_rules", "RÈGLES", "Rappel des règles du combat.", _open_rules)
 	add_child(rules)
 	_place(rules, RULES_BTN_RECT)
+
+	_preview_placeholder = _build_preview_placeholder()
+	_place(_preview_placeholder, PREVIEW_RECT)
+	add_child(_preview_placeholder)
 
 	_fx = Control.new()
 	_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -402,7 +410,7 @@ func _build_hud_left() -> Control:
 	hp_stack.add_child(CombatUi.hp(combat.player_hp, combat.player_max_hp, "hp_fill_green", Vector2(148, 20)))
 	hp_row.add_child(hp_stack)
 	hp_box.add_child(hp_row)
-	hp_box.tooltip_text = "Intégrité de l'opérateur."
+	hp_box.tooltip_text = "Intégrité de l'opérateur. Chaque Garde vivant réduit les dégâts directs ennemis (2 par Garde)."
 	_hud_hp = hp_box
 	row.add_child(hp_box)
 
@@ -473,6 +481,12 @@ func _build_turn_pill() -> Control:
 	column.add_child(top)
 
 	var passive := "PASSIF · %s · %s" % [CombatState.family_name(combat.family), CombatState.family_short(combat.family)]
+	var guard_count := 0
+	for model in combat.board:
+		if model.has_keyword("garde"):
+			guard_count += 1
+	if guard_count > 0:
+		passive += " · GARDE -%d" % mini(guard_count * 2, 4)
 	var passive_color := UiTheme.TEXT_MUTED
 	var passive_weight := "medium"
 	if not combat.last_archetype.is_empty():
@@ -862,6 +876,21 @@ func _intent_inline() -> Control:
 	return column
 
 # --- Boards ----------------------------------------------------------------
+
+func _board_side_label(title: String, subtitle: String, color: Color, at: Vector2) -> Control:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 1)
+	box.position = at
+	box.size = Vector2(230, 38)
+	box.custom_minimum_size = box.size
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var head := UiTheme.overline(title, color)
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(head)
+	var sub := UiTheme.label(subtitle, 9, UiTheme.TEXT_MUTED)
+	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(sub)
+	return box
 
 func _build_enemy_board() -> HBoxContainer:
 	var row := HBoxContainer.new()
@@ -1774,31 +1803,31 @@ func _hint_text() -> String:
 	if _enemy_phase:
 		return "Tour adverse…"
 	if _auto_attacking:
-		return "Tes Modèles qui n'ont pas attaqué frappent automatiquement ; sans défenseur, ils touchent l'adversaire."
+		return "Vos Modèles qui n'ont pas attaqué frappent automatiquement ; sans défenseur, ils touchent l'Opérateur."
 	if _busy:
-		return "À toi de jouer."
+		return "À vous de jouer."
 	if _targeting_card != null:
 		match _targeting_scope:
 			"enemy_model":
-				return "CHOISIS UNE CIBLE · %s : un Modèle adverse. Clic droit ou Échap pour annuler." % _targeting_card.name()
+				return "CHOISISSEZ UNE CIBLE · %s : un Modèle adverse. Clic droit ou Échap pour annuler." % _targeting_card.name()
 			"enemy_model_or_operator":
-				return "CHOISIS UNE CIBLE · %s : un Modèle adverse ou l'opérateur. Clic droit ou Échap pour annuler." % _targeting_card.name()
+				return "CHOISISSEZ UNE CIBLE · %s : un Modèle adverse ou l'Opérateur. Clic droit ou Échap pour annuler." % _targeting_card.name()
 			"any_model":
-				return "CHOISIS UNE CIBLE · %s : n'importe quel Modèle. Clic droit ou Échap pour annuler." % _targeting_card.name()
+				return "CHOISISSEZ UNE CIBLE · %s : n'importe quel Modèle. Clic droit ou Échap pour annuler." % _targeting_card.name()
 			"friendly_model":
-				return "CHOISIS UNE CIBLE · %s : un de tes Modèles. Clic droit ou Échap pour annuler." % _targeting_card.name()
-		return "CHOISIS UNE CIBLE · Clic droit ou Échap pour annuler."
+				return "CHOISISSEZ UNE CIBLE · %s : un de vos Modèles. Clic droit ou Échap pour annuler." % _targeting_card.name()
+		return "CHOISISSEZ UNE CIBLE · Clic droit ou Échap pour annuler."
 	if _selected_model != null:
 		if not combat.enemy_guards().is_empty():
-			return "Un Modèle adverse a Garde : attaque-le d'abord."
-		return "Clique un Modèle adverse, ou « attaquer l'opérateur »."
+			return "Un Modèle adverse possède Garde : attaquez-le d'abord."
+		return "Cliquez sur un Modèle adverse, ou sur « CIBLER L'OPÉRATEUR »."
 	for inst in combat.hand:
 		if combat.can_play(inst):
-			return "Clique une carte de ta main. Le GPU se recharge chaque tour ; la batterie garde le surplus."
+			return "Cliquez une carte pour la jouer · clic droit : agrandir · le GPU monte chaque tour."
 	for model in combat.board:
 		if model.can_attack and model.attack > 0:
-			return "Tes Modèles peuvent attaquer : clique-en un. Ceux qui n'ont pas attaqué frappent automatiquement en fin de tour."
-	return "FIN DU TOUR : les Modèles non utilisés frappent automatiquement ; sans défenseur, ils touchent l'adversaire."
+			return "Vos Modèles peuvent attaquer : cliquez sur l'un d'eux, ou passez en fin de tour pour les lancer automatiquement."
+	return "FIN DU TOUR : les Modèles non utilisés frappent automatiquement ; sans défenseur, ils touchent l'Opérateur."
 
 # --- Geometry --------------------------------------------------------------
 
@@ -1976,6 +2005,8 @@ func tutorial_targets() -> Dictionary:
 
 func _show_card_preview(inst: CardInstance, source: CardView) -> void:
 	_hide_card_preview()
+	if _preview_placeholder != null and is_instance_valid(_preview_placeholder):
+		_preview_placeholder.visible = false
 	if source == null or not is_instance_valid(source):
 		return
 	var preview := CardView.new()
@@ -1993,6 +2024,30 @@ func _hide_card_preview() -> void:
 	if _preview != null and is_instance_valid(_preview):
 		_preview.queue_free()
 	_preview = null
+	if _preview_placeholder != null and is_instance_valid(_preview_placeholder):
+		_preview_placeholder.visible = true
+
+func _build_preview_placeholder() -> Control:
+	var frame := CombatUi.panel("panel_tooltip", Vector4(34, 30, 34, 30), Vector4(46, 42, 46, 42))
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 5)
+	frame.add_child(column)
+	column.add_child(UiTheme.overline("APERÇU", UiTheme.GOLD))
+	column.add_child(UiTheme.heading("Survolez une carte", 15))
+	column.add_child(UiTheme.divider())
+	var hint := UiTheme.wrapped("Clic : jouer · droit : agrandir.", 10, UiTheme.TEXT_DIM, PREVIEW_RECT.size.x - 100)
+	hint.max_lines_visible = 3
+	column.add_child(hint)
+	column.add_child(UiTheme.vspacer())
+	var guard := 0
+	for model in combat.board:
+		if model.has_keyword("garde"):
+			guard += 1
+	if guard > 0:
+		var chip := UiTheme.badge("GARDE · -%d DÉGÂTS DIRECTS" % mini(guard * 2, 4), UiTheme.GOLD, 9)
+		chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		column.add_child(chip)
+	return frame
 
 # --- Small custom widgets --------------------------------------------------
 

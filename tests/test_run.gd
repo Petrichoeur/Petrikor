@@ -78,7 +78,7 @@ static func _incoming(map_data: Dictionary, row_index: int) -> Dictionary:
 
 static func _spine_is_continuous(map_data: Dictionary) -> bool:
 	var rows: Array = map_data["rows"]
-	for row_index in range(rows.size()):
+	for row_index in range(rows.size() - 2):
 		var center := {}
 		for node in rows[row_index]:
 			if int(node["col"]) == MapGenerator.MAIN_COL:
@@ -86,14 +86,13 @@ static func _spine_is_continuous(map_data: Dictionary) -> bool:
 				break
 		if center.is_empty():
 			return false
-		if row_index < rows.size() - 1:
-			var next_center := {}
-			for node in rows[row_index + 1]:
-				if int(node["col"]) == MapGenerator.MAIN_COL:
-					next_center = node
-					break
-			if next_center.is_empty() or not center["next"].has(str(next_center["id"])):
-				return false
+		var next_center := {}
+		for node in rows[row_index + 1]:
+			if int(node["col"]) == MapGenerator.MAIN_COL:
+				next_center = node
+				break
+		if next_center.is_empty() or not center["next"].has(str(next_center["id"])):
+			return false
 	return true
 
 static func _count(list: Array, card_id: String) -> int:
@@ -142,7 +141,7 @@ static func run(r: TestReporter) -> void:
 	var rows_ok := true
 	var no_dead_end := true
 	var convergent := true
-	var no_crossing := true
+	var branch_ok := true
 	var spine_ok := true
 	var boss_path_ok := true
 	var types_ok := true
@@ -156,14 +155,14 @@ static func run(r: TestReporter) -> void:
 			if _reachable(map_data).size() != _total(map_data):
 				all_connected = false
 
-			# 8 layers; 2-3 nodes per layer, single boss on the last layer.
+			# 8 layers; exactly two choices per layer, single boss on the last.
 			if rows.size() != 8 or rows[7].size() != 1 or str(rows[7][0]["type"]) != "boss":
 				rows_ok = false
 			for row_index in range(rows.size() - 1):
-				if rows[row_index].size() < 2 or rows[row_index].size() > 3:
+				if rows[row_index].size() != 2:
 					rows_ok = false
 
-			# 1-2 exits per non-boss node, at least one incoming after row 0.
+			# A real tree: every non-boss node opens on both next seals.
 			for row_index in range(rows.size()):
 				var incoming := _incoming(map_data, row_index)
 				for node in rows[row_index]:
@@ -171,9 +170,16 @@ static func run(r: TestReporter) -> void:
 					if row_index == rows.size() - 1:
 						if exits != 0:
 							shape_ok = false
-					elif exits < 1 or exits > 2:
-						shape_ok = false
-						no_dead_end = false
+					else:
+						# The last non-boss layer converges on the single boss.
+						var expected_exits := 1 if row_index == rows.size() - 2 else 2
+						if exits != expected_exits:
+							shape_ok = false
+							branch_ok = false
+						for next_id in node.get("next", []):
+							var target := MapGenerator.node_by_id(map_data, str(next_id))
+							if target.is_empty() or int(target.get("row", -1)) != row_index + 1:
+								branch_ok = false
 					if row_index > 0 and int(incoming.get(node["id"], 0)) < 1:
 						no_dead_end = false
 					if not _can_reach_boss(map_data, str(node["id"])):
@@ -192,8 +198,6 @@ static func run(r: TestReporter) -> void:
 			if int(_incoming(map_data, rows.size() - 1).get(boss_id, 0)) != last_row.size():
 				convergent = false
 
-			if _has_crossing(map_data):
-				no_crossing = false
 			if not _spine_is_continuous(map_data):
 				spine_ok = false
 			if not _can_reach_boss(map_data, str(rows[0][0]["id"])):
@@ -220,12 +224,12 @@ static func run(r: TestReporter) -> void:
 				deterministic = false
 
 	r.check(all_connected, "tous les nœuds sont atteignables (20 seeds x 3 actes)")
-	r.check(rows_ok, "8 couches, 2-3 nœuds par couche, un seul boss")
-	r.check(shape_ok, "chaque nœud a 1-2 sorties")
+	r.check(rows_ok, "8 couches, 2 choix par couche, un seul boss")
+	r.check(shape_ok, "chaque nœud non-boss ouvre sur les 2 sceaux suivants")
 	r.check(no_dead_end, "aucun cul-de-sac, aucune entrée orpheline")
 	r.check(convergent, "les branches convergent sur le Gardien")
-	r.check(no_crossing, "aucune arête ne croise une autre")
-	r.check(spine_ok, "la route principale (colonne centrale) est continue")
+	r.check(branch_ok, "chaque arête va vers la couche suivante")
+	r.check(spine_ok, "la route principale (colonne de gauche) est continue")
 	r.check(boss_path_ok, "au moins un chemin mène de la première rangée au boss")
 	r.check(types_ok, "types valides, quatre détours présents par acte")
 	r.check(direction_ok, "sens constant : actes I-II ascension, acte III descente")
@@ -239,7 +243,7 @@ static func run(r: TestReporter) -> void:
 		r.equal(run.collection.size(), 20, "%s : collection initiale = 20" % family)
 		r.equal(run.collection, run.deck, "%s : collection initiale = deck" % family)
 		r.equal(run.hp, RunState.START_HP, "%s : PV de départ" % family)
-		r.equal(run.reachable.size(), 3, "%s : 3 embranchements" % family)
+		r.equal(run.reachable.size(), 2, "%s : 2 embranchements" % family)
 
 	r.suite("RunState : archétype verrouillé")
 	for family in ["dense", "moe", "latent", "gofai"]:

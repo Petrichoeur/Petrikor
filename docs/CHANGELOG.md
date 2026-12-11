@@ -22,12 +22,13 @@
 ### Parcours
 - **8 couches par acte**, arbre de décision sans croisement ; route principale + détours ; convergence vers le boss.
 - **Actes I–II en ascension**, **acte III en descente** dans le Noyau ; entrée au bon bord à chaque acte.
-- **Choix explicites** : 2–3 cartes de sceau accessibles avec type, route/détour, risque et récompense ; un clic sur le sceau ou la carte y mène directement, flèches + Entrée au clavier. Carte d'acte en pleine largeur sur `bg_map.png`, sceaux étiquetés.
+- **Arbre à deux choix par couche** : chaque sceau ouvre sur les deux suivants, arêtes en losange, route principale à gauche et détour à droite. Un clic sur le sceau ou la carte y mène directement, flèches + Entrée au clavier. Carte d'acte en pleine largeur sur `bg_map.png`, sceaux étiquetés.
+- **Combat** : les cartes de la main se jouent d'un clic (clic droit pour l'aperçu), plus de bouton JOUER intermédiaire. **Garde** absorbe 2 dégâts directs par Garde (max 4) et reste prioritaire. Textes de cartes repositionnés dans la plaque, fond de lisibilité, tailles de main ajustées, placeholder d'aperçu et libellés de table.
 
 ### Combat et UI
 - Attaques **automatiques** des Modèles non utilisés en fin de tour ; frappe directe de l'adversaire sans défenseur.
 - **Ciblage** obligatoire pour les dégâts à Modèle et les Améliorations ; plus de cible par défaut sur le Modèle le plus à gauche.
-- **Clic sur une carte** → modal plein (460×620) avec texte intégral, JOUER/FERMER.
+- **Clic sur une carte de la main** → elle est jouée directement ; **clic droit** ou double-clic → aperçu plein avec le texte intégral.
 - Main paginée 5 cartes, aperçu plein, journal compact, HUD GPU unique, reset GOFAI visible.
 - En-tête ennemi en calques (art → fond → portrait/nom/PV/intention), avatar carré recadré dans le socle.
 - Boutique refondue et lisible ; tutoriel 5 étapes au premier combat + tutoriel menu 3 pages.
@@ -35,6 +36,6 @@
 
 ### Audio et technique
 - Palette de 13 SFX synthétisés, normalisés, sans clipping ; limite de voix et pitch jitter.
-- Tests : **519 vérifications headless**, 0 échec.
+- Tests : **521 vérifications headless**, 0 échec.
 - Audits : mise en page (0 overflow/clipped/overlap), texte (0 erreur).
 - Documentation : GAME_DESIGN, ARCHITECTURE, SCENARIO, TEST_REPORT, CARDS_ART_BRIEF, CARDS_NAMING_GUIDE, CARDS_POOLS_PROPOSAL, CARD_UPGRADES.
