@@ -8,7 +8,7 @@ signal closed
 const SECTIONS := [
 	{
 		"title": "Le mandat",
-		"body": "Vous êtes l'Auditeur. Traversez trois actes, affrontez les Opérateurs et les modèles qui protègent les tours, et réunissez trois Preuves pour faire peser votre rapport devant le Conseil des Six.\n\nTrois issues : DÉLÉGATION (confier les clés à Petrikor), EXPANSION (lever le Traité des Watts), CO-GOUVERNANCE (partager le pouvoir). La dernière exige trois Preuves, une Empreinte ≤ 50 et une Emprise ≤ 50.",
+		"body": "Vous êtes l'Auditeur. Traversez trois actes — les quartiers bas, les tours de calcul et le Noyau — et réunissez trois Preuves pour faire peser votre verdict devant le Conseil d'Aurore.\n\nTrois issues : DÉLÉGATION (laisser Petrikor diriger la ville), EXPANSION (libérer toute la puissance des tours), CO-GOUVERNANCE (remettre Petrikor sous contrôle humain). La dernière exige trois Preuves, une Empreinte ≤ 50 et une Emprise ≤ 50.",
 	},
 	{
 		"title": "Un tour",

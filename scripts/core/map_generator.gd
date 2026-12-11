@@ -1,11 +1,11 @@
 class_name MapGenerator
 extends RefCounted
 
-## Generates one act as a real branching tree: eight layers, two choices per
-## layer, one boss. Every non-boss node opens on both seals of the next layer,
-## so the player always makes a deliberate choice; the two routes cross like a
-## diamond lattice and converge on the Gardien. The left seal is the main
-## route, the right seal is the riskier detour.
+## Generates one act as a braided decision tree: eight layers, three lanes, one
+## boss. The side lanes stay on their side or move to the centre; the centre
+## lane is the pivot that can switch to either side. Choices therefore lead to
+## genuinely different sequences instead of two parallel rails. The left lane
+## is the main route, the centre is the pivot, the right lane is the detour.
 
 const ROWS := 8
 const COLS := 3
@@ -13,12 +13,12 @@ const BOSS_ROW := ROWS - 1
 const MAIN_COL := 0
 const BOSS_COL := 1
 
-## Rows 0-6 offer two seals; the last row is the single boss. Two fixed
-## display columns keep the tree readable and let every node branch twice.
+## Row 0 opens with two entries. Rows 1-6 have three lanes; the last row is
+## the single boss.
 static func _row_plan(_rng: GameRng) -> Array:
-	var plan: Array = []
-	for row in range(ROWS - 1):
-		plan.append([0, 2])
+	var plan: Array = [[0, 2]]
+	for row in range(1, ROWS - 1):
+		plan.append([0, 1, 2])
 	plan.append([BOSS_COL])
 	return plan
 
@@ -50,22 +50,28 @@ static func generate(act: int, rng: GameRng) -> Dictionary:
 	var direction := "descente" if act >= 3 else "ascension"
 	return { "act": act, "direction": direction, "rows": rows }
 
-## Left seal = main route (safe), right seal = detour (risk/reward). Rows are
-## fixed identities so the player learns what each route means, with a small
-## random swap on the two decorative rows to keep runs varied.
+## Left lane = main route (safe), centre = pivot, right = detour. The node
+## types are tied to the lane so a chosen branch really changes the run.
 static func _node_type(row: int, col: int, rng: GameRng) -> String:
 	if row == 0:
-		return "combat"
+		return "combat" if col == 0 else "event"
 	if row == BOSS_ROW:
 		return "boss"
 	var main := col == 0
+	var centre := col == 1
 	match row:
-		1: return "event" if main else "forge"
-		2: return "combat" if main else "elite"
-		3: return "rest" if main else "market"
-		4: return ("event" if main else "elite") if rng.range_int(0, 1) == 0 else ("elite" if main else "event")
-		5: return "combat" if main else "forge"
-		6: return "rest" if main else "market"
+		1:
+			return "event" if main else ("combat" if centre else "forge")
+		2:
+			return "combat" if main else ("elite" if centre else "combat")
+		3:
+			return "rest" if main else ("event" if centre else "market")
+		4:
+			return ("event" if main else ("elite" if centre else "forge")) if rng.range_int(0, 1) == 0 else ("elite" if main else ("forge" if centre else "event"))
+		5:
+			return "combat" if main else ("elite" if centre else "market")
+		6:
+			return "rest" if main else ("forge" if centre else "combat")
 	return "combat"
 
 static func _risk(node_type: String) -> String:
@@ -95,12 +101,27 @@ static func _reward(node_type: String) -> String:
 # ---------------------------------------------------------------------------
 
 static func _connect(current: Array, following: Array) -> void:
-	# A true decision tree: every seal of the current layer opens on both seals
-	# of the next one. The view draws the two cross-edges as a diamond so the
-	# crossing reads as a choice, not as an accident.
+	# Sparse, directed braid: the two side lanes can stay or move inward, the
+	# centre lane can stay or switch to either side. No node opens on every
+	# node of the next layer, so each decision changes the actual sequence.
+	if following.size() == 1:
+		for node in current:
+			_add_edge(node, following[0])
+		return
 	for node in current:
-		for target in following:
-			_add_edge(node, target)
+		var col := int(node["col"])
+		var targets: Array = []
+		match col:
+			0:
+				targets = [0, 1] if following.size() > 1 else [0]
+			1:
+				targets = [0, 1, 2] if following.size() > 2 else [0, 1]
+			2:
+				targets = [1, 2] if following.size() > 1 else [0]
+		for target_col in targets:
+			var target := _node_at_col(following, int(target_col))
+			if not target.is_empty():
+				_add_edge(node, target)
 
 static func _add_edge(from_node: Dictionary, to_node: Dictionary) -> void:
 	var target_id := str(to_node["id"])

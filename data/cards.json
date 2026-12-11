@@ -5021,7 +5021,7 @@
       },
       "attack": 1,
       "health": 2,
-      "text": "Drone de patrouille de la Fédération."
+      "text": "Drone de sécurité du Conseil."
     },
     {
       "id": "enemy_ver",
@@ -5049,7 +5049,7 @@
       },
       "attack": 2,
       "health": 3,
-      "text": "Turbine de refroidissement de Kortex."
+      "text": "Turbine de refroidissement des tours."
     },
     {
       "id": "enemy_sycophante",

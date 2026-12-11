@@ -7,7 +7,7 @@
 | Moteur + UI | `make test` | **521 vérifications, 0 échec** |
 | Run complète | `make smoke` | 207 cartes, deck builder, upgrade picker, run complète |
 | Mise en page | `make audit` | 18 vues d'écrans (dont archétype, récit, règles et sélecteur d'amélioration) : **0 débordement, 0 texte coupé, 0 chevauchement, contraste ≥ 4,5:1** |
-| Textes | `make text` | **618 chaînes (39 977 caractères), 0 erreur, 0 avertissement** |
+| Textes | `make text` | **618 chaînes (37 715 caractères), 0 erreur, 0 avertissement** |
 | Équilibrage | `make balance` | combat 1 à 3,3 tours de moyenne, rampe monotone, boss acte I 8/8 pour les 4 familles (11,8–13,5 tours) |
 | Captures | `make shots` | **23 captures + planche-contact** dans `docs/captures/` |
 
@@ -17,7 +17,7 @@
 - Validation des **207 cartes** (200 jouables + 7 jetons) : 3 types, coûts GPU, familles, primitives, cibles, **200 upgrades**.
 - Combat : démarrage, revenu progressif, batterie GPU, jeu de Modèle, attaque, duel de Modèles, destruction, Amélioration, Tactique ciblée, tour ennemi, Garde, victoire/défaite, cycle de pioche, épuisement/recompilation, passifs d'archétype, decks de 20 cartes, pools verrouillés.
 - Contenu : 12 ennemis, 14 événements, histoire (intro, actes II–III, 3 fins).
-- Parcours : 8 couches × 3 actes, 2 choix par couche (15 nœuds), chaque sceau ouvre sur les deux suivants, convergence boss, 20 seeds, déterminisme, directions ascension/descente.
+- Parcours : 8 couches × 3 actes, 3 voies et 2-3 choix par couche (21 nœuds), voies latérales vers le centre, convergence boss, 20 seeds, déterminisme, directions ascension/descente.
 - Run : decks de départ, nœuds, effets, conditions de fin, sauvegarde/relecture.
 - Chaque carte jouée une fois ; chaque action ennemie résolue une fois ; fuzz ≥ 1000 actions.
 - Cadres de cartes : les 15 fichiers existent ; chaque carte résout une illustration.
@@ -44,7 +44,7 @@ Le système précédent était illisible : huit panneaux, deux ressources abstra
 - **Table de combat** : adversaire en haut avec ses Modèles, ta table au milieu, main en bas, FIN DU TOUR à droite.
 - **Ressource unique GPU** : progression 1 → 6, batterie 6/7, reset GOFAI, épuisement 10 % + recompilation.
 - **Cadres de cartes fournis** découpés et utilisés (15 cadres, 5 planches × 3 types).
-- **Parcours en arbre** de 8 couches, deux choix à chaque couche, arêtes en losange, convergence vers le boss ; ascension en actes I–II, descente en acte III.
+- **Parcours en arbre tissé** de 8 couches, trois voies, deux ou trois choix à chaque couche, arêtes courbes, convergence vers le boss ; ascension en actes I–II, descente en acte III.
 - **200 cartes** (50 par famille), 200 upgrades, 8 sacrifices, 4 decks de 20 cartes, collection et Deck Builder.
 - **Histoire** en trois actes (prologue, interludes, finale), 14 événements, boss final Petrikor, 3 fins.
 - **Archétypes verrouillés** : récompenses et boutique limitées à la famille du run.

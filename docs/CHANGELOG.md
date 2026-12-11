@@ -22,7 +22,7 @@
 ### Parcours
 - **8 couches par acte**, arbre de décision sans croisement ; route principale + détours ; convergence vers le boss.
 - **Actes I–II en ascension**, **acte III en descente** dans le Noyau ; entrée au bon bord à chaque acte.
-- **Arbre à deux choix par couche** : chaque sceau ouvre sur les deux suivants, arêtes en losange, route principale à gauche et détour à droite. Un clic sur le sceau ou la carte y mène directement, flèches + Entrée au clavier. Carte d'acte en pleine largeur sur `bg_map.png`, sceaux étiquetés.
+- **Arbre tissé à trois voies** : la route principale à gauche, le carrefour au centre qui permet de changer de voie, le détour à droite. Deux à trois choix réels par couche, arêtes courbes, convergence boss. Un clic sur le sceau ou la carte y mène directement, flèches + Entrée au clavier. Carte d'acte en pleine largeur sur `bg_map.png`, sceaux étiquetés.
 - **Combat** : les cartes de la main se jouent d'un clic (clic droit pour l'aperçu), plus de bouton JOUER intermédiaire. **Garde** absorbe 2 dégâts directs par Garde (max 4) et reste prioritaire. Textes de cartes repositionnés dans la plaque, fond de lisibilité, tailles de main ajustées, placeholder d'aperçu et libellés de table.
 
 ### Combat et UI

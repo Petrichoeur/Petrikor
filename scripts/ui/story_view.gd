@@ -282,17 +282,17 @@ func _update_portrait(speaker: String) -> void:
 	var upper := speaker.to_upper()
 	if upper.contains("PETRIKOR") or upper.contains("NOYAU"):
 		texture = ArtDB.portrait("noyau")
-	elif upper.contains("VALE") or upper.contains("KORTEX"):
+	elif upper.contains("CYRUS") or upper.contains("VALE") or upper.contains("TOURS") or upper.contains("KORTEX"):
 		texture = ArtDB.portrait("agent_autonome")
 	elif upper.contains("SOKHNA") or upper.contains("ANTHEA"):
 		texture = ArtDB.portrait("oracle")
 	elif upper.contains("SOREL") or upper.contains("CIMIER"):
 		texture = ArtDB.portrait("procureur")
-	elif upper.contains("QUINTERO") or upper.contains("POND"):
+	elif upper.contains("MARA") or upper.contains("QUINTERO") or upper.contains("POND") or upper.contains("QUARTIERS"):
 		texture = ArtDB.portrait("debranchee")
 	elif upper.contains("LIND") or upper.contains("VERA"):
 		texture = ArtDB.portrait("archive")
-	elif upper.contains("CONSEIL"):
+	elif upper.contains("NADIA") or upper.contains("CONSEIL"):
 		texture = ArtDB.portrait("moderateur")
 	else:
 		texture = ArtDB.portrait("sycophante")
@@ -305,15 +305,15 @@ func _accent_for(speaker: String) -> Color:
 	var upper := speaker.to_upper()
 	if upper.contains("PETRIKOR") or upper.contains("NOYAU"):
 		return UiTheme.RED
-	if upper.contains("CONSEIL"):
+	if upper.contains("NADIA") or upper.contains("CONSEIL"):
 		return UiTheme.CYAN
-	if upper.contains("VALE") or upper.contains("KORTEX"):
+	if upper.contains("CYRUS") or upper.contains("VALE") or upper.contains("TOURS") or upper.contains("KORTEX"):
 		return UiTheme.AMBER
 	if upper.contains("SOKHNA") or upper.contains("ANTHEA"):
 		return UiTheme.CYAN
 	if upper.contains("SOREL") or upper.contains("CIMIER"):
 		return UiTheme.GOLD
-	if upper.contains("QUINTERO") or upper.contains("POND"):
+	if upper.contains("MARA") or upper.contains("QUINTERO") or upper.contains("POND") or upper.contains("QUARTIERS"):
 		return UiTheme.GREEN
 	if upper.contains("LIND") or upper.contains("VERA"):
 		return UiTheme.GOLD

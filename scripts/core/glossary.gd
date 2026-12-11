@@ -23,7 +23,7 @@ const TERMS := {
 	"Empreinte": "Ce que votre enquête coûte à la ville : chaleur, eau, extraction. Au-delà de 50, la Co-gouvernance est verrouillée.",
 	"Emprise": "Ce que vos méthodes coûtent aux habitants : surveillance, dépendance, coercition. Au-delà de 50, la Co-gouvernance est verrouillée.",
 	"Intégrité": "Vos points de vie d'Auditeur. À 0, l'audit échoue.",
-	"FLOPs": "La monnaie du calcul, gagnée en combat et dépensée au marché de Cimier.",
+	"FLOPs": "La monnaie du calcul, gagnée en combat et dépensée au marché noir.",
 }
 
 const MATCH_ALIASES := {

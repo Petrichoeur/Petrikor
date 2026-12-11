@@ -155,14 +155,17 @@ static func run(r: TestReporter) -> void:
 			if _reachable(map_data).size() != _total(map_data):
 				all_connected = false
 
-			# 8 layers; exactly two choices per layer, single boss on the last.
+			# 8 layers: 2 entries, three lanes, then the single boss.
 			if rows.size() != 8 or rows[7].size() != 1 or str(rows[7][0]["type"]) != "boss":
 				rows_ok = false
-			for row_index in range(rows.size() - 1):
-				if rows[row_index].size() != 2:
+			if rows[0].size() != 2:
+				rows_ok = false
+			for row_index in range(1, rows.size() - 1):
+				if rows[row_index].size() != 3:
 					rows_ok = false
 
-			# A real tree: every non-boss node opens on both next seals.
+			# A real braid: side nodes offer 2 exits, the centre offers 3, and
+			# the last non-boss layer converges on the single boss.
 			for row_index in range(rows.size()):
 				var incoming := _incoming(map_data, row_index)
 				for node in rows[row_index]:
@@ -170,10 +173,13 @@ static func run(r: TestReporter) -> void:
 					if row_index == rows.size() - 1:
 						if exits != 0:
 							shape_ok = false
+					elif row_index == rows.size() - 2:
+						if exits != 1:
+							shape_ok = false
+							branch_ok = false
 					else:
-						# The last non-boss layer converges on the single boss.
-						var expected_exits := 1 if row_index == rows.size() - 2 else 2
-						if exits != expected_exits:
+						var min_exits := 3 if int(node.get("col", 0)) == 1 else 2
+						if exits < min_exits or exits > 3:
 							shape_ok = false
 							branch_ok = false
 						for next_id in node.get("next", []):
@@ -224,11 +230,11 @@ static func run(r: TestReporter) -> void:
 				deterministic = false
 
 	r.check(all_connected, "tous les nœuds sont atteignables (20 seeds x 3 actes)")
-	r.check(rows_ok, "8 couches, 2 choix par couche, un seul boss")
-	r.check(shape_ok, "chaque nœud non-boss ouvre sur les 2 sceaux suivants")
+	r.check(rows_ok, "8 couches, 3 voies, 2-3 choix par couche, un seul boss")
+	r.check(shape_ok, "les voies latérales offrent 2 sorties, le centre 3")
 	r.check(no_dead_end, "aucun cul-de-sac, aucune entrée orpheline")
 	r.check(convergent, "les branches convergent sur le Gardien")
-	r.check(branch_ok, "chaque arête va vers la couche suivante")
+	r.check(branch_ok, "chaque arête va vers la couche suivante, sans tout-à-tout")
 	r.check(spine_ok, "la route principale (colonne de gauche) est continue")
 	r.check(boss_path_ok, "au moins un chemin mène de la première rangée au boss")
 	r.check(types_ok, "types valides, quatre détours présents par acte")

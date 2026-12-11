@@ -6,11 +6,11 @@
       "act": 1,
       "tier": "normal",
       "hp": 56,
-      "tagline": "Police des zones d'audit",
+      "tagline": "Sécurité des zones d'audit",
       "dialogue": {
-        "intro": "Zone d'audit sous contrôle fédéral. Présentez votre mandat ou reculez.",
+        "intro": "Zone d'audit bouclée par le Conseil. Présentez votre mandat ou reculez.",
         "mid": "Refus d'obtempérer enregistré. Incident transmis au dossier.",
-        "defeat": "Liaison rompue. Votre passage reste horodaté."
+        "defeat": "Liaison rompue. Votre passage reste enregistré."
       },
       "actions": [
         {
@@ -75,8 +75,13 @@
       "act": 1,
       "tier": "tutorial",
       "hp": 7,
-      "tagline": "Premier contact, rue des Tanneurs",
+      "tagline": "Premier contact, quartiers bas",
       "ordered": true,
+      "dialogue": {
+        "intro": "Quartiers bas : secteur sinistré. Identification de l'Auditeur en cours.",
+        "mid": "Écart de trajectoire détecté.",
+        "defeat": "Balise hors ligne. La voie vers le refuge est libre."
+      },
       "actions": [
         {
           "name": "Scan",
@@ -102,12 +107,7 @@
             }
           ]
         }
-      ],
-      "dialogue": {
-        "intro": "Rue des Tanneurs : secteur sinistré. Identification de l'Auditeur en cours.",
-        "mid": "Écart de trajectoire détecté.",
-        "defeat": "Balise hors ligne. Voie ouverte vers le Pond."
-      }
+      ]
     },
     {
       "id": "moderateur",
@@ -265,9 +265,9 @@
       "hp": 76,
       "tagline": "Militante anti-calcul",
       "dialogue": {
-        "intro": "Vous venez auditer des câbles pendant que la baie déborde dans nos caves ?",
-        "mid": "Le Pond a enterré dix-neuf des siens. Vous avez enterré qui, vous ?",
-        "defeat": "Allez signer votre rapport. Mais ouvrez les yeux en traversant le pont."
+        "intro": "Vous venez auditer des câbles pendant que la mer déborde dans nos caves ?",
+        "mid": "Nos quartiers ont enterré quarante et un des leurs. Vous avez enterré qui, vous ?",
+        "defeat": "Allez signer votre rapport. Mais ouvrez les yeux en traversant la ville."
       },
       "actions": [
         {
@@ -400,9 +400,9 @@
       "hp": 70,
       "tagline": "Exécuteur polyvalent",
       "dialogue": {
-        "intro": "Mandat Kortex vérifié. Priorité : continuité de service. Vous gênez l'exécution.",
+        "intro": "Mandat des tours vérifié. Priorité : continuité de service. Vous gênez l'exécution.",
         "mid": "Obstacle persistant. Recalcul de la trajectoire optimale.",
-        "defeat": "Exécution interrompue. Escalade vers la direction."
+        "defeat": "Exécution interrompue. Alerte transmise à Cyrus."
       },
       "actions": [
         {
@@ -743,8 +743,8 @@
       "hp": 113,
       "tagline": "Mémoire du monde d'avant",
       "dialogue": {
-        "intro": "J'ai conservé chaque ligne que vous avez signée. Chaque omission aussi.",
-        "mid": "Voulez-vous relire l'annexe 4 ? L'encre n'a pas pâli.",
+        "intro": "J'ai conservé chaque décision signée par le Conseil. Chaque secret aussi.",
+        "mid": "Voulez-vous relire le rapport de Vera ? L'encre n'a pas pâli.",
         "defeat": "L'archive se referme… mais la trace demeure."
       },
       "actions": [

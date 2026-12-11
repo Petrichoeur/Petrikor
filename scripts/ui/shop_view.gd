@@ -8,7 +8,7 @@ extends Control
 signal buy(index: int)
 signal leave
 
-const HELPFUL_LINE := "Les FLOPs se dépensent au marché de Cimier. Achetez des cartes pour votre collection ou un service au comptoir."
+const HELPFUL_LINE := "Les FLOPs se dépensent au marché noir. Achetez des cartes pour votre collection ou un service au comptoir."
 
 var _run: RunState
 var _offers: Array = []
@@ -71,7 +71,7 @@ func _header() -> Control:
 	var titles := VBoxContainer.new()
 	titles.add_theme_constant_override("separation", 0)
 	titles.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	titles.add_child(_section_label("Cimier · dépôt open-source", UiTheme.AMBER))
+	titles.add_child(_section_label("Quartiers bas · marché noir", UiTheme.AMBER))
 	titles.add_child(UiTheme.title("MARCHÉ", 33))
 	row.add_child(titles)
 	row.add_child(UiTheme.spacer())
@@ -248,7 +248,7 @@ func _services_panel() -> Control:
 
 	column.add_child(_section_label("Services", UiTheme.AMBER))
 	column.add_child(UiTheme.heading("Le comptoir", 22))
-	column.add_child(UiTheme.wrapped("Sorel répare votre Intégrité et allège votre deck.", 12, UiTheme.TEXT_MUTED))
+	column.add_child(UiTheme.wrapped("Le comptoir répare votre Intégrité et allège votre deck.", 12, UiTheme.TEXT_MUTED))
 	column.add_child(UiTheme.divider(Color(0.72, 0.56, 0.30, 0.36)))
 
 	var scroll := ScrollContainer.new()
@@ -349,7 +349,7 @@ func _service_copy(kind: String, offer: Dictionary) -> Dictionary:
 				"icon": "icon_discard",
 			}
 	var fallback_title := str(offer.get("name", "Service du dépôt"))
-	var fallback_effect := str(offer.get("text", "Sorel s'occupe du reste."))
+	var fallback_effect := str(offer.get("text", "Le comptoir s'occupe du reste."))
 	return { "title": fallback_title, "effect": fallback_effect, "icon": "icon_discard" }
 
 func _footer() -> Control:

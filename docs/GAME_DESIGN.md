@@ -53,7 +53,7 @@ La famille choisie au départ définit le **deck de départ de 20 cartes** et re
 
 ## 4. Le parcours
 
-Huit couches par acte, **deux sceaux à chaque couche**, un véritable arbre de décision. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss. Chaque sceau ouvre sur les deux sceaux suivants : la route principale est à gauche, le détour plus risqué à droite. Un panneau de choix liste les deux sceaux accessibles, avec route principale/détour, risque et récompense. Un clic sur un sceau ou sur sa carte y mène directement ; au clavier, les flèches changent la sélection et Entrée valide. Types de nœuds :
+Huit couches par acte, **trois voies et deux ou trois sceaux accessibles**, un véritable arbre de décision tissé. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss. La voie de gauche est la route principale, celle du centre le carrefour qui permet de changer de côté, celle de droite le détour le plus risqué. Un panneau de choix liste les sceaux accessibles, avec route principale/carrefour/détour, risque et récompense. Un clic sur un sceau ou sur sa carte y mène directement ; au clavier, les flèches changent la sélection et Entrée valide. Types de nœuds :
 
 - **Inférence** — combat standard.
 - **Benchmark** — élite, carte rare.
@@ -63,7 +63,7 @@ Huit couches par acte, **deux sceaux à chaque couche**, un véritable arbre de 
 - **Station de synthèse** — retirer une carte.
 - **Gardien** — boss d'acte, donne une Preuve.
 
-Chaque acte compte **15 nœuds**. Les détours (élite, marché, forge, repos) sont optionnels ; la route principale reste continue à gauche et les branches se rejoignent avant le boss.
+Chaque acte compte **21 nœuds**. Les détours (élite, marché, forge, repos) sont optionnels ; la route principale reste continue à gauche, le carrefour permet de basculer, et les branches se rejoignent avant le boss.
 
 ## 5. Histoire et fins
 

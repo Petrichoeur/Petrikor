@@ -22,7 +22,7 @@ Roguelike de cartes jouable de bout en bout :
 - **cartes jouées d’un clic** dans la main (clic droit pour l’aperçu), **Garde** qui absorbe les dégâts directs et tactiques de **dégâts directs à l’Opérateur** dans chaque famille ;
 - **animations** : carte jouée, attaque, dégâts flottants, secousse, bannières de tour ;
 - **4 archétypes verrouillés** (Dense, MoE, Latent, GOFAI), decks de départ de **20 cartes** et pools de récompense par famille ;
-- **parcours en arbre de décision** de 8 couches par acte (ascension I–II, descente III), **deux choix à chaque couche**, détours et boss ;
+- **parcours en arbre de décision** de 8 couches par acte (ascension I–II, descente III), **deux à trois choix à chaque couche, trois voies**, détours et boss ;
 - **histoire en trois actes** avec dialogues, 14 événements, 3 fins, le **boss final Petrikor** et une **planche de scénario** (`docs/SCENARIO.md`) ;
 - **15 micro-cinématiques** scénarisées (`docs/CINEMATICS.md`), prêtes à produire ;
 - **cadres de cartes** extraits des planches fournies (`tools/extract_frames.py`) ;

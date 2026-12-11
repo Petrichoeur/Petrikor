@@ -9,25 +9,25 @@ signal back_requested
 
 const FAMILIES := [
 	{
-		"id": "dense", "name": "Dense", "tagline": "La force brute · Kortex",
+		"id": "dense", "name": "Dense", "tagline": "La force brute",
 		"color": "d9a441", "preview": "dense_model_kren_8_4_36b_a4b",
 		"desc": "Surparamétrage : chaque Modèle posé gagne +1 VIE. Batterie portée à 7 GPU.",
 		"starter": "Modèles massifs · frappes directes",
 	},
 	{
-		"id": "moe", "name": "Mixture-of-Experts", "tagline": "Le chœur · Réseaux",
+		"id": "moe", "name": "Mixture-of-Experts", "tagline": "Le chœur",
 		"color": "b394dc", "preview": "moe_model_aurore_moe_8x7b",
 		"desc": "Routage : le premier Modèle joué chaque tour pioche 1 carte et rembourse 1 GPU.",
 		"starter": "Pioche · tempo · essaims",
 	},
 	{
-		"id": "latent", "name": "Latent Space", "tagline": "L'écho · Anthea",
+		"id": "latent", "name": "Latent Space", "tagline": "L'écho",
 		"color": "6fd0c2", "preview": "latent_model_mirage_v1_3_13b",
 		"desc": "Cache latent : en fin de tour, le GPU non dépensé devient Bouclier au lieu d'aller en batterie.",
 		"starter": "Contrôle · Bouclier · étourdissement",
 	},
 	{
-		"id": "gofai", "name": "GOFAI", "tagline": "L'archive · Vieille garde",
+		"id": "gofai", "name": "GOFAI", "tagline": "L'archive",
 		"color": "8fbf6a", "preview": "gofai_model_arbre_pi_13b",
 		"desc": "Arbre de décision : la première carte GOFAI du tour pioche 1 carte. Jouer GOFAI ramène la progression GPU à 3.",
 		"starter": "Contrôle · règles strictes · défense",

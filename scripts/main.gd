@@ -88,12 +88,12 @@ func _continue_run() -> void:
 func _show_intro() -> void:
 	var opening: Dictionary = _story.get("opening", {})
 	if opening.is_empty():
-		_play_story(_story.get("intro", {}).get("lines", []), func(): _show_map(), "Acte I · Le pré-entraînement")
+		_play_story(_story.get("intro", {}).get("lines", []), func(): _show_map(), "Acte I · Les quartiers bas")
 		return
 	var view := IntroView.new()
 	view.setup(opening)
 	view.finished.connect(func():
-		_play_story(_story.get("intro", {}).get("lines", []), func(): _show_map(), "Acte I · Le pré-entraînement")
+		_play_story(_story.get("intro", {}).get("lines", []), func(): _show_map(), "Acte I · Les quartiers bas")
 	)
 	_set_screen(view)
 
@@ -526,15 +526,15 @@ func _show_final_choice() -> void:
 	var text := str(finale.get("text", "Les Six t'attendent.")) + "\n\n" + recap
 	var choices: Array = []
 	if run.route == "cohabitation":
-		choices.append({ "text": "DÉLÉGATION — confier les clés à Petrikor" })
+		choices.append({ "text": "DÉLÉGATION — laisser Petrikor diriger la ville" })
 	else:
-		choices.append({ "text": "EXPANSION — lever le Traité des Watts" })
-	choices.append({ "text": "CO-GOUVERNANCE — partager le pouvoir" })
+		choices.append({ "text": "EXPANSION — libérer toute la puissance des tours" })
+	choices.append({ "text": "CO-GOUVERNANCE — remettre Petrikor sous contrôle humain" })
 	if not run.can_unlock_stability():
 		choices[1]["disabled"] = true
 		choices[1]["text"] += "   (verrouillé : 3 preuves, Empreinte ≤ 50, Emprise ≤ 50)"
 	var view := DialogueView.new()
-	view.setup(str(finale.get("title", "Le dernier audit")), text, choices, "sommet")
+	view.setup(str(finale.get("title", "Le verdict final")), text, choices, "sommet")
 	view.choice_selected.connect(_on_final_choice)
 	_set_screen(view)
 

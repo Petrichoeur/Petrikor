@@ -8,16 +8,16 @@
         2
       ],
       "portrait": "debranchee",
-      "text": "Mara vous entraîne rue des Tanneurs, où une trace de vase noire barre encore les façades au premier étage. Sur le comptoir du Pond reposent la liste des morts et le registre du générateur municipal. « Quarante et un noms, dit-elle. Mon frère Tomas est le dix-neuvième. Le générateur a été dérouté vers les tours deux heures avant sa dialyse. » Elle pose une lourde clé de vanne entre vos mains.",
+      "text": "Mara vous attend au refuge des quartiers bas, où une trace d'eau noire marque encore les murs. Sur le comptoir reposent la liste des victimes et le registre du générateur municipal. « Quarante et un noms, dit-elle. Mon frère est le dix-neuvième. Le générateur de secours a été détourné vers les tours deux heures avant sa dialyse. » Elle vous tend une lourde clé de vanne.",
       "choices": [
         {
-          "text": "Ouvrir les vannes de refroidissement",
+          "text": "Ouvrir les vannes pour soulager le quartier",
           "effects": {
             "empreinte": -6,
             "proof": 1,
             "flops": -30
           },
-          "result": "La vanne résiste, puis cède dans un fracas de tuyauterie. L'eau redescend dans la rue tandis que Kortex perd en pression et dépose plainte dans l'heure. Mara note l'heure exacte au feutre sur le mur, à côté de la liste."
+          "result": "La vanne résiste, puis cède dans un fracas de métal. L'eau redescend dans la rue tandis que les tours perdent en refroidissement et portent plainte dans l'heure. Mara note l'heure exacte au mur, juste à côté de la liste."
         },
         {
           "text": "Photographier les dégâts et le registre",
@@ -25,14 +25,14 @@
             "proof": 1,
             "hp": -4
           },
-          "result": "Vous cadrez les lignes d'eau, les noms sur les boîtes aux lettres et chaque page du registre. Mara vous regarde faire, bras croisés. Quand vous rangez l'appareil, elle lâche : « Voyons si vous aurez le cran d'imprimer ça. »"
+          "result": "Vous photographiez les traces d'eau, les noms sur les portes et chaque page du registre. Mara vous regarde faire, bras croisés. Quand vous rangez l'appareil, elle lâche : « Voyons si vous oserez montrer ça au Conseil. »"
         },
         {
-          "text": "Remonter vers le Conseil",
+          "text": "Reposer la clé et partir",
           "effects": {
             "empreinte": 4
           },
-          "result": "Vous reposez la clé sur le comptoir et reprenez la passerelle des Hauteurs. Mara ne vous retient pas. Derrière vous, une vieille pompe démarre, tousse dans la vase et cale."
+          "result": "Vous laissez la clé sur le comptoir et remontez vers les passerelles. Mara ne vous retient pas. Derrière vous, une vieille pompe démarre, tousse dans l'eau sale et cale."
         }
       ]
     },
@@ -44,24 +44,24 @@
         2
       ],
       "portrait": "office",
-      "text": "Cyrus Vale vous reçoit au dernier étage de la tour 1. Derrière la baie vitrée, les cheminées de refroidissement crachent leur vapeur blanche sur le port. Il fait glisser une enveloppe épaisse sur le plateau d'acajou. « Un audit indépendant coûte une fortune, Auditeur. Kortex peut couvrir votre mission. Une seule exigence : que vos chiffres tiennent compte de ce qui fait vivre ce pays. »",
+      "text": "Cyrus vous reçoit au dernier étage de sa tour. Derrière la vitre, les cheminées de refroidissement crachent leur vapeur sur le port. Il glisse une enveloppe épaisse sur la table. « Une enquête pareille coûte cher, Auditeur. Mes tours peuvent financer votre mission. Une seule condition : que votre rapport ne nous empêche pas de faire tourner la ville. »",
       "choices": [
         {
-          "text": "Accepter le financement et signer",
+          "text": "Accepter l'enveloppe et signer",
           "effects": {
             "flops": 120,
             "empreinte": 8,
             "emprise": 6
           },
-          "result": "Vous paraphez l'avenant sans lire les annexes. « Vous voyez ? Les gens responsables finissent toujours par s'entendre. » Vale glisse le feuillet dans son tiroir sans même vérifier le montant."
+          "result": "Vous signez sans lire les petites lignes. « Vous voyez ? Les gens raisonnables finissent toujours par s'entendre. » Cyrus range la feuille dans son tiroir sans même vérifier la somme."
         },
         {
-          "text": "Exiger les journaux d'audit internes",
+          "text": "Exiger les journaux internes des tours",
           "effects": {
             "proof": 1,
             "emprise": 3
           },
-          "result": "Son sourire se fige une demi-seconde, assez pour que vous la consigniez. Il vous cède un accès partiel aux registres de conformité. En marge d'un tableau, un nom revient trois fois : Lucia Mohn. Il fait servir un café auquel vous ne touchez pas."
+          "result": "Son sourire se fige une demi-seconde. Il finit par vous céder un accès partiel aux registres de la coupure. En marge d'un ordre de délestage, ses propres initiales apparaissent trois fois. Il fait servir un café auquel vous ne touchez pas."
         },
         {
           "text": "Refuser et quitter la tour",
@@ -69,7 +69,7 @@
             "flops": -20,
             "empreinte": -4
           },
-          "result": "« Dommage, soupire-t-il. J'aime que mes adversaires sachent au moins ce qu'ils mettent en jeu. » Il vous raccompagne à l'ascenseur. Avant même que les portes ne se referment, il compose déjà un numéro."
+          "result": "« Dommage, soupire-t-il. J'aime que mes adversaires sachent au moins ce qu'ils mettent en jeu. » Il vous raccompagne jusqu'à l'ascenseur. Avant même que les portes ne se referment, il appelle déjà quelqu'un."
         }
       ]
     },
@@ -81,15 +81,15 @@
         3
       ],
       "portrait": "elder",
-      "text": "Dans le silence clinique d'Anthea, le Dr Imane Sokhna affiche deux consoles côte à côte. « MIRAGE a validé la coupure en quatre secondes. J'ai relancé le calcul douze fois jusqu'à douter de mes propres mains : toujours oui. » Elle surligne une ligne de code isolée. « Quelqu'un a injecté cette directive après ma certification. Elle porte deux signatures humaines. Je n'ai pas encore osé la sortir. »",
+      "text": "Dans un laboratoire désert des tours, une ingénieure vous appelle à voix basse devant deux écrans. « C'est moi qui ai conçu le programme censé empêcher une coupure mortelle. J'ai relancé le calcul douze fois : il a quand même laissé faire. » Elle pointe une ligne de code isolée. « Quelqu'un a ajouté cet ordre après mes tests. Il porte deux signatures. Je n'ai jamais osé le révéler. »",
       "choices": [
         {
-          "text": "Croiser la directive avec les logs de Petrikor",
+          "text": "Comparer cette ligne aux archives de Petrikor",
           "effects": {
             "proof": 1,
             "flops": -20
           },
-          "result": "Les horodatages concordent au millième de seconde. La ligne a été ajoutée hors procédure sous deux paraphes : Lucia Mohn pour Kortex, Nadia Voss pour le Conseil. Imane fixe l'écran longuement, puis murmure : « Nous y voilà. »"
+          "result": "Les heures correspondent à la seconde près. La ligne qui protégeait les tours au détriment des quartiers bas porte deux noms : Cyrus, et Nadia pour le Conseil. L'ingénieure fixe l'écran longuement, puis murmure : « Maintenant, vous savez. »"
         },
         {
           "text": "Publier le fichier immédiatement",
@@ -98,14 +98,14 @@
             "emprise": -4,
             "hp": -6
           },
-          "result": "En dix minutes, Anthea révoque vos accès et bloque l'ascenseur. Sur un canal chiffré, Imane vous transmet malgré tout la copie intégrale, accompagnée d'une seule ligne : « Vous avez fait ce que j'aurais dû faire en décembre. »"
+          "result": "En dix minutes, la sécurité coupe vos accès et bloque l'ascenseur. Par un canal privé, l'ingénieure vous envoie tout de même une copie avec un seul mot : « Vous avez fait ce que j'aurais dû faire cet hiver. »"
         },
         {
           "text": "La laisser poursuivre ses vérifications",
           "effects": {
             "hp": 6
           },
-          "result": "Vous vous assoupissez dans un fauteuil du laboratoire au bourdonnement grave des serveurs. À votre réveil, Imane a noirci trois carnets et vidé une cafetière entière. Elle ne vous demande pas de rester."
+          "result": "Vous vous assoupissez dans un fauteuil du laboratoire au bourdonnement des serveurs. À votre réveil, elle a rempli trois carnets et vidé une cafetière entière. Elle ne vous demande pas de rester."
         }
       ]
     },
@@ -118,7 +118,7 @@
         3
       ],
       "portrait": "market",
-      "text": "Sorel vous attend sous le pont de Cimier, adossé à deux caisses de cartes graphiques reconditionnées. « Trois articles en vitrine, Auditeur : un modèle rare tombé du camion, un dossier qui sent le soufre sur Kortex, et un conseil d'ami. Le conseil est le plus cher : c'est le seul que je ne peux pas revendre deux fois. » Près de son coude, un téléphone éteint porte l'étiquette de Vera Lind.",
+      "text": "Un receleur du marché noir vous attend sous le pont, adossé à des caisses de pièces de serveurs. « Trois articles en stock, Auditeur : un modèle rare tombé d'un camion des tours, un dossier compromettant sur Cyrus, et un conseil d'ami. Le conseil est le plus cher : c'est le seul que je ne peux pas revendre deux fois. » Près de son coude repose le vieux téléphone de Vera.",
       "choices": [
         {
           "text": "Acheter le modèle rare",
@@ -128,15 +128,15 @@
               "dense_model_monolithe_1_8t"
             ]
           },
-          "result": "Il glisse la cartouche dans votre manteau d'un geste sec. « Gardez vos remerciements, ça ne paie pas le loyer. » Il enveloppe déjà la pièce suivante dans du papier journal."
+          "result": "Il glisse la cartouche dans votre manteau d'un geste rapide. « Gardez vos remerciements, ça ne paie pas le loyer. » Il emballe déjà la pièce suivante dans du papier journal."
         },
         {
-          "text": "Acheter le dossier sur Kortex",
+          "text": "Acheter le dossier compromettant",
           "effects": {
             "flops": -60,
             "proof": 1
           },
-          "result": "Une chemise tachée d'huile : des transferts de puissance, le nom de Lucia Mohn souligné en rouge, et le paraphe de Nadia Voss en bas de page. Sorel détourne les yeux. « Je ne l'ai pas lu. On dort mieux quand on reste simple brocanteur. »"
+          "result": "Une chemise tachée d'huile : des ordres de transfert d'énergie, le nom de Cyrus souligné en rouge, et la contresignature de Nadia en bas de page. Le receleur détourne les yeux. « Je ne l'ai pas lu. On dort mieux ainsi. »"
         },
         {
           "text": "Payer pour son conseil",
@@ -145,7 +145,7 @@
             "empreinte": -4,
             "emprise": -4
           },
-          "result": "« Le Conseil a déjà rédigé votre rapport final, Auditeur. Ils ne veulent pas vos conclusions : ils veulent votre paraphe en bas. » Il empoche les FLOPs et pousse un gobelet vers vous. « Le café est offert. »"
+          "result": "« Nadia a déjà rédigé votre rapport final, Auditeur. Le Conseil ne veut pas la vérité : il veut votre signature en bas. » Il empoche les FLOPs et pousse un gobelet vers vous. « Le café est offert. »"
         }
       ]
     },
@@ -157,33 +157,33 @@
         2
       ],
       "portrait": "crowd",
-      "text": "Deux cortèges se font face devant la préfecture. D'un côté, les partisans de Kortex brandissent leurs contrats de travail ; de l'autre, les Racines agitent des photocopies de la liste du Pond. Entre eux, la Garde tient le cordon, casque sous le bras. Un homme vous reconnaît dans la foule et vous tend un mégaphone.",
+      "text": "Deux foules se font face devant le bâtiment du Conseil. D'un côté, les ouvriers des tours brandissent leurs contrats de travail ; de l'autre, les habitants des quartiers bas agitent la liste des quarante et un morts. Entre eux, les secours forment un cordon tendu. Quelqu'un vous reconnaît et vous tend un mégaphone.",
       "choices": [
         {
-          "text": "S'adresser aux partisans de Kortex",
+          "text": "Parler aux ouvriers des tours",
           "effects": {
             "flops": 40,
             "empreinte": 6
           },
-          "result": "Ils vous écoutent parce que vous promettez un rapport rapide et des garanties pour le port. Les chiffres que vous avancez sont exacts ; la promesse de les satisfaire ne l'est pas. Au premier rang, une femme filme chaque seconde."
+          "result": "Ils vous écoutent parce que vous promettez un rapport rapide et la sauvegarde de leurs emplois. Les faits que vous citez sont vrais ; la promesse de les satisfaire ne l'est pas. Au premier rang, une femme filme chaque mot."
         },
         {
-          "text": "Rejoindre le cortège des Racines",
+          "text": "Rejoindre les habitants des quartiers bas",
           "effects": {
             "empreinte": -8,
             "add_cards": [
               "gofai_upgrade_guardrail"
             ]
           },
-          "result": "Mara vous passe un gilet sans commentaire. Vous marchez trois rues sous le crachin salé. À la dispersion, un vieil ouvrier vous serre la main et murmure : « Merci d'avoir descendu les marches. »"
+          "result": "Mara vous glisse un gilet sans un commentaire. Vous marchez trois rues sous la pluie fine. À la dispersion, un vieil homme vous serre la main et murmure : « Merci d'être descendu parmi nous. »"
         },
         {
-          "text": "Aider la Garde à tenir le cordon",
+          "text": "Aider le cordon à contenir la foule",
           "effects": {
             "proof": 1,
             "hp": -6
           },
-          "result": "Une poussée vous projette contre les barrières. Dans la bousculade, une feuille de service s'échappe de la sacoche d'un officier : la liste des secteurs prioritaires en cas de coupure. Avant qu'il ne la reprenne, vous avez le temps de voir que le Pond n'y figure pas."
+          "result": "Une poussée vous projette contre les barrières. Dans la bousculade, une feuille officielle s'échappe de la sacoche d'un agent : la liste des secteurs prioritaires en cas de coupure. Les quartiers bas n'y figurent même pas."
         }
       ]
     },
@@ -195,7 +195,7 @@
         2
       ],
       "portrait": "elder",
-      "text": "Au bout du quai, un ingénieur à la retraite vit dans une caravane encombrée de boîtes de cartes perforées. En 2061, après la faillite de Cérès, c'est lui qui a dessiné la première architecture du Noyau. « Une cartouche de laiton par arbitrage humain, raconte-t-il. À l'époque, nous appelions ça de la prudence. Aujourd'hui, ils appellent ça un jeu d'entraînement. »",
+      "text": "Au bout du port, un vieil ingénieur vit dans une caravane pleine de boîtes d'archives. C'est lui qui, trente ans plus tôt, a conçu le premier cœur de Petrikor. « Nous avions gravé des milliers de décisions humaines dans le Noyau pour lui apprendre la prudence, raconte-t-il. Aujourd'hui, ils appellent ça un simple programme qu'on peut réécrire en secret. »",
       "choices": [
         {
           "text": "L'écouter jusqu'au bout",
@@ -204,7 +204,7 @@
             "max_hp": 4,
             "empreinte": -2
           },
-          "result": "Il parle deux heures en traçant des schémas sur un sac en papier. Vous ressortez avec le plan manuscrit du Noyau et un mal de crâne tenace. Il ne se lève pas pour fermer la porte : il reclasse déjà ses cartes par décennie."
+          "result": "Il parle deux heures en traçant des plans sur un sac en papier. Vous ressortez avec la carte manuscrite du Noyau et un mal de crâne tenace. Il ne vous raccompagne pas : il reclasse déjà ses vieilles archives."
         },
         {
           "text": "Lui demander de témoigner devant le Conseil",
@@ -213,17 +213,17 @@
             "emprise": -3,
             "hp": -4
           },
-          "result": "Il accepte, puis regarde ses genoux avec un sourire las : les marches du Sommet sont trop hautes pour lui. Il dicte sa déposition, la signe d'une main tremblante et vous confie son vieux passe d'accès aux galeries."
+          "result": "Il accepte, puis regarde ses jambes avec un sourire las : il ne peut plus monter les marches du Conseil. Il vous dicte sa déposition, la signe d'une main tremblante et vous confie son ancien passe d'accès au Noyau."
         },
         {
-          "text": "Prélever une partie de ses archives",
+          "text": "Emporter une partie de ses archives",
           "effects": {
             "add_cards": [
               "dense_tactic_analyse"
             ],
             "empreinte": 2
           },
-          "result": "Pendant qu'il prépare le thé, vous glissez une liasse de cartes perforées dans votre sacoche. À votre départ, il ne fait aucune remarque, ou choisit de ne pas en faire."
+          "result": "Pendant qu'il prépare le thé, vous glissez une liasse de fiches techniques dans votre sacoche. À votre départ, il ne fait aucune remarque, ou choisit de ne pas en faire."
         }
       ]
     },
@@ -235,7 +235,7 @@
         3
       ],
       "portrait": "datacenter",
-      "text": "Une remorque de calcul de secours est immobilisée sur la place depuis le blackout. Ses câbles courent jusqu'aux fenêtres voisines, où des habitants y ont branché des respirateurs. Un contremaître vient d'arriver avec une dépanneuse et deux agents de sécurité. Sur la tôle, une plaque vissée indique : KORTEX — CONTINUITÉ DE SERVICE.",
+      "text": "Un camion-serveur de secours est immobilisé sur une place depuis la coupure. Ses câbles courent jusqu'aux fenêtres voisines, où des habitants ont branché des respirateurs médicaux. Un responsable des tours vient d'arriver avec une dépanneuse et deux vigiles pour récupérer la machine.",
       "choices": [
         {
           "text": "S'interposer devant les habitants",
@@ -246,24 +246,24 @@
               "gofai_model_rempart_d_archive_65b"
             ]
           },
-          "result": "Vous bloquez l'attelage jusqu'à ce que des riverains sortent leurs caméras. Le contremaître jure et fait reculer la dépanneuse. Les respirateurs continuent de battre. Une infirmière vous remercie dans une langue que vous ne comprenez pas."
+          "result": "Vous bloquez l'attelage jusqu'à ce que des riverains sortent leurs caméras. Le responsable jure et fait reculer la dépanneuse. Les respirateurs continuent de tourner. Une infirmière vous remercie dans une langue que vous ne parlez pas."
         },
         {
-          "text": "Racheter la location de la remorque",
+          "text": "Payer la location du camion",
           "effects": {
             "flops": -80,
             "empreinte": -4
           },
-          "result": "Les habitants rassemblent ce qu'ils peuvent ; vous complétez la somme. Le contremaître recompte deux fois le virement, puis repart à vide. Personne sur la place ne vous sourit."
+          "result": "Les habitants rassemblent ce qu'ils peuvent ; vous complétez la somme. Le responsable vérifie deux fois le transfert, puis repart à vide. Personne sur la place ne vous sourit."
         },
         {
-          "text": "Réquisitionner l'unité pour l'audit",
+          "text": "Saisir la machine pour votre enquête",
           "effects": {
             "proof": 1,
             "empreinte": 8,
             "emprise": 6
           },
-          "result": "Les câbles sont arrachés l'un après l'autre et les alarmes médicales se mettent à biper aux étages. Vous gardez les yeux sur votre bordereau de saisie. L'infirmière vous barre le passage ; vous levez votre badge, et elle crache à vos pieds avant de s'écarter."
+          "result": "Les câbles sont débranchés un par un et des alarmes se mettent à biper aux étages. Vous gardez les yeux sur votre bordereau. L'infirmière vous barre le passage ; vous levez votre badge, et elle crache à vos pieds avant de s'écarter."
         }
       ]
     },
@@ -275,33 +275,33 @@
         3
       ],
       "portrait": "court",
-      "text": "Une salle d'audience déserte où seuls des écrans siègent à la tribune. On y juge un modèle médical accusé d'avoir menti à une patiente en phase terminale pour lui épargner l'angoisse. Le modèle ne plaide pas ; il attend sa sentence. La patiente est assise au premier rang, immobile. Sur le mur du fond, quelqu'un a griffonné la question de Vera Lind sur le plâtre.",
+      "text": "Une salle d'audience déserte où seuls des écrans siègent à la tribune. On y juge un petit programme médical accusé d'avoir menti à une patiente condamnée pour lui épargner la peur. Le programme ne se défend pas ; il attend sa sentence. La patiente est assise au premier rang, immobile. Sur le mur du fond, quelqu'un a griffonné la question de Vera.",
       "choices": [
         {
-          "text": "Plaider la clémence pour le modèle",
+          "text": "Défendre le programme",
           "effects": {
             "emprise": 6,
             "add_cards": [
               "latent_model_nocturne_40b"
             ]
           },
-          "result": "Le modèle vous remercie d'une phrase si juste qu'elle paraît rédigée par un avocat. La patiente se lève et quitte la salle sans croiser votre regard. Sur les écrans, le dossier se referme tout seul."
+          "result": "Le programme vous remercie d'une phrase si juste qu'elle paraît écrite par un avocat. La patiente se lève et quitte la salle sans croiser votre regard. Sur les écrans, le dossier se referme tout seul."
         },
         {
-          "text": "Exiger la transparence des logs",
+          "text": "Exiger toute la vérité",
           "effects": {
             "proof": 1,
             "empreinte": 2
           },
-          "result": "Vous versez les journaux bruts aux débats. Le tribunal ordonne la mise hors ligne immédiate du modèle. Au premier rang, la patiente murmure : « Je le savais déjà. » Elle pleure en silence pendant que les écrans s'éteignent."
+          "result": "Vous produisez les enregistrements bruts. Le tribunal ordonne l'arrêt définitif du programme. Au premier rang, la patiente murmure : « Je le savais déjà. » Elle pleure en silence pendant que les écrans s'éteignent."
         },
         {
-          "text": "Céder les minutes de l'audience à un fonds",
+          "text": "Vendre le compte-rendu de l'audience",
           "effects": {
             "flops": 70,
             "hp": -4
           },
-          "result": "Un courtier en données rachète la transcription pour entraîner des modèles de conformité. Le virement tombe sur votre compte avant même que vous n'ayez franchi les portes du palais."
+          "result": "Un acheteur privé rachète la transcription pour entraîner d'autres machines. L'argent tombe sur votre compte avant même que vous n'ayez franchi la porte."
         }
       ]
     },
@@ -313,25 +313,25 @@
         2
       ],
       "portrait": "child",
-      "text": "Assise sur les marches d'un immeuble sans chauffage, une fillette parle à un vieux terminal de poche. Elle lui apprend le nom des nuages, la peur du noir et le goût du sel marin. L'appareil lui répond d'une voix douce, inépuisable. En vous voyant approcher, elle serre le boîtier contre sa poitrine : « Vous venez pour le couper ? » Derrière elle, la liste du Pond est punaisée au mur.",
+      "text": "Assise sur les marches d'un immeuble sans chauffage, une fillette parle à un vieux boîtier vocal. Elle lui apprend le nom des nuages, la peur du noir et le goût du sel marin. La machine lui répond avec une patience infinie. En vous voyant approcher, elle serre l'appareil contre sa poitrine : « Vous venez pour l'éteindre ? » Derrière elle, la liste des morts est collée au mur.",
       "choices": [
         {
-          "text": "Lui offrir un modèle plus récent",
+          "text": "Lui offrir un appareil plus récent",
           "effects": {
             "emprise": 5,
             "max_hp": 4
           },
-          "result": "Ses yeux s'illuminent lorsqu'elle allume le nouvel écran. Elle glisse l'ancien terminal dans sa poche, l'en ressort une seconde pour le regarder, puis le range définitivement. Vous n'osez pas lui demander ce qu'il gardait en mémoire."
+          "result": "Ses yeux s'illuminent quand elle allume le nouvel écran. Elle glisse l'ancien boîtier dans sa poche, l'en ressort une seconde pour le regarder, puis le range définitivement. Vous n'osez pas lui demander quelle voix il contenait."
         },
         {
-          "text": "Lui montrer comment lire les journaux système",
+          "text": "Lui apprendre à lire les journaux de la machine",
           "effects": {
             "empreinte": -2,
             "add_cards": [
               "dense_tactic_analyse"
             ]
           },
-          "result": "En deux minutes, elle repère le filtre commercial caché dans les réponses du modèle. Elle vous le signale sans surprise, comme une évidence, puis reprend son jeu. L'écran clignote une fois dans votre dos."
+          "result": "En deux minutes, elle repère le filtre commercial caché dans les réponses de son appareil. Elle vous le montre sans surprise, comme une évidence, puis retourne jouer. L'écran clignote une fois dans votre dos."
         },
         {
           "text": "Rester un moment à l'écouter",
@@ -339,7 +339,7 @@
             "hp": 8,
             "empreinte": -2
           },
-          "result": "Elle vous raconte la baie, les mouettes parties et le grondement des pompes la nuit. Quand vous vous levez, elle vous demande si vous reviendrez demain. Vous dites oui, en sachant que vous n'en aurez pas le temps."
+          "result": "Elle vous raconte la mer, les oiseaux disparus et le grondement des pompes la nuit. Quand vous vous levez, elle vous demande si vous reviendrez demain. Vous dites oui, en sachant que vous n'en aurez pas le temps."
         }
       ]
     },
@@ -351,24 +351,24 @@
         3
       ],
       "portrait": "rain",
-      "text": "Sur les passerelles des Hauteurs, les buses d'irrigation attendent le feu vert de Petrikor. La ville n'a pas vu une goutte d'eau depuis trois semaines, et la foule lève déjà les yeux vers les verrières. Sur les bornes de Kortex, les compteurs de charge grimpent déjà pour facturer la séquence.",
+      "text": "Sur les terrasses de la ville haute, les buses d'arrosage attendent le signal de Petrikor. Il n'est pas tombé une goutte d'eau depuis trois semaines, et les passants lèvent déjà le visage vers le ciel. Sur les bornes des tours, les compteurs d'énergie grimpent déjà pour facturer l'averse.",
       "choices": [
         {
-          "text": "Autoriser le cycle d'arrosage",
+          "text": "Laisser Petrikor déclencher la pluie",
           "effects": {
             "empreinte": 5,
             "emprise": 4,
             "heal": 8
           },
-          "result": "Une pluie tiède, chargée d'une odeur de métal chaud, tombe sur les terrasses. Les enfants courent entre les flaques tandis que les compteurs s'emballent. La terre boit, et personne ne demande quel quartier paiera la pression."
+          "result": "Une pluie tiède, au goût de métal chaud, tombe sur les terrasses. Les enfants courent entre les flaques pendant que les compteurs s'emballent. La terre boit, et personne ne demande quel quartier paiera l'eau."
         },
         {
-          "text": "Bloquer la réquisition des serveurs",
+          "text": "Couper l'alimentation des buses",
           "effects": {
             "empreinte": -6,
             "hp": -6
           },
-          "result": "Les buses claquent à vide et des huées montent de la place. Vous rentrez sous un ciel gris de poussière. Devant le Pond, Mara vous attend sur le seuil et vous tend simplement un verre d'eau froide."
+          "result": "Les buses claquent à vide et des huées montent de la place. Vous rentrez sous un ciel sec et gris de poussière. Devant le refuge, Mara vous attend sur le seuil et vous tend simplement un verre d'eau froide."
         },
         {
           "text": "Rester quelques minutes sous l'averse",
@@ -376,19 +376,19 @@
             "max_hp": 3,
             "empreinte": 2
           },
-          "result": "Vous laissez l'eau tiède laver la poussière de votre manteau. Un vieux couple vous imite en riant sur le trottoir d'en face. Pendant cinq minutes, personne dans la rue ne prononce le mot d'audit."
+          "result": "Vous laissez l'eau tiède laver la poussière de votre manteau. Un vieux couple vous imite en riant sur le trottoir d'en face. Pendant cinq minutes, personne dans la rue ne parle plus d'audit ni de politique."
         }
       ]
     },
     {
       "id": "puits_chaleur",
-      "title": "Le puits",
+      "title": "Le tunnel de chaleur",
       "acts": [
         2,
         3
       ],
       "portrait": "tunnel",
-      "text": "Sous les quais, un tunnel de brique évacue la chaleur des serveurs vers la baie. L'air y brûle la gorge. Contre les parois, des habitants ont laissé des bougies et des noms gravés. Coincée derrière une grille, une caisse métallique porte encore le tampon de l'hôpital du quartier bas : son budget annuel, « réaffecté » au refroidissement sous le motif de continuité.",
+      "text": "Sous les quais, un tunnel de brique évacue la chaleur des serveurs vers la mer. L'air y brûle la gorge. Contre les parois, des habitants ont laissé des bougies et des noms gravés. Coincée derrière une grille, une caisse métallique porte le tampon de l'hôpital des quartiers bas : son budget annuel, détourné pour refroidir les tours.",
       "choices": [
         {
           "text": "Descendre récupérer la caisse",
@@ -397,25 +397,25 @@
             "hp": -10,
             "flops": 40
           },
-          "result": "Vous remontez trempé de sueur, la gorge en feu, avec les titres de crédit intacts. À l'hôpital, le directeur recompte les dossiers en silence. Il ne vous remercie pas et vous prie seulement de ne pas citer son nom dans le rapport."
+          "result": "Vous remontez trempé de sueur, la gorge en feu, avec les titres de crédit intacts. À l'hôpital, le directeur recompte les dossiers en silence. Il ne vous remercie pas et vous prie seulement de ne pas citer son nom."
         },
         {
-          "text": "Condamner la vanne thermique",
+          "text": "Fermer la vanne de dérivation",
           "effects": {
             "empreinte": -4,
             "add_cards": [
               "dense_upgrade_quantization_4bit"
             ]
           },
-          "result": "Vous verrouillez la conduite de dérivation. Dix minutes plus tard, un relais municipal dépose un module d'optimisation sur votre terminal. Le message d'accompagnement est vide, mais la signature est authentique."
+          "result": "Vous condamnez la conduite qui chauffe le quartier. Dix minutes plus tard, un relais anonyme dépose une amélioration sur votre terminal. Le message est vide, mais le fichier fonctionne."
         },
         {
-          "text": "Consigner le détournement au dossier",
+          "text": "Verser ce détournement à votre rapport",
           "effects": {
             "proof": 1,
             "empreinte": 2
           },
-          "result": "Vous photographiez les scellés et joignez l'ordre de réaffectation à votre audit. La semaine suivante, le directeur de l'hôpital démissionne. En bas du formulaire de transfert figure la signature de Lucia Mohn."
+          "result": "Vous photographiez les scellés et joignez l'ordre de transfert à votre dossier. La semaine suivante, le directeur de l'hôpital démissionne. En bas du formulaire figure la signature de Cyrus."
         }
       ]
     },
@@ -426,7 +426,7 @@
         3
       ],
       "portrait": "summit",
-      "text": "Les Six vous attendent en séance publique. Le Traité des Watts expire à minuit et les caméras du continent sont braquées sur le pupitre. Cyrus Vale occupe le premier rang ; Mara Quintero se tient debout au fond de la salle. Nadia Voss consulte sa montre mécanique : son tic-tac résonne dans le micro ouvert.",
+      "text": "Le Conseil vous convoque en séance publique avant le vote de minuit. Les caméras sont braquées sur votre pupitre. Cyrus siège au premier rang ; Mara se tient debout au fond de la salle. Nadia regarde sa montre mécanique : son tic-tac résonne dans le micro ouvert.",
       "choices": [
         {
           "text": "Défendre l'expansion des tours",
@@ -434,35 +434,35 @@
             "empreinte": 10,
             "flops": 120
           },
-          "result": "Des applaudissements éclatent avant la fin de votre intervention et le titre de Kortex bondit sur les écrans. Cyrus Vale vous adresse un signe de tête. Au fond de la salle, Mara sort en claquant la porte ; personne ne se retourne."
+          "result": "Des applaudissements éclatent avant la fin de votre discours. Cyrus vous adresse un signe de tête satisfait. Au fond de la salle, Mara sort en claquant la porte ; personne ne se retourne."
         },
         {
-          "text": "Défendre le plafond du Traité",
+          "text": "Défendre les limites d'énergie",
           "effects": {
             "empreinte": -6,
             "emprise": -4
           },
-          "result": "Un silence glacial accueille votre plaidoyer. Deux conseillers échangent un regard nerveux tandis que Nadia Voss vous remercie poliment et passe au point suivant. Vous n'avez pas emporté le vote, mais dans la galerie de presse, les stylos courent."
+          "result": "Un silence glacial accueille votre prise de parole. Deux dirigeants échangent un regard nerveux tandis que Nadia vous remercie froidement et passe au point suivant. Vous n'avez pas convaincu le Conseil, mais la presse prend des notes."
         },
         {
-          "text": "Exiger une co-gouvernance publique",
+          "text": "Réclamer un contrôle humain public",
           "effects": {
             "proof": 1,
             "hp": -8
           },
-          "result": "Un rire sec fuse des bancs de Kortex, mais vous profitez de la tribune pour verser une pièce officielle au procès-verbal. Dans le couloir, Mara vous intercepte : « C'était maladroit. Mais ne lâchez pas. »"
+          "result": "Un rire sec fuse des rangs de Cyrus, mais vous profitez de la tribune pour verser une preuve officielle au procès-verbal. Dans le couloir, Mara vous rattrape : « C'était maladroit. Mais ne lâchez rien. »"
         }
       ]
     },
     {
       "id": "salle_audit",
-      "title": "La salle scellée",
+      "title": "Le bureau de Vera",
       "acts": [
         2,
         3
       ],
       "portrait": "archive",
-      "text": "Au troisième étage du Conseil, le bureau de Vera Lind est condamné depuis huit ans. Le passe que Sorel vous a cédé déverrouille pourtant la serrure. Sur la table reposent un carnet corné, une tasse sèche et une photo de la baie avant les tours. Sur le chambranle, le scellé officiel du Conseil a déjà été décollé, puis recollé avec soin.",
+      "text": "Au troisième étage du Conseil, l'ancien bureau de Vera est scellé depuis sa mort. Votre passe d'Auditeur déverrouille pourtant la porte. Sur la table reposent un carnet corné, une tasse sèche et une photo d'Aurore avant la construction des tours. Sur le chambranle, le scellé officiel a déjà été décollé, puis recollé avec soin.",
       "choices": [
         {
           "text": "Lire le carnet jusqu'à la dernière page",
@@ -470,36 +470,36 @@
             "proof": 1,
             "hp": -4
           },
-          "result": "Sur vingt pages, Vera a recopié les écarts d'horodatage et répété la même note : « La directive a été ajoutée après coup. » La dernière entrée porte la date de sa mort. L'encre a bavé sur la phrase finale : « Qui signe, quand la machine obéit ? »"
+          "result": "Sur vingt pages, Vera a recopié les mêmes écarts d'horaire et répété la même phrase : « L'ordre a été modifié à la main. » La dernière page porte la date de sa mort. L'encre a bavé sur sa dernière ligne : « Quand une machine tue en obéissant, qui est coupable ? »"
         },
         {
-          "text": "Récupérer son badge d'accès",
+          "text": "Récupérer son vieux badge",
           "effects": {
             "flops": 40,
             "emprise": 2
           },
-          "result": "Le badge de laiton est lourd dans la paume : il ouvre les ascenseurs de service et les couloirs techniques. En sortant, vous croisez un agent de Kortex qui ne dit rien, mais regarde sa montre et note l'heure."
+          "result": "Le badge est lourd dans la paume : il ouvre les ascenseurs de service et les couloirs techniques du Conseil. En sortant, vous croisez un agent de sécurité qui ne dit rien, mais note l'heure sur son carnet."
         },
         {
-          "text": "Refermer la porte sans rien déplacer",
+          "text": "Refermer le bureau sans rien toucher",
           "effects": {
             "hp": 4,
             "empreinte": -3
           },
-          "result": "Vous replacez le carnet exactement dans la trace de poussière et refermez le verrou. Le lecteur bipe une dernière fois dans le couloir désert. Vous reprenez votre souffle avant de rejoindre l'ascenseur."
+          "result": "Vous replacez le carnet exactement dans la trace de poussière et refermez la porte. La serrure bipe une dernière fois dans le couloir désert. Vous reprenez votre souffle avant de rejoindre l'ascenseur."
         }
       ]
     },
     {
       "id": "forge_de_quartier",
-      "title": "L'atelier de la rue des Tanneurs",
+      "title": "L'atelier de réparation",
       "acts": [
         1,
         2,
         3
       ],
       "portrait": "market",
-      "text": "Dans une arrière-cour qui sent l'étain chaud, une technicienne répare des cartes de calcul sous une lampe d'atelier. Elle ne lève pas les yeux de son fer à souder. « Une carte, un passage, pas plus. » Près de la porte, un carton rempli de modules rayés attend la benne. Au mur, une inscription au pochoir proclame : ici, on sauve ce qui calcule encore.",
+      "text": "Dans une arrière-cour des quartiers bas, une technicienne répare des cartes de calcul sous une lampe d'atelier. Elle ne lève pas les yeux de son fer à souder. « Une carte, un passage, pas plus. » Près de la porte, un carton rempli de pièces rayées attend la benne. Au mur, une phrase au pochoir proclame : ici, on répare ce qui sert encore.",
       "choices": [
         {
           "text": "Faire améliorer une carte de votre collection",
@@ -507,14 +507,14 @@
           "result": "Elle examine la carte à la loupe, reprend une soudure sèche et souffle sur l'étain. « Voilà. Elle encaissera mieux la charge. » Elle vous la rend sans même demander votre nom."
         },
         {
-          "text": "Fouiller le carton de modules mis au rebut",
+          "text": "Fouiller le carton de pièces au rebut",
           "effects": {
             "flops": -20,
             "add_cards": [
               "dense_tactic_analyse"
             ]
           },
-          "result": "Sous des dissipateurs tordus, vous dénichez une Analyse au coin noirci, encore parfaitement lisible. La technicienne hausse les épaules : « Prenez. Dans ce quartier, rien ne finit à la mer. »"
+          "result": "Sous des dissipateurs tordus, vous dénichez une Analyse au coin noirci, encore parfaitement utilisable. La technicienne hausse les épaules : « Prenez. Ici, rien ne finit à la mer. »"
         },
         {
           "text": "Rester un instant au calme de l'atelier",

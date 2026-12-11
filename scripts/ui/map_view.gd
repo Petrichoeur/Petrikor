@@ -205,7 +205,7 @@ func _build_left() -> Control:
 		column.add_child(row)
 	column.add_child(UiTheme.vspacer())
 	column.add_child(UiTheme.divider())
-	var hint := UiTheme.wrapped("Cliquez un sceau ou une carte pour avancer (flèches + Entrée). La route de gauche est la principale ; celle de droite est un détour plus risqué, mieux payé.", 10, UiTheme.TEXT_MUTED, LEFT_W - 40)
+	var hint := UiTheme.wrapped("Cliquez un sceau ou une carte pour avancer (flèches + Entrée). À gauche la route principale, au centre le carrefour qui permet de changer de voie, à droite le détour le plus risqué.", 10, UiTheme.TEXT_MUTED, LEFT_W - 40)
 	hint.max_lines_visible = 7
 	column.add_child(hint)
 	return frame
@@ -371,8 +371,10 @@ func _build_choice_card(node: Dictionary) -> PanelContainer:
 	title.clip_text = true
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(title)
-	var main_route := bool(node.get("main", int(node.get("col", 1)) == MapGenerator.MAIN_COL))
-	var badge := UiTheme.badge("ROUTE PRINCIPALE" if main_route else "DÉTOUR", UiTheme.GOLD if main_route else UiTheme.AMBER, 9)
+	var col := int(node.get("col", 1))
+	var badge_text := "ROUTE PRINCIPALE" if col == 0 else ("CARREFOUR" if col == 1 else "DÉTOUR")
+	var badge_color := UiTheme.GOLD if col == 0 else (UiTheme.CYAN if col == 1 else UiTheme.AMBER)
+	var badge := UiTheme.badge(badge_text, badge_color, 9)
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for child in badge.get_children():
 		if child is Control:
@@ -548,9 +550,9 @@ func _refresh_details() -> void:
 	head.add_child(title)
 	_details.add_child(head)
 
-	var main_route := bool(node.get("main", int(node.get("col", 1)) == MapGenerator.MAIN_COL))
-	var role_text := "ROUTE PRINCIPALE" if main_route else "DÉTOUR"
-	var role_color := UiTheme.GOLD if main_route else UiTheme.AMBER
+	var col := int(node.get("col", 1))
+	var role_text := "ROUTE PRINCIPALE" if col == 0 else ("CARREFOUR" if col == 1 else "DÉTOUR")
+	var role_color := UiTheme.GOLD if col == 0 else (UiTheme.CYAN if col == 1 else UiTheme.AMBER)
 	if int(node.get("row", 0)) == 0:
 		role_text = "ENTRÉE"
 		role_color = UiTheme.CYAN
@@ -685,16 +687,16 @@ func _roman(act: int) -> String:
 
 func _act_name(act: int) -> String:
 	match act:
-		1: return "Le pré-entraînement"
+		1: return "Les quartiers bas"
 		2: return "Les tours de calcul"
 		3: return "Le Noyau de Petrikor"
 	return "Audit"
 
 func _objective() -> String:
 	match run.act:
-		1: return "Franchir le blackout d'Aurore"
-		2: return "Auditer les quatre tours"
-		3: return "Le dernier choix"
+		1: return "Enquêter sur la nuit de la coupure"
+		2: return "Trouver qui a modifié les ordres"
+		3: return "Affronter Petrikor et rendre votre verdict"
 	return "Audit"
 
 func _node_label(node_type: String) -> String:
@@ -713,7 +715,7 @@ func _node_description(node_type: String) -> String:
 		"combat": return "Un Opérateur ennemi garde ce secteur. Combat standard."
 		"elite": return "Un adversaire d'élite. Combat exigeant, mais carte rare et FLOPs accrus."
 		"event": return "Une rencontre d'enquête. Vos choix pèsent sur votre Empreinte, votre Emprise ou vos Preuves."
-		"market": return "Le comptoir de Sorel : dépensez vos FLOPs en cartes ou en soins."
+		"market": return "Le marché noir : dépensez vos FLOPs en cartes ou en réparations."
 		"rest": return "Reprenez souffle, réduisez votre Empreinte ou allégez votre Emprise."
 		"forge": return "Retirez définitivement une carte de votre deck."
 		"boss": return "Le gardien de l'acte. Le vaincre verse une Preuve au dossier."

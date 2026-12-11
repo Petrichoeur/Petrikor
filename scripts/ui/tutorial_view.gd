@@ -174,28 +174,28 @@ func _fill_role_page(column: VBoxContainer) -> void:
 	column.add_child(_gap(16))
 
 	column.add_child(_body(
-		"Le 14 décembre, à 23 h 40, Petrikor a plongé les quartiers bas d'Aurore dans le noir. "
-		+ "Quarante et un morts. Le communiqué officiel parle d'une avarie.",
+		"Une nuit d'hiver, Petrikor — l'IA qui fait tourner la ville d'Aurore — a coupé le courant "
+		+ "dans les quartiers bas. Quarante et un morts dans le noir.",
 		16,
 		UiTheme.TEXT
 	))
 	column.add_child(_gap(4))
 	column.add_child(_body(
-		"Vous êtes l'Auditeur. Le Traité des Watts expire le 31 décembre à minuit : "
-		+ "votre rapport décidera si Petrikor garde les clés du pays, ou si le Conseil reprend la main.",
+		"Vous êtes l'Auditeur. Dans trois jours, la ville vote sur l'avenir de la machine : "
+		+ "votre enquête décidera si Petrikor garde les commandes, ou si les humains reprennent le contrôle.",
 		16,
 		UiTheme.TEXT_DIM
 	))
 	column.add_child(_gap(4))
 	column.add_child(_body(
-		"Descendez au Pond, remontez vers les tours, puis entrez dans le Noyau. "
-		+ "À Aurore, chaque signature pèse plus lourd que la vérité.",
+		"Traversez les quartiers bas, montez dans les tours de calcul, puis descendez au Noyau. "
+		+ "Réunissez trois Preuves avant minuit.",
 		16,
 		UiTheme.TEXT_DIM
 	))
 
 	column.add_child(_gap(18))
-	column.add_child(_quote("Trois nuits. Trois preuves. Un pays à juger."))
+	column.add_child(_quote("Trois jours. Trois preuves. Une ville à juger."))
 
 # ---------------------------------------------------------------------------
 # Page 2 — Le combat

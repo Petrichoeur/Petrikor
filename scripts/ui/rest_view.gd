@@ -54,8 +54,8 @@ func _flavor(run: RunState) -> String:
 			return "Une serre sur le toit de la tour 3. Des tomates poussent dans des bacs de refroidissement. Le vent sent le sel."
 		return "Un parking sous la tour 4. L'air sent le plastique chaud. Un ventilateur tourne encore."
 	match run.act:
-		1: return "Une ancienne laverie du Pond. L'eau chaude fonctionne encore. La liste des morts est punaisée derrière la porte."
-		2: return "Un palier de la tour 2. Le sol vibre. Un thermos de café et une note d'Imane : « Ne réparez rien. »"
+		1: return "L'arrière-salle du refuge des quartiers bas. L'eau chaude fonctionne encore. La liste des quarante et un morts est punaisée derrière la porte."
+		2: return "Un palier technique des tours de calcul. Le sol vibre. Un thermos de café tiède et un mot griffonné : « Ne les croyez pas. »"
 	return "Une salle calme, loin des ventilateurs."
 
 func _option_card(option: Dictionary) -> Control:
