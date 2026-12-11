@@ -44,19 +44,43 @@ static func run(r: TestReporter) -> void:
 	var sentinelle := CardDB.get_card("gofai_model_sentinelle_3b")
 	r.check((sentinelle.get("keywords", []) as Array).has("riposte"), "Sentinelle possède Riposte")
 	r.check(not (sentinelle.get("keywords", []) as Array).has("garde"), "Sentinelle ne possède plus l'ancien mot-clé")
-	r.equal(CardDB.by_type("model").filter(func(card): return str(card.get("family", "")) == "enemy").size(), 7, "les 7 jetons ennemis restent disponibles")
+	var enemy_models := CardDB.by_type("model").filter(func(card): return str(card.get("family", "")) == "enemy")
+	r.check(enemy_models.size() >= 15, "au moins 15 cartes Modèle ennemies existent")
+	var all_enemy_cards := CardDB.all_cards().filter(func(card): return str(card.get("family", "")) == "enemy")
+	for card in all_enemy_cards:
+		r.check(str(card.get("type", "")) in ["model", "tactic", "upgrade"], "carte ennemie %s : type valide" % str(card.get("id", "?")))
+		r.check(int(card.get("debit", -1)) >= 0, "carte ennemie %s : coût en Débit" % str(card.get("id", "?")))
 
 	r.suite("Refonte : deck et main ennemis")
 	var drone := _combat(ContentDB.enemy("drone_federation"))
-	r.check(int(drone.enemy.get("deck", []).size()) >= 8, "le drone possède un deck d'au moins 8 cartes")
+	var drone_deck: Array = ContentDB.enemy("drone_federation").get("deck", [])
+	r.check(drone_deck.size() >= 12 and drone_deck.size() <= 20, "le drone possède un deck de 12 à 20 cartes")
+	var model_cards := drone_deck.filter(func(card_id): return str(CardDB.get_card(str(card_id)).get("type", "")) == "model")
+	r.check(model_cards.size() >= 1, "le deck du drone contient des cartes Modèle")
+	for enemy_id in ContentDB.enemies.keys():
+		var enemy_deck: Array = ContentDB.enemies[enemy_id].get("deck", [])
+		r.check(enemy_deck.size() >= 12 and enemy_deck.size() <= 20, "%s : deck de 12 à 20 cartes" % enemy_id)
+		var deck_models := 0
+		for card_id in enemy_deck:
+			var data := CardDB.get_card(str(card_id))
+			r.check(not data.is_empty(), "%s : carte %s existe" % [enemy_id, str(card_id)])
+			r.equal(str(data.get("family", "")), "enemy", "%s : carte %s famille enemy" % [enemy_id, str(card_id)])
+			r.check(str(data.get("type", "")) in ["model", "tactic", "upgrade"], "%s : carte %s type valide" % [enemy_id, str(card_id)])
+			r.check(int(data.get("debit", -1)) >= 0, "%s : carte %s coût Débit" % [enemy_id, str(card_id)])
+			if str(data.get("type", "")) == "model":
+				deck_models += 1
+		r.check(deck_models >= 1, "%s : au moins une carte Modèle dans le deck" % enemy_id)
 	r.equal(int(drone.enemy.get("hand", []).size()), 4, "le drone ouvre avec une main de 4 cartes")
 	r.check(int(drone.enemy_intent.get("cards", []).size()) >= 1, "un plan est annoncé dès le tour 1")
 	r.check(int(drone.enemy_intent.get("cards", []).size()) <= CombatState.MAX_ENEMY_CARDS_PER_TURN, "le plan ne dépasse pas 2 cartes")
+	r.check(drone.enemy_intent.has("has_model"), "le plan expose has_model")
+	r.check(drone.enemy_intent.has("model_count"), "le plan expose model_count")
 	for card in drone.enemy_intent.get("cards", []):
 		r.check(not str(card.get("name", "")).is_empty(), "carte annoncée : nom")
 		r.check(int(card.get("cost", 0)) >= 0, "carte annoncée : coût en Débit")
 		r.check(not str(card.get("text", "")).is_empty(), "carte annoncée : texte lisible")
 		r.check(card.get("effects", []) is Array, "carte annoncée : effets structurés")
+		r.check(str(card.get("type", "")) in ["model", "tactic", "upgrade"], "carte annoncée : type lisible")
 	r.equal(int(drone.enemy_intent.get("flow", 0)), 2, "Débit du tour 1 annoncé")
 	r.check(int(drone.enemy_intent.get("cost", 0)) <= int(drone.enemy_intent.get("flow", 0)), "le plan respecte le Débit")
 
@@ -77,6 +101,97 @@ static func run(r: TestReporter) -> void:
 	r.check(max_delta >= 2, "au moins un tour ennemie joue deux cartes")
 	r.equal(int(drone.enemy.get("turns_taken", 0)), 4, "quatre tours ennemis simulés")
 	r.check(int(drone.enemy.get("hand", []).size()) <= CombatState.ENEMY_HAND_LIMIT, "la main ennemie reste bornée")
+
+	r.suite("Refonte : cartes Modèle sur la table")
+	var model_combat := _combat(ContentDB.enemy("drone_federation"))
+	var model_card: Dictionary = {}
+	for card in model_combat.enemy.get("deck", []):
+		if str(card.get("type", "")) == "model":
+			model_card = (card as Dictionary).duplicate(true)
+			break
+	r.check(not model_card.is_empty(), "le deck du drone fournit une carte Modèle")
+	model_combat.enemy["hand"] = [model_card]
+	model_combat.enemy["draw_pile"] = []
+	model_combat.enemy["discard"] = []
+	model_combat.enemy["turns_taken"] = 0
+	model_combat.enemy_data["flow"] = 2
+	model_combat.enemy_data["flow_cap"] = 2
+	model_combat._plan_enemy_turn()
+	r.check(bool(model_combat.enemy_intent.get("has_model", false)), "le plan annonce une carte Modèle")
+	r.equal(int(model_combat.enemy_intent.get("model_count", 0)), 1, "le plan compte la carte Modèle")
+	var planned_model: Dictionary = model_combat.enemy_intent.get("cards", [])[0]
+	r.equal(str(planned_model.get("type", "")), "model", "la carte planifiée est bien de type model")
+	r.check(int(planned_model.get("attack", 0)) > 0 and int(planned_model.get("health", 0)) > 0, "la carte Modèle expose ATQ/VIE au plan")
+	model_combat.enemy_begin()
+	r.check(model_combat.enemy_board.is_empty(), "enemy_begin prépare le plan sans poser de Modèle")
+	r.check(model_combat.last_played_card.is_empty(), "aucune carte n'est résolue par enemy_begin")
+	r.check(model_combat.enemy_card_next(), "enemy_card_next résout la première carte")
+	r.equal(model_combat.enemy_board.size(), 1, "le Modèle ennemi est posé sur la table ennemie")
+	r.equal(str(model_combat.last_played_card.get("type", "")), "model", "last_played_card expose le Modèle joué")
+	var placed_model = model_combat.enemy_board[0]
+	r.check(not placed_model.can_attack, "le Modèle invoqué ne peut pas attaquer le tour de son arrivée")
+	r.equal(str(model_combat.enemy.get("last_played", [])[0].get("type", "")), "model", "le Modèle joué est journalisé comme carte")
+
+	var player_attacker = ModelInstance.create(CardInstance.create("moe_model_quorum_32x2b"), 1)
+	player_attacker.can_attack = true
+	model_combat.board.append(player_attacker)
+	var placed_hp: int = placed_model.health
+	r.check(model_combat.attack_with(player_attacker, "model", 0), "le joueur peut cibler le Modèle ennemi posé")
+	r.check(placed_model.health < placed_hp, "le Modèle ennemi posé subit les dégâts du joueur")
+
+	model_combat.board.clear()
+	model_combat.player_hp = 50
+	model_combat.player_max_hp = 50
+	model_combat.enemy_end()
+	model_combat.end_player_turn()
+	r.check(model_combat.player_hp < 50, "le Modèle ennemi attaque au tour suivant")
+
+	var upgrade_combat := _combat(ContentDB.enemy("drone_federation"))
+	var upgrade_model: Dictionary = {}
+	var upgrade_card: Dictionary = {}
+	for card in upgrade_combat.enemy.get("deck", []):
+		if str(card.get("type", "")) == "model" and upgrade_model.is_empty():
+			upgrade_model = (card as Dictionary).duplicate(true)
+		if str(card.get("type", "")) == "upgrade" and upgrade_card.is_empty():
+			upgrade_card = (card as Dictionary).duplicate(true)
+	r.check(not upgrade_model.is_empty() and not upgrade_card.is_empty(), "le deck fournit Modèle et Amélioration ennemies")
+	upgrade_combat.enemy["hand"] = [upgrade_model, upgrade_card]
+	upgrade_combat.enemy["draw_pile"] = []
+	upgrade_combat.enemy["discard"] = []
+	upgrade_combat.enemy["turns_taken"] = 0
+	upgrade_combat.enemy_data["flow"] = 4
+	upgrade_combat.enemy_data["flow_cap"] = 4
+	upgrade_combat._plan_enemy_turn()
+	r.equal(int(upgrade_combat.enemy_intent.get("cards", []).size()), 2, "le plan peut annoncer Modèle + Amélioration")
+	upgrade_combat.enemy_begin()
+	r.check(upgrade_combat.enemy_card_next(), "première carte : le Modèle")
+	r.check(upgrade_combat.enemy_card_next(), "seconde carte : l'Amélioration")
+	r.equal(upgrade_combat.enemy_board.size(), 1, "le Modèle de l'Amélioration est sur la table")
+	var upgraded_model = upgrade_combat.enemy_board[0]
+	r.equal(upgraded_model.attack, int(upgrade_model.get("attack", 0)) + 2, "l'Amélioration ennemie renforce son Modèle")
+
+	r.suite("Refonte : API séquentielle")
+	var seq := _combat(ContentDB.enemy("moderateur"))
+	var seq_total := seq.enemy_cards_total()
+	r.check(seq_total >= 1, "le plan séquentiel contient au moins une carte")
+	seq.enemy_begin()
+	r.equal(int(seq.enemy.get("played_total", 0)), 0, "enemy_begin ne résout aucune carte")
+	r.check(seq.last_played_card.is_empty(), "last_played_card vide avant la première carte")
+	r.equal(seq.enemy_cards_remaining(), seq_total, "toutes les cartes restent à résoudre")
+	var seq_first: bool = seq.enemy_card_next()
+	r.check(seq_first, "enemy_card_next joue exactement la première carte")
+	r.equal(int(seq.enemy.get("played_total", 0)), 1, "une seule carte résolue")
+	r.equal(seq.enemy_cards_remaining(), seq_total - 1, "le compteur de cartes diminue")
+	for field in ["id", "name", "kind", "cost", "text", "effects", "type", "card_id", "family", "art_id"]:
+		r.check(seq.last_played_card.has(field), "last_played_card expose %s" % field)
+	if seq_total > 1:
+		r.check(seq.enemy_card_next(), "la seconde carte est jouée par un nouvel appel")
+		r.equal(int(seq.enemy.get("played_total", 0)), 2, "deux cartes après deux appels")
+	r.check(not seq.enemy_card_next(), "enemy_card_next renvoie false quand le plan est épuisé")
+	r.equal(seq.enemy_cards_remaining(), 0, "plus aucune carte en attente")
+	while seq.enemy_attack_next():
+		pass
+	seq.enemy_end()
 
 	r.suite("Refonte : signatures de boss")
 	var noyau := ContentDB.enemy("noyau")

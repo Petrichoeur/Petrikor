@@ -31,7 +31,7 @@ petrikor/
       combat_state.gd         # table, tours, attaques, ennemis
       content_db.gd           # ennemis, événements, histoire
       run_state.gd            # collection, deck 20, parcours, upgrades, sauvegarde
-      map_generator.gd        # parcours 14 couches, réseau expéditionnaire organique
+      map_generator.gd        # parcours 10 couches, carte d'expédition large
     ui/
       ui_theme.gd             # jetons, polices, widgets
       card_view.gd            # carte avec cadre + régions mesurées, halo d'upgrade
@@ -110,17 +110,17 @@ Cibles : `operator`, `enemy_model`, `random_enemy_model`, `enemy_model_or_operat
 
 ### Parcours d'acte
 
-`MapGenerator.generate(act, rng)` produit un acte en **14 couches**, **2 à 4 sceaux par couche**, sans colonne d'affichage : un réseau expéditionnaire organique. Les nœuds sont créés par couche, les arêtes relient uniquement la couche suivante (2–3 sorties par sceau, 1 sortie pour chacune des deux portes finales), puis chaque nœud reçoit une position `x` calculée sur le barycentre de ses parents et décalée par la seed, plus un `y_jitter`. Le rendu ne consomme que `x` et `y_jitter` : la carte est donc haute, défilante et sans rails.
+`MapGenerator.generate(act, rng)` produit un acte en **10 couches**, **2 à 4 sceaux par couche**, sans colonne d'affichage : une carte d'expédition large et aérée. La topologie est un **plan fixe et volontairement simple** (`LAYER_SIZES`, `NEXT_PLAN`) : 23 nœuds, deux entrées, deux portes finales et un Gardien. Seuls **quatre nœuds** ouvrent deux sorties (couches 2, 4, 5 et 7) ; tous les autres n'en ouvrent qu'une. Les branches fusionnent à la couche suivante, puis les deux portes convergent sur le boss. Chaque nœud reçoit un `x` large tiré de `X_PLANS` + dérive seedée, et un `y_jitter` : la carte reste haute et défilante, mais les nœuds s'étalent en largeur au lieu de former des rails.
 
 Règles de génération :
-- 44 nœuds par acte : deux entrées, des couches de 2 à 4 sceaux, deux portes finales et un Gardien ;
-- chaque sceau ouvre **2 ou 3 enfants** distincts ; les portes finales n'ouvrent que le boss ;
-- chaque enfant reçoit au moins un parent (réparation des orphelins), chaque nœud atteint le Gardien, aucun cul-de-sac ;
-- **28 combats sur 43 nœuds hors boss (65 %)**, plus 3 élites, 5 événements, 2 marchés, 3 repos et 2 forges ; chaque couche non-boss contient au moins un combat ;
+- 23 nœuds par acte : deux entrées, des couches de 2 à 3 sceaux, deux portes finales et un Gardien ;
+- chaque sceau ouvre **1 ou 2 enfants** ; seuls quatre carrefours en ouvrent deux, les portes finales n'ouvrent que le boss ;
+- chaque enfant reçoit au moins un parent, chaque nœud atteint le Gardien, aucun cul-de-sac ;
+- **14 combats sur 22 nœuds hors boss (64 %)**, plus 2 élites, 3 événements, 1 marché, 1 repos et 1 forge ; chaque couche non-boss contient au moins un combat ;
 - les nœuds portent `type`, `variant` (patrouille/barrage pour les combats), `risk`, `reward`, `main` et `main_next` ; le tronc principal est continu de l'entrée au Gardien ;
 - `map_data.direction` vaut `ascension` (actes I-II) ou `descente` (acte III). La vue place l'entrée et le boss aux extrémités correspondantes.
 
-`RunState` conserve `map_data`, `reachable`, `visited`, `enter_node`, `complete_node` : seul le contenu de la carte change. `MapView` affiche une carte haute dans un cadre illustré. La caméra suit le marcheur : zoom de départ **×1,16** sur l'entrée, réduction douce jusqu'à **×1,00** au Gardien, défilement vertical amorti (molette et glisser restent disponibles). Après une action, la nouvelle carte reprend la caméra de la couche précédente et monte d'une couche en douceur ; un saut de plus d'une couche (chargement, capture) replace directement la caméra. Les arêtes fermées sont des **pointillés** bronze, les routes traversées des pointillés ivoire, les choix immédiats des courbes dorées pleines. Le panneau de droite garde acte, PV, Preuves, FLOPs, Empreinte/Emprise, **2–3 cartes de choix explicites** (type + variante, risque + récompense, mention « aller ») et le détail du sceau survolé. Survoler un sceau ou sa carte surligne la route jusqu'à lui ; **un clic sur le sceau ou la carte lance directement le déplacement**, et au clavier les **flèches** changent la sélection puis **Entrée** valide. Le fond d'écran utilise `bg_map.png`, le centre l'art vertical `path_*`, et le header compact les plaques `plate_act` / `btn_sec_*` / `panel_tooltip` / `corner_ornament`. L'acte III est une descente ; les actes I–II sont des ascensions.
+`RunState` conserve `map_data`, `reachable`, `visited`, `enter_node`, `complete_node` : seul le contenu de la carte change. `MapView` affiche une carte haute dans un cadre illustré. La caméra suit le marcheur : zoom de départ **×1,12** sur l'entrée, réduction douce jusqu'à **×1,00** au Gardien, défilement vertical amorti (molette et glisser restent disponibles). Après une action, la nouvelle carte reprend la caméra de la couche précédente et monte d'une couche en douceur ; un saut de plus d'une couche (chargement, capture) replace directement la caméra. Les arêtes fermées sont des **pointillés** bronze, les routes traversées des pointillés ivoire, les choix immédiats des courbes dorées pleines. Le panneau de droite garde acte, PV, Preuves, FLOPs, Empreinte/Emprise, **une ou deux cartes de choix explicites** (type + variante, risque + récompense, mention « aller ») et le détail du sceau survolé ; `_valid_reachable_ids` intersecte toujours `run.reachable` avec le `next` réel du nœud courant. Survoler un sceau ou sa carte surligne la route jusqu'à lui ; **un clic sur le sceau ou la carte lance directement le déplacement**, et au clavier les **flèches** changent la sélection puis **Entrée** valide. Le fond d'écran utilise `bg_map.png`, le centre l'art vertical `path_*`, et le header compact les plaques `plate_act` / `btn_sec_*` / `panel_tooltip` / `corner_ornament`. L'acte III est une descente ; les actes I–II sont des ascensions.
 
 ## 4. Combat
 

@@ -34,8 +34,8 @@ const LAYOUT := {
 # above the coin sockets so no effect line ever runs under a stat medallion.
 const RULES_MODEL := Rect2(0.160, 0.660, 0.680, 0.205)
 const RULES_OTHER := Rect2(0.160, 0.660, 0.680, 0.205)
-const RULES_HAND_MODEL := Rect2(0.110, 0.625, 0.780, 0.195)
-const RULES_HAND_OTHER := Rect2(0.110, 0.625, 0.780, 0.195)
+const RULES_HAND_MODEL := Rect2(0.110, 0.625, 0.780, 0.175)
+const RULES_HAND_OTHER := Rect2(0.110, 0.625, 0.780, 0.175)
 
 var _frame: TextureRect
 var _art: TextureRect
@@ -540,8 +540,12 @@ func _layout() -> void:
 	if _name != null:
 		var on_board := bool(options.get("board", false))
 		var name_max: int = 10 if on_board else clamp(int(round(12.0 * scale)), 10, 15)
-		var name_min: int = 8 if on_board else 8
+		var name_min: int = 7 if on_board else 8
 		var name_box := CardArt.name_rect(inst.family(), inst.type())
+		if not bool(options.get("full", false)):
+			# The hand/board name plate is wider than the illustration window;
+			# use it so long model names are not ellipsized on a technicality.
+			name_box = Rect2(0.120, name_box.position.y, 0.760, name_box.size.y)
 		var fitted_name := _fit_line_size(
 			inst.name(),
 			UiTheme.serif("bold"),
@@ -570,7 +574,7 @@ func _layout() -> void:
 			_compact_rules.add_theme_font_size_override("font_size", rules_size)
 			_place(_compact_rules, hand_box)
 	if _status_box != null:
-		_place(_status_box, Rect2(0.44, 0.19, 0.54, 0.32))
+		_place(_status_box, Rect2(0.44, 0.15, 0.54, 0.36))
 
 	if _attack != null:
 		_place_coin(_attack, LAYOUT["attack"], coin_diameter)

@@ -4,10 +4,10 @@
 
 | Vérification | Commande | Résultat |
 |---|---|---|
-| Moteur + UI | `make test` | **594 vérifications, 0 échec** |
+| Moteur + UI | `make test` | **1 678 vérifications, 0 échec** |
 | Run complète | `make smoke` | 207 cartes, deck builder, upgrade picker, run complète |
 | Mise en page | `make audit` | 18 vues d'écrans (dont archétype, récit, règles et sélecteur d'amélioration) : **0 débordement, 0 texte coupé, 0 chevauchement, contraste ≥ 4,5:1** |
-| Textes | `make text` | **618 chaînes (37 892 caractères), 0 erreur, 0 avertissement** |
+| Textes | `make text` | **770 chaînes (41 500 caractères), 0 erreur, 0 avertissement** |
 | Équilibrage | `make balance` | combat 1 à 3,3 tours de moyenne, rampe monotone, boss acte I 8/8 pour les 4 familles (11,8–13,5 tours) |
 | Captures | `make shots` | **23 captures + planche-contact** dans `docs/captures/` |
 
@@ -17,7 +17,7 @@
 - Validation des **207 cartes** (200 jouables + 7 jetons) : 3 types, coûts GPU, familles, primitives, cibles, **200 upgrades**.
 - Combat : démarrage, revenu progressif, batterie GPU, jeu de Modèle, attaque, duel de Modèles, destruction, Amélioration, Tactique ciblée, tour ennemi, cartes ennemies, Riposte, victoire/défaite, cycle de pioche, épuisement/recompilation, passifs d'archétype, decks de 20 cartes, pools verrouillés.
 - Contenu : 12 ennemis, 14 événements, histoire (intro, actes II–III, 3 fins).
-- Parcours : 14 couches × 3 actes, réseau expéditionnaire de 44 nœuds, 2-4 sceaux par couche, 65 % de combats, scroll/zoom vertical, convergence boss, 20 seeds, déterminisme.
+- Parcours : 10 couches × 3 actes, carte d’expédition de 23 nœuds, 4 embranchements, 64 % de combats, scroll/zoom vertical, convergence boss, 20 seeds, déterminisme.
 - Run : decks de départ, nœuds, effets, conditions de fin, sauvegarde/relecture.
 - Chaque carte jouée une fois ; chaque action ennemie résolue une fois ; fuzz ≥ 1000 actions.
 - Cadres de cartes : les 15 fichiers existent ; chaque carte résout une illustration.
@@ -30,11 +30,11 @@
 - **200 cartes** (50 par archétype) + 7 jetons, **200 upgrades** uniques, **8 sacrifices**, 4 decks de 20.
 - **Collection** de départ = 20 cartes ; les cartes s'acquièrent en récompense/marché/événement et vont dans la collection ; **Deck Builder** 20 cartes.
 - **Épuisement** : 10 % des PV max directs, puis recyclage/recompilation du deck.
-- **Carte** : 14 couches par acte, réseau expéditionnaire organique, 44 nœuds, 65 % de combats, choix explicites, scroll/zoom vertical, ascension I–II, descente III, convergence boss.
+- **Carte** : 10 couches par acte, carte d’expédition large, 23 nœuds, 4 embranchements, 64 % de combats, scroll/zoom vertical, ascension I–II, descente III, convergence boss.
 - **Combat** : auto-attaques, ciblage des dégâts/Améliorations, modal carte complet, journal, HUD GPU, reset GOFAI visible, tutoriel 5 étapes.
 - **Boutique** refondue, tutoriel menu 3 pages, **intro cinématique continue** avec vitesse, scénario bible/retournements, palette SFX.
 - **VFX** : 8 animations par famille aux bords adoucis, halo d'upgrade.
-- **Audits** : mise en page 0 overflow/clipped/overlap ; textes 0 erreur ; 594 tests.
+- **Audits** : mise en page 0 overflow/clipped/overlap ; textes 0 erreur ; 1 678 tests.
 
 ## 3. Refonte de la table et du parcours
 
@@ -44,7 +44,7 @@ Le système précédent était illisible : huit panneaux, deux ressources abstra
 - **Table de combat** : adversaire en haut avec ses Modèles, ta table au milieu, main en bas, FIN DU TOUR à droite.
 - **Ressource unique GPU** : progression 1 → 6, batterie 6/7, reset GOFAI, épuisement 10 % + recompilation.
 - **Cadres de cartes fournis** découpés et utilisés (15 cadres, 5 planches × 3 types).
-- **Parcours en réseau expéditionnaire** de 14 couches, 44 nœuds, 2-4 sceaux par couche, 65 % de combats, arêtes courbes, scroll/zoom, convergence vers le boss ; ascension en actes I–II, descente en acte III.
+- **Parcours en carte d’expédition** de 10 couches, 23 nœuds, 4 embranchements, 64 % de combats, scroll/zoom, convergence vers le boss ; ascension en actes I–II, descente en acte III.
 - **200 cartes** (50 par famille), 200 upgrades, 8 sacrifices, 4 decks de 20 cartes, collection et Deck Builder.
 - **Histoire** en trois actes (prologue, interludes, finale), 14 événements, boss final Petrikor, 3 fins.
 - **Archétypes verrouillés** : récompenses et boutique limitées à la famille du run.
@@ -124,4 +124,4 @@ Passe dédiée aux écrans encore hors du langage visuel commun (récompense, re
 - **`deck_view`** (station de synthèse / archive de repli) : même fond, même en-tête, cartes 204×252.
 - **Global** : barres de défilement lisibles (grabber ambre au survol), curseur main sur les boutons.
 
-Vérifications : `make audit` sur **18 vues d'écrans** (menu, archétype, intro, récit et historique, carte, combat, récompense, marché, repos, deck, forge retrait/amélioration, événement, choix final, fin, règles), **0 overflow / 0 clipped / 0 overlap / contraste OK** ; `make smoke` OK ; `make text` **618 chaînes, 0 erreur** ; `make test` **594 vérifications, 0 échec**. Captures 1280×720 dans `docs/captures/` (menu, archétype, tutoriel, intro, récit, carte, combat, récompense, marché, repos, deck builder, forge, événement, choix final, fins, règles).
+Vérifications : `make audit` sur **18 vues d'écrans** (menu, archétype, intro, récit et historique, carte, combat, récompense, marché, repos, deck, forge retrait/amélioration, événement, choix final, fin, règles), **0 overflow / 0 clipped / 0 overlap / contraste OK** ; `make smoke` OK ; `make text` **770 chaînes, 0 erreur** ; `make test` **1 678 vérifications, 0 échec**. Captures 1280×720 dans `docs/captures/` (menu, archétype, tutoriel, intro, récit, carte, combat, récompense, marché, repos, deck builder, forge, événement, choix final, fins, règles).

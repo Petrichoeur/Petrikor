@@ -6,7 +6,7 @@
 
 **Roguelike de cartes à table.** Tu es l'Auditeur, envoyé à Aurore en 2099 pour décider si Petrikor — l'IA superpuissante, quasi consciente, qui orchestre tout le pays — mérite encore la confiance des Six. Trois actes, un parcours ramifié, trois fins.
 
-**Une run** : 30 à 45 minutes. Un combat normal dure 3 à 6 minutes ; le premier combat 1 à 2 minutes. Trois actes de **14 couches** en réseau expéditionnaire, des combats de cartes sur une table, des événements narratifs, des marchés, des repos et des détours optionnels.
+**Une run** : 30 à 45 minutes. Un combat normal dure 3 à 6 minutes ; le premier combat 1 à 2 minutes. Trois actes de **10 couches** en carte d'expédition, des combats de cartes sur une table, des événements narratifs, des marchés, des repos et des détours optionnels.
 
 ## 2. Le système, en une page
 
@@ -53,7 +53,7 @@ La famille choisie au départ définit le **deck de départ de 20 cartes** et re
 
 ## 4. Le parcours
 
-Quatorze couches par acte, **deux à quatre sceaux par couche et deux ou trois sceaux accessibles**, dans un réseau expéditionnaire organique : aucune colonne, aucun rail. Les positions sont calculées à partir du barycentre des parents puis décalées par la seed ; les branches divergent, se rejoignent et se séparent à nouveau. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss unique. La carte illustrée est haute et défile : la caméra suit l'auditeur, démarre zoomée (×1,16) sur l'entrée et remonte en douceur jusqu'au Gardien (×1,00). Un panneau de choix liste les sceaux accessibles avec risque et récompense. Un clic sur un sceau ou sur sa carte y mène directement ; au clavier, les flèches changent la sélection et Entrée valide. Types de nœuds :
+Dix couches par acte, **deux à quatre sceaux par couche et un ou deux sceaux accessibles**, dans une carte d'expédition large et aérée. La plupart des nœuds continuent le chemin ; **quatre vrais embranchements seulement** (couches 2, 4, 5 et 7) ouvrent deux voies, puis les branches fusionnent avant les deux portes finales et le boss. Les positions sont larges, décalées par la seed, sans colonnes ni rails. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss unique. La carte illustrée est haute et défile : la caméra suit l'auditeur, démarre légèrement zoomée (×1,12) sur l'entrée et remonte en douceur jusqu'au Gardien (×1,00). Un panneau de choix liste les sceaux accessibles avec risque et récompense. Un clic sur un sceau ou sur sa carte y mène directement ; au clavier, les flèches changent la sélection et Entrée valide. Types de nœuds :
 
 - **Inférence** — combat standard.
 - **Benchmark** — élite, carte rare.
@@ -63,7 +63,7 @@ Quatorze couches par acte, **deux à quatre sceaux par couche et deux ou trois s
 - **Station de synthèse** — retirer une carte.
 - **Gardien** — boss d'acte, donne une Preuve.
 
-Chaque acte compte **44 nœuds** : 28 combats (**65 %** des nœuds hors boss), 3 élites, 5 événements, 2 marchés, 3 repos, 2 forges et le Gardien. Chaque couche non-boss propose au moins un combat, ce qui garantit une run nettement plus martiale que narrative. Un **tronc principal** continu (pointillés dorés) traverse l'acte de l'entrée au Gardien ; il sert de repère, pas de rail obligatoire. Les détours (élite, marché, forge, repos) restent optionnels ; les branches se rejoignent avant les deux portes finales, qui convergent sur le boss. Les arêtes sont courbes et pointillées quand la route est fermée, pleines et dorées quand elle est accessible.
+Chaque acte compte **23 nœuds** : 14 combats (**64 %** des nœuds hors boss), 2 élites, 3 événements, 1 marché, 1 repos, 1 forge et le Gardien. Chaque couche non-boss propose au moins un combat, ce qui garantit une run nettement plus martiale que narrative. Quatre nœuds seulement offrent **deux sorties** ; tous les autres continuent le chemin. Un **tronc principal** continu (pointillés dorés) traverse l'acte de l'entrée au Gardien ; il sert de repère, pas de rail obligatoire. Les branches fusionnent avant les deux portes finales, qui convergent sur le boss. Les arêtes sont courbes et pointillées quand la route est fermée, pleines et dorées quand elle est accessible.
 
 ## 5. Histoire et fins
 
@@ -105,7 +105,7 @@ Les deux premières sont faciles et confortables. Stability demande de refuser d
 ## 7. Interface
 
 - **Plateau** : un playmat 16:9 par acte (bronze, teal, acier), fourni par le projet. L'interface flotte dessus, sans panneaux superflus.
-- **Parcours** : une carte illustrée verticale par acte (dépotoir, canyon de serveurs, cité détruite ou éco-village selon la route), haute de quatorze couches et **défilante** : la caméra suit l'auditeur, démarre zoomée (×1,16) au bas de la carte en actes I–II et remonte jusqu'au Gardien (×1,00). Les nœuds sont placés organiquement (barycentre des parents + dérive seedée), reliés par des courbes pointillées ; les routes accessibles s'allument en or. L'**auditeur est un sprite animé** (16 frames tirées de `persona.png` : face, dos, profils) qui marche de sceau en sceau ; le clic direct et les flèches + Entrée restent les deux modes de sélection.
+- **Parcours** : une carte illustrée verticale par acte (dépotoir, canyon de serveurs, cité détruite ou éco-village selon la route), haute de dix couches et **défilante** : la caméra suit l'auditeur, démarre légèrement zoomée (×1,12) au bas de la carte en actes I–II et remonte jusqu'au Gardien (×1,00). Les nœuds sont larges et espacés horizontalement ; seuls quatre paliers ouvrent une vraie branche à deux voies, le reste forme un tronc simple. Les routes sont des courbes pointillées ; les voies accessibles s'allument en or. L'**auditeur est un sprite animé** (16 frames tirées de `persona.png` : face, dos, profils) qui marche de sceau en sceau ; le clic direct et les flèches + Entrée restent les deux modes de sélection.
 - **Menu** : construit avec les éléments fournis (`plate_title`, `banner`, `dial`) sur la salle de serveurs envahie par la végétation.
 - **Main** : 5 cartes visibles par page, flèches de pagination, cartes compactes (166 × 196) avec le texte d’effet sur trois lignes. **Un clic joue la carte** ; si elle demande une cible, le ciblage s’ouvre directement. **Clic droit** : aperçu plein avec le texte intégral. Coût GPU/ATQ/VIE dans des badges alignés.
 - **Typographie** : Noto Serif pour les titres, Noto Sans pour le texte, JetBrains Mono pour les nombres.
@@ -141,6 +141,6 @@ La planche `animationFrame.jpeg` est découpée en 8 sprite sheets : `gofai_atta
 
 ## 9. État
 
-Fait : moteur de table complet (Modèles, Améliorations, Tactiques, Riposte, Bouclier, cartes ennemies, épuisement 10 %), 200 cartes jouables + 7 jetons, 200 upgrades, 8 sacrifices, 12 ennemis, 14 événements, parcours 14 couches × 3 actes en réseau expéditionnaire (ascension I–II, descente III), collection + deck builder 20 cartes, verrouillage d'archétype, histoire en 3 actes avec la bible, 3 fins, sauvegarde, UI combat/boutique/carte/MD, tutoriel 5 étapes + tutoriel menu, règles, glossaire, tests headless, audits de mise en page et de texte.
+Fait : moteur de table complet (Modèles, Améliorations, Tactiques, Riposte, Bouclier, cartes ennemies, épuisement 10 %), 200 cartes jouables + 7 jetons, 200 upgrades, 8 sacrifices, 12 ennemis, 14 événements, parcours 10 couches × 3 actes en carte d'expédition (ascension I–II, descente III), collection + deck builder 20 cartes, verrouillage d'archétype, histoire en 3 actes avec la bible, 3 fins, sauvegarde, UI combat/boutique/carte/MD, tutoriel 5 étapes + tutoriel menu, règles, glossaire, tests headless, audits de mise en page et de texte.
 
 À faire : illustrations définitives (AGY quota), portraits, animations, sons, manette, options, playtests humains.

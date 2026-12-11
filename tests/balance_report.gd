@@ -26,16 +26,16 @@ const ACT_ENEMIES := {
 
 const TIER_TARGETS := {
 	"tutorial": [2, 4],
-	"normal": [4, 8],
-	"elite": [6, 10],
-	"boss": [9, 15],
+	"normal": [5, 9],
+	"elite": [7, 11],
+	"boss": [10, 16],
 }
 
 func _ready() -> void:
 	CardDB.load_file("res://data/cards.json")
 	ContentDB.load_enemies("res://data/enemies.json")
 	print("BALANCE REFONTE — %d combats par cellule, estimation %.0f s/tour, PV joueur %d" % [SEEDS, SECONDS_PER_TURN, PLAYER_HP])
-	print("Cibles : tutoriel 2-4 · normal 4-8 · élite 6-10 · boss 9-15 · plafond 20 tours")
+	print("Cibles : tutoriel 2-4 · normal 5-9 · élite 7-11 · boss 10-16 · plafond 20 tours")
 	print("")
 
 	var aggregate := {}

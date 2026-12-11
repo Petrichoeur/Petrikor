@@ -59,7 +59,7 @@ static func _incoming(map_data: Dictionary, row_index: int) -> Dictionary:
 				counts[next_id] = int(counts[next_id]) + 1
 	return counts
 
-## The map must feel like an expedition, not a grid: many distinct x values
+## The map must feel like a wide expedition, not a grid: many distinct x values
 ## and seeded vertical drift on the interior layers.
 static func _organic_layout(map_data: Dictionary) -> bool:
 	var xs := {}
@@ -69,7 +69,7 @@ static func _organic_layout(map_data: Dictionary) -> bool:
 			xs[int(round(float(node.get("x", 0.5)) * 1000.0))] = true
 			if absf(float(node.get("y_jitter", 0.0))) > 0.0:
 				jittered += 1
-	return xs.size() >= 12 and jittered >= 8
+	return xs.size() >= 8 and jittered >= 6
 
 ## One golden audit trunk crosses every layer, from the combat entrance to the
 ## Gardien, and always follows a real edge.
@@ -127,7 +127,7 @@ static func run(r: TestReporter) -> void:
 	r.check(not tutorial_in_pool, "drone_premier reste hors du pool aléatoire d'acte I")
 
 	r.suite("Carte : structure de l'arbre")
-	r.equal(MapGenerator.ROWS, 14, "quatorze couches par acte (12–16 demandées)")
+	r.equal(MapGenerator.ROWS, 10, "dix couches par acte")
 	var all_connected := true
 	var deterministic := true
 	var rows_ok := true
@@ -154,15 +154,14 @@ static func run(r: TestReporter) -> void:
 				direction_ok = false
 			if _reachable(map_data).size() != _total(map_data):
 				all_connected = false
-			if _total(map_data) != 44:
+			if _total(map_data) != 23:
 				total_ok = false
-			if rows.size() < 12 or rows.size() > 16:
+			if rows.size() < 9 or rows.size() > 10:
 				rows_ok = false
 			if str(rows[rows.size() - 1][0].get("type", "")) != "boss":
 				rows_ok = false
 
-			# 2 to 4 seals per layer, one boss. The layout is a tall organic
-			# network, not eight aligned rails.
+			# 2 to 4 seals per layer, one boss. Wide silhouette, no rails.
 			for row_index in range(rows.size()):
 				if row_index == rows.size() - 1:
 					if rows[row_index].size() != 1:
@@ -174,9 +173,9 @@ static func run(r: TestReporter) -> void:
 			var event_count := 0
 			var market_count := 0
 			var non_boss := 0
+			var split_count := 0
 			for row_index in range(rows.size()):
 				var incoming := _incoming(map_data, row_index)
-				var three_way := 0
 				var merge := 0
 				var layer_combat := 0
 				for node in rows[row_index]:
@@ -188,10 +187,10 @@ static func run(r: TestReporter) -> void:
 						if exits != 1:
 							exits_ok = false
 					else:
-						if exits < 2 or exits > 3:
+						if exits < 1 or exits > 2:
 							exits_ok = false
-						if exits == 3:
-							three_way += 1
+						if exits == 2:
+							split_count += 1
 					if row_index > 0 and int(incoming.get(node["id"], 0)) < 1:
 						no_dead_end = false
 					if int(incoming.get(node["id"], 0)) >= 2:
@@ -210,8 +209,6 @@ static func run(r: TestReporter) -> void:
 						var target := MapGenerator.node_by_id(map_data, str(next_id))
 						if target.is_empty() or int(target.get("row", -1)) != row_index + 1:
 							branch_ok = false
-				if three_way > 0:
-					forks_ok = true
 				if row_index > 1 and row_index < rows.size() - 2 and merge > 0:
 					mergers_ok = true
 				if row_index < rows.size() - 1 and layer_combat < 1:
@@ -222,6 +219,10 @@ static func run(r: TestReporter) -> void:
 					if not _can_reach_boss(map_data, str(node["id"])):
 						no_dead_end = false
 						convergent = false
+			if split_count >= 3 and split_count <= 5:
+				forks_ok = true
+			elif split_count > 5:
+				branch_ok = false
 
 			# Convergence: the two gateways both point only at the boss, and
 			# the boss receives exactly one edge from each gateway.
@@ -253,14 +254,14 @@ static func run(r: TestReporter) -> void:
 			for node_type in seen_types.keys():
 				if not node_type in ["combat", "elite", "event", "market", "rest", "forge", "boss"]:
 					types_ok = false
-			if market_count < 1 or market_count > 2:
+			if market_count != 1:
 				distribution_ok = false
-			if event_count > combat_count / 3:
+			if event_count > 3:
 				distribution_ok = false
 			if combat_count < 3 * (event_count + market_count):
 				distribution_ok = false
 			var ratio := float(combat_count) / float(max(1, non_boss))
-			if ratio < 0.60 or ratio > 0.72:
+			if ratio < 0.58 or ratio > 0.68:
 				distribution_ok = false
 			if not _organic_layout(map_data):
 				organic_ok = false
@@ -273,19 +274,19 @@ static func run(r: TestReporter) -> void:
 				deterministic = false
 
 	r.check(all_connected, "tous les nœuds sont atteignables (20 seeds x 3 actes)")
-	r.check(total_ok, "44 nœuds : réseau large, deux entrées, deux portes, un boss")
-	r.check(rows_ok, "14 couches, 2–4 sceaux par couche, un seul Gardien")
-	r.check(exits_ok, "chaque nœud ouvre 2–3 voies, les portes convergent sur le boss")
-	r.check(forks_ok, "au moins un carrefour à trois voies par acte")
+	r.check(total_ok, "23 nœuds : réseau large, deux entrées, deux portes, un boss")
+	r.check(rows_ok, "10 couches, 2–4 sceaux par couche, un seul Gardien")
+	r.check(exits_ok, "chaque nœud a 1 ou 2 sorties, les portes convergent sur le boss")
+	r.check(branch_ok, "les embranchements restent rares, sans tout-à-tout")
+	r.check(forks_ok, "3 à 5 vrais carrefours à deux voies par acte")
 	r.check(mergers_ok, "les branches se rejoignent avant les portes finales")
 	r.check(no_dead_end, "aucun cul-de-sac, aucune entrée orpheline")
 	r.check(convergent, "les deux portes finales convergent sur le Gardien")
-	r.check(branch_ok, "chaque arête va vers la couche suivante, sans tout-à-tout")
 	r.check(entries_ok, "entrée basse = combat tutoriel, entrée voisine = événement")
 	r.check(boss_path_ok, "au moins un chemin mène de l'entrée au boss")
 	r.check(combat_ok, "chaque couche non-boss propose au moins un combat")
 	r.check(types_ok, "types valides, quatre détours présents par acte")
-	r.check(distribution_ok, "60–72 % de combats, peu d'événements, un ou deux marchés")
+	r.check(distribution_ok, "≈60–64 % de combats, un marché, trois événements maximum")
 	r.check(organic_ok, "positions organiques : x variés et dérive verticale")
 	r.check(main_route_ok, "un tronc principal continu de l'entrée au Gardien")
 	r.check(direction_ok, "sens constant : actes I-II ascension, acte III descente")

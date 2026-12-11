@@ -492,6 +492,7 @@ static func _archetype_tests(r: TestReporter) -> void:
 	r.equal(int(latent.resources["gpu"]), 0, "Latent : le GPU converti ne reste pas en batterie")
 	r.equal(latent.last_archetype, "Cache latent · +3 bouclier", "Latent : le HUD reçoit le déclenchement")
 	latent.enemy_begin()
+	latent.enemy_card_next()
 	r.equal(latent.player_hp, 30, "Latent : le bouclier absorbe l'action ennemie")
 
 	var gofai := _profile_combat("gofai")

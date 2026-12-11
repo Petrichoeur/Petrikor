@@ -15,7 +15,7 @@ const LEFT_W := 200
 const RIGHT_W := 320
 const CAMERA_DEADZONE := 24.0
 const CAMERA_FOLLOW := 4.6
-const START_ZOOM := 1.16
+const START_ZOOM := 1.12
 const END_ZOOM := 1.0
 
 static var _last_act := -1
@@ -185,7 +185,12 @@ func _valid_reachable_ids() -> Array:
 	var expected := _expected_choice_row()
 	if expected < 0:
 		return ids
-	for node_id in run.reachable:
+	var candidates: Array = run.reachable
+	if not run.current_node_id.is_empty():
+		var current := MapGenerator.node_by_id(run.map_data, run.current_node_id)
+		if not current.is_empty() and not current.get("next", []).is_empty():
+			candidates = current.get("next", [])
+	for node_id in candidates:
 		var id := str(node_id)
 		if ids.has(id):
 			continue
@@ -205,6 +210,9 @@ func _valid_reachable_ids() -> Array:
 func _first_reachable_id() -> String:
 	var ids := _valid_reachable_ids()
 	return str(ids[0]) if not ids.is_empty() else ""
+
+func _is_choice(node_id: String) -> bool:
+	return _valid_reachable_ids().has(node_id)
 
 func _direction_label() -> String:
 	return "ASCENSION" if _is_ascending() else "DESCENTE"
@@ -839,7 +847,7 @@ func _select_node(node_id: String) -> void:
 func _choose(node_id: String) -> void:
 	if _canvas == null or _canvas.walking:
 		return
-	if not run.reachable.has(node_id):
+	if not _is_choice(node_id):
 		return
 	_selected = node_id
 	_hovered_id = ""
@@ -875,7 +883,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_cycle_choice(1)
 			get_viewport().set_input_as_handled()
 		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
-			if not _selected.is_empty() and run.reachable.has(_selected):
+			if not _selected.is_empty() and _is_choice(_selected):
 				_choose(_selected)
 				get_viewport().set_input_as_handled()
 
@@ -931,7 +939,7 @@ func _refresh_details() -> void:
 
 	var walking := _is_walking()
 	var is_current := not run.current_node_id.is_empty() and run.current_node_id == node_id
-	var reachable := run.reachable.has(node_id)
+	var reachable := _is_choice(node_id)
 	var status_text := ""
 	var status_color := UiTheme.TEXT_MUTED
 	if walking and reachable:
@@ -980,7 +988,7 @@ func _node_role_color(node: Dictionary) -> Color:
 func _on_node_selected(node_id: String) -> void:
 	if _canvas == null or _canvas.walking:
 		return
-	if run.reachable.has(node_id):
+	if _is_choice(node_id):
 		_choose(node_id)
 	else:
 		_select_node(node_id)
@@ -988,7 +996,7 @@ func _on_node_selected(node_id: String) -> void:
 func _walk_and_enter(node_id: String) -> void:
 	if _canvas == null or _canvas.walking:
 		return
-	if run == null or not run.reachable.has(node_id):
+	if run == null or not _is_choice(node_id):
 		return
 	_manual_pan = false
 	_selected = node_id
@@ -1199,14 +1207,14 @@ func _node_color(node_type: String) -> Color:
 class MapCanvas extends Control:
 	signal node_selected(node_id: String)
 
-	const TOP := 80.0
-	const STEP := 84.0
-	const BOTTOM := 86.0
+	const TOP := 92.0
+	const STEP := 104.0
+	const BOTTOM := 98.0
 	const DEFAULT_WIDTH := 680.0
-	const SIDE := 18.0
-	const SEAL_W := 100.0
-	const NODE_R := 20.0
-	const BOSS_R := 29.0
+	const SIDE := 24.0
+	const SEAL_W := 120.0
+	const NODE_R := 24.0
+	const BOSS_R := 32.0
 
 	var run: RunState
 	var view: MapView
@@ -1223,6 +1231,7 @@ class MapCanvas extends Control:
 	var _route_target := ""
 	var _travelled: Dictionary = {}
 	var _travelled_edges: Dictionary = {}
+	var _reachable: Dictionary = {}
 	var _backdrop: TextureRect
 	var _veil: ColorRect
 	var _watermark: TextureRect
@@ -1241,6 +1250,7 @@ class MapCanvas extends Control:
 		mouse_filter = Control.MOUSE_FILTER_PASS
 		_build_backdrop()
 		_compute_travelled_path()
+		_compute_reachable()
 		_build_nodes()
 		_relayout()
 
@@ -1357,16 +1367,16 @@ class MapCanvas extends Control:
 	func _radius_for(node_type: String) -> float:
 		match node_type:
 			"boss": return BOSS_R
-			"elite": return 24.0
+			"elite": return 27.0
 			"combat": return NODE_R
-		return 22.0
+		return 25.0
 
 	func _display_radius(node_type: String, state: String) -> float:
 		var base := _radius_for(node_type)
 		if state == "reachable":
-			return base + 3.0
+			return base + 3.5
 		if state == "current":
-			return base + 1.5
+			return base + 2.0
 		return base
 
 	## Reconstruct the single travelled route leading to the current seal. The
@@ -1409,6 +1419,16 @@ class MapCanvas extends Control:
 		for index in range(chain.size() - 1):
 			_travelled_edges[_edge_key(str(chain[index]), str(chain[index + 1]))] = true
 
+	func _compute_reachable() -> void:
+		_reachable.clear()
+		var ids: Array = run.reachable
+		if not run.current_node_id.is_empty():
+			var current := MapGenerator.node_by_id(run.map_data, run.current_node_id)
+			if not current.is_empty() and not current.get("next", []).is_empty():
+				ids = current.get("next", [])
+		for node_id in ids:
+			_reachable[str(node_id)] = true
+
 	func _build_nodes() -> void:
 		for row in run.map_data.get("rows", []):
 			for node in row:
@@ -1421,8 +1441,9 @@ class MapCanvas extends Control:
 				seal.node_id = node_id
 				seal.state = node_state
 				seal.label_text = _node_tag(node_type)
+				seal.label_font_size = 10
 				seal.tooltip_text = "%s · %s" % [view._display_name(node), str(node.get("type", ""))]
-				seal.size = Vector2(SEAL_W, radius + 41.0)
+				seal.size = Vector2(SEAL_W, radius * 2.0 + 24.0)
 				seal.pressed.connect(func(): view._on_node_selected(node_id))
 				seal.hovered.connect(func(): view._on_node_hovered(node_id))
 				seal.unhovered.connect(func(): view._on_node_unhovered(node_id))
@@ -1430,7 +1451,7 @@ class MapCanvas extends Control:
 				nodes.append({ "id": node_id, "node": node, "pos": Vector2.ZERO, "seal": seal, "radius": radius })
 
 		walker = Walker.new()
-		walker.size = Vector2(96, 72)
+		walker.size = Vector2(108, 81)
 		walker.z_index = 40
 		add_child(walker)
 
@@ -1442,7 +1463,7 @@ class MapCanvas extends Control:
 			entry["pos"] = pos
 			var seal: Seal = entry["seal"]
 			if is_instance_valid(seal):
-				seal.size = Vector2(SEAL_W, radius + 41.0)
+				seal.size = Vector2(SEAL_W, radius * 2.0 + 24.0)
 				seal.position = pos - Vector2(SEAL_W * 0.5, radius + 3.0)
 		if walker != null and not walking:
 			var anchor = _walker_anchor()
@@ -1468,13 +1489,13 @@ class MapCanvas extends Control:
 		var node: Dictionary = entry["node"]
 		var pos: Vector2 = entry["pos"]
 		var node_type := str(node.get("type", ""))
-		var offset_y := 8.0 if _descending else -60.0
+		var offset_y := 10.0 if _descending else -66.0
 		if node_type == "boss":
-			offset_y = -74.0 if _descending else 10.0
+			offset_y = -82.0 if _descending else 12.0
 		elif _descending and pos.y > _height - 130.0:
-			offset_y = -60.0
+			offset_y = -66.0
 		elif not _descending and pos.y < 130.0:
-			offset_y = 10.0
+			offset_y = 12.0
 		var target := Vector2(pos.x - walker.size.x * 0.5, pos.y + offset_y)
 		target.x = clampf(target.x, 0.0, _width - walker.size.x)
 		target.y = clampf(target.y, 2.0, _height - walker.size.y)
@@ -1485,7 +1506,7 @@ class MapCanvas extends Control:
 			return "current"
 		if _travelled.has(node_id):
 			return "visited"
-		if run.reachable.has(node_id):
+		if _reachable.has(node_id):
 			return "reachable"
 		return "locked"
 
@@ -1499,7 +1520,7 @@ class MapCanvas extends Control:
 	func set_highlight(node_id: String) -> void:
 		_route_target = node_id
 		_route_edges.clear()
-		if not node_id.is_empty() and (run.reachable.has(node_id) or run.visited.has(node_id)):
+		if not node_id.is_empty() and (_reachable.has(node_id) or run.visited.has(node_id)):
 			var path := _route_path(node_id)
 			for index in range(path.size() - 1):
 				_route_edges[_edge_key(str(path[index]), str(path[index + 1]))] = true
@@ -1515,7 +1536,7 @@ class MapCanvas extends Control:
 	func _route_path(target_id: String) -> Array:
 		if target_id == run.current_node_id:
 			return _ancestry_path(target_id)
-		if run.reachable.has(target_id):
+		if _reachable.has(target_id):
 			if run.current_node_id.is_empty():
 				return [target_id]
 			var path := _ancestry_path(run.current_node_id)
@@ -1587,7 +1608,7 @@ class MapCanvas extends Control:
 		if walking:
 			return
 		var entry = _find(node_id)
-		if entry == null or not run.reachable.has(node_id):
+		if entry == null or not _reachable.has(node_id):
 			return
 		walking = true
 		if _walk_tween != null and _walk_tween.is_valid():
@@ -1633,7 +1654,7 @@ class MapCanvas extends Control:
 				if target == null:
 					continue
 				var on_route := _route_edges.has(_edge_key(from_node_id, str(next_id)))
-				var from_current := (not run.current_node_id.is_empty() and run.current_node_id == from_node_id) or (run.current_node_id.is_empty() and run.reachable.has(from_node_id))
+				var from_current := (not run.current_node_id.is_empty() and run.current_node_id == from_node_id) or (run.current_node_id.is_empty() and _reachable.has(from_node_id))
 				var main_edge := str(node.get("main_next", "")) == str(next_id)
 				var priority := 2 if on_route else (1 if from_current else 0)
 				if priority != priority_pass:
@@ -1720,6 +1741,7 @@ class Seal extends Control:
 	var state: String = "locked"
 	var radius: float = 20.0
 	var label_text: String = ""
+	var label_font_size: int = 9
 	var selected := false
 	var route_highlight := false
 	var _hover := false
@@ -1842,8 +1864,8 @@ class Seal extends Control:
 
 		if label_text != "" and not compact:
 			var font := UiTheme.sans("bold")
-			var font_size := 9
-			var baseline := center.y + r + 13.0
+			var font_size := label_font_size
+			var baseline := center.y + r + 14.0
 			var tag_color := Color(color.r, color.g, color.b, 0.98)
 			if reachable:
 				tag_color = Color(color.r, color.g, color.b, 1.0)

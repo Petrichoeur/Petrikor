@@ -73,6 +73,10 @@ var run_empreinte_gain := 0
 var _next_enemy_id := 0
 var _next_enemy_card_uid := 0
 var last_hit: Dictionary = {}
+## Set by enemy_card_next(): the single enemy card the UI should reveal before
+## asking the player to continue.
+var last_played_card: Dictionary = {}
+var _enemy_plan_index := 0
 var _enemy_acted: Array = []
 var _deck_ids: Array = []
 
@@ -105,6 +109,8 @@ func setup(stack_ids: Array, enemy_source: Dictionary, hp: int, max_hp: int, com
 	_next_enemy_id = 0
 	_next_enemy_card_uid = 1
 	last_hit = {}
+	last_played_card = {}
+	_enemy_plan_index = 0
 	_enemy_acted.clear()
 
 	_deck_ids.clear()
@@ -400,38 +406,93 @@ func enemy_discard_size() -> int:
 
 func _build_enemy_deck(source: Dictionary) -> Array:
 	var actions: Array = source.get("actions", [])
-	var by_id: Dictionary = {}
-	for action in actions:
-		if not action is Dictionary:
-			continue
-		var card: Dictionary = action.duplicate(true)
-		if not card.has("id") or str(card.get("id", "")).is_empty():
-			card["id"] = "enemy_action_%d" % by_id.size()
-		by_id[str(card["id"])] = card
-	var deck: Array = []
 	var explicit: Array = source.get("deck", [])
+	var deck: Array = []
+	# Real enemy decks are lists of card ids from data/cards.json. They contain
+	# Model cards (played on the enemy board), Tactics and Upgrades.
 	if not explicit.is_empty():
+		var overrides: Dictionary = {}
+		for action in actions:
+			if action is Dictionary and not str(action.get("id", "")).is_empty():
+				overrides[str(action["id"])] = action
 		for raw_id in explicit:
 			var card_id := str(raw_id)
-			if by_id.has(card_id):
-				deck.append((by_id[card_id] as Dictionary).duplicate(true))
-	else:
+			if not CardDB.has_card(card_id):
+				continue
+			var card := _enemy_card_from_data(card_id)
+			if card.is_empty():
+				continue
+			# Early-act scaling in main.gd edits `actions`; keep tactic cards in
+			# sync with those overrides. Model/upgrade cards are never overridden.
+			var override = overrides.get(card_id, null)
+			if override is Dictionary and str(card.get("type", "tactic")) == "tactic":
+				var override_effects = override.get("effects", [])
+				card["effects"] = override_effects.duplicate(true) if override_effects is Array else []
+				card["text"] = str(override.get("text", card.get("text", "")))
+				card["kind"] = str(override.get("kind", card.get("kind", "attack")))
+				card["cost"] = maxi(0, int(override.get("cost", card.get("cost", 1))))
+				card["debit"] = int(card["cost"])
+				card["signature"] = bool(override.get("signature", card.get("signature", false)))
+			deck.append(card)
+	# Fallback for hand-written tests and old enemy definitions.
+	if deck.is_empty():
 		for action in actions:
 			if not action is Dictionary:
 				continue
 			var copies := maxi(1, int(action.get("copies", 2)))
 			for _i in range(copies):
-				deck.append(action.duplicate(true))
+				var card: Dictionary = action.duplicate(true)
+				if not card.has("id") or str(card.get("id", "")).is_empty():
+					card["id"] = "enemy_action_%d" % deck.size()
+				card["type"] = "tactic"
+				card["cost"] = maxi(0, int(card.get("cost", 1)))
+				card["debit"] = int(card["cost"])
+				card["kind"] = str(card.get("kind", "attack"))
+				card["signature"] = bool(card.get("signature", false))
+				card["family"] = "enemy"
+				card["art_id"] = str(card.get("id", ""))
+				deck.append(card)
 	if deck.is_empty():
 		deck.append({
-			"id": "enemy_recharge", "name": "Recharge", "kind": "buff",
-			"cost": 0, "text": "L'opérateur recharge ses serveurs.", "effects": [],
+			"id": "enemy_recharge", "name": "Recharge", "type": "tactic", "kind": "buff",
+			"cost": 0, "debit": 0, "text": "L'opérateur recharge ses serveurs.", "effects": [],
 		})
-	for card in deck:
-		card["cost"] = maxi(0, int(card.get("cost", 1)))
-		card["kind"] = str(card.get("kind", "attack"))
-		card["signature"] = bool(card.get("signature", false))
 	return deck
+
+func _enemy_card_from_data(card_id: String) -> Dictionary:
+	var data := CardDB.get_card(card_id)
+	if data.is_empty():
+		return {}
+	var card_type := str(data.get("type", "tactic"))
+	var cost := maxi(0, int(data.get("debit", data.get("cost", {}).get("amount", 1))))
+	var kind := str(data.get("kind", ""))
+	if kind.is_empty():
+		match card_type:
+			"model": kind = "summon"
+			"upgrade": kind = "buff"
+			_: kind = "attack"
+	var effects = data.get("effects", [])
+	var keywords = data.get("keywords", [])
+	var stat_bonus = data.get("stat_bonus", {})
+	return {
+		"id": card_id,
+		"card_id": card_id,
+		"name": str(data.get("name", "?")),
+		"type": card_type,
+		"kind": kind,
+		"cost": cost,
+		"debit": cost,
+		"text": str(data.get("text", "")),
+		"effects": effects.duplicate(true) if effects is Array else [],
+		"attack": int(data.get("attack", 0)),
+		"health": int(data.get("health", 1)),
+		"keywords": keywords.duplicate() if keywords is Array else [],
+		"stat_bonus": stat_bonus.duplicate(true) if stat_bonus is Dictionary else {},
+		"signature": bool(data.get("signature", false)),
+		"rarity": str(data.get("rarity", "common")),
+		"family": "enemy",
+		"art_id": card_id,
+	}
 
 ## Per-turn enemy budget. It grows every other turn and caps by tier.
 func enemy_flow_for_turn(enemy_turn_number: int) -> int:
@@ -441,14 +502,14 @@ func enemy_flow_for_turn(enemy_turn_number: int) -> int:
 
 func _enemy_hand_card(card: Dictionary) -> bool:
 	for hand_card in enemy.get("hand", []):
-		if int(hand_card.get("hand_uid", -1)) == int(card.get("hand_uid", -2)):
+		if int(hand_card.get("hand_uid", -1)) == int(card.get("hand_uid", -1)):
 			return true
 	return false
 
 func _discard_enemy_card(card: Dictionary) -> void:
 	var hand_cards: Array = enemy.get("hand", [])
 	for index in range(hand_cards.size()):
-		if int(hand_cards[index].get("hand_uid", -1)) == int(card.get("hand_uid", -2)):
+		if int(hand_cards[index].get("hand_uid", -1)) == int(card.get("hand_uid", -1)):
 			hand_cards.remove_at(index)
 			(enemy["discard"] as Array).append(card)
 			return
@@ -495,22 +556,45 @@ func _plan_enemy_turn() -> void:
 	var chosen: Array = []
 	var chosen_ids: Array = []
 	var remaining := flow_available
+	var projected_models := enemy_board.size()
 	for card in candidates:
 		if chosen.size() >= MAX_ENEMY_CARDS_PER_TURN:
 			break
 		var card_id := str(card.get("id", ""))
 		if chosen_ids.has(card_id):
 			continue
+		var card_type := str(card.get("type", "tactic"))
+		if card_type == "model" and projected_models >= BOARD_LIMIT:
+			continue
+		if card_type == "upgrade" and projected_models == 0:
+			continue
 		var cost := int(card.get("cost", 1))
 		if cost > remaining:
 			continue
-		var score := _enemy_card_score(card)
+		var score := _enemy_card_score(card, projected_models)
 		if not chosen.is_empty() and score < 1.0:
 			continue
 		chosen.append(card)
 		chosen_ids.append(card_id)
+		if card_type == "model":
+			projected_models += 1
 		remaining -= cost
+	# Models first, then upgrades, then tactics: a buff/upgrade must see the
+	# Model it is meant to improve, and the player reads the arrival first.
+	chosen.sort_custom(func(a, b):
+		var pa := _enemy_play_priority(a)
+		var pb := _enemy_play_priority(b)
+		if pa == pb:
+			return int(a.get("hand_uid", 0)) < int(b.get("hand_uid", 0))
+		return pa < pb
+	)
 	_rebuild_enemy_intent(chosen, flow_available)
+
+func _enemy_play_priority(card: Dictionary) -> int:
+	match str(card.get("type", "tactic")):
+		"model": return 0
+		"upgrade": return 1
+	return 2
 
 func _rebuild_enemy_intent(cards: Array, flow_available: int = -1) -> void:
 	var flow := flow_available
@@ -521,11 +605,17 @@ func _rebuild_enemy_intent(cards: Array, flow_available: int = -1) -> void:
 	var texts: Array = []
 	var effects: Array = []
 	var kinds: Array = []
+	var types: Array = []
+	var model_count := 0
 	for card in cards:
 		cost += int(card.get("cost", 1))
 		names.append(str(card.get("name", "?")))
 		texts.append(str(card.get("text", "")))
 		kinds.append(str(card.get("kind", "attack")))
+		var card_type := str(card.get("type", "tactic"))
+		types.append(card_type)
+		if card_type == "model":
+			model_count += 1
 		var card_effects = card.get("effects", [])
 		if card_effects is Array:
 			effects.append_array(card_effects.duplicate(true))
@@ -541,6 +631,9 @@ func _rebuild_enemy_intent(cards: Array, flow_available: int = -1) -> void:
 		"effects": effects,
 		"cards": cards.duplicate(),
 		"cards_count": cards.size(),
+		"types": types,
+		"has_model": model_count > 0,
+		"model_count": model_count,
 		"flow": flow,
 		"cost": cost,
 		"remaining": flow - cost,
@@ -548,7 +641,7 @@ func _rebuild_enemy_intent(cards: Array, flow_available: int = -1) -> void:
 	}
 	enemy["flow"] = flow
 
-func _enemy_card_score(card: Dictionary) -> float:
+func _enemy_card_score(card: Dictionary, projected_models: int = -1) -> float:
 	var effects = card.get("effects", [])
 	var damage := _effect_amount(effects, "damage", "player")
 	var aoe := _effect_amount(effects, "damage_all", "")
@@ -559,9 +652,43 @@ func _enemy_card_score(card: Dictionary) -> float:
 	var discards := _effect_count(effects, "discard")
 	var score := 0.0
 	var player_models := board.size()
-	var own_models := enemy_board.size()
+	var own_models := projected_models if projected_models >= 0 else enemy_board.size()
 	var own_hp := int(enemy.get("hp", 1))
 	var own_max := int(enemy.get("max_hp", 1))
+	var card_type := str(card.get("type", "tactic"))
+	var card_cost := int(card.get("cost", 1))
+	if card_type == "model":
+		if own_models >= BOARD_LIMIT:
+			return -100.0
+		var attack_value := int(card.get("attack", 0))
+		var health_value := int(card.get("health", 1))
+		score = 24.0 + float(attack_value) * 5.0 + float(health_value) * 3.0
+		if (card.get("keywords", []) as Array).has("riposte"):
+			score += 8.0
+		if own_models == 0:
+			score += 8.0
+		score += float(damage) * 4.0
+		score += float(aoe) * (2.0 + float(player_models) * 2.0)
+		score += float(heal) * 1.2
+		score += float(shield) * 1.0
+		score -= float(card_cost) * 0.4
+		return score
+	if card_type == "upgrade":
+		if own_models == 0:
+			return -100.0
+		var bonus: Dictionary = card.get("stat_bonus", {})
+		score = 16.0 + float(int(bonus.get("attack", 0))) * 5.0 + float(int(bonus.get("health", 0))) * 3.0
+		var wants_riposte := (card.get("keywords", []) as Array).has("riposte")
+		if wants_riposte:
+			var already_has := false
+			for model in enemy_board:
+				if model.has_keyword("riposte"):
+					already_has = true
+					break
+			if not already_has:
+				score += 8.0
+		score -= float(card_cost) * 0.4
+		return score
 	if damage >= player_hp + player_shield:
 		score += 1000.0
 	if aoe > 0 and aoe * maxi(1, player_models) >= player_hp:
@@ -630,13 +757,17 @@ func _effect_count(effects: Variant, op: String) -> int:
 
 func enemy_turn() -> void:
 	enemy_begin()
-	var steps := 0
-	while enemy_attack_next() and steps < 12:
-		steps += 1
+	var card_steps := 0
+	while enemy_card_next() and card_steps < 8:
+		card_steps += 1
+	var attack_steps := 0
+	while enemy_attack_next() and attack_steps < 12:
+		attack_steps += 1
 	enemy_end()
 
-## Resolves the announced enemy plan, one visible card at a time. The view can
-## animate the plan card by card before calling enemy_attack_next().
+## Prepares the announced enemy plan without resolving a card. The UI should
+## reveal enemy_intent, then call enemy_card_next() once per card, waiting for
+## the player's PASSER/CONTINUER between calls.
 func enemy_begin() -> void:
 	if ended:
 		return
@@ -645,27 +776,111 @@ func enemy_begin() -> void:
 	var plan := enemy_intent
 	var cards: Array = plan.get("cards", [])
 	enemy["last_played"] = []
+	last_played_card = {}
+	_enemy_plan_index = 0
 	var flow := int(plan.get("flow", enemy.get("flow", 0)))
 	enemy["flow"] = flow
 	if cards.is_empty():
 		log_lines.append("%s n'a aucune carte jouable." % str(enemy.get("name", "L'adversaire")))
 	else:
 		log_lines.append("%s joue : %s." % [str(enemy.get("name", "L'adversaire")), str(plan.get("name", "?"))])
-		for card in cards:
-			if ended:
-				break
-			if not _enemy_hand_card(card):
-				continue
-			var cost := int(card.get("cost", 1))
-			enemy["flow"] = maxi(0, int(enemy.get("flow", 0)) - cost)
-			log_lines.append("  · %s (%d Débit) : %s" % [str(card.get("name", "?")), cost, str(card.get("text", ""))])
-			_resolve(card.get("effects", []), { "side": "enemy" }, null)
-			if not _enemy_hand_card(card):
-				continue
-			_discard_enemy_card(card)
-			(enemy["last_played"] as Array).append(card)
-			enemy["played_total"] = int(enemy.get("played_total", 0)) + 1
 	_trim_log()
+
+## Resolves exactly ONE card of the announced plan and exposes it through
+## last_played_card. Returns false when the plan is exhausted; the UI then
+## moves to enemy_attack_next(). Model cards are placed on the enemy board here.
+func enemy_card_next() -> bool:
+	if ended:
+		return false
+	var cards: Array = enemy_intent.get("cards", [])
+	if _enemy_plan_index >= cards.size():
+		last_played_card = {}
+		return false
+	var card: Dictionary = cards[_enemy_plan_index]
+	var index := _enemy_plan_index
+	_enemy_plan_index += 1
+	last_played_card = (card as Dictionary).duplicate(true)
+	last_played_card["index"] = index
+	last_played_card["cards_total"] = cards.size()
+	if not _enemy_hand_card(card):
+		last_played_card["skipped"] = true
+		log_lines.append("  · %s : carte déjà défaussée, étape ignorée." % str(card.get("name", "?")))
+		_trim_log()
+		return true
+	var cost := int(card.get("cost", 1))
+	enemy["flow"] = maxi(0, int(enemy.get("flow", 0)) - cost)
+	log_lines.append("  · %s (%d Débit) : %s" % [str(card.get("name", "?")), cost, str(card.get("text", ""))])
+	_play_enemy_card(card)
+	_discard_enemy_card(card)
+	(enemy["last_played"] as Array).append(card)
+	enemy["played_total"] = int(enemy.get("played_total", 0)) + 1
+	_trim_log()
+	changed.emit()
+	return true
+
+func enemy_cards_remaining() -> int:
+	var cards: Array = enemy_intent.get("cards", [])
+	return maxi(0, cards.size() - _enemy_plan_index)
+
+func enemy_cards_total() -> int:
+	return (enemy_intent.get("cards", []) as Array).size()
+
+func enemy_cards_resolved() -> int:
+	return _enemy_plan_index
+
+## Plays a real enemy card. Model cards are placed on the enemy board with
+## summoning sickness; Upgrades attach to the best enemy Model; Tactics resolve
+## their effects. This is the public behaviour the UI can animate card by card.
+func _play_enemy_card(card: Dictionary) -> void:
+	var card_type := str(card.get("type", "tactic"))
+	if card_type == "model":
+		if enemy_board.size() >= BOARD_LIMIT:
+			log_lines.append("  Table ennemie pleine : %s reste en main." % str(card.get("name", "?")))
+			return
+		var card_id := str(card.get("card_id", card.get("id", "")))
+		var inst := CardInstance.create(card_id)
+		if inst.data.is_empty():
+			return
+		var model := ModelInstance.create(inst, turn, "enemy")
+		model.can_attack = false
+		enemy_board.append(model)
+		log_lines.append("  %s pose %s (%d/%d)." % [
+			str(enemy.get("name", "L'adversaire")), model.name(), model.attack, model.health])
+		_resolve(card.get("effects", []), model, null)
+		return
+	if card_type == "upgrade":
+		var target = _best_enemy_upgrade_target(card)
+		if target == null:
+			log_lines.append("  Aucun Modèle à améliorer pour %s." % str(card.get("name", "?")))
+			return
+		var upgrade_id := str(card.get("card_id", card.get("id", "")))
+		var upgrade_inst := CardInstance.create(upgrade_id)
+		if upgrade_inst.data.is_empty():
+			return
+		target.upgrades.append(upgrade_inst)
+		target.recalc()
+		log_lines.append("  %s équipe %s sur %s." % [
+			str(enemy.get("name", "L'adversaire")), upgrade_inst.name(), target.name()])
+		_resolve(card.get("effects", []), target, null)
+		return
+	_resolve(card.get("effects", []), { "side": "enemy" }, null)
+
+func _best_enemy_upgrade_target(card: Dictionary):
+	if enemy_board.is_empty():
+		return null
+	var wants_riposte := (card.get("keywords", []) as Array).has("riposte")
+	var best = null
+	var best_score := -9999.0
+	for model in enemy_board:
+		if not model.is_alive():
+			continue
+		var score := float(model.attack) * 3.0 + float(model.health)
+		if wants_riposte and not model.has_keyword("riposte"):
+			score += 5.0
+		if score > best_score:
+			best_score = score
+			best = model
+	return best
 
 ## Resolves one enemy model attack. Returns false when there is nothing left.
 func enemy_attack_next() -> bool:

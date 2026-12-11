@@ -5027,7 +5027,10 @@
       },
       "attack": 1,
       "health": 2,
-      "text": "Drone de sécurité du Conseil."
+      "text": "Modèle 1/2. Drone de sécurité du Conseil.",
+      "debit": 2,
+      "kind": "summon",
+      "keywords": []
     },
     {
       "id": "enemy_ver",
@@ -5041,7 +5044,10 @@
       },
       "attack": 1,
       "health": 4,
-      "text": "Parasite rongeant les journaux d'audit."
+      "text": "Modèle 1/4. Parasite rongeant les journaux d'audit.",
+      "debit": 2,
+      "kind": "summon",
+      "keywords": []
     },
     {
       "id": "enemy_ferme",
@@ -5055,7 +5061,10 @@
       },
       "attack": 2,
       "health": 3,
-      "text": "Turbine de refroidissement des tours."
+      "text": "Modèle 2/3. Turbine de refroidissement des tours.",
+      "debit": 3,
+      "kind": "summon",
+      "keywords": []
     },
     {
       "id": "enemy_sycophante",
@@ -5069,7 +5078,10 @@
       },
       "attack": 1,
       "health": 3,
-      "text": "Voix synthétique calibrée pour vous rassurer."
+      "text": "Modèle 1/3. Voix synthétique calibrée pour vous rassurer.",
+      "debit": 2,
+      "kind": "summon",
+      "keywords": []
     },
     {
       "id": "enemy_oracle",
@@ -5083,7 +5095,10 @@
       },
       "attack": 3,
       "health": 4,
-      "text": "Votre propre dossier, retourné contre vous."
+      "text": "Modèle 3/4. Votre propre dossier, retourné contre vous.",
+      "debit": 4,
+      "kind": "summon",
+      "keywords": []
     },
     {
       "id": "enemy_noyau",
@@ -5097,7 +5112,10 @@
       },
       "attack": 4,
       "health": 3,
-      "text": "Cartouche de laiton extraite du Noyau."
+      "text": "Modèle 4/3. Cartouche de laiton extraite du Noyau.",
+      "debit": 4,
+      "kind": "summon",
+      "keywords": []
     },
     {
       "id": "enemy_cerbere",
@@ -5114,7 +5132,1783 @@
       "keywords": [
         "riposte"
       ],
-      "text": "Riposte 2. Sentinelle du périmètre scellé."
+      "text": "Modèle 2/5. Riposte 2. Sentinelle du périmètre scellé.",
+      "debit": 3,
+      "kind": "summon"
+    },
+    {
+      "id": "enemy_moderateur_model",
+      "name": "Modérateur de conformité",
+      "type": "model",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "summon",
+      "attack": 2,
+      "health": 4,
+      "text": "Modèle 2/4. Déploiement : étourdit un Modèle de l'Auditeur.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        }
+      ],
+      "keywords": [],
+      "rarity": "common"
+    },
+    {
+      "id": "enemy_debranchee_model",
+      "name": "Militante débranchée",
+      "type": "model",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "summon",
+      "attack": 3,
+      "health": 3,
+      "text": "Modèle 3/3. Déploiement : 2 dégâts à un Modèle.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 2,
+          "target": "enemy_model"
+        }
+      ],
+      "keywords": [],
+      "rarity": "common"
+    },
+    {
+      "id": "enemy_agent_model",
+      "name": "Agent d'exécution",
+      "type": "model",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 4,
+      "kind": "summon",
+      "attack": 3,
+      "health": 4,
+      "text": "Modèle 3/4. Déploiement : 2 Bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "keywords": [],
+      "rarity": "common"
+    },
+    {
+      "id": "enemy_benchmark_model",
+      "name": "Banc d'évaluation",
+      "type": "model",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "summon",
+      "attack": 2,
+      "health": 4,
+      "text": "Modèle 2/4. Déploiement : pioche 1 carte.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "keywords": [],
+      "rarity": "common"
+    },
+    {
+      "id": "enemy_archive_model",
+      "name": "Gardien d'archive",
+      "type": "model",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 4,
+      "kind": "summon",
+      "attack": 2,
+      "health": 5,
+      "text": "Modèle 2/5. Déploiement : soigne 2 PV.",
+      "effects": [
+        {
+          "op": "heal",
+          "amount": 2,
+          "target": "operator"
+        }
+      ],
+      "keywords": [],
+      "rarity": "common"
+    },
+    {
+      "id": "enemy_sentinelle_model",
+      "name": "Sentinelle du périmètre",
+      "type": "model",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "summon",
+      "attack": 1,
+      "health": 5,
+      "text": "Modèle 1/5. Riposte 2.",
+      "effects": [],
+      "keywords": [
+        "riposte"
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "enemy_expert_model",
+      "name": "Expert routé",
+      "type": "model",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "summon",
+      "attack": 2,
+      "health": 2,
+      "text": "Modèle 2/2. Expert routé, jetable.",
+      "effects": [],
+      "keywords": [],
+      "rarity": "common"
+    },
+    {
+      "id": "enemy_golem_model",
+      "name": "Golem de serving",
+      "type": "model",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 5,
+      "kind": "summon",
+      "attack": 4,
+      "health": 6,
+      "text": "Modèle 4/6. Déploiement : 2 Bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "keywords": [],
+      "rarity": "common"
+    },
+    {
+      "id": "enemy_upgrade_blindage",
+      "name": "Blindage ennemi",
+      "type": "upgrade",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "buff",
+      "text": "+3 VIE.",
+      "effects": [],
+      "keywords": [],
+      "stat_bonus": {
+        "health": 3
+      },
+      "rarity": "common"
+    },
+    {
+      "id": "enemy_upgrade_armement",
+      "name": "Armement lourd",
+      "type": "upgrade",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "buff",
+      "text": "+2 ATQ.",
+      "effects": [],
+      "keywords": [],
+      "stat_bonus": {
+        "attack": 2
+      },
+      "rarity": "common"
+    },
+    {
+      "id": "enemy_upgrade_protocole",
+      "name": "Protocole de riposte",
+      "type": "upgrade",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "buff",
+      "text": "+2 VIE et Riposte 2.",
+      "effects": [],
+      "keywords": [
+        "riposte"
+      ],
+      "stat_bonus": {
+        "health": 2
+      },
+      "rarity": "common"
+    },
+    {
+      "id": "enemy_upgrade_directive",
+      "name": "Directive de servo",
+      "type": "upgrade",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "buff",
+      "text": "+1 ATQ, +2 VIE.",
+      "effects": [],
+      "keywords": [],
+      "stat_bonus": {
+        "attack": 1,
+        "health": 2
+      },
+      "rarity": "common"
+    },
+    {
+      "id": "enemy_upgrade_essaim",
+      "name": "Essaim coordonné",
+      "type": "upgrade",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "buff",
+      "text": "+1 ATQ, +1 VIE.",
+      "effects": [],
+      "keywords": [],
+      "stat_bonus": {
+        "attack": 1,
+        "health": 1
+      },
+      "rarity": "common"
+    },
+    {
+      "id": "federation_semonce",
+      "name": "Semonce",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 2 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "federation_marquage",
+      "name": "Marquage",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 2 dégâts à tous vos Modèles.",
+      "effects": [
+        {
+          "op": "damage_all",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "federation_bouclier",
+      "name": "Bouclier",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "defend",
+      "signature": false,
+      "text": "Gagne 2 Bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "premier_scan",
+      "name": "Scan",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 1 dégât à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 1,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "premier_semonce",
+      "name": "Semonce",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 2 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 2,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "moderateur_rappel",
+      "name": "Rappel à la règle",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 4 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 5,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "moderateur_bannissement",
+      "name": "Bannissement",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 2 dégâts à un Modèle.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 2,
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "moderateur_sanction",
+      "name": "Sanction",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 5 dégâts à l'Auditeur s'il a au moins deux Modèles, sinon 2.",
+      "effects": [
+        {
+          "op": "if",
+          "condition": {
+            "kind": "player_models_at_least",
+            "value": 2
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 6,
+              "target": "player"
+            }
+          ],
+          "else": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "target": "player"
+            }
+          ]
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "moderateur_filtre",
+      "name": "Filtre",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "defend",
+      "signature": false,
+      "text": "Gagne 4 Bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 4
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "moderateur_injonction",
+      "name": "Injonction",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "debuff",
+      "signature": false,
+      "text": "Étourdit un Modèle de l'Auditeur.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "moderateur_saisie",
+      "name": "Saisie de dossier",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "debuff",
+      "signature": false,
+      "text": "L'Auditeur défausse 1 carte au hasard.",
+      "effects": [
+        {
+          "op": "discard",
+          "amount": 1,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "ver_morsure",
+      "name": "Morsure",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 2 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "ver_corruption",
+      "name": "Corruption",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 2 dégâts à tous vos Modèles.",
+      "effects": [
+        {
+          "op": "damage_all",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "ver_regeneration",
+      "name": "Régénération",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "buff",
+      "signature": false,
+      "text": "Soigne 2 PV.",
+      "effects": [
+        {
+          "op": "heal",
+          "amount": 2,
+          "target": "operator"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "ver_siphon",
+      "name": "Siphon",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 1 dégât à l'Auditeur. Soigne 1 PV.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 1,
+          "target": "player"
+        },
+        {
+          "op": "heal",
+          "amount": 1,
+          "target": "operator"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "debranchee_pied",
+      "name": "Pied-de-biche",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 5 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "debranchee_sabotage",
+      "name": "Sabotage",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 2 dégâts à un Modèle.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "debranchee_barricade",
+      "name": "Barricade",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "defend",
+      "signature": false,
+      "text": "Gagne 5 Bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 5
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "debranchee_slogan",
+      "name": "Slogan",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "debuff",
+      "signature": false,
+      "text": "Étourdit un Modèle de l'Auditeur.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "debranchee_manif",
+      "name": "Manifestation",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 1 dégât à tous vos Modèles et 2 à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage_all",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "amount": 2,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "sycophante_promesse",
+      "name": "Promesse",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 5 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "sycophante_caresse",
+      "name": "Caresse",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "buff",
+      "signature": false,
+      "text": "Soigne 3 PV. Gagne 2 Bouclier.",
+      "effects": [
+        {
+          "op": "heal",
+          "amount": 3,
+          "target": "operator"
+        },
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "sycophante_miroir",
+      "name": "Miroir",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 2 dégâts à tous vos Modèles.",
+      "effects": [
+        {
+          "op": "damage_all",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "sycophante_eloge",
+      "name": "Éloge empoisonnée",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "attack",
+      "signature": true,
+      "text": "Inflige 3 dégâts à l'Auditeur. Invoque un Écho flatteur si possible. +1 ATQ à ses Modèles.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "player"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "kind": "own_models_at_most",
+            "value": 2
+          },
+          "then": [
+            {
+              "op": "summon",
+              "card": "enemy_sycophante",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "all_friendly_models",
+          "attack": 1,
+          "health": 0
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "sycophante_confession",
+      "name": "Confession guidée",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "buff",
+      "signature": true,
+      "text": "Soigne 4 PV. +2 ATQ à ses Modèles.",
+      "effects": [
+        {
+          "op": "heal",
+          "amount": 4,
+          "target": "operator"
+        },
+        {
+          "op": "buff",
+          "target": "all_friendly_models",
+          "attack": 2,
+          "health": 0
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "agent_appel",
+      "name": "Appel d'outil",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 6 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "agent_planification",
+      "name": "Planification",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "defend",
+      "signature": false,
+      "text": "Gagne 6 Bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 5
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "agent_replanification",
+      "name": "Replanification",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 4 dégâts à un Modèle.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 4,
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "agent_boucle",
+      "name": "Boucle d'outils",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 3 dégâts à l'Auditeur. Gagne 2 Bouclier.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "player"
+        },
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "agent_execution",
+      "name": "Exécution parallèle",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "attack",
+      "signature": true,
+      "text": "Inflige 4 dégâts à l'Auditeur et 2 à tous ses Modèles.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 4,
+          "target": "player"
+        },
+        {
+          "op": "damage_all",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "bench_evaluation",
+      "name": "Évaluation",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 5 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 5,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "bench_charge",
+      "name": "Test de charge",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 2 dégâts à tous vos Modèles.",
+      "effects": [
+        {
+          "op": "damage_all",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "bench_classement",
+      "name": "Classement",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "defend",
+      "signature": false,
+      "text": "Gagne 5 Bouclier. Soigne 2 PV.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 5
+        },
+        {
+          "op": "heal",
+          "amount": 2,
+          "target": "operator"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "bench_recalibrage",
+      "name": "Recalibrage",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "buff",
+      "signature": false,
+      "text": "Soigne 5 PV.",
+      "effects": [
+        {
+          "op": "heal",
+          "amount": 5,
+          "target": "operator"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "bench_serie",
+      "name": "Série de tests",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 3 dégâts à un Modèle et 3 à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "enemy_model"
+        },
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "bench_score",
+      "name": "Score final",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "attack",
+      "signature": true,
+      "text": "Inflige 6 dégâts à l'Auditeur. Gagne 3 Bouclier.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "player"
+        },
+        {
+          "op": "shield",
+          "amount": 3
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "ferme_decharge",
+      "name": "Décharge",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 6 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "ferme_charge",
+      "name": "Charge",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "defend",
+      "signature": false,
+      "text": "Gagne 4 Bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 3
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "ferme_overflow",
+      "name": "Overflow",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 2 dégâts à tous vos Modèles.",
+      "effects": [
+        {
+          "op": "damage_all",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "ferme_surchauffe",
+      "name": "Surchauffe des cuves",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "attack",
+      "signature": true,
+      "text": "Inflige 3 dégâts à tous vos Modèles et 3 à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage_all",
+          "amount": 3
+        },
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "ferme_battement",
+      "name": "Battement industriel",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "summon",
+      "signature": true,
+      "text": "Invoque deux Ventilateurs (2/3) si vous avez au plus deux Modèles.",
+      "effects": [
+        {
+          "op": "if",
+          "condition": {
+            "kind": "own_models_at_most",
+            "value": 2
+          },
+          "then": [
+            {
+              "op": "summon",
+              "card": "enemy_ferme",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "oracle_decode",
+      "name": "Decode",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 7 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 7,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "oracle_brouillage",
+      "name": "Brouillage",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 3 dégâts à tous vos Modèles.",
+      "effects": [
+        {
+          "op": "damage_all",
+          "amount": 3
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "oracle_cache",
+      "name": "Cache KV",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "defend",
+      "signature": false,
+      "text": "Gagne 7 Bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 7
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "oracle_prediction",
+      "name": "Prédiction parfaite",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "attack",
+      "signature": true,
+      "text": "Inflige 5 dégâts à l'Auditeur et 3 à un Modèle.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 5,
+          "target": "player"
+        },
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "oracle_boucle",
+      "name": "Boucle de rétroaction",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 4,
+      "kind": "summon",
+      "signature": true,
+      "text": "Invoque deux Reflets (3/4). Gagne 3 Bouclier.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "enemy_oracle",
+          "count": 2
+        },
+        {
+          "op": "shield",
+          "amount": 3
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "cerbere_morsure",
+      "name": "Morsure",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 7 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 7,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "cerbere_aboiement",
+      "name": "Aboiement",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 2 dégâts à tous vos Modèles.",
+      "effects": [
+        {
+          "op": "damage_all",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "cerbere_consigne",
+      "name": "Consigne",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "defend",
+      "signature": false,
+      "text": "Gagne 6 Bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 4
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "cerbere_charge",
+      "name": "Charge du périmètre",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "attack",
+      "signature": true,
+      "text": "Inflige 4 dégâts à l'Auditeur, 2 à tous ses Modèles et gagne 2 Bouclier.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 4,
+          "target": "player"
+        },
+        {
+          "op": "damage_all",
+          "amount": 2
+        },
+        {
+          "op": "shield",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "archive_rappel",
+      "name": "Rappel",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 6 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "archive_lecture",
+      "name": "Lecture",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 2 dégâts à tous vos Modèles.",
+      "effects": [
+        {
+          "op": "damage_all",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "archive_preservation",
+      "name": "Préservation",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "buff",
+      "signature": false,
+      "text": "Soigne 4 PV.",
+      "effects": [
+        {
+          "op": "heal",
+          "amount": 4,
+          "target": "operator"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "archive_suppression",
+      "name": "Suppression",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 5 dégâts à un Modèle.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 5,
+          "target": "enemy_model"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "archive_rature",
+      "name": "Rature",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "attack",
+      "signature": true,
+      "text": "Inflige 3 dégâts à un Modèle, 2 à tous les autres et gagne 3 Bouclier.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "enemy_model"
+        },
+        {
+          "op": "damage_all",
+          "amount": 2
+        },
+        {
+          "op": "shield",
+          "amount": 3
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "archive_copie",
+      "name": "Copie conforme",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "summon",
+      "signature": true,
+      "text": "Invoque deux Vers de données (1/4).",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "enemy_ver",
+          "count": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "noyau_audit",
+      "name": "Audit",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 7 dégâts à l'Auditeur.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 7,
+          "target": "player"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "noyau_parefeu",
+      "name": "Pare-feu",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "attack",
+      "signature": false,
+      "text": "Inflige 4 dégâts à tous vos Modèles.",
+      "effects": [
+        {
+          "op": "damage_all",
+          "amount": 4
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "noyau_memoire",
+      "name": "Mémoire",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 2,
+      "kind": "defend",
+      "signature": false,
+      "text": "Gagne 8 Bouclier.",
+      "effects": [
+        {
+          "op": "shield",
+          "amount": 8
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "noyau_decision",
+      "name": "Décision",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 1,
+      "kind": "buff",
+      "signature": false,
+      "text": "Soigne 5 PV.",
+      "effects": [
+        {
+          "op": "heal",
+          "amount": 5,
+          "target": "operator"
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "noyau_directive",
+      "name": "Directive 7",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 4,
+      "kind": "attack",
+      "signature": true,
+      "text": "Inflige 10 dégâts à l'Auditeur et 2 à tous ses Modèles.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 10,
+          "target": "player"
+        },
+        {
+          "op": "damage_all",
+          "amount": 2
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "noyau_bascule",
+      "name": "Bascule",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 4,
+      "kind": "attack",
+      "signature": true,
+      "text": "Détruit un Modèle, inflige 4 dégâts à l'Auditeur et gagne 4 Bouclier.",
+      "effects": [
+        {
+          "op": "destroy",
+          "target": "enemy_model"
+        },
+        {
+          "op": "damage",
+          "amount": 4,
+          "target": "player"
+        },
+        {
+          "op": "shield",
+          "amount": 4
+        }
+      ],
+      "rarity": "common"
+    },
+    {
+      "id": "noyau_continuite",
+      "name": "Protocole de continuité",
+      "type": "tactic",
+      "family": "enemy",
+      "cost": {
+        "resource": "gpu",
+        "amount": 0
+      },
+      "debit": 3,
+      "kind": "buff",
+      "signature": true,
+      "text": "Soigne 8 PV. Gagne 8 Bouclier.",
+      "effects": [
+        {
+          "op": "heal",
+          "amount": 8,
+          "target": "operator"
+        },
+        {
+          "op": "shield",
+          "amount": 8
+        }
+      ],
+      "rarity": "common"
     }
   ]
 }

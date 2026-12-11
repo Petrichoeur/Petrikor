@@ -83,7 +83,24 @@
       ],
       "flow": 2,
       "flow_cap": 4,
-      "hand_size": 4
+      "hand_size": 4,
+      "deck": [
+        "federation_semonce",
+        "federation_semonce",
+        "federation_semonce",
+        "federation_marquage",
+        "federation_marquage",
+        "federation_bouclier",
+        "federation_bouclier",
+        "enemy_drone",
+        "enemy_drone",
+        "enemy_drone",
+        "enemy_drone",
+        "enemy_expert_model",
+        "enemy_expert_model",
+        "enemy_upgrade_armement",
+        "enemy_upgrade_essaim"
+      ]
     },
     {
       "id": "drone_premier",
@@ -132,14 +149,30 @@
       ],
       "flow": 1,
       "flow_cap": 2,
-      "hand_size": 3
+      "hand_size": 3,
+      "deck": [
+        "premier_scan",
+        "premier_scan",
+        "premier_scan",
+        "premier_scan",
+        "premier_scan",
+        "premier_scan",
+        "premier_scan",
+        "premier_scan",
+        "premier_semonce",
+        "premier_semonce",
+        "premier_semonce",
+        "premier_semonce",
+        "enemy_drone",
+        "enemy_drone"
+      ]
     },
     {
       "id": "moderateur",
       "name": "Le Modérateur",
       "act": 1,
       "tier": "normal",
-      "hp": 48,
+      "hp": 44,
       "tagline": "Contrôle de conformité",
       "dialogue": {
         "intro": "Votre mandat comporte trois vices de forme. Votre présence aussi.",
@@ -254,7 +287,24 @@
       ],
       "flow": 2,
       "flow_cap": 4,
-      "hand_size": 4
+      "hand_size": 4,
+      "deck": [
+        "moderateur_rappel",
+        "moderateur_rappel",
+        "moderateur_bannissement",
+        "moderateur_bannissement",
+        "moderateur_sanction",
+        "moderateur_sanction",
+        "moderateur_filtre",
+        "moderateur_filtre",
+        "moderateur_injonction",
+        "moderateur_injonction",
+        "moderateur_saisie",
+        "enemy_moderateur_model",
+        "enemy_moderateur_model",
+        "enemy_sentinelle_model",
+        "enemy_upgrade_protocole"
+      ]
     },
     {
       "id": "ver_donnees",
@@ -360,7 +410,23 @@
       ],
       "flow": 2,
       "flow_cap": 4,
-      "hand_size": 4
+      "hand_size": 4,
+      "deck": [
+        "ver_morsure",
+        "ver_morsure",
+        "ver_morsure",
+        "ver_corruption",
+        "ver_corruption",
+        "ver_regeneration",
+        "ver_regeneration",
+        "ver_siphon",
+        "ver_siphon",
+        "enemy_ver",
+        "enemy_ver",
+        "enemy_ver",
+        "enemy_archive_model",
+        "enemy_upgrade_blindage"
+      ]
     },
     {
       "id": "debranchee",
@@ -455,7 +521,23 @@
       ],
       "flow": 2,
       "flow_cap": 4,
-      "hand_size": 4
+      "hand_size": 4,
+      "deck": [
+        "debranchee_pied",
+        "debranchee_pied",
+        "debranchee_pied",
+        "debranchee_sabotage",
+        "debranchee_sabotage",
+        "debranchee_barricade",
+        "debranchee_barricade",
+        "debranchee_slogan",
+        "debranchee_slogan",
+        "debranchee_manif",
+        "enemy_debranchee_model",
+        "enemy_debranchee_model",
+        "enemy_expert_model",
+        "enemy_upgrade_armement"
+      ]
     },
     {
       "id": "sycophante",
@@ -603,7 +685,25 @@
       ],
       "flow": 3,
       "flow_cap": 5,
-      "hand_size": 5
+      "hand_size": 5,
+      "deck": [
+        "sycophante_promesse",
+        "sycophante_promesse",
+        "sycophante_promesse",
+        "sycophante_caresse",
+        "sycophante_caresse",
+        "sycophante_miroir",
+        "sycophante_miroir",
+        "sycophante_eloge",
+        "sycophante_confession",
+        "enemy_sycophante",
+        "enemy_sycophante",
+        "enemy_sycophante",
+        "enemy_moderateur_model",
+        "enemy_sentinelle_model",
+        "enemy_upgrade_armement",
+        "enemy_upgrade_protocole"
+      ]
     },
     {
       "id": "agent_autonome",
@@ -728,7 +828,25 @@
       ],
       "flow": 2,
       "flow_cap": 5,
-      "hand_size": 4
+      "hand_size": 4,
+      "deck": [
+        "agent_appel",
+        "agent_appel",
+        "agent_appel",
+        "agent_planification",
+        "agent_planification",
+        "agent_replanification",
+        "agent_replanification",
+        "agent_boucle",
+        "agent_boucle",
+        "agent_execution",
+        "enemy_agent_model",
+        "enemy_agent_model",
+        "enemy_agent_model",
+        "enemy_drone",
+        "enemy_drone",
+        "enemy_upgrade_armement"
+      ]
     },
     {
       "id": "benchmarkeur",
@@ -849,14 +967,32 @@
       ],
       "flow": 2,
       "flow_cap": 5,
-      "hand_size": 4
+      "hand_size": 4,
+      "deck": [
+        "bench_evaluation",
+        "bench_evaluation",
+        "bench_evaluation",
+        "bench_charge",
+        "bench_charge",
+        "bench_classement",
+        "bench_classement",
+        "bench_recalibrage",
+        "bench_recalibrage",
+        "bench_serie",
+        "bench_serie",
+        "bench_score",
+        "enemy_benchmark_model",
+        "enemy_benchmark_model",
+        "enemy_sentinelle_model",
+        "enemy_upgrade_protocole"
+      ]
     },
     {
       "id": "ferme_calcul",
       "name": "La Ferme de Calcul",
       "act": 2,
       "tier": "elite",
-      "hp": 42,
+      "hp": 48,
       "tagline": "Nœud de serving industriel",
       "dialogue": {
         "intro": "Chaque requête a un prix. Ce mois-ci, la facture d'eau est imputée aux quartiers bas.",
@@ -979,14 +1115,35 @@
       ],
       "flow": 3,
       "flow_cap": 6,
-      "hand_size": 5
+      "hand_size": 5,
+      "deck": [
+        "ferme_decharge",
+        "ferme_decharge",
+        "ferme_decharge",
+        "ferme_charge",
+        "ferme_charge",
+        "ferme_overflow",
+        "ferme_overflow",
+        "ferme_surchauffe",
+        "ferme_surchauffe",
+        "ferme_battement",
+        "enemy_ferme",
+        "enemy_ferme",
+        "enemy_ferme",
+        "enemy_ferme",
+        "enemy_golem_model",
+        "enemy_golem_model",
+        "enemy_upgrade_blindage",
+        "enemy_upgrade_blindage",
+        "enemy_upgrade_armement"
+      ]
     },
     {
       "id": "oracle",
       "name": "L'Oracle",
       "act": 2,
       "tier": "boss",
-      "hp": 82,
+      "hp": 84,
       "tagline": "Modèle prédictif qui vous renvoie votre reflet",
       "dialogue": {
         "intro": "Je ne prédis pas l'avenir, Auditeur. Je le classe par rentabilité.",
@@ -1105,7 +1262,28 @@
       ],
       "flow": 3,
       "flow_cap": 6,
-      "hand_size": 5
+      "hand_size": 5,
+      "deck": [
+        "oracle_decode",
+        "oracle_decode",
+        "oracle_decode",
+        "oracle_brouillage",
+        "oracle_brouillage",
+        "oracle_cache",
+        "oracle_cache",
+        "oracle_prediction",
+        "oracle_boucle",
+        "enemy_oracle",
+        "enemy_oracle",
+        "enemy_oracle",
+        "enemy_sentinelle_model",
+        "enemy_upgrade_armement",
+        "enemy_upgrade_armement",
+        "enemy_upgrade_protocole",
+        "enemy_upgrade_protocole",
+        "enemy_upgrade_directive",
+        "enemy_upgrade_blindage"
+      ]
     },
     {
       "id": "chien_garde",
@@ -1214,14 +1392,33 @@
       ],
       "flow": 3,
       "flow_cap": 6,
-      "hand_size": 4
+      "hand_size": 4,
+      "deck": [
+        "cerbere_morsure",
+        "cerbere_morsure",
+        "cerbere_morsure",
+        "cerbere_aboiement",
+        "cerbere_aboiement",
+        "cerbere_consigne",
+        "cerbere_consigne",
+        "cerbere_charge",
+        "enemy_cerbere",
+        "enemy_cerbere",
+        "enemy_cerbere",
+        "enemy_cerbere",
+        "enemy_sentinelle_model",
+        "enemy_sentinelle_model",
+        "enemy_upgrade_protocole",
+        "enemy_upgrade_protocole",
+        "enemy_upgrade_blindage"
+      ]
     },
     {
       "id": "archive_vivante",
       "name": "L'Archive Vivante",
       "act": 3,
       "tier": "normal",
-      "hp": 40,
+      "hp": 30,
       "tagline": "Mémoire du monde d'avant",
       "dialogue": {
         "intro": "J'ai conservé chaque décision signée par le Conseil. Chaque secret aussi.",
@@ -1264,7 +1461,7 @@
           "kind": "buff",
           "cost": 2,
           "copies": 2,
-          "text": "Soigne 6 PV.",
+          "text": "Soigne 4 PV.",
           "effects": [
             {
               "op": "heal",
@@ -1331,7 +1528,27 @@
       ],
       "flow": 3,
       "flow_cap": 6,
-      "hand_size": 4
+      "hand_size": 4,
+      "deck": [
+        "archive_rappel",
+        "archive_rappel",
+        "archive_rappel",
+        "archive_lecture",
+        "archive_lecture",
+        "archive_preservation",
+        "archive_preservation",
+        "archive_suppression",
+        "archive_suppression",
+        "archive_rature",
+        "archive_copie",
+        "enemy_archive_model",
+        "enemy_archive_model",
+        "enemy_archive_model",
+        "enemy_ver",
+        "enemy_ver",
+        "enemy_upgrade_blindage",
+        "enemy_upgrade_protocole"
+      ]
     },
     {
       "id": "noyau",
@@ -1495,7 +1712,29 @@
       ],
       "flow": 4,
       "flow_cap": 7,
-      "hand_size": 5
+      "hand_size": 5,
+      "deck": [
+        "noyau_audit",
+        "noyau_audit",
+        "noyau_audit",
+        "noyau_parefeu",
+        "noyau_parefeu",
+        "noyau_memoire",
+        "noyau_memoire",
+        "noyau_decision",
+        "noyau_decision",
+        "noyau_directive",
+        "noyau_bascule",
+        "noyau_continuite",
+        "enemy_noyau",
+        "enemy_noyau",
+        "enemy_noyau",
+        "enemy_golem_model",
+        "enemy_golem_model",
+        "enemy_ferme",
+        "enemy_upgrade_directive",
+        "enemy_upgrade_directive"
+      ]
     }
   ]
 }

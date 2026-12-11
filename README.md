@@ -22,7 +22,7 @@ Roguelike de cartes jouable de bout en bout :
 - **cartes jouées d’un clic** dans la main (clic droit pour l’aperçu), **Riposte 2** et les plans de cartes ennemies et tactiques de **dégâts directs à l’Opérateur** dans chaque famille ;
 - **animations** : carte jouée, attaque, dégâts flottants, secousse, bannières de tour ;
 - **4 archétypes verrouillés** (Dense, MoE, Latent, GOFAI), decks de départ de **20 cartes** et pools de récompense par famille ;
-- **parcours en réseau expéditionnaire** de 14 couches par acte (ascension I–II, descente III), **2 à 4 sceaux par couche, 65 % de combats**, scroll/zoom vertical, détours et boss ;
+- **parcours en réseau expéditionnaire** de 10 couches par acte (ascension I–II, descente III), **23 nœuds, 4 embranchements, 64 % de combats**, scroll/zoom vertical, détours et boss ;
 - **histoire en trois actes** avec dialogues, 14 événements, 3 fins, le **boss final Petrikor** et une **planche de scénario** (`docs/SCENARIO.md`) ;
 - **15 micro-cinématiques** scénarisées (`docs/CINEMATICS.md`), prêtes à produire ;
 - **cadres de cartes** extraits des planches fournies (`tools/extract_frames.py`) ;
@@ -50,7 +50,7 @@ make assets    # génère les illustrations manquantes avec AGY
 make check     # import + tests + smoke + audit + texte
 ```
 
-Dernier bilan : 594 vérifications moteur, 200 cartes jouables, run complète
+Dernier bilan : 1 678 vérifications moteur, 200 cartes jouables, run complète
 terminée en STABILITY, audit propre sur 18 vues d’écrans, 0 erreur de texte. Détails
 dans `docs/TEST_REPORT.md`. Captures et planche-contact dans `docs/captures/`.
 

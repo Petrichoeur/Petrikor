@@ -1,14 +1,15 @@
 # Journal des versions
 
-## 2026-12-11 — Combat : HUD opaque, plan adverse et Riposte
+## 2026-12-11 — Combat : HUD lisible, plan adverse, résolution séquentielle
 
-- **HUD** : deux plaques instrumentées alignées (`hud_bar_player`, `hud_bar_turn`) sur un socle sombre opaque ; Intégrité, GPU, tour, passif, pioche et défausse ont chacun leur zone, sans superposition. Les marges de sécurité écran ne s'appliquent plus sur desktop (elles décalaient la table sous X11).
-- **Main** : 5 cartes de 184×204 entièrement visibles à 1280×720, 1280×760 et 1280×800 (216 px de haut sur Steam Deck), gouttières réelles entre les cartes, pagination à gauche au-dessus de la main, barre d'aide dans `banner_hint` sans recouvrement.
-- **Plaque de texte des cartes** : agrandie et remontée au-dessus des médaillons de statistiques ; taille de police calculée pour que l'effet reste dans la plaque.
-- **Plan adverse** : panneau de droite dédié (1–2 cartes, coût en Débit, Débit/cap, reste, main/pioche/défausse) ; l'en-tête ennemi résume le plan, la résolution `_reveal_enemy_action` affiche les cartes du plan.
-- **Riposte** : suppression de toutes les mentions de Garde dans le HUD, les hints, les statuts, les journaux et les libellés de table ; badge `RIPOSTE ×N`, statut de carte, aperçu et retour de dégâts visibles.
-- **Tooltips** : police 11, marges compactes, textes longs retirés du HUD et des cartes ; l'aperçu latéral porte le détail. Aucun bouton JOUER ni modale de confirmation.
-- Vérifications : `make test` 594 OK, `make smoke` OK, `make text` 0 erreur, `make audit` 0 overflow/clipped/overlap sur desktop 1280×720, 1600×720, fenêtre 1280×760 et Steam Deck 1280×800.
+- **HUD** : deux bandes sombres opaques de **96 px** (800 px opérateur, 432 px tour) avec bordure fine et **petits embouts 9-slice issus de `hud_bar_player`/`hud_bar_turn`** ; aucun texte n’est posé sur l’art. Intégrité, GPU, pioche/défausse et tour/passif/Riposte occupent des zones disjointes, séparées par des filets.
+- **Main** : 5 cartes de **184×216** entièrement visibles à 1280×720 comme à 1280×760/800 ; bas de cadre et médaillons compris, gouttières de 14 px, pagination à gauche au-dessus de la main, aide compacte sur fond sombre.
+- **Plaque de texte des cartes** : remontée et élargie dans la plaque basse ; police 7–11 px calculée pour que l’effet reste au-dessus des stats.
+- **Plan adverse** : panneau multi-cartes permanent (noms, coûts, Débit/cap, reste, main/pioche/défausse), compteur `RÉSOLUES n/N` pendant le tour ennemi.
+- **Tour ennemi séquentiel** : `enemy_begin()` → panneau plan → `enemy_card_next()` carte par carte → `enemy_attack_next()` attaque par attaque → `enemy_end()` → bilan. Chaque étape affiche un panneau sombre (nom, type, coût/Débit, texte, art/cadre) et un bouton **CONTINUER/REPRENDRE**, désactivé pendant l’animation ; **Entrée/Espace** fait la même action. Plus aucune résolution en rafale.
+- **Riposte** : zéro mention de Garde dans les fichiers UI du périmètre ; badge `RIPOSTE ×N`, statut de carte, libellé de table et retour de dégâts.
+- **Tooltips** : plus aucun tooltip long sur le combat ; aucun bouton JOUER ni modale intermédiaire.
+- Vérifications : `make test` **1678 OK**, `make smoke` OK, `make text` **770 chaînes, 0 erreur**, `make audit` **0 overflow/clipped/overlap** sur 1280×720, 1600×720, 1280×760 et 1280×800.
 
 
 ## 2026-12-11 — Passe finale « Aurore »
@@ -31,7 +32,7 @@
 - **15 micro-cinématiques** scénarisées (15–35 s) dans `docs/CINEMATICS.md` : déclencheur, découpage, voix, cartons, son, assets à produire.
 
 ### Parcours
-- **14 couches par acte**, réseau expéditionnaire organique de 44 nœuds, 2-4 sceaux par couche, 65 % de combats, scroll/zoom vertical ; convergence vers le boss.
+- **10 couches par acte**, carte d’expédition de 23 nœuds, 4 embranchements, 64 % de combats, scroll/zoom vertical ; convergence vers le boss.
 - **Actes I–II en ascension**, **acte III en descente** dans le Noyau ; entrée au bon bord à chaque acte.
 - **Arbre tissé à trois voies** : la route principale à gauche, le carrefour au centre qui permet de changer de voie, le détour à droite. Deux à trois choix réels par couche, arêtes courbes, convergence boss. Un clic sur le sceau ou la carte y mène directement, flèches + Entrée au clavier. Carte d'acte en pleine largeur sur `bg_map.png`, sceaux étiquetés.
 - **Combat** : les cartes de la main se jouent d'un clic (clic droit pour l'aperçu), plus de bouton JOUER intermédiaire. **Garde** absorbe 2 dégâts directs par Garde (max 4) et reste prioritaire. Textes de cartes repositionnés dans la plaque, fond de lisibilité, tailles de main ajustées, placeholder d'aperçu et libellés de table.
@@ -47,6 +48,6 @@
 
 ### Audio et technique
 - Palette de 13 SFX synthétisés, normalisés, sans clipping ; limite de voix et pitch jitter.
-- Tests : **594 vérifications headless**, 0 échec.
+- Tests : **1 678 vérifications headless**, 0 échec.
 - Audits : mise en page (0 overflow/clipped/overlap), texte (0 erreur).
 - Documentation : GAME_DESIGN, ARCHITECTURE, SCENARIO, TEST_REPORT, CARDS_ART_BRIEF, CARDS_NAMING_GUIDE, CARDS_POOLS_PROPOSAL, CARD_UPGRADES.
