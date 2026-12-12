@@ -131,6 +131,7 @@ Règles de génération :
 - `play_card()` : coût GPU, modèle/upgrade/tactique, déclenchement GOFAI (pioche 1 la première fois, reset de progression).
 - `attack_with(model, "operator"|"model", index)` : ciblage libre, Riposte 2, nettoyage.
 - `damage_player(amount, ignore_shield, from_enemy)` : dégâts directs à l’Auditeur, bouclier seulement ; plus d’absorption par Garde.
+- Le plan adverse est détaillé dans un **panneau central** (chaque carte avec coût, type, texte, Modèle/ATQ/VIE) ; aucun panneau latéral dupliqué. `enemy_begin()` prépare le plan, `enemy_card_next()` révèle/résout une carte à la fois, puis `enemy_attack_next()` et `enemy_end()`.
 - L’ennemi possède un deck de cartes, une main, un Débit et un plan annoncé (`enemy_intent["cards"]`).
 - `end_player_turn()` → `enemy_turn()` : intention résolue du côté ennemi, attaques ennemies, puis nouveau tour.
 - `_draw_one()` : sur pioche vide, **Épuisement** : 10 % des PV max (min. 1) directs, puis recyclage de la défausse ou reconstruction du deck de combat stocké au setup. `exhaustions`, `last_exhaustion_loss`, `exhaustion_damage()` et `deck_size()` alimentent le HUD.

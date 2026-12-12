@@ -173,7 +173,7 @@ func _compute_rects() -> void:
 	var rail_x: float = _arena_x + _arena_w - rail_w
 	var rail_h: float = hand_y - 8.0 - board_top
 	_plan_rect = Rect2(rail_x, board_top, rail_w, clampf(roundf(rail_h * 0.58), 158.0, 192.0))
-	_preview_rect = Rect2(rail_x, _plan_rect.end.y + 8.0, rail_w, hand_y - 8.0 - (_plan_rect.end.y + 8.0))
+	_preview_rect = Rect2(rail_x, board_top, rail_w, hand_y - board_top - 8.0)
 	_end_rect = Rect2(rail_x, hand_y, rail_w, 76.0)
 	_journal_btn_rect = Rect2(rail_x, hand_y + 84.0, rail_w, 36.0)
 	_rules_btn_rect = Rect2(rail_x, hand_y + 126.0, rail_w, 36.0)
@@ -315,10 +315,6 @@ func _rebuild() -> void:
 	_place(_journal_panel, _combat_log_rect)
 	add_child(_journal_panel)
 
-	_plan_panel = _build_enemy_plan_panel()
-	_place(_plan_panel, _plan_rect)
-	add_child(_plan_panel)
-
 	var enemy_row := _build_enemy_board()
 	_place(enemy_row, _enemy_board_rect)
 	add_child(enemy_row)
@@ -412,9 +408,6 @@ func _rebuild() -> void:
 	add_child(rules)
 	_place(rules, _rules_btn_rect)
 
-	_preview_placeholder = _build_preview_placeholder()
-	_place(_preview_placeholder, _preview_rect)
-	add_child(_preview_placeholder)
 
 	if _targeting_card != null:
 		var target_source := _hand_card_view(_targeting_card)
@@ -2045,13 +2038,15 @@ func _show_enemy_plan_step(intent: Dictionary) -> void:
 	var cards: Array = intent.get("cards", [])
 	var lines: Array = []
 	for card in cards.slice(0, 2):
-		lines.append("- %s — %d Débit" % [
-			str(card.get("name", "?")), int(card.get("cost", 1)),
-		])
+		var kind := str(card.get("kind", "attack"))
+		var type_label := "MODÈLE" if kind == "model" else str(kind).to_upper()
+		var detail := "%s · %d DÉBIT · %s" % [type_label, int(card.get("cost", 1)), str(card.get("text", ""))]
+		if kind == "model":
+			detail += " (ATQ %d · VIE %d)" % [int(card.get("attack", 0)), int(card.get("health", 0))]
+		lines.append("- %s
+%s" % [str(card.get("name", "?")), detail])
 	if lines.is_empty():
 		lines.append("Aucune carte jouable ce tour.")
-	else:
-		lines.append("Le détail est dans le panneau PLAN ADVERSE.")
 	var flow := int(intent.get("flow", combat.enemy.get("flow", 0)))
 	var cost := int(intent.get("cost", 0))
 	var meta := "DÉBIT %d/%d · COÛT %d" % [flow, _enemy_flow_cap(), cost]
@@ -2442,7 +2437,7 @@ func _show_card_preview(inst: CardInstance, source: CardView) -> void:
 		return
 
 	var layer := Control.new()
-	var layer_rect := Rect2(_plan_rect.position, Vector2(_plan_rect.size.x, _preview_rect.end.y - _plan_rect.position.y))
+	var layer_rect := _preview_rect
 	layer.position = layer_rect.position
 	layer.size = layer_rect.size
 	layer.custom_minimum_size = layer_rect.size
