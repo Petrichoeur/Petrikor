@@ -34,6 +34,7 @@ var _end_button: BaseButton
 var _toast_panel: Control
 var _preview: Control
 var _preview_placeholder: Control
+var _rail_summary: Control
 var _hand_prev: TextureButton
 var _hand_next: TextureButton
 var _hand_page_label: Label
@@ -282,6 +283,7 @@ func _rebuild() -> void:
 	_toast_panel = null
 	_preview = null
 	_preview_placeholder = null
+	_rail_summary = null
 	if _pulse_tween != null and _pulse_tween.is_valid():
 		_pulse_tween.kill()
 	_pulse_tween = null
@@ -408,6 +410,9 @@ func _rebuild() -> void:
 	add_child(rules)
 	_place(rules, _rules_btn_rect)
 
+	_rail_summary = _build_rail_summary()
+	_place(_rail_summary, _preview_rect)
+	add_child(_rail_summary)
 
 	if _targeting_card != null:
 		var target_source := _hand_card_view(_targeting_card)
@@ -2431,8 +2436,8 @@ func tutorial_targets() -> Dictionary:
 
 func _show_card_preview(inst: CardInstance, source: CardView) -> void:
 	_hide_card_preview()
-	if _preview_placeholder != null and is_instance_valid(_preview_placeholder):
-		_preview_placeholder.visible = false
+	if _rail_summary != null and is_instance_valid(_rail_summary):
+		_rail_summary.visible = false
 	if inst == null:
 		return
 
@@ -2462,8 +2467,29 @@ func _hide_card_preview() -> void:
 	if _preview != null and is_instance_valid(_preview):
 		_preview.queue_free()
 	_preview = null
-	if _preview_placeholder != null and is_instance_valid(_preview_placeholder):
-		_preview_placeholder.visible = true
+	if _rail_summary != null and is_instance_valid(_rail_summary):
+		_rail_summary.visible = true
+
+func _build_rail_summary() -> Control:
+	var frame := _asset_plate("mini_plate_a", Vector4(16, 9, 16, 9))
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 4)
+	frame.get_node("Content").add_child(column)
+	column.add_child(UiTheme.overline("AUDIT EN COURS", UiTheme.GOLD))
+	var enemy_name := str(combat.enemy.get("name", "L'adversaire"))
+	var head := UiTheme.heading(enemy_name, 14)
+	head.clip_text = true
+	column.add_child(head)
+	column.add_child(UiTheme.divider(Color(0.72, 0.56, 0.30, 0.22)))
+	var plan_cards := (combat.enemy_intent.get("cards", []) as Array).size()
+	var flow := int(combat.enemy_intent.get("flow", combat.enemy.get("flow", 0)))
+	var cap := _enemy_flow_cap()
+	column.add_child(UiTheme.label("PLAN %d CARTE%s · DÉBIT %d/%d" % [plan_cards, "S" if plan_cards != 1 else "", flow, cap], 10, UiTheme.CYAN, "bold"))
+	column.add_child(UiTheme.label("MAIN %d · PIOCHE %d · DÉFAUSSE %d" % [combat.enemy_hand_size(), combat.enemy_draw_pile_size(), combat.enemy_discard_size()], 9, UiTheme.TEXT_MUTED))
+	column.add_child(UiTheme.label("MODÈLES ENNEMIS %d/%d" % [combat.enemy_board.size(), CombatState.BOARD_LIMIT], 9, UiTheme.TEXT_DIM))
+	column.add_child(UiTheme.vspacer())
+	column.add_child(UiTheme.wrapped("Survolez une carte de votre main pour l’aperçu complet.", 9, UiTheme.TEXT_MUTED, _preview_rect.size.x - 44))
+	return frame
 
 func _build_preview_placeholder() -> Control:
 	var frame := _asset_plate("mini_plate_a", Vector4(16, 9, 16, 9))

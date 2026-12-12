@@ -424,7 +424,7 @@ func _build_left() -> Control:
 	seal_art.modulate = Color(1.0, 0.94, 0.84, 0.55)
 	seal_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(seal_art)
-	var hint := UiTheme.wrapped("Cliquez un sceau ou un choix. Flèches + Entrée au clavier. La carte défile : la caméra suit l'auditeur jusqu'au Gardien. Les sceaux dorés ouvrent la suite.", 9, UiTheme.TEXT_MUTED, LEFT_W - 40)
+	var hint := UiTheme.wrapped("Cliquez un sceau ou un choix. Flèches + Entrée au clavier. La carte se révèle sur deux couches ; la caméra suit l'auditeur jusqu'au Gardien. Les sceaux dorés ouvrent la suite.", 9, UiTheme.TEXT_MUTED, LEFT_W - 40)
 	column.add_child(hint)
 	return frame
 
@@ -1232,6 +1232,7 @@ class MapCanvas extends Control:
 	var _travelled: Dictionary = {}
 	var _travelled_edges: Dictionary = {}
 	var _reachable: Dictionary = {}
+	var _visible: Dictionary = {}
 	var _backdrop: TextureRect
 	var _veil: ColorRect
 	var _watermark: TextureRect
@@ -1251,6 +1252,7 @@ class MapCanvas extends Control:
 		_build_backdrop()
 		_compute_travelled_path()
 		_compute_reachable()
+		_compute_visibility()
 		_build_nodes()
 		_relayout()
 
@@ -1429,11 +1431,31 @@ class MapCanvas extends Control:
 		for node_id in ids:
 			_reachable[str(node_id)] = true
 
+	## Fog of war: only visited seals, reachable seals, and two layers ahead
+	## stay illustrated. The rest is a sparse dust of uncharted points.
+	func _compute_visibility() -> void:
+		_visible.clear()
+		var frontier := focus_row()
+		for row_index in range(_row_count):
+			if row_index > frontier + 2:
+				continue
+			for node in run.map_data["rows"][row_index]:
+				_visible[str(node["id"])] = true
+		for node_id in run.visited:
+			_visible[str(node_id)] = true
+		for node_id in _reachable.keys():
+			_visible[str(node_id)] = true
+		if not run.current_node_id.is_empty():
+			_visible[run.current_node_id] = true
+
 	func _build_nodes() -> void:
 		for row in run.map_data.get("rows", []):
 			for node in row:
 				var node_id := str(node["id"])
 				var node_type := str(node["type"])
+				if not _visible.has(node_id):
+					nodes.append({ "id": node_id, "node": node, "pos": Vector2.ZERO, "seal": null, "radius": _radius_for(node_type) })
+					continue
 				var node_state := _state_for(node_id)
 				var radius := _display_radius(node_type, node_state)
 				var seal := Seal.new()
@@ -1461,8 +1483,8 @@ class MapCanvas extends Control:
 			var radius: float = entry["radius"]
 			var pos := _position_for(node)
 			entry["pos"] = pos
-			var seal: Seal = entry["seal"]
-			if is_instance_valid(seal):
+			var seal = entry.get("seal")
+			if seal != null and is_instance_valid(seal):
 				seal.size = Vector2(SEAL_W, radius * 2.0 + 24.0)
 				seal.position = pos - Vector2(SEAL_W * 0.5, radius + 3.0)
 		if walker != null and not walking:
@@ -1508,6 +1530,9 @@ class MapCanvas extends Control:
 			return "visited"
 		if _reachable.has(node_id):
 			return "reachable"
+		var node := MapGenerator.node_by_id(run.map_data, node_id)
+		if not node.is_empty() and int(node.get("row", 0)) == focus_row() + 1:
+			return "preview"
 		return "locked"
 
 	func set_selected(node_id: String) -> void:
@@ -1641,16 +1666,30 @@ class MapCanvas extends Control:
 
 	func _draw() -> void:
 		# Quiet expedition routes first, then accessible branches, then the lit route.
+		_draw_fog_marks()
 		_draw_edges(0)
 		_draw_edges(1)
 		_draw_edges(2)
+
+	func _draw_fog_marks() -> void:
+		for entry in nodes:
+			if _visible.has(str(entry["id"])):
+				continue
+			var pos: Vector2 = entry["pos"]
+			draw_circle(pos, 3.4, Color(0.78, 0.66, 0.46, 0.10))
+			draw_circle(pos, 1.4, Color(1.0, 0.90, 0.70, 0.16))
 
 	func _draw_edges(priority_pass: int) -> void:
 		for entry in nodes:
 			var node: Dictionary = entry["node"]
 			var from_node_id := str(entry["id"])
+			if not _visible.has(from_node_id):
+				continue
 			for next_id in node.get("next", []):
-				var target = _find(next_id)
+				var target_id := str(next_id)
+				if not _visible.has(target_id):
+					continue
+				var target = _find(target_id)
 				if target == null:
 					continue
 				var on_route := _route_edges.has(_edge_key(from_node_id, str(next_id)))
@@ -1790,10 +1829,13 @@ class Seal extends Control:
 	func _draw() -> void:
 		var color: Color = Color(COLORS.get(node_type, "d9a441"))
 		var locked := state == "locked"
+		var preview := state == "preview"
 		var visited := state == "visited"
 		var alpha := 1.0
 		if locked:
-			alpha = 0.32
+			alpha = 0.30
+		elif preview:
+			alpha = 0.50
 		elif visited:
 			alpha = 0.62
 		var center := _center()
@@ -1846,6 +1888,8 @@ class Seal extends Control:
 		var icon_alpha := 1.0
 		if locked:
 			icon_alpha = 0.38
+		elif preview:
+			icon_alpha = 0.58
 		elif visited:
 			icon_alpha = 0.66
 		_draw_icon(center, r, Color(color.r, color.g, color.b, icon_alpha), compact)
@@ -1873,8 +1917,10 @@ class Seal extends Control:
 				tag_color = UiTheme.GREEN
 			elif visited:
 				tag_color = Color(0.78, 0.73, 0.61, 0.72)
+			elif preview:
+				tag_color = Color(color.r, color.g, color.b, 0.55)
 			elif locked:
-				tag_color = Color(color.r, color.g, color.b, 0.30)
+				tag_color = Color(color.r, color.g, color.b, 0.26)
 			for offset in [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1)]:
 				draw_string(font, Vector2(0, baseline) + offset, label_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, font_size, Color(0.018, 0.018, 0.016, 0.92))
 			draw_string(font, Vector2(0, baseline), label_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, font_size, tag_color)

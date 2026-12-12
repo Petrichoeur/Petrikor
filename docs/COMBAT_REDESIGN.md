@@ -295,7 +295,7 @@ selon l'acte (acte I base, acte II 10 améliorations, acte III 20), 50 PV joueur
   - Amélioration ennemie attachée et stats augmentées ;
   - signatures de boss, ciblage relatif à la source, Riposte, stun, horloge
     anti-interminable, déterminisme.
-- `make test` : **1678 vérifications, 0 échec**.
+- `make test` : **1679 vérifications, 0 échec**.
 - `make text` : **0 erreur, 0 avertissement** (770 chaînes auditées).
 - `make smoke` : OK, 283 cartes rendues, combat et run automatique.
 - `make balance` : OK, table ci-dessus.

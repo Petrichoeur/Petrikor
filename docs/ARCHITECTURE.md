@@ -110,13 +110,13 @@ Cibles : `operator`, `enemy_model`, `random_enemy_model`, `enemy_model_or_operat
 
 ### Parcours d'acte
 
-`MapGenerator.generate(act, rng)` produit un acte en **10 couches**, **2 à 4 sceaux par couche**, sans colonne d'affichage : une carte d'expédition large et aérée. La topologie est un **plan fixe et volontairement simple** (`LAYER_SIZES`, `NEXT_PLAN`) : 23 nœuds, deux entrées, deux portes finales et un Gardien. Seuls **quatre nœuds** ouvrent deux sorties (couches 2, 4, 5 et 7) ; tous les autres n'en ouvrent qu'une. Les branches fusionnent à la couche suivante, puis les deux portes convergent sur le boss. Chaque nœud reçoit un `x` large tiré de `X_PLANS` + dérive seedée, et un `y_jitter` : la carte reste haute et défilante, mais les nœuds s'étalent en largeur au lieu de former des rails.
+`MapGenerator.generate(act, rng)` produit un acte en **10 couches**, **2 à 4 sceaux par couche**, sans colonne d'affichage : une carte d'expédition large et aérée. La topologie est un **plan fixe et volontairement simple** (`LAYER_SIZES`, `NEXT_PLAN`) : 23 nœuds, deux entrées centrales adjacentes, deux portes finales et un Gardien. Seuls **quatre nœuds** ouvrent deux sorties (couches 2, 4, 5 et 7) ; tous les autres n'en ouvrent qu'une. Les branches fusionnent à la couche suivante, puis les deux portes convergent sur le boss. Chaque nœud reçoit un `x` large tiré de `X_PLANS` + dérive seedée, et un `y_jitter` : la carte reste haute et défilante, mais les nœuds s'étalent en largeur au lieu de former des rails. Un **brouillard** masque les nœuds au-delà de deux couches : seuls les sceaux visités, accessibles, la couche suivante en aperçu et deux couches à venir restent dessinés ; le reste n'affiche que de discrets points non révélés.
 
 Règles de génération :
-- 23 nœuds par acte : deux entrées, des couches de 2 à 3 sceaux, deux portes finales et un Gardien ;
+- 23 nœuds par acte : deux entrées centrales adjacentes, des couches de 2 à 3 sceaux, deux portes finales et un Gardien ;
 - chaque sceau ouvre **1 ou 2 enfants** ; seuls quatre carrefours en ouvrent deux, les portes finales n'ouvrent que le boss ;
 - chaque enfant reçoit au moins un parent, chaque nœud atteint le Gardien, aucun cul-de-sac ;
-- **14 combats sur 22 nœuds hors boss (64 %)**, plus 2 élites, 3 événements, 1 marché, 1 repos et 1 forge ; chaque couche non-boss contient au moins un combat ;
+- **10 combats sur 22 nœuds hors boss (45 %)**, plus 3 élites, 4 événements, 1 marché, 3 repos et 1 forge ; toutes les couches n'ont plus forcément un combat ;
 - les nœuds portent `type`, `variant` (patrouille/barrage pour les combats), `risk`, `reward`, `main` et `main_next` ; le tronc principal est continu de l'entrée au Gardien ;
 - `map_data.direction` vaut `ascension` (actes I-II) ou `descente` (acte III). La vue place l'entrée et le boss aux extrémités correspondantes.
 

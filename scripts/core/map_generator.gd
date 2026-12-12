@@ -16,10 +16,10 @@ const LAYER_SIZES := [2, 2, 3, 2, 3, 3, 2, 3, 2, 1]
 
 ## Fixed, hand-shaped wiring. Each entry lists the target indices on the next
 ## layer for the source nodes, in order. Only four sources open two exits:
-## row 1 right, row 3 right, row 4 centre, row 6 right.
+## row 1 left, row 3 right, row 4 centre, row 6 right.
 const NEXT_PLAN := [
 	[[0], [1]],
-	[[0], [1, 2]],
+	[[0, 1], [2]],
 	[[0], [0], [1]],
 	[[0], [1, 2]],
 	[[0], [1, 2], [2]],
@@ -33,8 +33,8 @@ const NEXT_PLAN := [
 ## across the parchment instead of stacking in display columns. Seeds add a
 ## small drift to every seal.
 const X_PLANS := [
-	[0.28, 0.72],
-	[0.18, 0.82],
+	[0.44, 0.56],
+	[0.40, 0.60],
 	[0.10, 0.46, 0.88],
 	[0.26, 0.74],
 	[0.14, 0.52, 0.86],
@@ -45,9 +45,14 @@ const X_PLANS := [
 	[0.50],
 ]
 
-## Seven detours spread over the eight non-boss layers; the entry event makes
-## the fifth event of the whole act. Every layer still contains a combat.
-const SPECIAL_TYPES := ["elite", "elite", "event", "event", "market", "rest", "forge"]
+## Eleven detours spread over the eight non-boss layers; the entry event makes
+## the fourth event of the act. Combat is now a minority (10/22 non-boss).
+const SPECIAL_TYPES := [
+	"elite", "elite", "elite",
+	"event", "event", "event",
+	"rest", "rest", "rest",
+	"market", "forge",
+]
 const COMBAT_VARIANTS := ["Patrouille", "Barrage", "Verrou", "Escorte", "Relais"]
 
 static func generate(act: int, rng: GameRng) -> Dictionary:
@@ -96,12 +101,26 @@ static func _assign_types(rows: Array, rng: GameRng) -> void:
 	for row_index in range(1, ROWS - 1):
 		layers.append(row_index)
 	rng.shuffle(layers)
-	for index in range(specials.size()):
-		if index >= layers.size():
+	var special_index := 0
+	for row_index in layers:
+		if special_index >= specials.size():
 			break
-		var row: Array = rows[int(layers[index])]
+		var row: Array = rows[int(row_index)]
 		var node: Dictionary = row[rng.range_int(0, row.size() - 1)]
-		node["type"] = str(specials[index])
+		node["type"] = str(specials[special_index])
+		special_index += 1
+	# The remaining detours go to free seals on random interior layers.
+	var free_nodes: Array = []
+	for row_index in range(1, ROWS - 1):
+		for node in rows[row_index]:
+			if str(node["type"]) == "combat":
+				free_nodes.append(node)
+	rng.shuffle(free_nodes)
+	for node in free_nodes:
+		if special_index >= specials.size():
+			break
+		node["type"] = str(specials[special_index])
+		special_index += 1
 
 	for row in rows:
 		for node in row:
@@ -144,7 +163,8 @@ static func _place_nodes(rows: Array, rng: GameRng) -> void:
 		for index in range(row.size()):
 			var node: Dictionary = row[index]
 			var base := float(plan[index]) if index < plan.size() else 0.5
-			node["x"] = clampf(base + float(rng.range_int(-32, 32)) / 1000.0, 0.10, 0.90)
+			var drift := 0.0 if row_index == 0 or row_index == BOSS_ROW else float(rng.range_int(-32, 32)) / 1000.0
+			node["x"] = clampf(base + drift, 0.10, 0.90)
 			node["y_jitter"] = 0.0 if row_index == 0 or row_index == BOSS_ROW else float(rng.range_int(-14, 14))
 
 ## One continuous audit trunk is marked for orientation. It prefers a combat

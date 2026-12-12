@@ -9,7 +9,7 @@
 - **Tour ennemi séquentiel** : `enemy_begin()` → panneau plan → `enemy_card_next()` carte par carte → `enemy_attack_next()` attaque par attaque → `enemy_end()` → bilan. Chaque étape affiche un panneau sombre (nom, type, coût/Débit, texte, art/cadre) et un bouton **CONTINUER/REPRENDRE**, désactivé pendant l’animation ; **Entrée/Espace** fait la même action. Plus aucune résolution en rafale.
 - **Riposte** : zéro mention de Garde dans les fichiers UI du périmètre ; badge `RIPOSTE ×N`, statut de carte, libellé de table et retour de dégâts.
 - **Tooltips** : plus aucun tooltip long sur le combat ; aucun bouton JOUER ni modale intermédiaire.
-- Vérifications : `make test` **1678 OK**, `make smoke` OK, `make text` **770 chaînes, 0 erreur**, `make audit` **0 overflow/clipped/overlap** sur 1280×720, 1600×720, 1280×760 et 1280×800.
+- Vérifications : `make test` **1679 OK**, `make smoke` OK, `make text` **770 chaînes, 0 erreur**, `make audit` **0 overflow/clipped/overlap** sur 1280×720, 1600×720, 1280×760 et 1280×800.
 
 
 ## 2026-12-11 — Passe finale « Aurore »
@@ -32,7 +32,7 @@
 - **15 micro-cinématiques** scénarisées (15–35 s) dans `docs/CINEMATICS.md` : déclencheur, découpage, voix, cartons, son, assets à produire.
 
 ### Parcours
-- **10 couches par acte**, carte d’expédition de 23 nœuds, 4 embranchements, 64 % de combats, scroll/zoom vertical ; convergence vers le boss.
+- **10 couches par acte**, carte d’expédition de 23 nœuds, 4 embranchements, 45,5 % de combats, scroll/zoom vertical ; convergence vers le boss.
 - **Actes I–II en ascension**, **acte III en descente** dans le Noyau ; entrée au bon bord à chaque acte.
 - **Arbre tissé à trois voies** : la route principale à gauche, le carrefour au centre qui permet de changer de voie, le détour à droite. Deux à trois choix réels par couche, arêtes courbes, convergence boss. Un clic sur le sceau ou la carte y mène directement, flèches + Entrée au clavier. Carte d'acte en pleine largeur sur `bg_map.png`, sceaux étiquetés.
 - **Combat** : les cartes de la main se jouent d'un clic (clic droit pour l'aperçu), plus de bouton JOUER intermédiaire. **Garde** absorbe 2 dégâts directs par Garde (max 4) et reste prioritaire. Textes de cartes repositionnés dans la plaque, fond de lisibilité, tailles de main ajustées, placeholder d'aperçu et libellés de table.
@@ -48,6 +48,6 @@
 
 ### Audio et technique
 - Palette de 13 SFX synthétisés, normalisés, sans clipping ; limite de voix et pitch jitter.
-- Tests : **1 678 vérifications headless**, 0 échec.
+- Tests : **1 679 vérifications headless**, 0 échec.
 - Audits : mise en page (0 overflow/clipped/overlap), texte (0 erreur).
 - Documentation : GAME_DESIGN, ARCHITECTURE, SCENARIO, TEST_REPORT, CARDS_ART_BRIEF, CARDS_NAMING_GUIDE, CARDS_POOLS_PROPOSAL, CARD_UPGRADES.

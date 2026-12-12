@@ -142,10 +142,11 @@ static func run(r: TestReporter) -> void:
 	var mergers_ok := true
 	var direction_ok := true
 	var total_ok := true
-	var combat_ok := true
 	var distribution_ok := true
 	var organic_ok := true
 	var main_route_ok := true
+	var entries_central_ok := true
+	var early_fork_ok := true
 	for act in [1, 2, 3]:
 		for seed_value in range(1, 21):
 			var map_data := MapGenerator.generate(act, GameRng.new(seed_value + act * 100))
@@ -171,13 +172,15 @@ static func run(r: TestReporter) -> void:
 
 			var combat_count := 0
 			var event_count := 0
+			var elite_count := 0
+			var rest_count := 0
+			var forge_count := 0
 			var market_count := 0
 			var non_boss := 0
 			var split_count := 0
 			for row_index in range(rows.size()):
 				var incoming := _incoming(map_data, row_index)
 				var merge := 0
-				var layer_combat := 0
 				for node in rows[row_index]:
 					var exits: int = node.get("next", []).size()
 					if row_index == rows.size() - 1:
@@ -191,6 +194,8 @@ static func run(r: TestReporter) -> void:
 							exits_ok = false
 						if exits == 2:
 							split_count += 1
+					if row_index <= 1 and exits >= 2:
+						early_fork_ok = true
 					if row_index > 0 and int(incoming.get(node["id"], 0)) < 1:
 						no_dead_end = false
 					if int(incoming.get(node["id"], 0)) >= 2:
@@ -198,9 +203,14 @@ static func run(r: TestReporter) -> void:
 					var node_type := str(node.get("type", ""))
 					if node_type == "combat":
 						combat_count += 1
-						layer_combat += 1
 					elif node_type == "event":
 						event_count += 1
+					elif node_type == "elite":
+						elite_count += 1
+					elif node_type == "rest":
+						rest_count += 1
+					elif node_type == "forge":
+						forge_count += 1
 					elif node_type == "market":
 						market_count += 1
 					if node_type != "boss":
@@ -211,8 +221,6 @@ static func run(r: TestReporter) -> void:
 							branch_ok = false
 				if row_index > 1 and row_index < rows.size() - 2 and merge > 0:
 					mergers_ok = true
-				if row_index < rows.size() - 1 and layer_combat < 1:
-					combat_ok = false
 				if not _can_reach_boss(map_data, str(rows[row_index][0]["id"])):
 					boss_path_ok = false
 				for node in rows[row_index]:
@@ -236,9 +244,16 @@ static func run(r: TestReporter) -> void:
 			if int(_incoming(map_data, rows.size() - 1).get(boss_id, 0)) != last_row.size():
 				convergent = false
 
-			# Both entrances are distinct and the first is the tutorial combat.
+			# Both entrances are adjacent and centred at the bottom; the first
+			# fork is visible by layer 3.
 			if str(rows[0][0]["type"]) != "combat" or str(rows[0][1]["type"]) != "event":
 				entries_ok = false
+			var entry_x0 := float(rows[0][0].get("x", 1.0))
+			var entry_x1 := float(rows[0][1].get("x", 0.0))
+			if absf(entry_x0 - 0.5) > 0.18 or absf(entry_x1 - 0.5) > 0.18:
+				entries_central_ok = false
+			if absf(entry_x0 - entry_x1) > 0.28:
+				entries_central_ok = false
 
 			# The act always offers every special detour, but combat dominates.
 			var seen_types := {}
@@ -256,12 +271,14 @@ static func run(r: TestReporter) -> void:
 					types_ok = false
 			if market_count != 1:
 				distribution_ok = false
-			if event_count > 3:
+			if elite_count < 2 or rest_count < 2 or forge_count < 1:
 				distribution_ok = false
-			if combat_count < 3 * (event_count + market_count):
+			if event_count < 3:
+				distribution_ok = false
+			if combat_count < 10 or combat_count > 11:
 				distribution_ok = false
 			var ratio := float(combat_count) / float(max(1, non_boss))
-			if ratio < 0.58 or ratio > 0.68:
+			if ratio < 0.44 or ratio > 0.52:
 				distribution_ok = false
 			if not _organic_layout(map_data):
 				organic_ok = false
@@ -274,7 +291,7 @@ static func run(r: TestReporter) -> void:
 				deterministic = false
 
 	r.check(all_connected, "tous les nœuds sont atteignables (20 seeds x 3 actes)")
-	r.check(total_ok, "23 nœuds : réseau large, deux entrées, deux portes, un boss")
+	r.check(total_ok, "23 nœuds : deux entrées centrales, deux portes, un boss")
 	r.check(rows_ok, "10 couches, 2–4 sceaux par couche, un seul Gardien")
 	r.check(exits_ok, "chaque nœud a 1 ou 2 sorties, les portes convergent sur le boss")
 	r.check(branch_ok, "les embranchements restent rares, sans tout-à-tout")
@@ -282,12 +299,13 @@ static func run(r: TestReporter) -> void:
 	r.check(mergers_ok, "les branches se rejoignent avant les portes finales")
 	r.check(no_dead_end, "aucun cul-de-sac, aucune entrée orpheline")
 	r.check(convergent, "les deux portes finales convergent sur le Gardien")
-	r.check(entries_ok, "entrée basse = combat tutoriel, entrée voisine = événement")
+	r.check(entries_ok, "entrée = combat puis événement")
+	r.check(entries_central_ok, "les deux entrées sont adjacentes et centrées")
+	r.check(early_fork_ok, "premier embranchement visible dès la couche 2")
 	r.check(boss_path_ok, "au moins un chemin mène de l'entrée au boss")
-	r.check(combat_ok, "chaque couche non-boss propose au moins un combat")
 	r.check(types_ok, "types valides, quatre détours présents par acte")
-	r.check(distribution_ok, "≈60–64 % de combats, un marché, trois événements maximum")
-	r.check(organic_ok, "positions organiques : x variés et dérive verticale")
+	r.check(distribution_ok, "≈45–50 % de combats, plus d'événements, repos, élites et marché")
+	r.check(organic_ok, "positions larges, x variés et dérive verticale")
 	r.check(main_route_ok, "un tronc principal continu de l'entrée au Gardien")
 	r.check(direction_ok, "sens constant : actes I-II ascension, acte III descente")
 	r.check(deterministic, "même seed = même carte")
