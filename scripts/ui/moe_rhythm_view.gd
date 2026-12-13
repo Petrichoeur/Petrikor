@@ -20,7 +20,7 @@ const LANE_COUNT := 4
 const MAX_HP := 8
 const BUNKER_MAX_HP := 3
 const OVERHEAT_DURATION := 0.55
-const DRAFTER_THRESHOLD := 12
+const DRAFTER_THRESHOLD := 20
 const DRAFTER_GAIN_MULT := 2
 
 # Perspective highway normalized vertical anchors (Boss zone above unclipped, compact central runway)
@@ -92,7 +92,8 @@ var _new_record: bool = false
 var _settings: Dictionary = {}
 var _manual_hits: int = 0
 
-# Drafter Parallelism streak state (electric inter-key arcs + 2x gains!)
+# Drafter Parallelism streak state (20 consecutive PERFECT hits -> plasma conduits + 2x gains!)
+var _perfect_streak: int = 0
 var _drafter_active: bool = false
 var _drafter_banner_timer: float = 0.0
 var _drafter_pulse: float = 0.0
@@ -1101,6 +1102,9 @@ func _reset_and_launch() -> void:
 	_score = 0
 	_combo = 0
 	_max_combo = 0
+	_perfect_streak = 0
+	_drafter_active = false
+	_drafter_pulse = 0.0
 	_perfect_hits = 0
 	_good_hits = 0
 	_offbeat_shots = 0
@@ -1738,17 +1742,19 @@ func _update_player_state(dt: float) -> void:
 # ---------------------------------------------------------------------------
 # POSITION-TRIGGERED AUTO-FIRE RHYTHM ENGINE (0.0 ms AUDIO SYNC!)
 # ---------------------------------------------------------------------------
-func _award_streak_milestones(lane: int) -> void:
+func _award_streak_milestones(lane: int, is_perfect: bool) -> void:
 	if _combo == 6:
 		_spawn_popup("MULTIPLICATEUR ×2 !", lane, Color("ffb830"))
-	elif _combo == DRAFTER_THRESHOLD:
+	if not is_perfect:
+		return
+	if _perfect_streak == DRAFTER_THRESHOLD:
 		_drafter_active = true
 		_drafter_banner_timer = 1.85
 		_overdrive_timer = maxf(_overdrive_timer, 12.0)
 		_overdrive_flash = 0.85
 		_spawn_popup("DRAFTER PARALLELISM · GAINS ×2 !", lane, Color("22e5ff"))
 		_spawn_burst(lane, HIT_Y_NORM, Color("22e5ff"), 18)
-	elif _combo > DRAFTER_THRESHOLD and (_combo - DRAFTER_THRESHOLD) % DRAFTER_THRESHOLD == 0:
+	elif _perfect_streak > DRAFTER_THRESHOLD and (_perfect_streak - DRAFTER_THRESHOLD) % DRAFTER_THRESHOLD == 0:
 		_drafter_active = true
 		_drafter_banner_timer = 1.45
 		_overdrive_timer = maxf(_overdrive_timer, 12.0)
@@ -1768,8 +1774,10 @@ func _trigger_auto_hit(idx: int, is_perfect: bool, manual: bool = false, timing_
 		_manual_hits += 1
 	if is_perfect:
 		_perfect_hits += 1
+		_perfect_streak += 1
 	else:
 		_good_hits += 1
+		_perfect_streak = 0
 	_combo += 1
 	_max_combo = maxi(_max_combo, _combo)
 	_shoot_anim_timer = 0.20
@@ -1780,7 +1788,7 @@ func _trigger_auto_hit(idx: int, is_perfect: bool, manual: bool = false, timing_
 	if is_perfect:
 		_beat_pulse = maxf(_beat_pulse, 0.55)
 
-	_award_streak_milestones(lane)
+	_award_streak_milestones(lane, is_perfect)
 	var drafter_dmg_mult := DRAFTER_GAIN_MULT if _drafter_active else 1
 
 	if kind == "hold":
@@ -1893,6 +1901,7 @@ func _update_notes_and_holds(dt: float) -> void:
 			if _song_time >= nt + 0.024 and _song_time <= nt + 0.060 and _player_lane == lane:
 				n["state"] = "missed"
 				_combo = 0
+				_perfect_streak = 0
 				_drafter_active = false
 				_overdrive_timer = 0.0
 				_lane_miss_flash[lane] = 1.0
@@ -1917,6 +1926,7 @@ func _update_notes_and_holds(dt: float) -> void:
 			_missed_notes += 1
 			_total_judged += 1
 			_combo = 0
+			_perfect_streak = 0
 			_drafter_active = false
 			_overdrive_timer = 0.0
 			_lane_miss_flash[lane] = 1.0
@@ -1962,6 +1972,7 @@ func _take_damage(amount: int, lane: int) -> void:
 		return
 	_hp = maxi(0, _hp - amount)
 	_combo = 0
+	_perfect_streak = 0
 	_drafter_active = false
 	_glitch_timer = 0.32
 	_invuln_timer = 0.50
@@ -2514,203 +2525,161 @@ func _on_draw_bg() -> void:
 
 
 # ---------------------------------------------------------------------------
-# RENDERING — LAYER 2: RUNWAY-SURFACE PROJECTED CYBERNETIC LYRICS (BENEATH NOTES!)
+# RENDERING — LAYER 2: 3D EXTRUDED CHOIR HOOKS & KEY-WORD CALLOUTS (NON-INTRUSIVE!)
 # ---------------------------------------------------------------------------
-func _draw_highway_word(c: Control, font: Font, text_val: String, pos: Vector2, font_size: int, col: Color, accent: Color, is_hero: bool, is_cur: bool, is_outro: bool) -> void:
-	var a := col.a
-	if a <= 0.01:
+func _draw_3d_extruded_text(c: Control, font: Font, text_val: String, center_pos: Vector2, font_size: int, face_col: Color, accent: Color, depth_layers: int, scale_xy: Vector2, sc: float) -> void:
+	var a := face_col.a
+	if a <= 0.01 or text_val.is_empty():
 		return
-	# Projected neon floor stencil: translucent chromatic reflection + crisp luminous face (zero heavy black box!)
-	if is_hero or is_cur:
-		var split := (3.6 if is_outro else 2.6) + _beat_pulse * 1.8
-		c.draw_string(font, pos + Vector2(-split, 1.5), text_val, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(accent.r, accent.g, accent.b, a * 0.42))
-		c.draw_string(font, pos + Vector2(split, -1.0), text_val, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(1.0, 0.24, 0.68, a * 0.34))
-		# Soft floor bloom halo on active / hero words
-		c.draw_string(font, pos + Vector2(0.0, 2.5), text_val, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(accent.r, accent.g, accent.b, a * 0.28))
-	else:
-		c.draw_string(font, pos + Vector2(0.0, 1.5), text_val, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(accent.r, accent.g, accent.b, a * 0.18))
-	c.draw_string(font, pos, text_val, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, col)
+	var tw := font.get_string_size(text_val, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	c.draw_set_transform(center_pos, 0.0, scale_xy)
+	var x0 := -tw * 0.5
+	var y0 := float(font_size) * 0.34
+
+	# Back-to-front 3D extrusion stack receding slightly downward in perspective
+	for li in range(depth_layers, 0, -1):
+		var frac := float(li) / float(maxi(1, depth_layers))
+		var dy := float(li) * 2.1 * sc
+		var dx := float(li) * 0.45 * sc
+		var extrude_c := Color(
+			lerpf(accent.r * 0.65, 0.03, frac),
+			lerpf(accent.g * 0.65, 0.05, frac),
+			lerpf(accent.b * 0.85, 0.14, frac),
+			a * lerpf(0.55, 0.24, frac)
+		)
+		c.draw_string(font, Vector2(x0 + dx, y0 + dy), text_val, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, extrude_c)
+
+	# Subtle chromatic rim glow on the front bevel
+	var split := (2.4 + _beat_pulse * 1.4) * sc
+	c.draw_string(font, Vector2(x0 - split, y0), text_val, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(accent.r, accent.g, accent.b, a * 0.42))
+	c.draw_string(font, Vector2(x0 + split, y0), text_val, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(1.0, 0.26, 0.68, a * 0.32))
+	# Crisp luminous front face
+	c.draw_string(font, Vector2(x0, y0), text_val, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, face_col)
+	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 func _draw_highway_lyrics(c: Control, w: float, h: float, sc: float, shake: Vector2) -> void:
-	# Subtle onboarding gesture hint projected flat onto the runway BEFORE first intro lyrics
+	# Subtle onboarding hint before first intro vocal
 	var cue := pick_active_lyric_cue(_lyrics_timeline, _song_time)
 	if cue.is_empty():
 		if _song_time >= 0.8 and _song_time < 10.6:
 			var ha := clampf((_song_time - 0.8) / 0.5, 0.0, 1.0) * clampf((10.6 - _song_time) / 0.9, 0.0, 1.0)
-			var anchor := _highway_point(1.5, 0.54, w, h) + shake
+			var anchor := _highway_point(1.5, 0.42, w, h) + shake
 			var fnt := UiTheme.mono("bold")
 			var msg := "Q · S · D · F   ou   ← / →   :   SYNCHRONISEZ-VOUS SUR LA PISTE"
-			var sz := maxi(11, int(round(12.5 * sc)))
+			var sz := maxi(11, int(round(12.0 * sc)))
 			var mw := fnt.get_string_size(msg, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x
-			c.draw_set_transform(anchor, 0.0, Vector2(1.0, 0.62))
-			c.draw_string(fnt, Vector2(-mw * 0.5, 5.0 * sc), msg, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, Color(0.68, 0.92, 1.0, 0.58 * ha))
-			c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			c.draw_string(fnt, Vector2(anchor.x - mw * 0.5, anchor.y), msg, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, Color(0.72, 0.92, 1.0, 0.58 * ha))
 		return
 
 	var words: Array = cue.get("words", [])
 	if words.is_empty():
 		return
 
-	var t_start := float(cue.get("t_start", 0.0))
-	var first_t := 999.0
-	var last_t := -1.0
-	var active_idx := -1
-	var lyric_t := _song_time + 0.035
-	for wi in range(words.size()):
-		if not (words[wi] is Dictionary):
-			continue
-		var wt := float(words[wi].get("t", t_start))
-		first_t = minf(first_t, wt)
-		last_t = maxf(last_t, wt)
-		if lyric_t >= wt:
-			active_idx = wi
-
 	var section := str(cue.get("section", "LIVE")).to_upper()
 	var is_outro := section == "OUTRO"
+	var is_choir := section.contains("CHORUS") or section == "CLIMAX" or is_outro
 	var accent := _accent_color(str(cue.get("accent", "cyan")))
-	var tail := 1.35 if is_outro else 0.95
-	var t_end := maxf(last_t + tail, float(cue.get("t_end", last_t + tail)))
-	var fade_in_a := clampf((_song_time - (minf(t_start, first_t) - 0.18)) / 0.24, 0.0, 1.0)
-	var fade_out_a := clampf((t_end - _song_time) / (0.68 if is_outro else 0.36), 0.0, 1.0)
-	var env_a := fade_in_a * fade_out_a
+	var lyric_t := _song_time + 0.035
+
+	# Only display impactful Choir Hooks & isolated Hero Words — never full continuous subtitle blocks!
+	var callout_text := ""
+	var callout_t0 := 0.0
+	var callout_dur := 1.15
+	var sub_tag := ""
+
+	if is_choir:
+		# Split chorus cue into punchy half-phrases around "·", showing ONLY the currently active hook!
+		var groups: Array[Array] = []
+		var cur_grp: Array = []
+		for wd_v in words:
+			if not (wd_v is Dictionary):
+				continue
+			if str(wd_v.get("w", "")) == "·":
+				if not cur_grp.is_empty():
+					groups.append(cur_grp)
+					cur_grp = []
+			else:
+				cur_grp.append(wd_v)
+		if not cur_grp.is_empty():
+			groups.append(cur_grp)
+
+		var chosen_grp: Array = []
+		for gi in range(groups.size()):
+			var g: Array = groups[gi]
+			var gt0 := float(g[0].get("t", 0.0))
+			if lyric_t >= gt0 - 0.14:
+				chosen_grp = g
+		if chosen_grp.is_empty():
+			return
+
+		var gt_first := float(chosen_grp[0].get("t", 0.0))
+		var gt_last := float(chosen_grp[chosen_grp.size() - 1].get("t", gt_first))
+		callout_t0 = gt_first
+		callout_dur = maxf(1.45, (gt_last - gt_first) + (1.40 if is_outro else 0.95))
+		var parts: Array[String] = []
+		for wd in chosen_grp:
+			parts.append(str(wd.get("w", "")).to_upper())
+		callout_text = " ".join(parts)
+		sub_tag = section
+	else:
+		# Intro & Verses: ONLY pop isolated HERO words for a crisp ~1.05s 3D slam right when sung!
+		var best_hero: Dictionary = {}
+		var best_wt := -1.0
+		for wd_v in words:
+			if not (wd_v is Dictionary):
+				continue
+			if not bool(wd_v.get("hero", false)):
+				continue
+			var wt := float(wd_v.get("t", 0.0))
+			if lyric_t >= wt - 0.06 and lyric_t <= wt + 1.05 and wt >= best_wt:
+				best_hero = wd_v
+				best_wt = wt
+		if best_hero.is_empty():
+			return
+		callout_text = str(best_hero.get("w", "")).to_upper()
+		callout_t0 = best_wt
+		callout_dur = 1.05
+
+	var age := lyric_t - callout_t0
+	if age < -0.14 or age > callout_dur:
+		return
+
+	var fade_in := clampf((age + 0.14) / 0.18, 0.0, 1.0)
+	var fade_out := clampf((callout_dur - age) / (0.55 if is_outro else 0.34), 0.0, 1.0)
+	var env_a := fade_in * fade_out
 	if env_a <= 0.01:
 		return
 
-	# True Runway-Floor Perspective Projection:
-	# Glides gently down the moving highway surface (u: 0.44 -> 0.58) with foreshortening (scale.y ~ 0.56..0.64)
-	# so lyrics read like illuminated cybernetic road stencils inlaid INTO the track beneath the notes!
-	var phrase_prog := clampf((_song_time - t_start) / maxf(0.8, t_end - t_start), 0.0, 1.0)
-	var u_stage := lerpf(0.45, 0.58, phrase_prog) if not is_outro else lerpf(0.48, 0.56, phrase_prog)
-	var anchor := _highway_point(1.5, u_stage, w, h) + shake
-	var stage_w := (_highway_point(3.42, u_stage, w, h).x - _highway_point(-0.42, u_stage, w, h).x)
-	stage_w = maxf(380.0 * sc, stage_w)
-	var persp_sy := lerpf(0.54, 0.66, u_stage) if not is_outro else 0.72
+	# Smooth 3D pop-in slam + subtle upward hover in the upper-mid highway backdrop (u = 0.36..0.41, clear of lower notes!)
+	var pop_t := clampf(age / 0.24, 0.0, 1.0)
+	var ease_slam := 1.0 - pow(1.0 - pop_t, 3.0)
+	var z_scale := lerpf(0.76, 1.0, ease_slam) + (_beat_pulse * 0.035 if is_choir else 0.0)
+	var drift_y := -clampf(age / maxf(0.4, callout_dur), 0.0, 1.0) * 14.0 * sc
+	var u_anchor := 0.39 if is_choir else 0.36
+	var anchor := _highway_point(1.5, u_anchor, w, h) + Vector2(0.0, drift_y) + shake
+	var stage_w := (_highway_point(3.45, u_anchor, w, h).x - _highway_point(-0.45, u_anchor, w, h).x)
+	stage_w = maxf(360.0 * sc, stage_w)
 
-	# Split long phrase into max 2 balanced lines
-	var lines: Array[Array] = []
-	var split_idx := -1
-	for k in range(words.size()):
-		if str(words[k].get("w", "")) == "·":
-			split_idx = k
-			break
-	if split_idx > 0 and split_idx < words.size() - 1:
-		lines.append(words.slice(0, split_idx))
-		lines.append(words.slice(split_idx + 1, words.size()))
-	elif words.size() > 6:
-		var half := int(ceil(float(words.size()) * 0.5))
-		lines.append(words.slice(0, half))
-		lines.append(words.slice(half, words.size()))
-	else:
-		lines.append(words)
+	var title_font := UiTheme.serif("bold") if is_outro else UiTheme.sans("black")
+	var base_sz := int(round((40.0 if is_outro else (34.0 if is_choir else 30.0)) * sc))
+	var raw_w := title_font.get_string_size(callout_text, HORIZONTAL_ALIGNMENT_LEFT, -1, base_sz).x
+	var fit := minf(1.0, (stage_w * 0.90) / maxf(1.0, raw_w))
+	var final_sz := maxi(16, int(floor(float(base_sz) * fit)))
 
-	# Enter foreshortened highway surface transform (origin = anchor)
-	c.draw_set_transform(anchor, 0.0, Vector2(1.0, persp_sy))
+	# Sleek horizon flare behind Choir 3D slams (subtle, never blocks bright note pucks!)
+	if is_choir:
+		var flare_w := stage_w * lerpf(0.25, 0.86, ease_slam)
+		var fa := (0.28 + _beat_pulse * 0.16) * env_a
+		c.draw_line(Vector2(anchor.x - flare_w * 0.5, anchor.y + 20.0 * sc), Vector2(anchor.x + flare_w * 0.5, anchor.y + 20.0 * sc), Color(accent.r, accent.g, accent.b, fa), 2.2 * sc)
+		c.draw_line(Vector2(anchor.x - flare_w * 0.25, anchor.y + 20.0 * sc), Vector2(anchor.x + flare_w * 0.25, anchor.y + 20.0 * sc), Color(1.0, 0.98, 0.90, fa * 1.1), 1.0 * sc)
+		if not sub_tag.is_empty():
+			c.draw_string(UiTheme.mono("bold"), Vector2(anchor.x - 100.0 * sc, anchor.y - float(final_sz) * 0.62), sub_tag, HORIZONTAL_ALIGNMENT_CENTER, 200.0 * sc, maxi(8, int(round(9.5 * sc))), Color(accent.r, accent.g, accent.b, 0.68 * env_a))
 
-	# Ultra-subtle floor stencil framing chevrons & section stamp (zero boxy background!)
-	var half_sw := stage_w * 0.44
-	var top_bar_y := (-46.0 if lines.size() > 1 else -34.0) * sc
-	var shimmer := 0.22 + _beat_pulse * 0.18 + _current_sub * 0.12
-	c.draw_line(Vector2(-half_sw, top_bar_y), Vector2(-half_sw * 0.34, top_bar_y), Color(accent.r, accent.g, accent.b, shimmer * env_a), 1.6 * sc)
-	c.draw_line(Vector2(half_sw * 0.34, top_bar_y), Vector2(half_sw, top_bar_y), Color(accent.r, accent.g, accent.b, shimmer * env_a), 1.6 * sc)
-	c.draw_string(
-		UiTheme.mono("bold"),
-		Vector2(-100.0 * sc, top_bar_y + 4.0 * sc),
-		section,
-		HORIZONTAL_ALIGNMENT_CENTER,
-		200.0 * sc,
-		maxi(9, int(round(11.0 * sc))),
-		Color(accent.r, accent.g, accent.b, 0.62 * env_a)
-	)
-
-	var reg_font := UiTheme.sans("bold")
-	var hero_font := UiTheme.serif("bold") if is_outro else UiTheme.sans("black")
-	var reg_sz := int(round((28.0 if is_outro else 24.0) * sc))
-	var hero_sz := int(round((46.0 if is_outro else 36.0) * sc))
-	var line_gap := 40.0 * sc
-	var start_y := -(float(lines.size() - 1) * line_gap * 0.5) + 12.0 * sc
-
-	var word_global := 0
-	for li in range(lines.size()):
-		var lw: Array = lines[li]
-		var sp_w := 14.0 * sc
-		var fsz_arr := PackedInt32Array()
-		var widths := PackedFloat32Array()
-		fsz_arr.resize(lw.size())
-		widths.resize(lw.size())
-		var tot_w := 0.0
-		var word_idxs: Array[int] = []
-		for wi in range(lw.size()):
-			var wd: Dictionary = lw[wi]
-			var orig_i := -1
-			while word_global < words.size():
-				if words[word_global] == wd:
-					orig_i = word_global
-					word_global += 1
-					break
-				word_global += 1
-			word_idxs.append(orig_i)
-			var is_h := bool(wd.get("hero", false))
-			var fnt := hero_font if is_h else reg_font
-			var is_cur := (orig_i == active_idx)
-			var pop := 1.09 if is_cur else 1.0
-			var swell := (_beat_pulse * 2.5 + _current_sub * 2.5) * sc if (is_h and is_cur) else 0.0
-			var raw_sz := maxi(14, int(round(float(hero_sz if is_h else reg_sz) * pop + swell)))
-			fsz_arr[wi] = raw_sz
-			var ww := fnt.get_string_size(str(wd.get("w", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, raw_sz).x
-			widths[wi] = ww
-			tot_w += ww + (sp_w if wi > 0 else 0.0)
-
-		var fit := minf(1.0, (stage_w * 0.88) / maxf(1.0, tot_w))
-		var adj_widths := PackedFloat32Array()
-		adj_widths.resize(lw.size())
-		var adj_tot := 0.0
-		for wi in range(lw.size()):
-			var wd: Dictionary = lw[wi]
-			var is_h := bool(wd.get("hero", false))
-			var fnt := hero_font if is_h else reg_font
-			var final_sz := maxi(13, int(floor(float(fsz_arr[wi]) * fit)))
-			fsz_arr[wi] = final_sz
-			var exact_w := fnt.get_string_size(str(wd.get("w", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, final_sz).x
-			adj_widths[wi] = exact_w
-			adj_tot += exact_w + (sp_w * fit if wi > 0 else 0.0)
-
-		var cx := -adj_tot * 0.5
-		var ly := start_y + float(li) * line_gap
-		for wi in range(lw.size()):
-			var wd: Dictionary = lw[wi]
-			var ww := adj_widths[wi]
-			var w_x := cx
-			cx += ww + sp_w * fit
-			var orig_i: int = word_idxs[wi]
-			var wt := float(wd.get("t", t_start))
-			var dt_w := (_song_time + 0.035) - wt
-			var is_h := bool(wd.get("hero", false))
-			var fnt := hero_font if is_h else reg_font
-			var is_cur := (orig_i == active_idx)
-			var is_sung := dt_w >= 0.0
-
-			# Refined translucent floor luminance so bright 3D note gems ALWAYS pop cleanly above it!
-			var col: Color
-			if is_cur:
-				col = Color(1.0, 0.94, 0.62, (0.86 if is_outro else 0.74) * env_a) if is_h else Color(0.92, 0.99, 1.0, 0.68 * env_a)
-				# Luminous laser-scan bar etched onto the floor beneath the active word
-				c.draw_line(Vector2(w_x, ly + 6.0 * sc), Vector2(w_x + ww, ly + 6.0 * sc), Color(accent.r, accent.g, accent.b, 0.35 * env_a), 6.0 * sc)
-				c.draw_line(Vector2(w_x, ly + 6.0 * sc), Vector2(w_x + ww, ly + 6.0 * sc), Color(1.0, 0.98, 0.90, 0.78 * env_a), 1.8 * sc)
-				# Brief expanding pulse ripple on hero word ignition
-				if is_h and dt_w >= 0.0 and dt_w < 0.32:
-					var rf := dt_w / 0.32
-					var rw_exp := ww * (0.5 + rf * 0.55)
-					c.draw_line(Vector2(w_x + ww * 0.5 - rw_exp, ly + 6.0 * sc), Vector2(w_x + ww * 0.5 + rw_exp, ly + 6.0 * sc), Color(accent.r, accent.g, accent.b, (1.0 - rf) * 0.65 * env_a), 2.5 * sc)
-			elif is_sung:
-				col = Color(0.76, 0.92, 1.0, 0.42 * env_a)
-			else:
-				col = Color(0.54, 0.74, 0.92, 0.22 * env_a)
-			var y_pop := (-clampf(1.0 - dt_w * 4.5, 0.0, 1.0) * 4.5 * sc) if is_cur else 0.0
-			_draw_highway_word(c, fnt, str(wd.get("w", "")), Vector2(w_x, ly + y_pop), fsz_arr[wi], col, accent, is_h and is_sung, is_cur, is_outro)
-
-	# Always restore identity transform for all subsequent layers!
-	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	# Luminous translucent 3D face (subtle enough that bright notes passing over stay 100% readable!)
+	var face_col := Color(1.0, 0.95, 0.72, (0.86 if is_outro else 0.78) * env_a) if is_choir else Color(0.86, 0.96, 1.0, 0.66 * env_a)
+	var depth_layers := 6 if is_choir else 4
+	_draw_3d_extruded_text(c, title_font, callout_text, anchor, final_sz, face_col, accent, depth_layers, Vector2(z_scale, z_scale * 0.86), sc)
 
 
 func _on_draw_play() -> void:
@@ -3365,7 +3334,7 @@ func _draw_cockpit_panels(c: Control, w: float, h: float, sc: float) -> void:
 	var bar_h := 4.5 * sc
 	var bar_y := h * 0.828
 	var rx0 := center_x - ribbon_w * 0.5
-	var charge_frac := 1.0 if _drafter_active else clampf(float(_combo) / float(DRAFTER_THRESHOLD), 0.0, 1.0)
+	var charge_frac := 1.0 if _drafter_active else clampf(float(_perfect_streak) / float(DRAFTER_THRESHOLD), 0.0, 1.0)
 	var rb_col := Color("22e5ff") if _drafter_active else Color(accent.r, accent.g, accent.b, 0.78)
 	c.draw_line(Vector2(rx0, bar_y), Vector2(rx0 + ribbon_w, bar_y), Color(0.08, 0.12, 0.22, 0.85), bar_h + 2.0 * sc)
 	if charge_frac > 0.005:
@@ -3374,7 +3343,7 @@ func _draw_cockpit_panels(c: Control, w: float, h: float, sc: float) -> void:
 			c.draw_line(Vector2(rx0, bar_y), Vector2(fill_x, bar_y), Color(0.20, 0.92, 1.0, 0.34 + _beat_pulse * 0.18), bar_h * 3.0)
 		c.draw_line(Vector2(rx0, bar_y), Vector2(fill_x, bar_y), rb_col, bar_h)
 		c.draw_circle(Vector2(fill_x, bar_y), bar_h * 0.85, Color(1.0, 1.0, 1.0, 0.95))
-	var rb_txt := ("DRAFTER ×%d  ·  %d COMBO" % [DRAFTER_GAIN_MULT, _combo]) if _drafter_active else ("DRAFTER  %d / %d" % [_combo, DRAFTER_THRESHOLD])
+	var rb_txt := ("DRAFTER ×%d  ·  %d PERFECT" % [DRAFTER_GAIN_MULT, _perfect_streak]) if _drafter_active else ("DRAFTER  %d / %d PERFECT" % [_perfect_streak, DRAFTER_THRESHOLD])
 	c.draw_string(font, Vector2(rx0, bar_y - 5.0 * sc), rb_txt, HORIZONTAL_ALIGNMENT_CENTER, ribbon_w, maxi(8, int(round(9.0 * sc))), Color(0.76, 0.98, 1.0, 0.95) if _drafter_active else Color(0.70, 0.84, 0.96, 0.72))
 
 	# INNER-FLANK COCKPIT PODS HUGGING THE HIGHWAY RAILS (zero corner-looking!)
