@@ -28,13 +28,11 @@ var _hud_hp: Control
 var _hud_gpu: Control
 var _turn_pill: Control
 var _enemy_panel: Control
-var _journal_panel: Control
 var _plan_panel: Control
 var _end_button: BaseButton
 var _toast_panel: Control
 var _preview: Control
 var _preview_placeholder: Control
-var _rail_summary: Control
 var _hand_prev: TextureButton
 var _hand_next: TextureButton
 var _hand_page_label: Label
@@ -42,6 +40,7 @@ var _model_views: Dictionary = {}
 var _enemy_views: Dictionary = {}
 var _intro_shown := false
 var _enemy_phase := false
+var _enemy_step_fast := false
 var _enemy_step_panel: Control = null
 var _enemy_step_button: Button = null
 var _enemy_step_accepts := false
@@ -53,7 +52,6 @@ var _gofai_reset_active := false
 var _gofai_reset_manual := false
 var _gofai_flash_pending := false
 var _last_gpu_income := 0
-var _journal: Array = []
 var _stunned_uids: Dictionary = {}
 var _last_seen_turn := 0
 var _last_vp := Vector2.ZERO
@@ -66,7 +64,6 @@ var _arena_w := 1244.0
 var _hud_left_rect := Rect2(18, 8, 800, 96)
 var _turn_pill_rect := Rect2(830, 8, 432, 96)
 var _enemy_panel_rect := Rect2(18, 112, 983, 92)
-var _combat_log_rect := Rect2(1013, 112, 249, 92)
 var _enemy_board_rect := Rect2(18, 212, 1244, 120)
 var _player_board_rect := Rect2(18, 340, 1244, 120)
 var _pager_rect := Rect2(18, 466, 100, 24)
@@ -86,6 +83,14 @@ const BOARD_CARD := Vector2(108, 120)
 const BOARD_GAP := 12
 const ENEMY_HEADER_CROP := Rect2(0, 0, 2128, 544)
 
+## Enemy turn pacing: every step flows on its own. A step holds for
+## ENEMY_STEP_DELAY, then advances; clicking or pressing Enter skips
+## immediately and speeds the rest of the turn up. The reading bar under
+## each step panel shows the remaining time, so the turn reads like a
+## sentence, not a form to fill.
+const ENEMY_STEP_DELAY := 2.0
+const ENEMY_STEP_FAST_DELAY := 0.8
+
 func setup(combat_state: CombatState, data: Dictionary, act_number: int = 1) -> void:
 	combat = combat_state
 	enemy_data = data
@@ -102,7 +107,7 @@ func notify_gofai_reset() -> void:
 	_gofai_reset_manual = true
 	_gofai_reset_active = true
 	_gofai_flash_pending = true
-	_log_event("Progression GPU ramenée à 3 (GOFAI).")
+	_log_event("Progression GPU ramenée à 4 (GOFAI).")
 	if is_inside_tree():
 		_rebuild()
 
@@ -148,7 +153,14 @@ func _compute_rects() -> void:
 	var enemy_y := top_y + hud_h + 8.0
 	var enemy_h := 92.0
 	_enemy_panel_rect = Rect2(_arena_x, enemy_y, _arena_w - rail_w - 12.0, enemy_h)
-	_combat_log_rect = Rect2(_arena_x + _arena_w - rail_w, enemy_y, rail_w, enemy_h)
+	# The rail is a reading rail: the enemy plan sits at the top, at the
+	# exact height of the opponent band, then the card preview slot, then
+	# the end-turn button. No permanent log, no dashboard summary: the
+	# sequential enemy phase and the plan panel already tell the story.
+	var rail_x: float = _arena_x + _arena_w - rail_w
+	var rail_h: float = 160.0
+	_plan_rect = Rect2(rail_x, enemy_y, rail_w, rail_h)
+	_preview_rect = Rect2(rail_x, enemy_y + rail_h + 8.0, rail_w, 176.0)
 
 	var hand_h := 216.0
 	_hand_card_size = Vector2(184, hand_h)
@@ -168,13 +180,12 @@ func _compute_rects() -> void:
 	var board_gap: float = clampf(board_zone - 2.0 * BOARD_CARD.y, 8.0, 32.0)
 	var board_extra: float = maxf(0.0, board_zone - (2.0 * BOARD_CARD.y + board_gap))
 	var board_y: float = board_top + board_extra * 0.5
-	_enemy_board_rect = Rect2(_arena_x, board_y, _arena_w, BOARD_CARD.y)
-	_player_board_rect = Rect2(_arena_x, board_y + BOARD_CARD.y + board_gap, _arena_w, BOARD_CARD.y)
+	# Boards stop before the reading rail: the plan panel owns the right
+	# column from the opponent band down, with no overlap behind it.
+	var board_w: float = _arena_w - rail_w - 12.0
+	_enemy_board_rect = Rect2(_arena_x, board_y, board_w, BOARD_CARD.y)
+	_player_board_rect = Rect2(_arena_x, board_y + BOARD_CARD.y + board_gap, board_w, BOARD_CARD.y)
 
-	var rail_x: float = _arena_x + _arena_w - rail_w
-	var rail_h: float = hand_y - 8.0 - board_top
-	_plan_rect = Rect2(rail_x, board_top, rail_w, clampf(roundf(rail_h * 0.58), 158.0, 192.0))
-	_preview_rect = Rect2(rail_x, board_top, rail_w, hand_y - board_top - 8.0)
 	_end_rect = Rect2(rail_x, hand_y, rail_w, 76.0)
 	_journal_btn_rect = Rect2(rail_x, hand_y + 84.0, rail_w, 36.0)
 	_rules_btn_rect = Rect2(rail_x, hand_y + 126.0, rail_w, 36.0)
@@ -269,21 +280,14 @@ func _rebuild() -> void:
 	var reset_now := _gofai_reset_manual or (combat.family == "gofai" and combat.gofai_reset_turn == combat.turn)
 	if reset_now and not _gofai_reset_active:
 		_gofai_flash_pending = true
-		_log_event("Progression GPU ramenée à 3 (GOFAI).")
+		_log_event("Progression GPU ramenée à 4 (GOFAI).")
 	_gofai_reset_active = reset_now
 	_last_gpu_income = income_now
-	if _journal.is_empty():
-		for line in combat.log_lines.slice(max(0, combat.log_lines.size() - 4)):
-			var entry := str(line).strip_edges()
-			if entry.is_empty() or entry.begins_with("Tour ") or entry.contains("CPU") or entry.contains("NPU"):
-				continue
-			_journal.append(entry)
 	var kept_page: int = _hand_fan.page if _hand_fan != null and is_instance_valid(_hand_fan) else 0
 	_overlay = null
 	_toast_panel = null
 	_preview = null
 	_preview_placeholder = null
-	_rail_summary = null
 	if _pulse_tween != null and _pulse_tween.is_valid():
 		_pulse_tween.kill()
 	_pulse_tween = null
@@ -313,33 +317,29 @@ func _rebuild() -> void:
 	elif _selected_model != null:
 		_add_operator_attack_target()
 
-	_journal_panel = _build_combat_log_panel()
-	_place(_journal_panel, _combat_log_rect)
-	add_child(_journal_panel)
+	# Reading rail: the announced enemy plan, always readable, at the height
+	# of the opponent band. The log stays available through its button.
+	_plan_panel = _build_enemy_plan_panel()
+	_place(_plan_panel, _plan_rect)
+	add_child(_plan_panel)
 
 	var enemy_row := _build_enemy_board()
 	_place(enemy_row, _enemy_board_rect)
 	add_child(enemy_row)
 	_enemy_board_row = enemy_row
-	add_child(_board_side_label("TABLE ADVERSE", "Ses Modèles attaquent en fin de tour.", UiTheme.RED, _enemy_board_rect.position + Vector2(10, 8)))
+	add_child(_board_side_label("TABLE ADVERSE", UiTheme.RED, _enemy_board_rect.position + Vector2(10, 8)))
 
 	var player_row := _build_player_board()
 	_place(player_row, _player_board_rect)
 	add_child(player_row)
 	_player_board_row = player_row
-	add_child(_board_side_label("VOTRE TABLE", "4 emplacements · Riposte 2 renvoie +2 dégâts.", UiTheme.CYAN, _player_board_rect.position + Vector2(10, 8)))
+	add_child(_board_side_label("VOTRE TABLE", UiTheme.CYAN, _player_board_rect.position + Vector2(10, 8)))
 
-	# Footer strip: pager on the left, one quiet gilded hint band on the right.
-	# It sits entirely above the hand, so no control ever covers a card.
-	var pager_plate := CombatUi.backing(Vector4(6, 3, 6, 3), 4)
-	pager_plate.add_theme_stylebox_override("panel", _flat_style(Color(0.035, 0.030, 0.024, 0.90), UiTheme.LINE_SOFT, 1, 4, 4, 3, 4, 3))
-	_place(pager_plate, _pager_rect)
-	pager_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(pager_plate)
-
-	var hint := PanelContainer.new()
-	hint.add_theme_stylebox_override("panel", _flat_style(Color("15110c"), Color(0.55, 0.43, 0.24, 0.64), 1, 4, 12, 0, 12, 0))
+	# Footer strip: the pager and the hint sit directly on the playmat,
+	# the gilded banner art carries the hint band. No painted boxes.
+	var hint := CombatUi.panel("banner_hint", Vector4(80, 8, 80, 8), Vector4(36, 0, 36, 0))
 	_place(hint, _hint_rect)
+	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(hint)
 	var hint_row := HBoxContainer.new()
 	hint_row.add_theme_constant_override("separation", 8)
@@ -376,9 +376,11 @@ func _rebuild() -> void:
 	_hand_next.z_index = 5
 	add_child(_hand_next)
 	_place(_hand_next, _hand_next_rect)
-	_hand_page_label = UiTheme.label("", 10, UiTheme.TEXT_MUTED, "bold")
+	_hand_page_label = UiTheme.label("", 10, UiTheme.TEXT, "bold")
 	_hand_page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hand_page_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hand_page_label.add_theme_color_override("font_outline_color", Color(0.03, 0.02, 0.015, 0.85))
+	_hand_page_label.add_theme_constant_override("outline_size", 3)
 	_hand_page_label.z_index = 5
 	add_child(_hand_page_label)
 	_place(_hand_page_label, _hand_page_rect)
@@ -410,9 +412,9 @@ func _rebuild() -> void:
 	add_child(rules)
 	_place(rules, _rules_btn_rect)
 
-	_rail_summary = _build_rail_summary()
-	_place(_rail_summary, _preview_rect)
-	add_child(_rail_summary)
+	_preview_placeholder = _build_preview_placeholder()
+	_place(_preview_placeholder, _preview_rect)
+	add_child(_preview_placeholder)
 
 	if _targeting_card != null:
 		var target_source := _hand_card_view(_targeting_card)
@@ -431,8 +433,11 @@ func _add_playmat() -> void:
 	mat.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mat.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(mat)
+	# One breath of shade, not a blanket: the playmat stays the table, its
+	# amber lights keep their warmth, and every UI element above melts into
+	# the same scene instead of floating on a black void.
 	var shade := ColorRect.new()
-	shade.color = Color(0.03, 0.02, 0.02, 0.40)
+	shade.color = Color(0.02, 0.015, 0.012, 0.18)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
@@ -480,14 +485,14 @@ func _nine_plate(asset: String, margins: Vector4) -> Control:
 	root.add_child(content)
 	return root
 
-## A solid instrument plate with the combat art stretched across it. The flat
-## dark base guarantees opaque, high-contrast text; the texture is decoration,
-## never the only thing keeping the bar readable. Content goes in "Content".
+## An instrument plate drawn from the combat art itself. The asset owns its
+## frame; behind it, one whisper of shade keeps the text readable wherever
+## the art runs light. No black box, no second border.
 func _asset_plate(asset: String, margins: Vector4) -> Control:
 	var root := Control.new()
 	root.clip_contents = true
 	var base := Panel.new()
-	base.add_theme_stylebox_override("panel", _flat_style(Color("15110c"), Color(0.55, 0.43, 0.24, 0.9), 1, 7, 0, 0, 0, 0))
+	base.add_theme_stylebox_override("panel", _flat_style(Color(0.02, 0.016, 0.012, 0.32), Color(0, 0, 0, 0), 0, 7, 0, 0, 0, 0))
 	base.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(base)
@@ -548,47 +553,34 @@ func _hud_divider() -> Control:
 	line.set_meta("ui_spacer", true)
 	return line
 
-## A flat opaque HUD strip with two small art end caps. The caps are ornament,
-## never a text surface; the content margin is wider than the caps.
+## The art IS the instrument: the forged plate shows through, a whisper of
+## shade keeps the values readable, and nothing paints a black box over the
+## table.
 func _hud_frame(asset: String) -> Control:
 	var root := Control.new()
 	root.clip_contents = true
-	var base := Panel.new()
-	base.add_theme_stylebox_override("panel", _flat_style(Color("17130e"), Color(0.55, 0.43, 0.24, 0.90), 1, 6, 0, 0, 0, 0))
-	base.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(base)
-	var left := TextureRect.new()
-	var left_tex := AtlasTexture.new()
-	left_tex.atlas = CombatUi.tex(asset)
-	left_tex.region = Rect2(0, 0, 118, left_tex.atlas.get_height())
-	left.texture = left_tex
-	left.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	left.stretch_mode = TextureRect.STRETCH_SCALE
-	left.anchor_bottom = 1.0
-	left.offset_right = 26.0
-	left.modulate = Color(1, 1, 1, 0.88)
-	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(left)
-	var right := TextureRect.new()
-	var right_tex := AtlasTexture.new()
-	right_tex.atlas = CombatUi.tex(asset)
-	right_tex.region = Rect2(right_tex.atlas.get_width() - 118.0, 0, 118, right_tex.atlas.get_height())
-	right.texture = right_tex
-	right.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	right.stretch_mode = TextureRect.STRETCH_SCALE
-	right.anchor_left = 1.0
-	right.anchor_right = 1.0
-	right.anchor_bottom = 1.0
-	right.offset_left = -26.0
-	right.modulate = Color(1, 1, 1, 0.88)
-	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(right)
+	var art := TextureRect.new()
+	art.texture = CombatUi.tex(asset)
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_SCALE
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(art)
+	var face := Panel.new()
+	face.position = Vector2(10, 7)
+	face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	face.offset_left = 10
+	face.offset_top = 7
+	face.offset_right = -10
+	face.offset_bottom = -7
+	face.add_theme_stylebox_override("panel", _flat_style(Color(0.02, 0.016, 0.012, 0.30), Color(0.58, 0.46, 0.26, 0.45), 1, 4, 0, 0, 0, 0))
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(face)
 	var content := MarginContainer.new()
 	content.name = "Content"
 	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	content.add_theme_constant_override("margin_left", 34)
-	content.add_theme_constant_override("margin_right", 34)
+	content.add_theme_constant_override("margin_left", 30)
+	content.add_theme_constant_override("margin_right", 30)
 	root.add_child(content)
 	return root
 
@@ -794,7 +786,7 @@ func _build_enemy_panel() -> Control:
 	var content_w := panel_w - content_x - 16.0
 
 	var shade := Panel.new()
-	shade.add_theme_stylebox_override("panel", _flat_style(Color(0.025, 0.030, 0.030, 0.46), Color(0, 0, 0, 0), 0, 5, 0, 0, 0, 0))
+	shade.add_theme_stylebox_override("panel", _flat_style(Color(0.02, 0.016, 0.012, 0.30), Color(0, 0, 0, 0), 0, 5, 0, 0, 0, 0))
 	_place(shade, Rect2(content_x - 8.0, 4.0, content_w + 10.0, 54.0))
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shade.z_index = 5
@@ -836,7 +828,7 @@ func _build_enemy_panel() -> Control:
 	# Intention sits in the header's lower sub-band, at the same left edge as
 	# the name. One line, no tooltip: the information is already visible.
 	var intent_shade := Panel.new()
-	intent_shade.add_theme_stylebox_override("panel", _flat_style(Color(0.025, 0.030, 0.030, 0.58), Color(0, 0, 0, 0), 0, 4, 0, 0, 0, 0))
+	intent_shade.add_theme_stylebox_override("panel", _flat_style(Color(0.02, 0.016, 0.012, 0.38), Color(0, 0, 0, 0), 0, 4, 0, 0, 0, 0))
 	_place(intent_shade, Rect2(content_x - 8.0, 64.0, content_w + 10.0, 24.0))
 	intent_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	intent_shade.z_index = 5
@@ -856,15 +848,16 @@ func _build_enemy_panel() -> Control:
 	for card in plan_cards.slice(0, 2):
 		plan_names.append(str(card.get("name", "?")))
 	var plan_label := " + ".join(plan_names) if not plan_names.is_empty() else str(combat.enemy_intent.get("name", "?"))
-	intent_row.add_child(_hud_label(plan_label, 10, color, "bold"))
-	var flow := int(combat.enemy_intent.get("flow", combat.enemy.get("flow", 0)))
-	var cost := int(combat.enemy_intent.get("cost", 0))
-	var desc := _hud_label("Débit %d · Coût %d · %s" % [flow, cost, str(combat.enemy_intent.get("text", ""))], 9, UiTheme.TEXT_DIM)
-	desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	desc.clip_text = true
-	desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	desc.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	intent_row.add_child(desc)
+	var headline := _hud_label(plan_label, 11, color, "bold")
+	headline.clip_text = true
+	headline.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	intent_row.add_child(headline)
+	intent_row.add_child(UiTheme.spacer())
+	# One glance, one number: the turn budget. The full detail of every
+	# announced card lives in the rail's plan panel, right next to this band.
+	intent_row.add_child(_hud_overline("DÉBIT %d/%d" % [
+		int(combat.enemy_intent.get("flow", combat.enemy.get("flow", 0))),
+		int(combat.enemy.get("flow_cap", enemy_data.get("flow_cap", 5)))], UiTheme.CYAN))
 	return root
 
 func _icon_plate_button(icon_asset: String, text_value: String, tip: String, callback: Callable) -> Button:
@@ -943,17 +936,15 @@ func _tier_badge(tier: String) -> Control:
 	frame.add_child(label)
 	return frame
 
-## The announced action is a persistent card, so the player always knows what
-## the opponent will do next; the centre reveal remains the dramatic beat.
+## Combat events land in the engine log, read on demand through the JOURNAL
+## overlay: the table itself stays quiet and readable.
 func _log_event(text_value: String) -> void:
 	var value := text_value.strip_edges()
-	if value.is_empty():
+	if value.is_empty() or combat == null:
 		return
-	if not _journal.is_empty() and str(_journal[-1]) == value:
+	if not combat.log_lines.is_empty() and str(combat.log_lines[-1]) == value:
 		return
-	_journal.append(value)
-	while _journal.size() > 12:
-		_journal.pop_front()
+	combat.log_message(value)
 
 func _target_label(target) -> String:
 	if target is ModelInstance:
@@ -1032,32 +1023,6 @@ func _effects_have_op(value: Variant, wanted: String) -> bool:
 			if _effects_have_op(value.get(key, []), wanted):
 				return true
 	return false
-
-## A compact feed of the last events. It is a small side plate, not a screen.
-func _build_combat_log_panel() -> Control:
-	var frame := CombatUi.panel("mini_plate_a", Vector4(28, 18, 28, 18), Vector4(20, 11, 20, 11))
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 2)
-	frame.add_child(column)
-
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 6)
-	head.add_child(UiTheme.overline("JOURNAL", UiTheme.AMBER))
-	head.add_child(UiTheme.spacer())
-	head.add_child(UiTheme.label("TOUR %d" % combat.turn, 8, UiTheme.TEXT_MUTED, "medium"))
-	column.add_child(head)
-	column.add_child(UiTheme.divider(Color(0.72, 0.56, 0.30, 0.24)))
-
-	var lines: Array = _journal.slice(max(0, _journal.size() - 3))
-	if lines.is_empty():
-		lines = ["Le combat commence.", "Les Modèles non utilisés frappent en fin de tour."]
-	for line in lines:
-		var row := UiTheme.label(str(line), 9, UiTheme.TEXT_DIM)
-		row.clip_text = true
-		row.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		row.custom_minimum_size = Vector2(0, 14)
-		column.add_child(row)
-	return frame
 
 ## The announced enemy plan, before the turn resolves: card names, Débit cost,
 ## flow budget and the remaining hand/piles. This is the answer to "que va-t-il
@@ -1141,10 +1106,10 @@ func _compact_button(text_value: String, callback: Callable) -> Button:
 
 # --- Boards ----------------------------------------------------------------
 
-func _board_side_label(title: String, subtitle: String, color: Color, at: Vector2) -> Control:
+func _board_side_label(title: String, color: Color, at: Vector2) -> Control:
 	var box := Control.new()
 	box.position = at
-	box.size = Vector2(190, 64)
+	box.size = Vector2(190, 20)
 	box.custom_minimum_size = box.size
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var accent := ColorRect.new()
@@ -1153,19 +1118,10 @@ func _board_side_label(title: String, subtitle: String, color: Color, at: Vector
 	accent.size = Vector2(2, 14)
 	accent.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(accent)
-	var column := VBoxContainer.new()
-	column.position = Vector2(10, 0)
-	column.size = Vector2(174, 64)
-	column.add_theme_constant_override("separation", 1)
-	box.add_child(column)
 	var head := UiTheme.overline(title, color)
+	head.position = Vector2(10, 0)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_child(head)
-	var sub := UiTheme.wrapped(subtitle, 9, UiTheme.TEXT_MUTED, 166)
-	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	sub.max_lines_visible = 3
-	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_child(sub)
+	box.add_child(head)
 	return box
 
 func _build_enemy_board() -> HBoxContainer:
@@ -1564,6 +1520,8 @@ func _on_end_turn() -> void:
 		_busy = false
 		return
 	_enemy_phase = true
+	# A fresh enemy turn reads at full pace; a manual skip speeds it up.
+	_enemy_step_fast = false
 	var intent: Dictionary = combat.enemy_intent.duplicate(true)
 	var enemy_turn_start := _snapshot_state()
 
@@ -1920,8 +1878,7 @@ func _show_enemy_step(title: String, body_text: String, button_text: String, kin
 	layer.add_child(scrim)
 
 	var panel_size := Vector2(520, 228)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", _flat_style(Color("17130e"), Color(0.55, 0.43, 0.24, 0.90), 1, 8, 0, 0, 0, 0))
+	var panel := CombatUi.panel("panel_modal", Vector4(66, 58, 66, 58), Vector4(56, 46, 56, 44))
 	_place(panel, Rect2(area.position + (area.size - panel_size) * 0.5, panel_size))
 	panel.z_index = 2
 	layer.add_child(panel)
@@ -1929,15 +1886,9 @@ func _show_enemy_step(title: String, body_text: String, button_text: String, kin
 	panel.pivot_offset = panel_size * 0.5
 	panel.scale = Vector2(0.96, 0.96)
 
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 28)
-	margin.add_theme_constant_override("margin_top", 18)
-	margin.add_theme_constant_override("margin_right", 28)
-	margin.add_theme_constant_override("margin_bottom", 16)
-	panel.add_child(margin)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
-	margin.add_child(row)
+	panel.add_child(row)
 
 	# Framed action art: the enemy intent medallion inside a slot frame.
 	var art_box := PanelContainer.new()
@@ -2025,7 +1976,40 @@ func _show_enemy_step(title: String, body_text: String, button_text: String, kin
 	button.disabled = false
 	button.modulate.a = 1.0
 	_enemy_step_accepts = true
+
+	# Reading bar: the step holds for the whole delay, then flows on.
+	var delay := ENEMY_STEP_FAST_DELAY if _enemy_step_fast else ENEMY_STEP_DELAY
+	var bar_host := Control.new()
+	bar_host.position = panel.position + Vector2(12, panel_size.y - 4)
+	bar_host.size = Vector2(panel_size.x - 24, 3)
+	bar_host.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(bar_host)
+	var bar_rail := ColorRect.new()
+	bar_rail.color = Color(0.10, 0.09, 0.07, 0.95)
+	bar_rail.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bar_host.add_child(bar_rail)
+	var bar_fill := ColorRect.new()
+	bar_fill.color = Color(0.85, 0.64, 0.25, 0.95)
+	bar_fill.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bar_fill.pivot_offset = Vector2.ZERO
+	bar_host.add_child(bar_fill)
+	var bar_tween := create_tween().set_trans(Tween.TRANS_LINEAR)
+	bar_tween.tween_property(bar_fill, "scale:x", 0.0, delay)
+
+	# The timer clicks the same button the player would: the flow, the
+	# keyboard shortcut and the manual skip all share one path. A manual
+	# skip speeds the remaining steps of this enemy turn up.
+	var auto_advanced := [false]
+	var auto := get_tree().create_timer(delay)
+	auto.timeout.connect(func():
+		if not is_instance_valid(button) or not _enemy_step_accepts:
+			return
+		auto_advanced[0] = true
+		button.pressed.emit())
 	await button.pressed
+	if not auto_advanced[0]:
+		_enemy_step_fast = true
+	bar_tween.kill()
 	_enemy_step_accepts = false
 	if is_instance_valid(layer):
 		layer.queue_free()
@@ -2427,17 +2411,16 @@ func tutorial_targets() -> Dictionary:
 		result["turn"] = Rect2(_turn_pill.global_position, _turn_pill.size)
 	if _end_button != null and _end_button.is_inside_tree():
 		result["end"] = Rect2(_end_button.global_position, _end_button.size)
-	if _journal_panel != null and _journal_panel.is_inside_tree():
-		result["enemy_card"] = Rect2(_journal_panel.global_position, _journal_panel.size)
-		result["journal"] = Rect2(_journal_panel.global_position, _journal_panel.size)
+	if _plan_panel != null and _plan_panel.is_inside_tree():
+		result["plan"] = Rect2(_plan_panel.global_position, _plan_panel.size)
 	return result
 
 # --- Card preview ----------------------------------------------------------
 
 func _show_card_preview(inst: CardInstance, source: CardView) -> void:
 	_hide_card_preview()
-	if _rail_summary != null and is_instance_valid(_rail_summary):
-		_rail_summary.visible = false
+	if _preview_placeholder != null and is_instance_valid(_preview_placeholder):
+		_preview_placeholder.visible = false
 	if inst == null:
 		return
 
@@ -2467,29 +2450,8 @@ func _hide_card_preview() -> void:
 	if _preview != null and is_instance_valid(_preview):
 		_preview.queue_free()
 	_preview = null
-	if _rail_summary != null and is_instance_valid(_rail_summary):
-		_rail_summary.visible = true
-
-func _build_rail_summary() -> Control:
-	var frame := _asset_plate("mini_plate_a", Vector4(16, 9, 16, 9))
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 4)
-	frame.get_node("Content").add_child(column)
-	column.add_child(UiTheme.overline("AUDIT EN COURS", UiTheme.GOLD))
-	var enemy_name := str(combat.enemy.get("name", "L'adversaire"))
-	var head := UiTheme.heading(enemy_name, 14)
-	head.clip_text = true
-	column.add_child(head)
-	column.add_child(UiTheme.divider(Color(0.72, 0.56, 0.30, 0.22)))
-	var plan_cards := (combat.enemy_intent.get("cards", []) as Array).size()
-	var flow := int(combat.enemy_intent.get("flow", combat.enemy.get("flow", 0)))
-	var cap := _enemy_flow_cap()
-	column.add_child(UiTheme.label("PLAN %d CARTE%s · DÉBIT %d/%d" % [plan_cards, "S" if plan_cards != 1 else "", flow, cap], 10, UiTheme.CYAN, "bold"))
-	column.add_child(UiTheme.label("MAIN %d · PIOCHE %d · DÉFAUSSE %d" % [combat.enemy_hand_size(), combat.enemy_draw_pile_size(), combat.enemy_discard_size()], 9, UiTheme.TEXT_MUTED))
-	column.add_child(UiTheme.label("MODÈLES ENNEMIS %d/%d" % [combat.enemy_board.size(), CombatState.BOARD_LIMIT], 9, UiTheme.TEXT_DIM))
-	column.add_child(UiTheme.vspacer())
-	column.add_child(UiTheme.wrapped("Survolez une carte de votre main pour l’aperçu complet.", 9, UiTheme.TEXT_MUTED, _preview_rect.size.x - 44))
-	return frame
+	if _preview_placeholder != null and is_instance_valid(_preview_placeholder):
+		_preview_placeholder.visible = true
 
 func _build_preview_placeholder() -> Control:
 	var frame := _asset_plate("mini_plate_a", Vector4(16, 9, 16, 9))

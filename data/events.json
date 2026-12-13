@@ -118,14 +118,14 @@
         3
       ],
       "portrait": "market",
-      "text": "Un receleur du marché noir vous attend sous le pont, adossé à des caisses de pièces de serveurs. « Trois articles en stock, Auditeur : un modèle rare tombé d'un camion des tours, un dossier compromettant sur Cyrus, et un conseil d'ami. Le conseil est le plus cher : c'est le seul que je ne peux pas revendre deux fois. » Près de son coude repose le vieux téléphone de Vera.",
+      "text": "Un receleur du marché noir vous attend sous le pont, adossé à des caisses de pièces de serveurs. « Trois articles en stock, Auditeur : un modèle tombé d'un camion des tours, un dossier compromettant sur Cyrus, et un conseil d'ami. Le conseil ne se revend jamais deux fois : c'est le seul que je ne peux pas replacer. » Près de son coude repose le vieux téléphone de Vera.",
       "choices": [
         {
-          "text": "Acheter le modèle rare",
+          "text": "Acheter le modèle du camion",
           "effects": {
             "flops": -70,
             "add_cards": [
-              "dense_model_monolithe_1_8t"
+              "moe_model_essaim_8x3b"
             ]
           },
           "result": "Il glisse la cartouche dans votre manteau d'un geste rapide. « Gardez vos remerciements, ça ne paie pas le loyer. » Il emballe déjà la pièce suivante dans du papier journal."
@@ -243,10 +243,10 @@
             "empreinte": -6,
             "hp": -8,
             "add_cards": [
-              "gofai_model_rempart_d_archive_65b"
+              "moe_tactic_recrutement"
             ]
           },
-          "result": "Vous bloquez l'attelage jusqu'à ce que des riverains sortent leurs caméras. Le responsable jure et fait reculer la dépanneuse. Les respirateurs continuent de tourner. Une infirmière vous remercie dans une langue que vous ne parlez pas."
+          "result": "Vous bloquez l'attelage jusqu'à ce que des riverains sortent leurs caméras et se postent à vos côtés. Le responsable jure et fait reculer la dépanneuse. Les respirateurs continuent de tourner. Une infirmière vous remercie dans une langue que vous ne parlez pas ; en partant, le petit groupe vous transmet sa règle : on tient mieux à plusieurs."
         },
         {
           "text": "Payer la location du camion",
@@ -282,10 +282,10 @@
           "effects": {
             "emprise": 6,
             "add_cards": [
-              "latent_model_nocturne_40b"
+              "dense_tactic_cache"
             ]
           },
-          "result": "Le programme vous remercie d'une phrase si juste qu'elle paraît écrite par un avocat. La patiente se lève et quitte la salle sans croiser votre regard. Sur les écrans, le dossier se referme tout seul."
+          "result": "Le programme vous remercie d'une phrase si juste qu'elle paraît écrite par un avocat, puis vous confie sa parade favorite : dire moins, encaisser mieux. La patiente se lève et quitte la salle sans croiser votre regard. Sur les écrans, le dossier se referme tout seul."
         },
         {
           "text": "Exiger toute la vérité",

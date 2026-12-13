@@ -4,6 +4,8 @@ extends Control
 signal play_requested
 signal continue_requested
 signal rules_requested
+signal moto_test_requested
+signal moe_test_requested
 signal quit_requested
 
 const BG_PATH := "res://assets/menu/hall.jpg"
@@ -269,11 +271,29 @@ func _build_top_controls() -> void:
 	add_child(margin)
 	_controls_margin = margin
 
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.add_child(row)
+
+	var moe_btn := UiTheme.ghost_button("TEST MOE", 12)
+	moe_btn.custom_minimum_size = Vector2(118, 44)
+	moe_btn.focus_mode = Control.FOCUS_NONE
+	moe_btn.pressed.connect(func(): moe_test_requested.emit())
+	row.add_child(moe_btn)
+
+	var moto_btn := UiTheme.ghost_button("TEST MOTO", 12)
+	moto_btn.custom_minimum_size = Vector2(124, 44)
+	moto_btn.focus_mode = Control.FOCUS_NONE
+	moto_btn.pressed.connect(func(): moto_test_requested.emit())
+	row.add_child(moto_btn)
+
 	_audio_button = UiTheme.ghost_button("", 12)
 	_audio_button.custom_minimum_size = Vector2(138, 44)
 	_audio_button.focus_mode = Control.FOCUS_NONE
 	_audio_button.pressed.connect(_on_audio_toggled)
-	margin.add_child(_audio_button)
+	row.add_child(_audio_button)
 	_refresh_audio_button()
 
 func _on_audio_toggled() -> void:
@@ -321,7 +341,7 @@ func _relayout() -> void:
 		var top_m := 20 + int(insets.get("top", 0))
 		_controls_margin.offset_right = -float(right_m)
 		_controls_margin.offset_top = float(top_m)
-		_controls_margin.offset_left = -float(right_m + 150)
+		_controls_margin.offset_left = -float(right_m + 286)
 		_controls_margin.offset_bottom = float(top_m + 48)
 
 # ---------------------------------------------------------------------------

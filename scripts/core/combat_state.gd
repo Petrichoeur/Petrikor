@@ -42,10 +42,11 @@ var gofai_reset_turn := 0
 ## Tests and balance probes can switch the anti-stall clock off.
 var overtime_enabled := true
 
-## GOFAI resets the next income to 3 instead of 1: a deck made only of GOFAI
+## GOFAI resets the next income to 4 instead of 1: a deck made only of GOFAI
 ## cards would otherwise be locked at 1 GPU per turn. The floor keeps the
-## archetype playable in acts II-III while preserving its loss of scaling.
-const GOFAI_RESET_FLOOR := 3
+## archetype playable in acts II-III while preserving its loss of scaling:
+## with the 2026 pacing (higher enemy Débits), 4 proved the right trade-off.
+const GOFAI_RESET_FLOOR := 4
 
 var board: Array = []
 var hand: Array = []
@@ -312,13 +313,13 @@ func play_card(inst: CardInstance, target = null) -> bool:
 func _trigger_gofai() -> void:
 	gofai_reset_pending = true
 	if _gofai_bonus_used:
-		last_archetype = "Progression GPU ramenée à 3"
-		log_lines.append("Arbre de décision : progression GPU ramenée à 3 au prochain tour.")
+		last_archetype = "Progression GPU ramenée à 4"
+		log_lines.append("Arbre de décision : progression GPU ramenée à 4 au prochain tour.")
 		return
 	_gofai_bonus_used = true
 	draw_cards(1)
-	last_archetype = "Arbre de décision · pioche 1 · progression ramenée à 3"
-	log_lines.append("Arbre de décision : pioche 1, progression GPU ramenée à 3 au prochain tour.")
+	last_archetype = "Arbre de décision · pioche 1 · progression ramenée à 4"
+	log_lines.append("Arbre de décision : pioche 1, progression GPU ramenée à 4 au prochain tour.")
 	_trim_log()
 
 func _play_model(inst: CardInstance) -> void:
@@ -1227,7 +1228,7 @@ static func family_passive(value: String) -> String:
 		"dense": return "Surparamétrage · chaque Modèle posé gagne +1 VIE · batterie 7 GPU"
 		"moe": return "Routage · le premier Modèle du tour pioche 1 carte et rembourse 1 GPU"
 		"latent": return "Cache latent · le GPU non dépensé devient Bouclier en fin de tour"
-		"gofai": return "Arbre de décision · la première carte GOFAI du tour pioche 1 carte ; jouer GOFAI ramène la progression GPU à 3"
+		"gofai": return "Arbre de décision · la première carte GOFAI du tour pioche 1 carte ; jouer GOFAI ramène la progression GPU à 4"
 	return "Aucun passif d'archétype"
 
 static func resource_short(resource: String) -> String:

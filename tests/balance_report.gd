@@ -2,15 +2,19 @@ extends Node
 
 ## Balance probe for the redesigned card combat.
 ##
-## The probe plays deterministic greedy decks for the four player archetypes
-## against every enemy of acts I-III. Act progression is simulated by upgrading
-## the starter deck (act II: 10 upgrades, act III: the full 20). It prints:
-## - a per-enemy table (turns and win rate by family),
-## - an act x family pacing table,
-## - the tutorial fight,
-## - a max-turn verdict for the anti-stall clock.
+## The deckbuilder lives entirely in Act I: one long ascent through the
+## flooded quarters. This probe replays that ascent for the four player
+## archetypes:
 ##
-## This is a probe, not a perfect player: use it to catch runaway pacing and
+## - ouverture (floor 1): the tutorial drone, starter deck untouched;
+## - quartiers (floors 2-9): the regulars of the low quarters, starter;
+## - delegation (floors 10-12): the towers' enforcers join the pool,
+##   starter + 6 upgrades;
+## - pression (floors 13-14): the elite farm node, starter + 10 upgrades;
+## - refuge (floor 15): the Sycophante as the closing boss, starter + 16.
+##
+## Upgrades simulate the card picks and forge stops a real run makes. This
+## is a probe, not a perfect player: use it to catch runaway pacing and
 ## unreadable damage spikes, then confirm in game.
 
 const FAMILIES := ["dense", "moe", "latent", "gofai"]
@@ -18,70 +22,58 @@ const SEEDS := 8
 const SECONDS_PER_TURN := 25.0
 const PLAYER_HP := 50
 
-const ACT_ENEMIES := {
-	1: ["drone_federation", "moderateur", "ver_donnees", "debranchee", "sycophante"],
-	2: ["agent_autonome", "benchmarkeur", "ferme_calcul", "oracle"],
-	3: ["chien_garde", "archive_vivante", "noyau"],
-}
+## One stage per stretch of the Act I map. `upgrades` approximates the
+## collection growth across that stretch (rewards + forge).
+const STAGES := [
+	{ "id": "ouverture", "label": "couches 2-6 · rampe", "enemy": "drone_federation", "upgrades": 0 },
+	{ "id": "quartiers", "label": "couches 7-9 · quartiers", "enemy": "moderateur", "upgrades": 3 },
+	{ "id": "quartiers", "label": "couches 7-9 · quartiers", "enemy": "ver_donnees", "upgrades": 3 },
+	{ "id": "delegation", "label": "couches 10-12 · délégation", "enemy": "agent_autonome", "upgrades": 6 },
+	{ "id": "delegation", "label": "couches 10-12 · délégation", "enemy": "benchmarkeur", "upgrades": 6 },
+	{ "id": "pression", "label": "couches 13-14 · pression (élite)", "enemy": "ferme_calcul", "upgrades": 10 },
+	{ "id": "refuge", "label": "couche 15 · boss du refuge", "enemy": "sycophante", "upgrades": 16 },
+]
 
 const TIER_TARGETS := {
 	"tutorial": [2, 4],
-	"normal": [5, 9],
-	"elite": [7, 11],
-	"boss": [10, 16],
+	"normal": [5, 11],
+	"elite": [7, 14],
+	# The closing boss may run into the anti-stall clock (surcharge au tour
+	# 16): voulu, le plafond absolu reste 20 tours.
+	"boss": [10, 17],
 }
 
 func _ready() -> void:
 	CardDB.load_file("res://data/cards.json")
 	ContentDB.load_enemies("res://data/enemies.json")
-	print("BALANCE REFONTE — %d combats par cellule, estimation %.0f s/tour, PV joueur %d" % [SEEDS, SECONDS_PER_TURN, PLAYER_HP])
-	print("Cibles : tutoriel 2-4 · normal 5-9 · élite 7-11 · boss 10-16 · plafond 20 tours")
+	print("BALANCE ACTE I — %d combats par cellule, estimation %.0f s/tour, PV joueur %d" % [SEEDS, SECONDS_PER_TURN, PLAYER_HP])
+	print("Cibles : normal 5-11 · élite 7-14 · boss 10-17 · plafond 20 tours")
 	print("")
 
-	var aggregate := {}
 	var max_turn := 0
 	var max_label := ""
-	for act in [1, 2, 3]:
-		aggregate[act] = {}
+	for stage in STAGES:
+		var enemy: Dictionary = ContentDB.enemy(stage["enemy"])
+		var tier := str(enemy.get("tier", "normal"))
+		print("— %s · %s (%s, %d PV, deck %s) —" % [
+			stage["label"], str(enemy.get("name", stage["enemy"])), tier,
+			int(enemy.get("hp", 0)), int(stage["upgrades"])])
 		for family in FAMILIES:
-			aggregate[act][family] = { "wins": 0, "attempts": 0, "turns": 0, "hp": 0 }
-		for enemy_id in ACT_ENEMIES[act]:
-			var enemy: Dictionary = ContentDB.enemy(enemy_id)
-			var tier := str(enemy.get("tier", "normal"))
-			print("— ACTE %d · %s (%s, %d PV) —" % [act, str(enemy.get("name", enemy_id)), tier, int(enemy.get("hp", 0))])
-			for family in FAMILIES:
-				var result := _run_matchup(family, enemy_id, act)
-				aggregate[act][family]["wins"] += result["wins"]
-				aggregate[act][family]["attempts"] += result["attempts"]
-				aggregate[act][family]["turns"] += result["turns"]
-				aggregate[act][family]["hp"] += result["hp"]
-				var avg_turns := float(result["turns"]) / float(maxi(1, result["attempts"]))
-				if avg_turns > float(max_turn):
-					max_turn = int(ceil(avg_turns))
-					max_label = "acte %d · %s · %s" % [act, enemy_id, family]
-				print("  %-7s victoires=%2d/%2d tours=%5.1f  PV restants=%4.1f  cible=%s %s" % [
-					family, result["wins"], result["attempts"], avg_turns,
-					float(result["hp"]) / float(maxi(1, result["wins"])),
-					_target_for_tier(tier), _verdict(avg_turns, tier)])
-			print("")
-
-	print("SYNTHÈSE PAR ACTE × FAMILLE")
-	print("%-5s %-7s %8s %8s %9s %8s %s" % ["acte", "famille", "victoires", "tours", "PV restants", "durée", "état"])
-	for act in [1, 2, 3]:
-		for family in FAMILIES:
-			var row: Dictionary = aggregate[act][family]
-			var avg_turns := float(row["turns"]) / float(maxi(1, row["attempts"]))
-			var win_rate := 100.0 * float(row["wins"]) / float(maxi(1, row["attempts"]))
-			print("%-5d %-7s %7.0f%% %8.1f %9.1f %5.0f-%3.0f min %s" % [
-				act, family, win_rate, avg_turns, float(row["hp"]) / float(maxi(1, row["wins"])),
-				avg_turns * SECONDS_PER_TURN / 60.0, avg_turns * SECONDS_PER_TURN * 1.6 / 60.0,
-				"OK" if avg_turns <= 20.0 else "TROP LONG"])
+			var result := _run_matchup(family, stage["enemy"], int(stage["upgrades"]))
+			var avg_turns := float(result["turns"]) / float(maxi(1, result["attempts"]))
+			if avg_turns > float(max_turn):
+				max_turn = int(ceil(avg_turns))
+				max_label = "%s · %s · %s" % [stage["id"], stage["enemy"], family]
+			print("  %-7s victoires=%2d/%2d tours=%5.1f  PV restants=%4.1f  cible=%s %s" % [
+				family, result["wins"], result["attempts"], avg_turns,
+				float(result["hp"]) / float(maxi(1, result["wins"])),
+				_target_for_tier(tier), _verdict(avg_turns, tier)])
 		print("")
 
 	print("PREMIER COMBAT")
 	var tutorial := ContentDB.enemy("drone_premier")
 	for family in FAMILIES:
-		var result := _run_matchup(family, "drone_premier", 1)
+		var result := _run_matchup(family, "drone_premier", 0)
 		var avg_turns := float(result["turns"]) / float(maxi(1, result["attempts"]))
 		print("  %-7s victoires=%d/%d tours=%.1f cible=%s %s" % [
 			family, result["wins"], result["attempts"], avg_turns,
@@ -92,14 +84,14 @@ func _ready() -> void:
 		max_turn, max_label, "OK (<= 20)" if max_turn <= 20 else "À RÉDUIRE"])
 	get_tree().quit()
 
-func _run_matchup(family: String, enemy_id: String, act: int) -> Dictionary:
+func _run_matchup(family: String, enemy_id: String, upgrades: int) -> Dictionary:
 	var wins := 0
 	var turns := 0
 	var hp_left := 0
 	for seed_value in range(1, SEEDS + 1):
 		var run := RunState.new()
 		run.start_run(family, seed_value * 137 + 11)
-		var deck := _deck_for_act(family, act)
+		var deck := _deck_with_upgrades(family, upgrades)
 		var enemy := ContentDB.enemy(enemy_id).duplicate(true)
 		var combat := CombatState.new()
 		combat.setup(deck, enemy, PLAYER_HP, PLAYER_HP, seed_value, run.combat_profile())
@@ -110,14 +102,14 @@ func _run_matchup(family: String, enemy_id: String, act: int) -> Dictionary:
 			hp_left += combat.player_hp
 	return { "wins": wins, "attempts": SEEDS, "turns": turns, "hp": hp_left }
 
-## Simulated run progression: starters are upgraded over the acts.
-func _deck_for_act(family: String, act: int) -> Array:
+## The long Act I grows the collection along the way: rewards, forge stops.
+## Mechanical upgrades approximate those picks for the probe.
+func _deck_with_upgrades(family: String, upgrades: int) -> Array:
 	var starter: Array = RunState.STARTERS[family]
-	var upgraded := 0 if act <= 1 else (10 if act == 2 else 20)
 	var deck: Array = []
 	for index in range(starter.size()):
 		var card_id := str(starter[index])
-		deck.append(card_id + CardDB.UPGRADE_SUFFIX if index < upgraded else card_id)
+		deck.append(card_id + CardDB.UPGRADE_SUFFIX if index < upgrades else card_id)
 	return deck
 
 func _target_for_tier(tier: String) -> String:

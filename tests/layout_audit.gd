@@ -65,6 +65,12 @@ func _run_suite(label: String, win_size: Vector2i, mobile: bool) -> void:
 	await _frames(2)
 	_audit("%s/menu" % label, main)
 
+	main._show_launch_cinematic()
+	await _frames(2)
+	_audit("%s/launch_video" % label, main)
+	main._show_menu()
+	await _frames(2)
+
 	main._show_archetypes()
 	await _frames(2)
 	_audit("%s/archetype" % label, main)
@@ -170,6 +176,12 @@ func _run_suite(label: String, win_size: Vector2i, mobile: bool) -> void:
 	main._set_screen(rules)
 	await _frames(2)
 	_audit("%s/rules" % label, main)
+
+	var moe := MoeRhythmView.new()
+	moe.setup(true, false)
+	main._set_screen(moe)
+	await _frames(2)
+	_audit("%s/moe_rhythm" % label, main)
 
 	main.queue_free()
 	await _frames(1)

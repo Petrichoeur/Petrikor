@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://tlmhb61fwfrp"
+path="res://.godot/imported/Chromes and Bones.mp3-e0c8f0db72b2514e766f9e60e76a0c57.mp3str"
+
+[deps]
+
+source_file="res://moto/Chromes and Bones.mp3"
+dest_files=["res://.godot/imported/Chromes and Bones.mp3-e0c8f0db72b2514e766f9e60e76a0c57.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

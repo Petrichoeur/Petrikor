@@ -4,7 +4,7 @@
 
 | Vérification | Commande | Résultat |
 |---|---|---|
-| Moteur + UI | `make test` | **1 679 vérifications, 0 échec** |
+| Moteur + UI | `make test` | **1 687 vérifications, 0 échec** |
 | Run complète | `make smoke` | 207 cartes, deck builder, upgrade picker, run complète |
 | Mise en page | `make audit` | 18 vues d'écrans (dont archétype, récit, règles et sélecteur d'amélioration) : **0 débordement, 0 texte coupé, 0 chevauchement, contraste ≥ 4,5:1** |
 | Textes | `make text` | **770 chaînes (41 500 caractères), 0 erreur, 0 avertissement** |
@@ -34,7 +34,7 @@
 - **Combat** : auto-attaques, ciblage des dégâts/Améliorations, modal carte complet, journal, HUD GPU, reset GOFAI visible, tutoriel 5 étapes.
 - **Boutique** refondue, tutoriel menu 3 pages, **intro cinématique continue** avec vitesse, scénario bible/retournements, palette SFX.
 - **VFX** : 8 animations par famille aux bords adoucis, halo d'upgrade.
-- **Audits** : mise en page 0 overflow/clipped/overlap ; textes 0 erreur ; 1 679 tests.
+- **Audits** : mise en page 0 overflow/clipped/overlap ; textes 0 erreur ; 1 687 tests.
 
 ## 3. Refonte de la table et du parcours
 
@@ -124,4 +124,4 @@ Passe dédiée aux écrans encore hors du langage visuel commun (récompense, re
 - **`deck_view`** (station de synthèse / archive de repli) : même fond, même en-tête, cartes 204×252.
 - **Global** : barres de défilement lisibles (grabber ambre au survol), curseur main sur les boutons.
 
-Vérifications : `make audit` sur **18 vues d'écrans** (menu, archétype, intro, récit et historique, carte, combat, récompense, marché, repos, deck, forge retrait/amélioration, événement, choix final, fin, règles), **0 overflow / 0 clipped / 0 overlap / contraste OK** ; `make smoke` OK ; `make text` **770 chaînes, 0 erreur** ; `make test` **1 679 vérifications, 0 échec**. Captures 1280×720 dans `docs/captures/` (menu, archétype, tutoriel, intro, récit, carte, combat, récompense, marché, repos, deck builder, forge, événement, choix final, fins, règles).
+Vérifications : `make audit` sur **18 vues d'écrans** (menu, archétype, intro, récit et historique, carte, combat, récompense, marché, repos, deck, forge retrait/amélioration, événement, choix final, fin, règles), **0 overflow / 0 clipped / 0 overlap / contraste OK** ; `make smoke` OK ; `make text` **770 chaînes, 0 erreur** ; `make test` **1 687 vérifications, 0 échec**. Captures 1280×720 dans `docs/captures/` (menu, archétype, tutoriel, intro, récit, carte, combat, récompense, marché, repos, deck builder, forge, événement, choix final, fins, règles).

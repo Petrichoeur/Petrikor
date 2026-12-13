@@ -8,93 +8,97 @@ const START_HP := 50
 const START_FLOPS := 80
 const DECK_SIZE := 20
 
+## Decks de départ : 20 cartes (10 Modèles, 4 Améliorations, 6 Tactiques),
+## courbe de coût équilibrée, aucun exemplaire triple. Chaque starter illustre
+## la signature de sa famille : gros corps pour Dense, largeur et pioche pour
+## MoE, bouclier et contrôle pour Latent, burst et contre-jeu pour GOFAI.
 const STARTERS := {
 	"dense": [
-		"dense_model_vela_3b",
 		"dense_model_vela_3b",
 		"dense_model_vela_7b",
 		"dense_model_vela_7b",
 		"dense_model_kren_8_4_8b",
-		"dense_model_bastion_9b",
 		"dense_model_marteau_7b",
-		"dense_model_kren_8_4_36b_a4b",
-		"dense_model_kren_8_4_70b",
-		"dense_model_nestseek_v4_1_180b",
+		"dense_model_aurore_1_24b",
+		"dense_model_fonte_12b",
 		"dense_model_etau_26b",
+		"dense_model_kren_8_4_36b_a4b",
+		"dense_model_orion_405b",
 		"dense_upgrade_quantization_4bit",
 		"dense_upgrade_fine_tuning_supervise",
-		"dense_upgrade_distillation",
-		"dense_upgrade_blindage_lourd",
+		"dense_upgrade_fusion_de_noyaux",
+		"dense_upgrade_fusion_de_noyaux",
+		"dense_tactic_requete",
 		"dense_tactic_requete",
 		"dense_tactic_cache",
+		"dense_tactic_cache",
 		"dense_tactic_analyse",
-		"dense_tactic_rupture",
-		"dense_tactic_deflagration",
+		"dense_tactic_rafale",
 	],
 	"moe": [
 		"moe_model_quorum_32x2b",
 		"moe_model_quorum_32x2b",
 		"moe_model_essaim_8x1_5b",
 		"moe_model_essaim_8x1_5b",
-		"moe_model_kren_moe_8x8b",
-		"moe_model_choeur_16x3b",
 		"moe_model_essaim_8x3b",
-		"moe_model_relais_6x9b",
+		"moe_model_choeur_16x3b",
+		"moe_model_kren_moe_8x8b",
 		"moe_model_gate_12x5b",
-		"moe_model_portail_12x6b",
 		"moe_model_aurore_moe_8x7b",
+		"moe_model_essaim_8x3b",
+		"moe_upgrade_routage_top_2",
 		"moe_upgrade_routage_top_2",
 		"moe_upgrade_redistribution",
-		"moe_upgrade_routage_expert",
-		"moe_upgrade_jury_de_pairs",
-		"moe_tactic_requete_distribuee",
-		"moe_tactic_balayage",
+		"moe_upgrade_charge_d_experts",
+		"moe_tactic_surcharge",
+		"moe_tactic_surcharge",
+		"moe_tactic_recrutement",
 		"moe_tactic_division",
-		"moe_tactic_tribune",
-		"moe_tactic_triage",
+		"moe_tactic_fusion_d_experts",
+		"moe_tactic_balayage",
 	],
 	"latent": [
-		"latent_model_embeddeur_3b",
-		"latent_model_embeddeur_3b",
 		"latent_model_lueur_4b",
 		"latent_model_lueur_4b",
+		"latent_model_embeddeur_3b",
+		"latent_model_embeddeur_3b",
 		"latent_model_songe_v3_12b",
-		"latent_model_compresseur_12b",
+		"latent_model_songe_v3_12b",
 		"latent_model_reveur_v2_3_8b",
 		"latent_model_prisme_7b",
 		"latent_model_trame_11b",
-		"latent_model_veille_18b",
-		"latent_model_mirage_v1_3_13b",
+		"latent_model_compresseur_28b",
+		"latent_upgrade_cache_latent",
 		"latent_upgrade_cache_latent",
 		"latent_upgrade_compression_residuelle",
-		"latent_upgrade_distillation_latente",
 		"latent_upgrade_lora_onirique",
 		"latent_tactic_projection",
-		"latent_tactic_filtre",
-		"latent_tactic_interpolation",
+		"latent_tactic_projection",
+		"latent_tactic_brouillard",
+		"latent_tactic_echange_latent",
 		"latent_tactic_decodage",
-		"latent_tactic_onde",
+		"latent_tactic_songe_amer",
 	],
 	"gofai": [
+		"gofai_model_index_2b",
+		"gofai_model_index_2b",
+		"gofai_model_heuristique_3b",
+		"gofai_model_heuristique_3b",
+		"gofai_model_symbolique_v1_0_2b",
 		"gofai_model_arbre_pi_13b",
-		"gofai_model_procureur_9b",
-		"gofai_model_planificateur_17b",
-		"gofai_model_base_0_5b",
+		"gofai_model_arbre_pi_13b",
 		"gofai_model_sentinelle_3b",
-		"gofai_model_collecteur_12b",
-		"gofai_model_heuristique_3b",
-		"gofai_model_heuristique_3b",
-		"gofai_model_heuristique_3b",
+		"gofai_model_automate_11b",
+		"gofai_model_rempart_d_archive_65b",
 		"gofai_upgrade_fine_tuning_d_archive",
-		"gofai_upgrade_fine_tuning_d_archive",
-		"gofai_upgrade_inference_bornee",
-		"gofai_upgrade_preuve_formelle",
-		"gofai_upgrade_preuve_formelle",
 		"gofai_upgrade_protocole_statique",
-		"gofai_upgrade_protocole_statique",
+		"gofai_upgrade_preuve_formelle",
+		"gofai_upgrade_guardrail",
+		"gofai_tactic_plan",
+		"gofai_tactic_plan",
+		"gofai_tactic_contradiction",
 		"gofai_tactic_recusation",
 		"gofai_tactic_recusation",
-		"gofai_tactic_recursion",
 		"gofai_tactic_minimax",
 	],
 }
@@ -122,6 +126,9 @@ var route := "cohabitation"
 var awaiting_final_choice := false
 var completed := false
 var ending := ""
+## Performance metrics collected per act/transition (sync_pct, score, indices, etc.)
+## to compute the Auditor's RPG stats in Act V against Petrikor.
+var act_scores: Dictionary = {}
 
 func start_run(chosen_family: String, run_seed: int) -> void:
 	family = chosen_family if STARTERS.has(chosen_family) else "dense"
@@ -140,6 +147,7 @@ func start_run(chosen_family: String, run_seed: int) -> void:
 	awaiting_final_choice = false
 	completed = false
 	ending = ""
+	act_scores = {}
 	deck = STARTERS[family].duplicate()
 	collection = deck.duplicate()
 	map_data = MapGenerator.generate(act, rng)
@@ -198,7 +206,10 @@ func complete_node() -> void:
 	else:
 		reachable = node.get("next", []).duplicate()
 
-func apply_effects(effects: Dictionary) -> void:
+## Applies an event effect bundle. Returns the ids refused by the locked
+## archetype so the caller can surface the loss instead of a silent no-op.
+func apply_effects(effects: Dictionary) -> Array:
+	var refused_cards: Array = []
 	empreinte = clamp(empreinte + int(effects.get("empreinte", 0)), 0, 100)
 	emprise = clamp(emprise + int(effects.get("emprise", 0)), 0, 100)
 	if effects.has("hp"):
@@ -211,13 +222,17 @@ func apply_effects(effects: Dictionary) -> void:
 	flops = max(0, flops + int(effects.get("flops", 0)))
 	proofs = clamp(proofs + int(effects.get("proof", 0)), 0, 3)
 	for card_id in effects.get("add_cards", []):
-		add_card_to_collection(str(card_id))
+		var canonical := CardDB.canonical_id(str(card_id))
+		if not add_card_to_collection(canonical):
+			refused_cards.append(canonical)
+			push_warning("Carte %s refusée : hors de la famille %s de cette run." % [canonical, family])
 	if bool(effects.get("remove_random_card", false)) and collection.size() > 8:
 		var removed: String = str(collection[rng.range_int(0, collection.size() - 1)])
 		collection.erase(removed)
 		var deck_index := deck.find(removed)
 		if deck_index >= 0 and deck.size() > 8:
 			deck.remove_at(deck_index)
+	return refused_cards
 
 ## Acquired cards join the collection, never the active deck: the player then
 ## chooses whether to run them through the deck builder.
@@ -317,8 +332,10 @@ func family_card_pool(rare_allowed: bool = true) -> Array:
 		pool.append(str(card["id"]))
 	return pool
 
-## Offers three cards from the locked family (and neutral universals).
-func reward_cards(count: int, rare_allowed: bool = true) -> Array:
+## Offers cards from the locked family (and neutral universals). Elite and
+## boss rewards pass `guarantee_rare` so the rare card announced on the map
+## is always among the offers when the pool holds one.
+func reward_cards(count: int, rare_allowed: bool = true, guarantee_rare := false) -> Array:
 	var pool := family_card_pool(rare_allowed)
 	rng.shuffle(pool)
 	var picked: Array = []
@@ -333,7 +350,28 @@ func reward_cards(count: int, rare_allowed: bool = true) -> Array:
 			break
 		if not picked.has(card_id):
 			picked.append(card_id)
+	if guarantee_rare:
+		picked = _guarantee_rare_offer(picked, pool)
 	return picked
+
+## Swaps the last offer for a random rare when the picks contain none, so
+## elite and boss nodes never break their "carte rare" promise. Every family
+## pool holds at least seven rares, so the swap always succeeds in practice.
+func _guarantee_rare_offer(picked: Array, pool: Array) -> Array:
+	if picked.is_empty():
+		return picked
+	for card_id in picked:
+		if str(CardDB.get_card(str(card_id)).get("rarity", "common")) == "rare":
+			return picked
+	var rares: Array = []
+	for card_id in pool:
+		if not picked.has(card_id) and str(CardDB.get_card(str(card_id)).get("rarity", "common")) == "rare":
+			rares.append(str(card_id))
+	if rares.is_empty():
+		return picked
+	var result := picked.duplicate()
+	result[result.size() - 1] = str(rares[rng.range_int(0, rares.size() - 1)])
+	return result
 
 func random_event() -> Dictionary:
 	var pool := ContentDB.events_for(act)
@@ -344,10 +382,17 @@ func random_event() -> Dictionary:
 func random_enemy(tier: String) -> Dictionary:
 	var pool := ContentDB.enemies_for(act, tier)
 	if pool.is_empty():
+		# Contenu dormant : les actes sans pool retombent sur l'acte I,
+		# en conservant le palier (un nœud élite reste une élite).
+		pool = ContentDB.enemies_for(1, tier)
+	if pool.is_empty():
 		pool = ContentDB.enemies_for(1, "normal")
 	if pool.is_empty():
 		return {}
 	return rng.pick(pool)
+
+func record_act_score(stage_id: String, metrics: Dictionary) -> void:
+	act_scores[stage_id] = metrics.duplicate(true)
 
 func to_dict() -> Dictionary:
 	return {
@@ -359,7 +404,7 @@ func to_dict() -> Dictionary:
 		"act": act, "map": map_data, "current_node": current_node_id,
 		"reachable": reachable, "visited": visited, "deck": deck, "collection": collection,
 		"floor": floor_index, "route": route, "awaiting_final_choice": awaiting_final_choice,
-		"completed": completed, "ending": ending,
+		"completed": completed, "ending": ending, "act_scores": act_scores.duplicate(true),
 	}
 
 static func from_dict(data: Dictionary) -> RunState:
@@ -387,6 +432,8 @@ static func from_dict(data: Dictionary) -> RunState:
 	run.awaiting_final_choice = bool(data.get("awaiting_final_choice", false))
 	run.completed = bool(data.get("completed", false))
 	run.ending = str(data.get("ending", ""))
+	var saved_scores = data.get("act_scores", {})
+	run.act_scores = saved_scores.duplicate(true) if saved_scores is Dictionary else {}
 	return run
 
 static func _canonical_ids(raw_ids: Array) -> Array:

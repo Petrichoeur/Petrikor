@@ -26,7 +26,12 @@ func _ready() -> void:
 	var muted := bool(_settings.get("audio_muted", false))
 	Music.set_muted(muted)
 	Sfx.set_muted(muted)
-	_show_menu()
+	if OS.get_cmdline_user_args().has("--test-moe") or OS.get_cmdline_user_args().has("--moe"):
+		_show_moe_test()
+	elif get_tree().current_scene == self:
+		_show_launch_cinematic()
+	else:
+		_show_menu()
 
 func toggle_audio_muted() -> bool:
 	var muted := not bool(_settings.get("audio_muted", false))
@@ -34,6 +39,9 @@ func toggle_audio_muted() -> bool:
 	SaveManager.save_settings(_settings)
 	Music.set_muted(muted)
 	Sfx.set_muted(muted)
+	var current := get_child(0) if get_child_count() > 0 else null
+	if current is IntroVideoView:
+		current.set_muted(muted)
 	return muted
 
 func is_audio_muted() -> bool:
@@ -60,9 +68,11 @@ func _handle_back_request() -> void:
 			child.queue_free()
 			return
 	var current := get_child(0) if get_child_count() > 0 else null
-	if current is MenuView:
+	if current is IntroVideoView:
+		current.skip()
+	elif current is MenuView:
 		get_tree().quit()
-	elif current is ArchetypeView:
+	elif current is ArchetypeView or current is MotoTransitionView or current is MoeRhythmView:
 		_show_menu()
 	elif current is CombatView:
 		if current.has_method("handle_back_request") and current.call("handle_back_request"):
@@ -122,8 +132,17 @@ func _set_screen(view: Control) -> void:
 	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 # ---------------------------------------------------------------------------
-# Menu
+# Launch cinematic & menu
 # ---------------------------------------------------------------------------
+
+func _show_launch_cinematic() -> void:
+	run = null
+	combat = null
+	Music.stop(0.0)
+	var view := IntroVideoView.new()
+	view.setup()
+	view.finished.connect(_show_menu)
+	_set_screen(view)
 
 func _show_menu() -> void:
 	run = null
@@ -134,7 +153,36 @@ func _show_menu() -> void:
 	view.play_requested.connect(_show_archetypes)
 	view.continue_requested.connect(_continue_run)
 	view.rules_requested.connect(_show_tutorial)
+	view.moto_test_requested.connect(_show_moto_test)
+	view.moe_test_requested.connect(_show_moe_test)
 	view.quit_requested.connect(func(): get_tree().quit())
+	_set_screen(view)
+
+func _show_moto_test() -> void:
+	var view := MotoTransitionView.new()
+	view.setup(true)
+	view.finished.connect(func(_result: Dictionary): _show_menu())
+	_set_screen(view)
+
+func _show_moe_test() -> void:
+	Music.stop(0.0)
+	var view := MoeRhythmView.new()
+	view.setup(true, true)
+	view.finished.connect(func(_result: Dictionary): _show_menu())
+	_set_screen(view)
+
+## Reusable launcher for triggering the "Mixture of Experts" rhythm event from
+## Act II or any story encounter, persisting telemetry into RunState.
+func start_moe_event(on_done: Callable) -> void:
+	Music.stop(0.0)
+	var view := MoeRhythmView.new()
+	view.setup(false, true)
+	view.finished.connect(func(result: Dictionary):
+		if run != null:
+			run.record_act_score("moe_rhythm", result)
+			SaveManager.save_run(run)
+		on_done.call(result)
+	)
 	_set_screen(view)
 
 func _show_archetypes() -> void:
@@ -290,7 +338,7 @@ func _close_deck_builder() -> void:
 # ---------------------------------------------------------------------------
 
 func _start_combat(tier: String) -> void:
-	var enemy_data := _early_enemy(run.random_enemy(tier), tier)
+	var enemy_data := _act1_enemy(run.random_enemy(tier), tier)
 	if enemy_data.is_empty():
 		_finish_node()
 		return
@@ -309,27 +357,45 @@ func _start_combat(tier: String) -> void:
 	_set_screen(view)
 	_maybe_tutorial(view)
 
-## Act I opens with a short, readable fight and ramps up with the floor.
-## Acts II-III and the balance simulator use the raw enemy data.
-func _early_enemy(source: Dictionary, tier: String) -> Dictionary:
+## L'acte I est LE deckbuilder : la tension monte couche par couche sur toute
+## la carte. Les actes II-III (contenu dormant en attendant d'autres systèmes
+## de jeu) utilisent les données brutes.
+const ACT1_EARLY_POOL := ["drone_federation", "moderateur", "ver_donnees", "debranchee"]
+const ACT1_LATE_POOL := ["agent_autonome", "benchmarkeur"]
+const ACT1_SOFT_HP := { 2: 12, 3: 20, 4: 25, 5: 34, 6: 39 }
+const ACT1_SOFT_DAMAGE := { 2: 0.75, 3: 0.85, 4: 0.95, 5: 1.0, 6: 1.05 }
+
+func _act1_enemy(source: Dictionary, tier: String) -> Dictionary:
 	if source.is_empty():
 		return source
 	var enemy_data := source.duplicate(true)
 	if run == null or run.act != 1 or tier != "normal":
 		return enemy_data
-	# Combat 1: a dedicated, readable tutorial opponent. Low HP and only two
-	# light attacks, so every starter family closes it in 2-4 turns.
+	# Combat 1 : un opposant dédié et lisible, que chaque starter ferme
+	# en 2-4 tours.
 	if run.floor_index <= 1 and not ContentDB.enemy("drone_premier").is_empty():
 		return ContentDB.enemy("drone_premier").duplicate(true)
-	# Combats 2-6: the HP budget is set by the layer, not by the randomly
-	# picked enemy, so the ramp is monotone whatever the draw. Damage rises
-	# on the same layers. From layer 7 the normal act-I stats apply.
+	var enemy_id := str(enemy_data.get("id", ""))
+	# Couches 2-6 : la rampe douce. Le budget de PV est fixé par la couche,
+	# pas par l'ennemi tiré, pour une montée monotone quel que soit le hasard.
 	if run.floor_index <= 6:
-		var early_hp := { 2: 12, 3: 20, 4: 25, 5: 34, 6: 39 }
-		var early_damage := { 2: 0.75, 3: 0.85, 4: 0.95, 5: 1.0, 6: 1.05 }
 		var layer := clampi(run.floor_index, 2, 6)
-		enemy_data["hp"] = int(early_hp[layer])
-		_scale_damage(enemy_data.get("actions", []), float(early_damage[layer]))
+		enemy_data["hp"] = int(ACT1_SOFT_HP[layer])
+		_scale_damage(enemy_data.get("actions", []), float(ACT1_SOFT_DAMAGE[layer]))
+		return enemy_data
+	# Couches 7-9 : le pool des quartiers, pleine puissance. Les exécuteurs
+	# délégués n'apparaissent qu'ensuite.
+	if run.floor_index <= 9 and ACT1_LATE_POOL.has(enemy_id):
+		var pick: String = ACT1_EARLY_POOL[run.rng.range_int(0, ACT1_EARLY_POOL.size() - 1)]
+		var early := ContentDB.enemy(pick)
+		if not early.is_empty():
+			return _act1_enemy(early, tier)
+		return enemy_data
+	# Couches 13-14 : la pression avant le boss. PV et dégâts +10 %, annoncés
+	# honnêtement dans les textes d'actions.
+	if run.floor_index >= 13:
+		enemy_data["hp"] = int(roundf(float(enemy_data["hp"]) * 1.10))
+		_scale_damage(enemy_data.get("actions", []), 1.10)
 	return enemy_data
 
 func _scale_damage(actions: Array, scale: float) -> void:
@@ -426,7 +492,8 @@ func _on_combat_finished(won: bool) -> void:
 	if node_type == "boss":
 		run.proofs = min(3, run.proofs + 1)
 	var dialogue: Dictionary = _last_enemy_data.get("dialogue", {})
-	var cards := run.reward_cards(3, true)
+	# Les élites et le Gardien promettent une carte rare : l'offre la garantit.
+	var cards := run.reward_cards(3, true, node_type == "elite" or node_type == "boss")
 	var view := RewardView.new()
 	view.setup(cards, reward, str(dialogue.get("defeat", "")))
 	view.chosen.connect(_on_reward_chosen)
@@ -444,6 +511,7 @@ func _on_reward_skipped() -> void:
 func _after_node() -> void:
 	var node := run.current_node()
 	var was_boss := str(node.get("type", "")) == "boss"
+	var prev_act := run.act
 	if was_boss and run.act == 2 and not bool(_settings.get("act3_unlocked", false)):
 		_settings["act3_unlocked"] = true
 		SaveManager.save_settings(_settings)
@@ -454,11 +522,11 @@ func _after_node() -> void:
 		_show_final_choice()
 		return
 	if was_boss:
-		_show_act_transition()
+		_show_act_transition(prev_act)
 	else:
 		_show_map()
 
-func _show_act_transition() -> void:
+func _show_act_transition(prev_act: int = 0) -> void:
 	var act_data: Dictionary = _story.get("acts", {}).get(str(run.act), {})
 	var act_title := str(act_data.get("title", ""))
 	if run.act == 3:
@@ -467,11 +535,26 @@ func _show_act_transition() -> void:
 		if not variant.is_empty():
 			act_data = variant
 	var lines: Array = act_data.get("lines", [])
-	if lines.is_empty():
-		_show_map()
+	var after_moto := func() -> void:
+		if lines.is_empty():
+			_show_map()
+			return
+		Music.play("story", 1.2, -11.0)
+		_play_story(lines, func(): _show_map(), act_title)
+
+	# Strictly between Act I and Act II: playable rhythm motorcycle ride synced to "Chromes and Bones".
+	if (prev_act == 1 or prev_act == 0) and run.act == 2:
+		var moto := MotoTransitionView.new()
+		moto.setup(false)
+		moto.finished.connect(func(result: Dictionary):
+			run.record_act_score("moto_transition", result)
+			SaveManager.save_run(run)
+			after_moto.call()
+		)
+		_set_screen(moto)
 		return
-	Music.play("story", 1.2, -11.0)
-	_play_story(lines, func(): _show_map(), act_title)
+
+	after_moto.call()
 
 # ---------------------------------------------------------------------------
 # Events, shop, rest, forge
@@ -503,13 +586,19 @@ func _on_event_choice(index: int, event: Dictionary) -> void:
 	if bool(choice.get("upgrade_card", false)):
 		_open_upgrade_picker(func(): _show_event_result(event, choice))
 		return
-	run.apply_effects(choice.get("effects", {}))
+	var refused_cards: Array = run.apply_effects(choice.get("effects", {}))
 	SaveManager.save_run(run)
-	_show_event_result(event, choice)
+	_show_event_result(event, choice, refused_cards)
 
-func _show_event_result(event: Dictionary, choice: Dictionary) -> void:
+func _show_event_result(event: Dictionary, choice: Dictionary, refused_cards: Array = []) -> void:
+	var text := str(choice.get("result", ""))
+	if not refused_cards.is_empty():
+		var names: Array = []
+		for card_id in refused_cards:
+			names.append(str(CardDB.get_card(str(card_id)).get("name", str(card_id))))
+		text += "\n\n(Refusé : %s n'appartient pas à votre architecture.)" % " · ".join(PackedStringArray(names))
 	var view := DialogueView.new()
-	view.setup(str(event.get("title", "")), str(choice.get("result", "")), [{ "text": "Continuer" }], str(event.get("portrait", "")))
+	view.setup(str(event.get("title", "")), text, [{ "text": "Continuer" }], str(event.get("portrait", "")))
 	view.choice_selected.connect(func(_i: int): _finish_node())
 	_set_screen(view)
 
@@ -536,12 +625,24 @@ func _open_upgrade_picker(on_done: Callable) -> void:
 
 func _start_shop() -> void:
 	_shop_offers = []
-	for card_id in run.reward_cards(3, true):
+	# Le marché suit les revenus de la run : quatre offres dès l'acte II.
+	var offer_count := 3 if run.act == 1 else 4
+	for card_id in run.reward_cards(offer_count, true):
 		var data := CardDB.get_card(str(card_id))
-		var price := 90 if str(data.get("rarity", "common")) == "rare" else 55
+		var price := _shop_card_price(str(data.get("rarity", "common")) == "rare")
 		_shop_offers.append({ "kind": "card", "id": card_id, "price": price, "sold": false })
-	_shop_offers.append({ "kind": "heal", "id": "heal", "price": 40, "sold": false })
+	_shop_offers.append({ "kind": "heal", "id": "heal", "price": _shop_service_price(40), "sold": false })
+	_shop_offers.append({ "kind": "purge", "id": "purge", "price": _shop_service_price(70), "sold": false })
 	_show_shop()
+
+## Prix des cartes alignés sur les gains de combat : 55 (commune) / 90 (rare)
+## en acte I, puis +10 par acte comme les récompenses.
+func _shop_card_price(rare: bool) -> int:
+	return (90 if rare else 55) + 10 * (run.act - 1)
+
+## Les services du comptoir suivent la même rampe (+10 par acte).
+func _shop_service_price(base: int) -> int:
+	return base + 10 * (run.act - 1)
 
 func _show_shop() -> void:
 	var view := ShopView.new()
@@ -556,14 +657,45 @@ func _on_shop_buy(index: int) -> void:
 	var offer: Dictionary = _shop_offers[index]
 	if bool(offer.get("sold", false)) or run.flops < int(offer.get("price", 0)):
 		return
-	run.flops -= int(offer["price"])
-	offer["sold"] = true
 	match str(offer.get("kind", "")):
 		"card":
+			run.flops -= int(offer["price"])
+			offer["sold"] = true
 			run.add_card_to_collection(str(offer["id"]))
 			SaveManager.save_run(run)
+			_show_shop()
 		"heal":
+			run.flops -= int(offer["price"])
+			offer["sold"] = true
 			run.hp = min(run.max_hp, run.hp + 8)
+			_show_shop()
+		"purge":
+			_open_shop_purge(offer)
+		_:
+			_show_shop()
+
+## Retrait payant : le solde n'est débité qu'une fois la carte choisie, et
+## renoncer au sélecteur laisse l'offre et les FLOPs intacts.
+func _open_shop_purge(offer: Dictionary) -> void:
+	offer["sold"] = true
+	var view := DeckView.new()
+	view.setup(run, true)
+	view.card_selected.connect(_on_shop_purge_card.bind(offer))
+	view.closed.connect(func():
+		offer["sold"] = false
+		_show_shop()
+	)
+	_set_screen(view)
+
+func _on_shop_purge_card(card_id: String, offer: Dictionary) -> void:
+	var index := run.deck.find(card_id)
+	if index < 0 or run.deck.size() <= 8:
+		offer["sold"] = false
+		_show_shop()
+		return
+	run.flops -= int(offer["price"])
+	run.deck.remove_at(index)
+	SaveManager.save_run(run)
 	_show_shop()
 
 func _start_rest() -> void:

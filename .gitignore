@@ -9,3 +9,6 @@
 /tests/CardPreview.tscn
 /tests/card_preview.gd
 /tests/card_preview.gd.uid
+__pycache__/
+*.pyc
+/petrikor

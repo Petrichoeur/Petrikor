@@ -1,9 +1,10 @@
 class_name ShopView
 extends Control
 
-## Le marché de Sorel. Three large cards on dark supports, services kept
-## apart, a persistent balance and a single amber action colour. Prices,
-## consequences and refusal reasons stay legible without hovering.
+## Le marché de Sorel. Large cards on dark supports follow the offer count
+## (three in Act I, four afterwards), services kept apart, a persistent
+## balance and a single amber action colour. Prices, consequences and
+## refusal reasons stay legible without hovering.
 
 signal buy(index: int)
 signal leave
@@ -152,9 +153,10 @@ func _card_offer(index: int, number: int, offer: Dictionary) -> Control:
 	var card_inst := CardInstance.create(str(offer.get("id", "")))
 	var card_type := str(data.get("type", ""))
 	var rarity := str(data.get("rarity", "common"))
+	var display_size := _card_offer_size()
 
 	var stall := _flat_panel(UiTheme.SURFACE, UiTheme.LINE_SOFT, 10, 8)
-	stall.custom_minimum_size = Vector2(284, 0)
+	stall.custom_minimum_size = Vector2(display_size.x + 16, 0)
 	stall.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stall.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
@@ -172,12 +174,12 @@ func _card_offer(index: int, number: int, offer: Dictionary) -> Control:
 	column.add_child(head)
 
 	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(268, 300)
+	holder.custom_minimum_size = display_size
 	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	column.add_child(holder)
 
 	var view := CardView.new()
-	view.setup(card_inst, { "size": Vector2(268, 300), "full": true, "interactive": not sold })
+	view.setup(card_inst, { "size": display_size, "full": true, "interactive": not sold })
 	holder.add_child(view)
 
 	if sold:
@@ -201,7 +203,7 @@ func _card_offer(index: int, number: int, offer: Dictionary) -> Control:
 		stamp_style.content_margin_top = 8
 		stamp_style.content_margin_bottom = 8
 		stamp.add_theme_stylebox_override("panel", stamp_style)
-		stamp.custom_minimum_size = Vector2(268, 52)
+		stamp.custom_minimum_size = Vector2(display_size.x, 52)
 		stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var stamp_label := UiTheme.label("VENDU", 24, UiTheme.AMBER, "bold")
 		stamp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -287,6 +289,10 @@ func _service_offer(index: int, offer: Dictionary) -> Control:
 		unavailable = true
 		reason_text = "Intégrité déjà au maximum."
 		reason_color = UiTheme.TEXT_MUTED
+	elif kind == "purge" and _run.deck.size() <= 8:
+		unavailable = true
+		reason_text = "Deck déjà au minimum (8 cartes)."
+		reason_color = UiTheme.TEXT_MUTED
 	elif sold:
 		reason_text = "Déjà vendu."
 	elif missing > 0:
@@ -339,7 +345,14 @@ func _service_copy(kind: String, offer: Dictionary) -> Dictionary:
 				"detail": "Intégrité actuelle : %d / %d." % [_run.hp, _run.max_hp],
 				"icon": "stat_hp",
 			}
-		"remove", "remove_card", "purge":
+		"purge":
+			return {
+				"title": "Retrait de carte",
+				"effect": "Retire une carte de votre deck actif.",
+				"detail": "Deck : %d cartes · plancher 8." % _run.deck.size(),
+				"icon": "icon_discard",
+			}
+		"remove", "remove_card":
 			return {
 				"title": "Retrait de carte",
 				"effect": "Retire une carte de votre deck.",
@@ -384,6 +397,8 @@ func _on_buy_pressed(index: int, stall: Control) -> void:
 	if bool(offer.get("sold", false)) or _run.flops < price:
 		return
 	if str(offer.get("kind", "")) == "heal" and _run.hp >= _run.max_hp:
+		return
+	if str(offer.get("kind", "")) == "purge" and _run.deck.size() <= 8:
 		return
 
 	_purchase_locked = true
@@ -515,3 +530,13 @@ func _card_offer_count() -> int:
 		if str(offer.get("kind", "")) == "card":
 			count += 1
 	return count
+
+## Les présentoirs suivent le nombre d'offres : trois grandes cartes en acte I,
+## quatre plus compactes dès l'acte II, calculées sur la largeur disponible.
+func _card_offer_size() -> Vector2:
+	var count := maxi(1, _card_offer_count())
+	var viewport_width := UiTheme.viewport_size(self).x
+	var available := maxf(640.0, viewport_width - 48.0 - 336.0 - 18.0)
+	var stall_width := clampi(int((available - 10.0 * float(count - 1)) / float(count)), 212, 284)
+	var inner := stall_width - 16
+	return Vector2(inner, int(float(inner) * 300.0 / 268.0))

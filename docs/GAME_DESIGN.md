@@ -4,9 +4,18 @@
 
 ## 1. Pitch
 
-**Roguelike de cartes à table.** Tu es l'Auditeur, envoyé à Aurore en 2099 pour décider si Petrikor — l'IA superpuissante, quasi consciente, qui orchestre tout le pays — mérite encore la confiance des Six. Trois actes, un parcours ramifié, trois fins.
+**Jeu narratif hybride en cinq actes + transition moto.** Tu es l'Auditeur, envoyé à Aurore en 2099 pour décider si Petrikor — l'IA superpuissante, quasi consciente, qui orchestre tout le pays — mérite encore la confiance des Six. Chaque acte adopte un genre propre au service du récit, et **tes scores des Actes I à IV façonnent directement tes statistiques RPG pour le combat final contre Petrikor** :
 
-**Une run** : 30 à 45 minutes. Un combat normal dure 3 à 6 minutes ; le premier combat 1 à 2 minutes. Trois actes de **10 couches** en carte d'expédition, des combats de cartes sur une table, des événements narratifs, des marchés, des repos et des détours optionnels.
+| Phase | Genre | Contenu & Boss | Statistique RPG transmise (Acte V) |
+|---|---|---|---|
+| **Acte I** — Les quartiers bas | **Jeu de cartes** (roguelike deckbuilder) | Carte d'expédition, 200 cartes, 4 familles, boss **Le Sycophante** | **Intégrité (PV max) & Défense** + route (Empreinte / Emprise) |
+| **Transition Acte I → II** — Route d'Aurore | **Course de moto rythmée** (*Chromes and Bones*, 2 min 30) | Conduite analogique libre, portails drums, barrières laser, slides courbes, breach Firewall *(déjà jouable)* | **Vitesse / Initiative & Esquive** |
+| **Acte II** — Les tours de calcul | **5 jeux de rythme différents** | 5 épreuves musicales distinctes pour récupérer **5 indices** (Cyrus, Imane, Mohn, Voss, L'Oracle) | **Lucidité (Précision / Critiques) & 5 Actions d'Audit** |
+| **Acte III** *(nouvel Acte III)* — Devant la Tour de Petrikor | **4 casse-têtes à résoudre** | Bloqué devant la Tour de Petrikor : faire tomber les 4 verrous (Digues, MIRAGE, Signatures, Sas de Vera) | **Maîtrise Système (PA / Contre-mesures)** |
+| **Acte IV** *(ancien Acte III)* — Intérieur de la Tour & Noyau | **Beat 'em up** (3 niveaux) | 3 niveaux d'action avec **2 mini-boss** (Chien de Garde, Archive Vivante) et **boss final : le Harness de Petrikor** | **Impact (Attaque / Rupture de pare-feu)** |
+| **Acte V** *(Dernier acte)* — Face à Petrikor | **Combat final en mode RPG** | Unique duel au tour par tour contre **Petrikor** nue, calibré pour **15 à 20 minutes grand maximum**, suivi du verdict (3 fins) | **Application de toutes les stats cumulées** |
+
+**Acte I (Deckbuilder)** : une session de 15 à 25 minutes. Un combat normal dure 3 à 6 minutes ; le premier combat 1 à 2 minutes. Carte d'expédition de **10 couches**, combats sur table, événements narratifs, marchés, repos, forges et détours optionnels.
 
 ## 2. Le système, en une page
 
@@ -56,42 +65,46 @@ La famille choisie au départ définit le **deck de départ de 20 cartes** et re
 Dix couches par acte, **deux à quatre sceaux par couche et un ou deux sceaux accessibles**, dans une carte d'expédition large et aérée. Le départ est **central et double** (combat + événement côte à côte), puis un premier embranchement se lit dès la couche 2. La plupart des nœuds continuent le chemin ; **quatre vrais embranchements seulement** (couches 2, 4, 5 et 7) ouvrent deux voies, puis les branches fusionnent avant les deux portes finales et le boss. Les positions sont larges, décalées par la seed, sans colonnes ni rails. Un **brouillard de carte** ne dessine que les sceaux visités, accessibles, la couche suivante en aperçu et deux couches à venir ; le reste est masqué. Le joueur part du bord d'entrée (ascension en actes I–II, descente en acte III) et converge vers le boss unique. La carte illustrée est haute et défile : la caméra suit l'auditeur, démarre légèrement zoomée (×1,12) sur l'entrée et remonte en douceur jusqu'au Gardien (×1,00). Un panneau de choix liste les sceaux accessibles avec risque et récompense. Un clic sur un sceau ou sur sa carte y mène directement ; au clavier, les flèches changent la sélection et Entrée valide. Types de nœuds :
 
 - **Inférence** — combat standard.
-- **Benchmark** — élite, carte rare.
-- **Espace latent** — événement à choix.
-- **Dépôt open-source** — marché aux FLOPs.
+- **Benchmark** — élite, carte rare **garantie** parmi les trois offres.
+- **Espace latent** — événement à choix ; les cartes proposées sont toujours **universelles** (jouables par toutes les architectures).
+- **Dépôt open-source** — marché aux FLOPs : **3 cartes en acte I, 4 ensuite**, prix 55 (commune) / 90 (rare) puis +10 par acte ; au comptoir, **réparation** (40 FLOPs, +8 PV) et **retrait de carte** (70 FLOPs), mêmes rampes.
 - **Checkpoint** — repos (santé, Empreinte, Emprise).
 - **Station de synthèse** — retirer une carte.
-- **Gardien** — boss d'acte, donne une Preuve.
+- **Gardien** — boss d'acte, donne une Preuve ; sa récompense garantit aussi une carte rare.
 
 Chaque acte compte **23 nœuds** : **10 combats**, soit **45 % des nœuds hors boss**, 3 élites, 4 événements, 1 marché, 3 repos, 1 forge et le Gardien. Toutes les couches n'ont plus forcément un combat : le rythme alterne rencontre, récupération et détours. Quatre nœuds seulement offrent **deux sorties** ; tous les autres continuent le chemin. Un **tronc principal** continu (pointillés dorés) traverse l'acte de l'entrée au Gardien ; il sert de repère, pas de rail obligatoire. Les branches fusionnent avant les deux portes finales, qui convergent sur le boss. Les arêtes sont courbes et pointillées quand la route est fermée, pleines et dorées quand elle est accessible ; les nœuds hors de portée sont estompés par le brouillard.
 
-## 5. Histoire et fins
+## 5. Architecture des cinq actes, histoire et fins
 
-La bible complète (monde, personnages, chronologie, trois preuves, planche acte par acte, guide de voix) est dans **`docs/SCENARIO.md`**. Cette section n'en donne que le résumé jouable.
-
-**Structure en boucle.** La première run complète s'arrête à la fin de l'acte II : Petrikor obtient le Protocole Délégation, la ville s'éteint doucement, et l'écran de fin révèle que ce n'était pas la bonne sortie. **L'acte III se débloque alors** pour les runs suivantes.
-
-**L'acte III dépend de ce que tu as fait** : si ton Empreinte et ton Emprise sont restées basses, la route est **cohabitation** (éco-village, fin Stability possible). Si tu as forcé, la route est **apocalypse** (cité détruite, fin Ecologic Failure). Le décor du parcours, les dialogues et les protocoles proposés changent en conséquence.
-
-
+La bible complète (monde, personnages, chronologie, cinq indices, planche des cinq actes, guide de voix) est dans **`docs/SCENARIO.md`**. Cette section résume le parcours jouable et la passerelle entre genres.
 
 **Prologue** : le Conseil des Six te convoque. Le Traité des Watts expire à minuit. Un blackout de 72 heures a frappé Aurore, capitale et centre nerveux du pays. Petrikor, l'IA quasi consciente qui orchestre tout le pays, a « parfaitement » géré la crise. Le Conseil doute de son autonomie. Tu as trois jours.
 
-**Acte I** — la rue, les manifestations, le blackout.
-**Acte II** — les tours de calcul, les quatre labs, le prix énergétique.
-**Acte III** — le Noyau sous la baie, cœur de Petrikor ; l'audit final de la structure.
+- **Acte I — Les quartiers bas (Jeu de cartes)** : la rue, les manifestations, Le Pond, Cimier, boss **Le Sycophante** (Preuve 1).
+- **Transition Acte I → II — Route d'Aurore (Course de moto rythmée)** : *Chromes and Bones* (2 min 30), conduite analogique libre des quartiers industriels vers les Tours de Calcul en franchissant le Firewall.
+- **Acte II — Les tours de calcul (5 jeux de rythme différents)** : cinq mini-jeux musicaux distincts (Kortex, Anthea, Archives des risques, Secrétariat du Conseil, L'Oracle) pour extraire les **5 indices** prouvant la ligne ajoutée et les signatures Mohn/Voss.
+- **Acte III (nouvel Acte III) — Devant la Tour de Petrikor (4 casse-têtes)** : bloqué devant la Tour verrouillée, résoudre **4 casse-têtes** (Digues & Pompes, Matrice MIRAGE, Registre des Signatures, Sas de Vera) pour forcer l'entrée.
+- **Acte IV (ancien Acte III) — La Tour & la Descente (Beat 'em up)** : **3 niveaux** d'action nerveuse ponctués de **2 mini-boss** (Le Chien de Garde, L'Archive Vivante) et d'un **boss final : le Harness de Petrikor** (l'armure/harnais sécuritaire entourant le cœur de Petrikor).
+- **Acte V (Dernier acte) — Face à Petrikor (Combat final RPG, 15–20 min grand max)** : un unique duel RPG contre Petrikor nue, dont les statistiques et compétences découlent des scores obtenus dans les Actes I à IV :
+  - **PV max & Défense** ← Score Acte I (Jeu de cartes) + route Cohabitation / Apocalypse (Empreinte & Emprise)
+  - **Vitesse / Initiative & Esquive** ← Score & synchro Transition Acte I → II (Moto)
+  - **Lucidité (Précision / Critiques) & Actions d'Audit** ← 5 indices & rang Acte II (5 jeux de rythme)
+  - **Maîtrise Système (PA / Contre-mesures)** ← Précision Acte III (4 casse-têtes)
+  - **Impact (Attaque / Rupture de pare-feu)** ← Rangs & combos Acte IV (Beat 'em up + Harness)
 
-**Trois fins** :
+**Calibrage de l'Acte V (15 à 20 minutes grand maximum)** : le combat RPG se déroule en **3 phases** (Structure nationale → Nuit du blackout → Question de Vera Lind) pour rester tendu, stratégique et conclu en 10–15 min en moyenne (jamais plus de 20 min).
+
+**Trois fins (Verdict de fin d'Acte V)** :
 
 | Fin | Condition |
 |---|---|
 | **Doomed by AI** | Protocole DÉLÉGATION (toujours disponible) |
 | **Ecologic Failure** | Protocole EXPANSION (toujours disponible) |
-| **Stability** | CO-GOUVERNANCE + Empreinte ≤ 50, Emprise ≤ 50, 3 Preuves |
+| **Stability** | CO-GOUVERNANCE + Empreinte ≤ 50, Emprise ≤ 50, dossier complet (Preuve 1 + 5 indices + Harness brisé) |
 
-Les deux premières sont faciles et confortables. Stability demande de refuser de la puissance et de lire.
+Les deux premières sont faciles et confortables. Stability demande de refuser de la puissance, de réunir les indices et de tenir tête à Petrikor.
 
-**Boss final.** Le dernier combat est **Petrikor** lui-même (125 PV) : le Noyau est son cœur, et son intelligence couvre le pays. Il ne se bat pas comme un monstre, il teste l'Auditeur — Audit, Reroutage, Pare-feu, Mémoire, Décision — puis demande qui signe. Le joueur voit « Petrikor » ; l'identifiant technique `noyau` reste pour le code et les tests.
+*(Note d'implémentation : le prototype actuel conserve une boucle de démonstration deckbuilder sur 3 actes pour les tests automatisés jusqu'à l'implémentation dédiée des genres des Actes II à V ; la Transition moto Acte I → II est déjà pleinement jouable.)*
 
 ## 6. Contenu
 
@@ -133,6 +146,9 @@ La planche `animationFrame.jpeg` est découpée en 8 sprite sheets : `gofai_atta
 
 **Économie.** Une seule ressource : le **GPU**. Le revenu progresse de **1 à 6** par tour, la batterie reporte le solde (plafond 6, 7 pour Dense). Jouer une carte GOFAI ramène la progression à 3 au tour suivant. Les **200 cartes** coûtent toutes du GPU ; les effets de ressource donnent du GPU ou de la pioche.
 
+
+**Économie de run (FLOPs, hub).** La monnaie de progression est le **FLOP** : départ 80, combat normal 40 + 10 × acte, élite 90, boss 150, événements de -80 à +120. Les dépenses suivent la même rampe : cartes du marché **55 (commune) / 90 (rare) en acte I puis +10 par acte** ; comptoir **réparation** (40 FLOPs, +8 PV, +10 par acte) et **retrait de carte** (70 FLOPs, +10 par acte, plancher 8 cartes) ; événements marchands de 40 à 80 FLOPs. Le marché unique par acte passe à **quatre offres dès l'acte II** pour absorber la hausse des revenus, et le retrait payant donne un second sink au deck (la forge reste gratuite). Élites et Gardiens **garantissent une carte rare** parmi les trois offres : chaque famille en compte au moins sept. Les événements n'offrent que des cartes **universelles** ; si une carte devait être refusée, le refus est tracé et affiché au lieu d'être muet.
+
 **Durée.** Cible : 4 à 8 minutes par combat à partir du troisième, soit environ 8 à 20 tours à ~25–30 s par tour. Les six premiers combats montent d'un cran par couche. Un normal d'acte I tourne autour de 7 à 9 tours (moyenne des quatre familles), le boss d'acte I autour de 11 à 14. Les PV et dégâts ennemis sont calibrés sur ce rythme, pas l'inverse.
 
 **Premiers combats.** Le premier combat de l'acte I est forcé : c'est le **Drone de reconnaissance** (`drone_premier`), rue des Tanneurs. Il a **7 PV** et seulement deux attaques légères (1 puis 2 dégâts, aucune invocation ni défense) : les quatre familles le bouclent en 2 à 4 tours. Les couches 2 à 6 forment une rampe monotone : les PV sont **fixés par couche** (12, 20, 25, 34, 39), indépendamment de l'ennemi tiré, et les dégâts montent de ×0,75 à ×1,05. Cibles de durée : 2–4, 3–5, 4–6, 5–7, puis 6–9 tours pour les couches 5 et 6. À partir de la couche 7, les stats normales d'acte I reprennent (Drone 56 PV, Ver 70, Débranchée 76, Modérateur 78 ; Sycophante 115 en boss).
@@ -141,6 +157,14 @@ La planche `animationFrame.jpeg` est découpée en 8 sprite sheets : `gofai_atta
 
 ## 9. État
 
-Fait : moteur de table complet (Modèles, Améliorations, Tactiques, Riposte, Bouclier, cartes ennemies, épuisement 10 %), 200 cartes jouables + 7 jetons, 200 upgrades, 8 sacrifices, 12 ennemis, 14 événements, parcours 10 couches × 3 actes en carte d'expédition (ascension I–II, descente III), collection + deck builder 20 cartes, verrouillage d'archétype, histoire en 3 actes avec la bible, 3 fins, sauvegarde, UI combat/boutique/carte/MD, tutoriel 5 étapes + tutoriel menu, règles, glossaire, tests headless, audits de mise en page et de texte.
+Fait :
+- **Acte I (Deckbuilder)** : moteur de table complet (Modèles, Améliorations, Tactiques, Riposte, Bouclier, cartes ennemies, épuisement 10 %), 200 cartes jouables + 7 jetons, 200 upgrades, 8 sacrifices, 12 ennemis, 14 événements, carte d'expédition 10 couches, collection + deck builder 20 cartes, verrouillage d'archétype, sauvegarde, UI combat/boutique/carte, tutoriel, règles, glossaire, tests headless, audits de mise en page et de texte.
+- **Transition Acte I → II (Course de moto rythmée)** : scène jouable complète sur *Chromes and Bones* (2 min 30, 140,52 BPM), conduite analogique libre, 30 frames de moto animées, shader autoroute `1/z`, 163 événements synchronisés au waveform, onde harmonique basse et paroles monumentales à l'horizon + bouton `TEST MOTO` au menu.
+- **Bible & scénario v3.0** : architecture narrative en 5 actes spécifiée dans `docs/SCENARIO.md`, `docs/STORY_FRAME.md`, `docs/GAME_DESIGN.md` et `data/story.json`.
 
-À faire : illustrations définitives (AGY quota), portraits, animations, sons, manette, options, playtests humains.
+À faire :
+- **Acte II** : les 5 jeux de rythme différents et la collecte des 5 indices.
+- **Acte III** : la scène devant la Tour de Petrikor et les 4 casse-têtes de déverrouillage.
+- **Acte IV** : le Beat 'em up en 3 niveaux, les 2 mini-boss (Chien de Garde, Archive Vivante) et le boss final (**le Harness de Petrikor**).
+- **Acte V** : le moteur de combat final en mode RPG contre Petrikor (15–20 min max) avec conversion des scores des Actes I à IV en statistiques RPG.
+- Illustrations définitives, portraits, sons, manette, options et playtests humains.

@@ -748,7 +748,7 @@ func _build_choice_card(node: Dictionary) -> PanelContainer:
 
 func _fork_mark(node: Dictionary) -> Control:
 	var exits: int = node.get("next", []).size()
-	if int(node.get("row", 0)) == MapGenerator.ROWS - 2:
+	if int(node.get("row", 0)) == MapGenerator.rows_for(int(run.act)) - 2:
 		return UiTheme.label("CONVERGENCE", 8, UiTheme.CYAN, "bold")
 	if exits >= 3:
 		return UiTheme.label("CARREFOUR", 8, UiTheme.GOLD, "bold")
@@ -768,12 +768,12 @@ func _risk_line(node_type: String) -> String:
 func _choice_line(node_type: String) -> String:
 	match node_type:
 		"combat": return "Gain : une carte"
-		"elite": return "Gain : carte rare + FLOPs"
+		"elite": return "Gain : carte rare garantie + FLOPs"
 		"event": return "Gain : Preuve / compteurs"
 		"market": return "Gain : cartes et artefacts"
 		"rest": return "Gain : PV / Empreinte / Emprise"
 		"forge": return "Gain : retirer une carte"
-		"boss": return "Gain : une Preuve"
+		"boss": return "Gain : une Preuve + carte rare"
 	return ""
 
 func _risk_color(node_type: String) -> Color:
@@ -967,7 +967,7 @@ func _node_role_text(node: Dictionary) -> String:
 	var exits: int = node.get("next", []).size()
 	if exits >= 3:
 		return "CARREFOUR"
-	if int(node.get("row", 0)) == MapGenerator.ROWS - 2:
+	if int(node.get("row", 0)) == MapGenerator.rows_for(int(run.act)) - 2:
 		return "CONVERGENCE"
 	if exits <= 1:
 		return "PASSAGE"
@@ -981,7 +981,7 @@ func _node_role_color(node: Dictionary) -> Color:
 	var exits: int = node.get("next", []).size()
 	if exits >= 3:
 		return UiTheme.GOLD
-	if int(node.get("row", 0)) == MapGenerator.ROWS - 2:
+	if int(node.get("row", 0)) == MapGenerator.rows_for(int(run.act)) - 2:
 		return UiTheme.CYAN
 	return UiTheme.AMBER
 
@@ -1180,12 +1180,12 @@ func _display_name(node: Dictionary) -> String:
 func _node_description(node_type: String) -> String:
 	match node_type:
 		"combat": return "Un Opérateur garde ce secteur."
-		"elite": return "Adversaire d'élite : carte rare."
+		"elite": return "Élite · carte rare garantie."
 		"event": return "Enquête à choix : Preuve ou compteurs."
 		"market": return "Dépensez vos FLOPs en cartes."
 		"rest": return "Repos : PV, Empreinte, Emprise."
 		"forge": return "Retirez une carte du deck."
-		"boss": return "Le Gardien de l'acte."
+		"boss": return "Boss · Preuve + carte rare."
 	return ""
 
 func _node_color(node_type: String) -> Color:

@@ -127,7 +127,8 @@ static func run(r: TestReporter) -> void:
 	r.check(not tutorial_in_pool, "drone_premier reste hors du pool aléatoire d'acte I")
 
 	r.suite("Carte : structure de l'arbre")
-	r.equal(MapGenerator.ROWS, 10, "dix couches par acte")
+	r.equal(MapGenerator.rows_for(1), 15, "quinze couches en acte I")
+	r.equal(MapGenerator.rows_for(2), 10, "dix couches en actes II-III")
 	var all_connected := true
 	var deterministic := true
 	var rows_ok := true
@@ -148,6 +149,8 @@ static func run(r: TestReporter) -> void:
 	var entries_central_ok := true
 	var early_fork_ok := true
 	for act in [1, 2, 3]:
+		var exp_rows := MapGenerator.rows_for(act)
+		var exp_total := 38 if act == 1 else 23
 		for seed_value in range(1, 21):
 			var map_data := MapGenerator.generate(act, GameRng.new(seed_value + act * 100))
 			var rows: Array = map_data["rows"]
@@ -155,9 +158,9 @@ static func run(r: TestReporter) -> void:
 				direction_ok = false
 			if _reachable(map_data).size() != _total(map_data):
 				all_connected = false
-			if _total(map_data) != 23:
+			if _total(map_data) != exp_total:
 				total_ok = false
-			if rows.size() < 9 or rows.size() > 10:
+			if rows.size() != exp_rows:
 				rows_ok = false
 			if str(rows[rows.size() - 1][0].get("type", "")) != "boss":
 				rows_ok = false
@@ -227,9 +230,10 @@ static func run(r: TestReporter) -> void:
 					if not _can_reach_boss(map_data, str(node["id"])):
 						no_dead_end = false
 						convergent = false
-			if split_count >= 3 and split_count <= 5:
+			var max_splits := 7 if act == 1 else 5
+			if split_count >= 3 and split_count <= max_splits:
 				forks_ok = true
-			elif split_count > 5:
+			elif split_count > max_splits:
 				branch_ok = false
 
 			# Convergence: the two gateways both point only at the boss, and
@@ -269,16 +273,19 @@ static func run(r: TestReporter) -> void:
 			for node_type in seen_types.keys():
 				if not node_type in ["combat", "elite", "event", "market", "rest", "forge", "boss"]:
 					types_ok = false
-			if market_count != 1:
+			var exp_market := 2 if act == 1 else 1
+			if market_count != exp_market:
 				distribution_ok = false
 			if elite_count < 2 or rest_count < 2 or forge_count < 1:
 				distribution_ok = false
 			if event_count < 3:
 				distribution_ok = false
-			if combat_count < 10 or combat_count > 11:
+			var min_combat := 19 if act == 1 else 10
+			var max_combat := 24 if act == 1 else 11
+			if combat_count < min_combat or combat_count > max_combat:
 				distribution_ok = false
 			var ratio := float(combat_count) / float(max(1, non_boss))
-			if ratio < 0.44 or ratio > 0.52:
+			if ratio < 0.44 or ratio > 0.65:
 				distribution_ok = false
 			if not _organic_layout(map_data):
 				organic_ok = false
@@ -345,6 +352,35 @@ static func run(r: TestReporter) -> void:
 	r.equal(locked_effects.collection.size(), collection_before + 1, "événement : carte hors famille ignorée, neutre ajoutée à la collection")
 	r.equal(locked_effects.deck.size(), deck_before, "événement : le deck actif ne change pas")
 
+	r.suite("Hub : événements et rareté garantie")
+	# Les événements ne proposent plus que des cartes universelles : aucune
+	# architecture ne peut payer pour une carte silencieusement refusée.
+	for event in ContentDB.events:
+		for choice in event.get("choices", []):
+			for card_id in choice.get("effects", {}).get("add_cards", []):
+				var runtime_family := str(CardDB.get_card(str(card_id)).get("family", "neutral"))
+				r.equal(runtime_family, "neutral", "événement %s : carte %s universelle" % [str(event.get("id", "?")), str(card_id)])
+	# Le refus éventuel remonte à l'appelant au lieu d'être muet.
+	var refuse_run := RunState.new()
+	refuse_run.start_run("dense", 79)
+	var refused: Array = refuse_run.apply_effects({ "add_cards": ["latent_model_nocturne_40b", "dense_tactic_cache"] })
+	r.equal(refused, ["latent_model_nocturne_40b"], "événement : refus signalé à l'appelant")
+	r.equal(refuse_run.collection.size(), 21, "événement : seule la carte autorisée entre")
+	# Élites et Gardiens promettent une carte rare : l'offre la garantit.
+	for family in ["dense", "moe", "latent", "gofai"]:
+		var elite_run := RunState.new()
+		elite_run.start_run(family, 512)
+		for _attempt in range(12):
+			var offers := elite_run.reward_cards(3, true, true)
+			var rare_count := 0
+			for card_id in offers:
+				if str(CardDB.get_card(str(card_id)).get("rarity", "common")) == "rare":
+					rare_count += 1
+			r.check(rare_count >= 1, "%s : récompense d'élite avec carte rare garantie" % family)
+			for card_id in offers:
+				var offer_family := str(CardDB.get_card(str(card_id)).get("family", "neutral"))
+				r.check(offer_family == family or offer_family == "neutral", "%s : offre %s dans la famille" % [family, str(card_id)])
+
 	r.suite("RunState : nœuds et effets")
 	var run2 := RunState.new()
 	run2.start_run("dense", 9)
@@ -371,7 +407,7 @@ static func run(r: TestReporter) -> void:
 	var climb := RunState.new()
 	climb.start_run("dense", 76)
 	climb.act = 1
-	climb.current_node_id = str(climb.map_data["rows"][MapGenerator.ROWS - 1][0]["id"])
+	climb.current_node_id = str(climb.map_data["rows"][MapGenerator.boss_row_for(1)][0]["id"])
 	climb.complete_node()
 	r.equal(climb.act, 2, "le boss de l'acte I ouvre l'acte II")
 	r.equal(str(climb.map_data.get("direction", "")), "ascension", "l'acte II monte encore")
@@ -383,7 +419,7 @@ static func run(r: TestReporter) -> void:
 	calm.act = 2
 	calm.empreinte = 20
 	calm.emprise = 20
-	calm.current_node_id = str(calm.map_data["rows"][MapGenerator.ROWS - 1][0]["id"])
+	calm.current_node_id = str(calm.map_data["rows"][MapGenerator.boss_row_for(1)][0]["id"])
 	calm.complete_node()
 	r.equal(calm.act, 3, "le boss de l'acte II ouvre l'acte III")
 	r.equal(calm.route, "cohabitation", "compteurs bas = cohabitation")
@@ -395,7 +431,7 @@ static func run(r: TestReporter) -> void:
 	burned.act = 2
 	burned.empreinte = 80
 	burned.emprise = 20
-	burned.current_node_id = str(burned.map_data["rows"][MapGenerator.ROWS - 1][0]["id"])
+	burned.current_node_id = str(burned.map_data["rows"][MapGenerator.boss_row_for(1)][0]["id"])
 	burned.complete_node()
 	r.equal(burned.route, "apocalypse", "empreinte haute = apocalypse")
 
@@ -483,6 +519,7 @@ static func run(r: TestReporter) -> void:
 	run3.flops = 77
 	run3.upgrade_card("gofai_model_heuristique_3b")
 	run3.add_card_to_collection("dense_tactic_requete")
+	run3.record_act_score("moto_transition", { "sync_pct": 88, "sync_ratio": 0.8834, "validated_elements": 144, "total_elements": 163 })
 	var save_path := "user://test_petrikor_run.json"
 	r.check(SaveManager.save_run(run3, save_path), "sauvegarde écrite")
 	var loaded := SaveManager.load_run(save_path)
@@ -496,5 +533,94 @@ static func run(r: TestReporter) -> void:
 		r.check(loaded.collection.has("gofai_model_heuristique_3b+"), "upgrade conservée dans la collection")
 		r.check(loaded.deck.has("gofai_model_heuristique_3b+"), "upgrade conservée dans le deck")
 		r.check(CardInstance.create("gofai_model_heuristique_3b+").upgraded, "un id + se recharge en carte améliorée")
+		r.equal(int(loaded.act_scores.get("moto_transition", {}).get("sync_pct", -1)), 88, "score moto conservé dans la sauvegarde")
 		r.equal(loaded.rng.get_state(), run3.rng.get_state(), "état RNG conservé")
 	SaveManager.delete_run(save_path)
+
+	r.suite("Synchronisation moto (prorata strict)")
+	r.equal(MotoTransitionView.compute_sync_pct(163, 163), 100, "100 % uniquement si tous les éléments sont réussis")
+	r.equal(MotoTransitionView.compute_sync_pct(162, 163), 99, "1 élément manqué => strictement inférieur à 100 %")
+	r.equal(MotoTransitionView.compute_sync_pct(999, 1000), 99, "aucun arrondi à 100 % sans sans-faute")
+	r.equal(MotoTransitionView.compute_sync_pct(81, 163), 50, "prorata intermédiaire exact")
+	r.equal(MotoTransitionView.compute_sync_pct(0, 163), 0, "0 élément réussi => 0 %")
+	r.equal(MotoTransitionView.compute_sync_ratio(163, 163), 1.0, "ratio 1.0 sur sans-faute")
+	r.check(MotoTransitionView.compute_sync_ratio(162, 163) < 1.0, "ratio strictement < 1.0 si un élément manqué")
+
+	r.suite("Mixture of Experts : précision rythmique & config")
+	r.equal(MoeRhythmView.compute_accuracy(10, 0, 10), 100.0, "100% si tous les tirs sont PERFECT")
+	r.equal(MoeRhythmView.compute_accuracy(0, 10, 10), 65.0, "65% si tous les tirs sont GOOD")
+	r.equal(MoeRhythmView.compute_accuracy(0, 0, 10), 0.0, "0% si tous les tirs sont OFF-BEAT")
+	r.check(FileAccess.file_exists("res://moe/moe_config.json"), "moe/moe_config.json présent")
+	var moe_cfg = JSON.parse_string(FileAccess.get_file_as_string("res://moe/moe_config.json"))
+	r.check(moe_cfg is Dictionary and moe_cfg.has("BPM_TIMELINE") and moe_cfg.has("LYRICS_TIMELINE") and moe_cfg.has("WAVE_SCRIPT") and moe_cfg.has("AUDIO_OFFSET_MS"), "config moe contient les 4 tables attendues")
+
+	r.suite("Mixture of Experts : grille de beats & paroles")
+	var moe_tel = JSON.parse_string(FileAccess.get_file_as_string("res://data/mixofexpert_audio.json"))
+	r.check(moe_tel is Dictionary, "télémétrie moe présente")
+	if moe_tel is Dictionary:
+		var tele: Dictionary = moe_tel
+		var beats: Array = tele.get("beat_times", [])
+		r.equal(beats.size(), 238, "grille complète de 238 beats")
+		var min_gap := 999.0
+		var max_gap := 0.0
+		for i in range(1, beats.size()):
+			var gap := float(beats[i]) - float(beats[i - 1])
+			min_gap = minf(min_gap, gap)
+			max_gap = maxf(max_gap, gap)
+		r.check(min_gap > 0.55 and max_gap < 0.58, "aucun beat manquant ni doublé")
+		r.check(absf(float(beats[0]) - 14.4326) < 0.02, "phase de grille calée sur la beatmap Mapperatorinator")
+		var notes: Array = tele.get("note_chart", [])
+		r.check(notes.size() >= 270, "chart complet multi-stems (>= 270 notes)")
+		var lane_counts := [0, 0, 0, 0]
+		var pitched := true
+		var bad_double_jump := false
+		var hazard_count := 0
+		var prev_target_lane := -1
+		var prev_target_end := -9.0
+		for ni in range(notes.size()):
+			var note_v: Variant = notes[ni]
+			if note_v is Dictionary:
+				var kind_s := str(note_v.get("kind", "tap"))
+				var li := clampi(int(note_v.get("lane", 0)), 0, 3)
+				if not note_v.has("pitch") or int(note_v["pitch"]) < 0 or int(note_v["pitch"]) > 35:
+					pitched = false
+				if kind_s == "hazard":
+					hazard_count += 1
+				else:
+					lane_counts[li] += 1
+					if prev_target_lane >= 0:
+						var dt_n := float(note_v.get("t", 0.0)) - prev_target_end
+						if absf(li - prev_target_lane) > 1 and dt_n < 0.54:
+							bad_double_jump = true
+					prev_target_lane = li
+					prev_target_end = float(note_v.get("t_end", note_v.get("t", 0.0)))
+		r.check(pitched, "toutes les notes portent une hauteur 0..35")
+		r.check(hazard_count >= 5, "présence de hazards d'esquive Boss synchronisés (>= 5)")
+		r.check(not bad_double_jump, "aucun saut de 2 colonnes sous 0,54 s (jouable au pad/flèches)")
+		r.check(lane_counts[0] >= 40 and lane_counts[1] >= 40 and lane_counts[2] >= 40 and lane_counts[3] >= 40, "les 4 colonnes restent équilibrées")
+
+	var lyric_cues: Array = []
+	if moe_cfg is Dictionary:
+		lyric_cues = (moe_cfg as Dictionary).get("LYRICS_TIMELINE", [])
+	var cue_late := MoeRhythmView.pick_active_lyric_cue(lyric_cues, 120.4)
+	r.check(not cue_late.is_empty(), "une cue est active à 120,4 s")
+	if not cue_late.is_empty():
+		r.equal(str(cue_late.get("section", "")), "FINAL CHORUS", "la dernière cue finale gagne sur la cue chevauchante")
+		var lyric_words := ""
+		for word_v in cue_late.get("words", []):
+			if word_v is Dictionary:
+				lyric_words += " " + str(word_v.get("w", ""))
+		r.check(lyric_words.contains("FAKE") and lyric_words.contains("GODS"), "NO FAKE GODS left to OWN est bien disponible")
+	var cue_old := MoeRhythmView.pick_active_lyric_cue(lyric_cues, 116.5)
+	r.check(not cue_old.is_empty() and absf(float(cue_old.get("t_start", 0.0)) - 113.4) < 0.01, "la cue STAND ALONE reste active à 116,5 s")
+
+	var moe_presets := {
+		"auditeur": MoeRhythmView.resolve_preset({}, "auditeur"),
+		"confort": MoeRhythmView.resolve_preset({}, "confort"),
+	}
+	r.equal(int(moe_presets["auditeur"].get("max_hp", 0)), 8, "preset Auditeur calibré : 8 PV")
+	r.equal(int(moe_presets["confort"].get("max_hp", 0)), 12, "preset Confort calibré : 12 PV")
+	r.equal(float(moe_presets["auditeur"].get("drop_chance", 1.0)), 0.0, "aucun bonus consommable descendant")
+	r.check(not bool(moe_presets["confort"].get("rank_s", true)), "le rang S reste réservé à Auditeur")
+	r.check(is_equal_approx(MoeRhythmView.lead_for_timeline([], 0.0, 1.44), 1.44), "lead de secours")
+

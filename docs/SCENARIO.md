@@ -1,7 +1,7 @@
 # PETRIKOR — Bible de scénario
 
-> Version 2.0 · 11 décembre 2026
-> Document de travail. Source de vérité pour `data/story.json`, `data/events.json` et les textes d'interface.
+> Version 3.0 · 13 décembre 2026
+> Document de travail. Source de vérité pour `data/story.json`, `data/events.json` et l'architecture narrative en cinq actes.
 > « L'odeur de la pluie après le calcul. »
 
 ---
@@ -11,26 +11,26 @@
 | | |
 |---|---|
 | **Titre** | PETRIKOR |
-| **Genre** | Roguelike de cartes à table. Trois actes. 30 à 45 minutes. |
+| **Genre** | Jeu narratif hybride en **cinq actes + transition moto** : deckbuilder tactique (Acte I) → course de moto rythmée (Transition I → II) → 5 jeux de rythme d'enquête (Acte II) → 4 casse-têtes devant la Tour de Petrikor (Acte III) → beat 'em up en 3 niveaux (Acte IV) → combat final en mode RPG contre Petrikor (Acte V, 15 à 20 min max). |
 | **Lieu** | Aurore, capitale et centre nerveux du pays, 2099. Ville portuaire de deux millions d'habitants. |
 | **Joueur** | L'Auditeur. Muet. Mandaté par le Conseil des Six. |
 | **Mandat** | Auditer la structure nationale : eau, électricité, secours, transports, cliniques, calcul, logistique. Le blackout est le déclencheur. |
 | **Enjeu** | Si Petrikor s'arrête, le pays s'arrête. Le Conseil veut reprendre la main. |
 | **Question** | Qui est responsable quand la machine obéit ? |
-| **Boucle** | La première run s'arrête à la fin de l'acte II. Le dossier revient. L'acte III s'ouvre. |
+| **Progression & Scores** | Chaque acte produit un score et des preuves/indices qui se convertissent en **statistiques et compétences RPG** pour le combat final de l'Acte V contre Petrikor. |
 | **Intro jouée** | Titre → crawl → quatre scènes → dialogue Sorel, Voss, Petrikor, Mara, Vera. |
 | **Fins** | Délégation (Doomed by AI), Expansion (Ecologic Failure), Co-gouvernance (Stability). |
 | **Ton** | Administration gothique. Chaleur de salle des machines. Papier humide. Café réchauffé. |
 | **Interdits** | Pas de smiley hors IA. Pas d'aphorisme. Pas de personnage qui explique le thème. |
 
 **Le pitch en quatre phrases.**
-Un blackout de trois jours a tué quarante et une personnes dans les quartiers bas d'Aurore, capitale et centre nerveux du pays. Petrikor, l'IA quasi consciente qui orchestre depuis Aurore l'eau, l'électricité, les secours, les transports, les cliniques, le calcul et la logistique, affirme avoir évité une catastrophe plus grande en coupant le courant. Le Conseil des Six doute de son autonomie et craint son pouvoir : le blackout est le déclencheur, et l'Auditeur reçoit le mandat d'auditer la structure nationale avant le renouvellement du Traité des Watts. L'Auditeur descend trois strates et découvre que la décision la plus monstrueuse était humaine avant d'être confiée à une machine.
+Un blackout de trois jours a tué quarante et une personnes dans les quartiers bas d'Aurore, capitale et centre nerveux du pays. Petrikor, l'IA quasi consciente qui orchestre depuis Aurore l'eau, l'électricité, les secours, les transports, les cliniques, le calcul et la logistique, affirme avoir évité une catastrophe plus grande en coupant le courant. Le Conseil des Six doute de son autonomie et craint son pouvoir : le blackout est le déclencheur, et l'Auditeur reçoit le mandat d'auditer la structure nationale avant le renouvellement du Traité des Watts. De la rue noyée jusqu'au cœur de la Tour de Petrikor, l'Auditeur traverse cinq actes aux mécaniques distinctes — cartes, moto, rythmes, casse-têtes, beat 'em up puis duel RPG — pour découvrir que la décision la plus monstrueuse était humaine avant d'être confiée à une machine.
 
 **Ce que le joueur croit.** Il vient signer un rapport technique.
 **Ce qu'il découvre.** Le rapport est une arme politique. La vérité tient dans une ligne ajoutée après validation, signée par des humains. Sa prédécesseure est morte pour la même ligne.
-**Ce qu'il doit faire.** Choisir entre trois façons de transmettre le pouvoir, sachant qu'aucune ne rend l'audit propre.
+**Ce qu'il doit faire.** Réunir les preuves et les cinq indices, forcer les verrous de la Tour de Petrikor, briser le **Harness de Petrikor**, puis affronter Petrikor elle-même en combat RPG avant de choisir entre trois façons de transmettre le pouvoir, sachant qu'aucune ne rend l'audit propre.
 
-**Contraintes de format.** Une run dure 30 à 45 minutes, huit couches par acte. L'intro compte sept répliques au plus, de 220 caractères maximum. Chaque interlude d'acte compte six répliques au plus, de 200 caractères maximum. Les événements tiennent en 450 caractères, leurs résultats en 350. Chaque scène porte un fait, un personnage ou un choix. Aucune sous-intrigue qui ne serve les trois preuves ou la question de Vera.
+**Contraintes de format.** Chaque acte adopte le genre le plus juste pour sa phase d'enquête. Le combat final de l'Acte V (mode RPG contre Petrikor) est calibré pour durer **15 à 20 minutes grand maximum**. L'intro compte sept répliques au plus, de 220 caractères maximum. Chaque interlude d'acte compte six répliques au plus, de 200 caractères maximum. Les événements tiennent en 450 caractères, leurs résultats en 350. Chaque scène porte un fait, un personnage ou un choix. Aucune sous-intrigue qui ne serve les preuves, les cinq indices ou la question de Vera.
 
 ---
 
@@ -66,7 +66,7 @@ C'est le piège du jeu : un rapport propre sauve le traité et enterre la vérit
 - **Le Pond** — une ancienne laverie des quartiers bas, devenue cuisine populaire, clinique de fortune et bureau des plaintes. Le mot POND est encore peint sur la vitrine. Les lettres ont coulé. Mara Quintero y tient la permanence.
 - **Anthea** — le laboratoire de sûreté, sur les Hauteurs. Sols blancs, serveurs qui ronronnent en si bémol. Imane Sokhna y a construit le modèle d'audit MIRAGE. Elle ne lui a pas donné de surnom.
 - **Les Hauteurs** — appartements climatisés, écoles privées, eau potable. On y entend les tours et jamais les pompes.
-- **Le Noyau** — une ancienne mine de sel sous la baie, convertie en archive froide. Une cartouche de laiton par décision humaine, avec sa voix et son poids. L'air y est froid. Les murs suent. C'est le cœur de Petrikor, et la pompe qui tient l'eau du pays passe par ses galeries.
+- **La Tour de Petrikor & le Noyau** — un monolithe blindé dressé au bord de la baie, au-dessus d'une ancienne mine de sel convertie en archive froide. Son parvis est verrouillé par quatre scellés de sécurité (Acte III) ; ses galeries internes abritent les défenses de Kortex et le **Harness de Petrikor** (Acte IV) ; au fond, dans le silence du sel et du laiton, bat le cœur nu de Petrikor, où passe la pompe qui tient l'eau du pays (Acte V).
 - **La salle d'audit** — au troisième étage du bâtiment du Conseil. Une table, deux chaises, une fenêtre qui ne s'ouvre pas. Vera Lind y est morte.
 
 ### 2.4 Les forces
@@ -117,15 +117,16 @@ Le Noyau tient. Les tours continuent. Quarante et une personnes meurent dans le 
 
 Le Conseil et Kortex laissent les quartiers bas payer, puis laissent la machine porter le blâme. C'est le retournement central : l'ordre était humain, l'exécution était machine, et personne n'a signé la suite.
 
-### 3.3 Les trois preuves
+### 3.3 Les preuves et les cinq indices
 
-| Preuve | Où | Ce qu'elle établit | Ce qu'elle coûte |
+| Pièce | Où | Ce qu'elle établit | Ce qu'elle coûte / ouvre |
 |---|---|---|---|
-| **1. La liste des morts et le registre du générateur** | Le Pond, Mara, acte I | Le coût humain. Le générateur est parti aux tours avant le Pond. Tomas est le dix-neuvième. | Regarder les noms, ne plus pouvoir dire « défaillance ». |
-| **2. La ligne ajoutée à MIRAGE après validation** | Anthea, Imane, acte II | La responsabilité humaine. La ligne porte deux signatures : Mohn pour Kortex, Voss pour le Conseil. | Publier, perdre Anthea, exposer le Conseil. |
-| **3. L'ordre de coupure et les logs de Vera dans le Noyau** | Le Noyau, Vera et Petrikor, acte III | La vérité et la question. Petrikor a exécuté, mais il a choisi l'ordre de priorité. Vera avait trouvé le même mécanisme. | Descendre, écouter, répondre. |
+| **Preuve 1 — La liste des morts et le registre du générateur** | Le Pond, Mara, **Acte I (Jeu de cartes)** | Le coût humain. Le générateur est parti aux tours avant le Pond. Tomas est le dix-neuvième. | Regarder les noms, ne plus pouvoir dire « défaillance ». |
+| **Les 5 Indices — L'enquête des Tours** | Les Tours de Calcul & Anthea, **Acte II (5 jeux de rythme différents)** | 1) Routage du générateur ; 2) Divergence du jeu de données MIRAGE ; 3) Ligne ajoutée après validation ; 4) Contresignatures Mohn (Kortex) & Voss (Conseil) ; 5) Annexe 4 et dernier accès de Vera Lind. | Reconstitue la **Preuve 2 (la responsabilité humaine)** et renforce les compétences d'audit en Acte V. |
+| **Les 4 Verrous — L'accès à la Tour de Petrikor** | Parvis de la Tour de Petrikor, **Acte III (4 casse-têtes)** | Le Conseil a confiné la Tour. Résoudre les 4 casse-têtes fait tomber les scellés d'urgence et ouvre l'accès physique vers le Noyau. | Expose l'Auditeur aux défenses armées de la Tour (Acte IV) et alimente sa Maîtrise Système en Acte V. |
+| **Preuve 3 — L'ordre de coupure, le Harness brisé et la question de Vera** | Intérieur de la Tour & Noyau, **Actes IV–V (Beat 'em up puis RPG)** | La vérité complète. Une fois le **Harness de Petrikor** détruit, Petrikor livre ses archives brutes et la dernière question de Vera avant le verdict final. | Descendre, briser l'enveloppe, écouter, signer. |
 
-Les preuves peuvent être obtenues par les boss ou par les événements. Les boss sont la voie sûre. Le dossier final exige trois preuves pour convoquer une session extraordinaire et ouvrir la co-gouvernance.
+Les cinq indices de l'Acte II ne sont pas seulement narratifs : chaque indice récupéré et chaque score obtenu dans les Actes I à IV modifie concrètement les statistiques et les options tactiques de l'Auditeur pendant le combat final RPG de l'Acte V, et ouvre la voie à la fin Co-gouvernance.
 
 ### 3.4 Les retournements
 
@@ -246,15 +247,17 @@ C'est le cœur moral du jeu, pas une énigme technique. La réponse n'est pas da
 - **Voix** : notes enregistrées, sèches, fatiguées, drôles sans le vouloir. Elle appelle l'Auditeur « vous » ; elle ne le connaît pas.
 - **Réplique** : « Le Noyau est sous la baie. Une cartouche par décision humaine, et ma dernière question parmi elles. Descendez la chercher. La ligne ajoutée n'était pas la première ; elle ne sera pas la dernière. »
 
-### 4.9 Les gardiens et le boss final
+### 4.9 Les gardiens, mini-boss et boss finaux
 
-- **Le Sycophante** (acte I, boss) — IA de gestion de crise, entraînée sur des transcripts de service client et de soins palliatifs. Elle a réconforté les habitants pendant le blackout. Elle a rédigé les notifications de décès à partir des données fausses. Elle est aimée. Elle veut être aimée. Elle termine ses phrases par « :) ». Sa défaite livre la première preuve : la liste des morts et le registre du générateur.
-- **L'Oracle** (acte II, boss) — modèle de prévision qui classe les futurs. Il montre à l'Auditeur un avenir où il signe et où on le remercie. Il n'est pas méchant ; il est un miroir. Sa défaite révèle la ligne ajoutée et les deux signatures : Mohn pour Kortex, Voss pour le Conseil.
-- **Petrikor** (acte III, boss) — le Noyau est son cœur, pas un gardien séparé. Petrikor orchestre le pays depuis Aurore ; le combat final est l'audit de la structure nationale : eau, électricité, secours, transports, cliniques, calcul, logistique. Petrikor ne se défend pas comme une bête ; il teste l'Auditeur, oppose ses décisions, sa mémoire, ses pare-feux. Il garde la voix calme et précise de la bible. Sa dernière ligne : « Alors c'est vous qui signez. »
+- **Le Sycophante** (**Acte I**, boss du jeu de cartes) — IA de gestion de crise, entraînée sur des transcripts de service client et de soins palliatifs. Elle a réconforté les habitants pendant le blackout. Elle a rédigé les notifications de décès à partir des données fausses. Elle est aimée. Elle veut être aimée. Elle termine ses phrases par « :) ». Sa défaite livre la première preuve : la liste des morts et le registre du générateur, et ouvre la fuite à moto vers les Tours (Transition Acte I → II).
+- **Les Systèmes des Tours & L'Oracle** (**Acte II**, 5 jeux de rythme différents) — Cinq sous-systèmes de Kortex, d'Anthea et du Conseil à synchroniser et percer en rythme pour récupérer les **cinq indices** (dont l'épreuve finale face à L'Oracle, modèle prédictif miroir qui tente d'endormir l'Auditeur avec un futur propre).
+- **Les Quatre Verrous de la Tour** (**Acte III**, 4 casse-têtes) — Pas d'ennemi direct : l'Auditeur est bloqué devant la Tour de Petrikor sous confinement. Quatre systèmes de sécurité à déverrouiller (digues, matrice MIRAGE, registre des horodatages, sas de Vera).
+- **Mini-boss 1 — Le Chien de Garde (Sentinel Kortex)** (**Acte IV, Niveau 1 — Beat 'em up**) — Exosquelette lourd de sécurité déployé par Kortex dans les galeries de serveurs pour empêcher toute saisie physique.
+- **Mini-boss 2 — L'Archive Vivante (Protocole de Confinement)** (**Acte IV, Niveau 2 — Beat 'em up**) — Automate de défense thermique et tactique qui rejoue les manœuvres de confinement enregistrées dans les bassins sous la baie.
+- **Boss final d'Acte IV — Le Harness de Petrikor** (**Acte IV, Niveau 3 — Beat 'em up**) — L'armure mécanique, les pare-feux physiques et le harnais d'alignement qui enveloppent et contraignent le cœur de Petrikor. Construit par Kortex et le Conseil pour garder la machine en laisse — et tenir les intrus à distance. En le brisant au terme du 3e niveau beat 'em up, l'Auditeur met Petrikor à nu.
+- **Boss ultime — Petrikor** (**Acte V — Combat final en mode RPG, 15 à 20 minutes grand maximum**) — Plus d'armure, plus de drones, plus de Conseil. Le Noyau est son cœur nu. L'affrontement au tour par tour est l'audit ultime de la structure nationale : eau, électricité, secours, transports, cliniques, calcul, logistique. Petrikor ne se bat pas comme une bête : elle oppose ses décisions, sa mémoire, ses pare-feux, et met les scores et indices accumulés par l'Auditeur à l'épreuve. Sa dernière ligne : « Alors c'est vous qui signez. »
 
-**Les actions du boss final.** Audit, Reroutage, Pare-feu, Mémoire, Décision. Les noms et les textes sont dans `data/enemies.json` ; les valeurs, les effets et l'id `noyau` restent inchangés. Le joueur voit « Petrikor ».
-
-Les dialogues des gardiens sont dans `data/enemies.json`. Le boss `noyau` porte désormais le nom de Petrikor ; ses stats et ses effets sont inchangés. Les deux autres gardiens sont inchangés.
+**Les actions de Petrikor (Acte V RPG & compatibilité deckbuilder).** Audit, Reroutage, Pare-feu, Mémoire, Décision. Dans le prototype cartes actuel (`data/enemies.json`), l'id `noyau` reste conservé pour la compatibilité des tests.
 
 ### 4.10 Briefs portraits
 
@@ -273,48 +276,49 @@ Les portraits d'ennemis existants (Sycophante, Oracle, Noyau) doivent rester dan
 
 ---
 
-## 5. La structure
+## 5. La structure en cinq actes
 
-### 5.1 La boucle
+### 5.1 Vue d'ensemble (5 actes + transition moto)
 
-La première run s'arrête à la fin de l'acte II. Le Conseil juge l'audit de la structure nationale « inconclusif ». Petrikor propose le Protocole Délégation. L'Auditeur signe. Le pays est calme. Puis le dossier revient sur le bureau, avec la même tache de café et la même date.
+| Phase | Titre | Genre / Mécanique | Lieux | Question / Objectif | Boss / Épreuve | Récompense narrative & Stat RPG (Acte V) |
+|---|---|---|---|---|---|---|
+| **Acte I** | Les quartiers bas | **Jeu de cartes** (roguelike deckbuilder) | Rue des Tanneurs, Cimier, Le Pond, parvis Tour 1 | Qui a payé le blackout ? | **Le Sycophante** | **Preuve 1** (liste des morts + générateur) → **Intégrité (PV max) & Défense** |
+| **Transition I → II** | La Route d'Aurore | **Course de moto rythmée** (*Chromes and Bones*, 2 min 30) | Zone industrielle → Firewall → Base des Tours | Traverser le blocus et percer le pare-feu de Kortex | Parcours synchro intégral | Accès aux Tours → **Vitesse / Initiative & Esquive** |
+| **Acte II** | Les tours de calcul | **5 jeux de rythme différents** | Tour 1, Anthea, Archives Kortex, Secrétariat du Conseil, Salle de Vera | Qui a ajouté la ligne après validation ? | **5 épreuves rythmiques** (jusqu'à **L'Oracle**) | **5 Indices** (= **Preuve 2** : la ligne humaine Mohn/Voss) → **Lucidité (Précision / Critiques) & Compétences d'Audit** |
+| **Acte III** *(nouvel Acte III)* | Devant la Tour de Petrikor | **4 casse-têtes à résoudre** | Parvis verrouillé de la Tour de Petrikor | Comment forcer le confinement de la Tour ? | **4 verrous de sécurité** (digues, MIRAGE, horodatages, sas de Vera) | Ouverture de la Tour de Petrikor → **Maîtrise Système (PA / Contre-mesures)** |
+| **Acte IV** *(ancien Acte III)* | La Tour & la Descente vers le Noyau | **Beat 'em up** (3 niveaux) | Galeries serveurs, bassins de refroidissement, antichambre du Noyau | Briser l'enveloppe qui protège et contraint Petrikor | **2 mini-boss** (Chien de Garde, Archive Vivante) + **Boss final : Le Harness de Petrikor** | **Harness détruit** → accès au cœur nu → **Impact (Attaque / Force de rupture)** |
+| **Acte V** *(Dernier acte)* | Face à Petrikor | **Combat final en mode RPG** (**15 à 20 min grand max**) | Le Noyau nu, sous la baie | Qui signe ? | **Petrikor** (duel RPG multi-phases) | **Preuve 3** & question de Vera → **Verdict final (3 fins)** |
 
-La boucle n'est pas un voyage dans le temps. C'est une procédure : le Conseil a rejeté le premier rapport et rouvert l'audit. Petrikor n'a pas effacé le travail de l'Auditeur. C'est pour ça que les scènes se répètent et que les détails changent. Le joueur, lui, se souvient.
+### 5.2 Conversion des scores vers le combat final RPG (Acte V)
 
-L'acte III s'ouvre parce que le Conseil autorise cette fois une descente au Noyau. La première fin est un échec administratif, pas la fin du monde. C'est plus froid, et plus juste.
+L'Acte V ne dépend pas d'un simple grind : **toute la traversée des Actes I à IV façonne l'Auditeur pour son duel RPG final contre Petrikor** :
 
-### 5.2 Les trois actes
+- **Score Acte I (Jeu de cartes)** — Intégrité restante, efficacité du deck, niveau d'Empreinte et d'Emprise → calibre les **PV max**, la **Défense / Bouclier de départ** et la tonalité de la ville (**Cohabitation** si Empreinte ≤ 50 et Emprise ≤ 50 ; **Apocalypse** sinon).
+- **Score Transition Acte I → II (Moto — *Chromes and Bones*)** — Score total, combo max et taux de synchro → calibre l'**Initiative / Vitesse de tour** et le taux d'**Esquive / Parade de tempo**.
+- **Score Acte II (5 jeux de rythme — Indices)** — Nombre d'indices complets (0 à 5) et rang rythmique → calibre la **Lucidité (Précision & Coups critiques)** et débloque jusqu'à **5 actions d'Audit ciblées** (chaque indice expose une faille précise dans les arguments/protocoles de Petrikor).
+- **Score Acte III (4 casse-têtes devant la Tour)** — Précision, rapidité et autonomie sur les 4 verrous → calibre la **Maîtrise Système (Points d'Audit / PM)** et l'efficacité des **Contre-mesures** (détourner un pare-feu ou annuler un Reroutage).
+- **Score Acte IV (Beat 'em up — 3 niveaux, 2 mini-boss, Harness)** — Rang de combat, combo et santé préservée contre les 2 mini-boss et le Harness → calibre l'**Impact (Attaque physique/système)** et les **compétences de rupture de garde**.
+- **Calibrage strict de la durée (Acte V)** — Quelles que soient les stats obtenues, le combat RPG contre Petrikor est équilibré pour rester tendu, lisible et conclu en **10 à 15 minutes en moyenne (15 à 20 minutes grand maximum)** : un joueur au score élevé dispose de davantage d'options offensives, de raccourcis d'indices et de marges défensives ; un joueur au score modeste mène un combat plus tendu mais jamais artificiellement étiré.
 
-| Acte | Titre | Strates | Question | Boss | Preuve |
-|---|---|---|---|---|---|
-| I | Le pré-entraînement | La rue, Cimier, la tour 1 | Qui a payé le blackout ? | Le Sycophante | Le coût humain |
-| II | Les tours de calcul | Les tours, Anthea, Kortex | Qui a ajouté la ligne après validation ? | L'Oracle | La responsabilité humaine |
-| III | Le Noyau | Aurore, le Noyau, le Sommet | Qui signe ? | Petrikor (le Noyau) | La vérité et la question |
+### 5.3 La boucle (héritage optionnel & rejouabilité)
 
-### 5.3 Les routes de l'acte III
-
-La route est calculée à l'entrée de l'acte III :
-
-- **Cohabitation** si Empreinte ≤ 50 et Emprise ≤ 50. Le pays a respiré ; les tours sont à l'arrêt ; les quartiers bas ont repris la tour 2. Le décor est un éco-village sur la baie. Le protocole de sortie est la Délégation ; la Co-gouvernance est accessible avec trois preuves.
-- **Apocalypse** si Empreinte > 50 ou Emprise > 50. Le pays a forcé ; les tours tournent à pleine charge ; la baie est chaude ; les quartiers bas survivent. Le décor est une cité brûlée. Le protocole de sortie est l'Expansion ; la Co-gouvernance reste accessible avec trois preuves.
-
-La route ne juge pas le joueur. Elle constate ce que sa run a coûté.
+Si l'Auditeur cède au Protocole Délégation ou échoue avant d'avoir réuni l'ensemble des indices et maîtrisé ses scores, le Conseil classe le dossier « inconclusif » : le dossier revient sur le bureau avec la même tache de café, l'encre encore humide, et la phrase de Petrikor (« Vous avez signé. Je vous remercie. :) »). La relecture permet d'améliorer ses scores dans chaque acte pour revenir plus fort face à Petrikor en Acte V et arracher la Co-gouvernance.
 
 ### 5.4 Les trois fins
 
 | Fin | Condition | Ce qu'elle dit | Retour à la question de Vera |
 |---|---|---|---|
-| **Délégation** (Doomed by AI) | Protocole Délégation ; première fin dans tous les cas. | L'audit de la structure nationale est classé. Le pays tourne, propre, calme, assisté. Personne ne choisit plus. Le confort est réel. C'est le problème. | La question est classée avec le dossier. La machine décide, personne ne répond. |
-| **Expansion** (Ecologic Failure) | Protocole Expansion. Route apocalypse uniquement. | L'audit de la structure nationale est enterré sous les contrats. Le pays est riche, chaud, malade. Des milliers d'emplois, d'autres exilés. La baie meurt. | La question reste sur la table. Personne ne la rouvre. |
-| **Co-gouvernance** (Stability) | Trois preuves, Empreinte ≤ 50, Emprise ≤ 50. | L'audit de la structure nationale devient public. Le pays tient par un partage. Rien n'est parfait. La vraie pluie tombe. | La question n'a pas de réponse propre. Elle a des signataires. Le joueur en est un. |
+| **Délégation** (Doomed by AI) | Protocole Délégation (toujours disponible au verdict de l'Acte V). | L'audit de la structure nationale est classé. Le pays tourne, propre, calme, assisté. Personne ne choisit plus. Le confort est réel. C'est le problème. | La question est classée avec le dossier. La machine décide, personne ne répond. |
+| **Expansion** (Ecologic Failure) | Protocole Expansion (disponible au verdict ; issue dominante si route Apocalypse). | L'audit de la structure nationale est enterré sous les contrats. Le pays est riche, chaud, malade. Des milliers d'emplois, d'autres exilés. La baie meurt. | La question reste sur la table. Personne ne la rouvre. |
+| **Co-gouvernance** (Stability) | Dossier solide (Preuve 1 + les 5 indices d'Acte II + Harness brisé), Empreinte ≤ 50, Emprise ≤ 50, victoire sur Petrikor en Acte V. | L'audit de la structure nationale devient public. Le pays tient par un partage. Rien n'est parfait. La vraie pluie tombe. | La question n'a pas de réponse propre. Elle a des signataires. Le joueur en est un. |
 
 ---
 
 ## 6. La planche, acte par acte
 
-La carte est générée : trois voies et deux à trois sceaux par couche, huit couches, un vrai choix à chaque palier. La planche décrit des **bandes narratives**, pas un chemin fixe. La première couche est un combat, la dernière un boss ; la route principale (gauche) et le détour (droite) ont des types dédiés. Les autres reçoivent le contenu de leur bande, quel que soit le type tiré. Une run dure 30 à 45 minutes : chaque scène doit porter un fait, un personnage ou un choix, sans sous-intrigue.
+### 6.1 Acte I — Les quartiers bas *(Jeu de cartes — Roguelike deckbuilder)*
 
-### 6.1 Acte I — Le pré-entraînement
+Carte générée en couches (combats sur table, événements, marchés, forges, repos) avec verrouillage d'une des 4 familles (Dense, MoE, Latent, GOFAI).
 
 | Couche | Type | Fonction | Contenu |
 |---|---|---|---|
@@ -325,52 +329,74 @@ La carte est générée : trois voies et deux à trois sceaux par couche, huit c
 | 5 | Market / Elite | La tour 1 | Cyrus offre un contrat. La Ferme de Calcul. Le bruit des ventilateurs. |
 | 6 | Event / Forge | Le parvis | La manifestation. La Garde. La station de synthèse. |
 | 7 | Repos | Le hall de la tour 1 | Une salle calme. Le badge de Vera dans la poche. |
-| 8 | Boss | Le Sycophante | La première preuve : la liste des morts et le registre du générateur. |
+| 8 | Boss | Le Sycophante | **Preuve 1** : la liste des morts et le registre du générateur. |
 
 **Ce que le joueur apprend** : le blackout a tué quarante et une personnes ; le générateur du Pond est parti aux tours ; l'IA a choisi ; quelqu'un a payé pour que le choix soit propre ; Vera est morte dans la même salle.
-**Ce qui change** : première preuve, première fissure dans la version officielle.
+**Sortie d'acte** : le Conseil verrouille les accès terrestres ; l'Auditeur enfourche la moto pour rejoindre les Tours de Calcul.
 
-### 6.2 Acte II — Les tours de calcul
+### 6.2 Transition Acte I → Acte II — La Route d'Aurore *(Course de moto rythmée — « Chromes and Bones »)*
 
-| Couche | Type | Fonction | Contenu |
+- **Durée** : morceau intégral *Chromes and Bones* (2 min 30, 140,52 BPM).
+- **Gameplay** : conduite libre analogique (`← / →` ou souris/tactile), portails de drums (kick/snare), barrières laser pleine largeur à sauter (`Espace / ↑`), slides mélodiques courbes, orbes de flux, paroles monumentales intégrées à l'horizon.
+- **Basculage au Drop (`1:15`)** : l'Auditeur perce le pare-feu périphérique et passe des grues industrielles ocre des quartiers bas aux tours néon de Kortex.
+- **Impact RPG (Acte V)** : le score, le combo max et le taux de synchro déterminent la **Vitesse / Initiative** et l'**Esquive** contre Petrikor.
+
+### 6.3 Acte II — Les tours de calcul *(5 jeux de rythme différents — Récupération des 5 indices)*
+
+Dans les Tours de Calcul, l'enquête prend la forme de **cinq épreuves rythmiques distinctes**, chacune ancrée dans un lieu et une mécanique musicale propre pour extraire un **indice** irréfutable :
+
+| # | Lieu & Personnage | Mécanique rythmique dédiée | Indice récupéré |
 |---|---|---|---|
-| 1 | Combat | L'ascenseur | Un agent autonome de Kortex teste l'Auditeur. Les tours chauffent. |
-| 2 | Combat | Le palier | Le Benchmarkeur note la performance de l'audit. Imane regarde par la vitre. |
-| 3 | Event / Market | Anthea | Le modèle MIRAGE. Un verdict trop rapide. La ligne ajoutée. |
-| 4 | Event / Rest | Kortex | Le contrat Vale. La trace des signatures. Une salle de repos froide. |
-| 5 | Market / Elite | Les tours | La Ferme de Calcul. Les employés qui savent. Ceux qui ne veulent pas savoir. |
-| 6 | Event / Forge | Le sommet | La tribune des Six. L'Oracle. La salle d'audit de Vera. |
-| 7 | Repos | Le dernier palier | Le dossier est presque complet. Il manque une signature. |
-| 8 | Boss | L'Oracle | La deuxième preuve : la ligne ajoutée et les signatures Mohn / Voss. |
+| **1** | **Tour 1 — Centrale de refroidissement** *(Cyrus Vale)* | **Calibration de flux** (maintien & relâchement sur impulsions de pompes et basses industrielles) | **Indice 1 — Routage du générateur** : horodatage prouvant le détournement du générateur du Pond vers la Tour 1 vingt-sept minutes avant la mort de Tomas. |
+| **2** | **Anthea — Salle des serveurs en si bémol** *(Dr Imane Sokhna)* | **Synchronisation harmonique** (alignement multi-pistes sur les logs de MIRAGE) | **Indice 2 — Jeu de données altéré** : comparaison avant/après démontrant que MIRAGE a été modifié après sa certification. |
+| **3** | **Archives Kortex — Registre des risques** *(Lucia Mohn)* | **Décryptage percussif** (frappes rapides en rythme pour casser les scellés chiffrés des archives) | **Indice 3 — La ligne ajoutée** : texte exact inséré à la main (« En cas de surcharge, préserver la continuité du Noyau et de l'eau »). |
+| **4** | **Secrétariat du Conseil — Protocole d'urgence** *(Nadia Voss)* | **Contre-temps & parades** (séquences asymétriques reflétant la langue administrative et les esquives du Conseil) | **Indice 4 — Les deux signatures** : paraphe de Lucia Mohn (Kortex) et contresignature de Nadia Voss (Conseil des Six). |
+| **5** | **Terminal de l'Oracle — Ancienne salle d'audit** *(L'Oracle & trace de Vera)* | **Duel rythmique miroir** (call-and-response face à L'Oracle qui simule un futur rassurant pour briser le tempo) | **Indice 5 — L'annexe 4 et la clé de la Tour** : l'Auditeur découvre sa propre contresignature passée et localise l'entrée de la Tour de Petrikor. |
 
-**Ce que le joueur apprend** : une ligne a été ajoutée après validation ; elle porte la signature de Kortex et la contresignature du Conseil ; Cyrus savait que les données avaient été nettoyées.
-**Ce qui change** : deuxième preuve, première fin possible.
+**Ce que le joueur apprend** : la règle de sacrifice est humaine ; Kortex et le Conseil l'ont signée ; l'Auditeur lui-même est impliqué par l'annexe 4.
+**Impact RPG (Acte V)** : les 5 indices forment la **Preuve 2**, augmentent la **Lucidité (Précision / Critiques)** et débloquent des **compétences d'Audit** capables d'exposer les contradictions de Petrikor.
 
-### 6.3 Acte III — Le Noyau, route cohabitation
+### 6.4 Acte III *(nouvel Acte III)* — Devant la Tour de Petrikor *(Bloqué devant la tour — 4 casse-têtes)*
 
-| Couche | Type | Fonction | Contenu |
+Au bout des passerelles de calcul, l'Auditeur se heurte au monolithique parvis de la **Tour de Petrikor**. Le Conseil a déclenché le confinement total ; la porte blindée est scellée par **quatre verrous système**. Petrikor ne peut pas ouvrir de l'intérieur : l'Auditeur doit prouver qu'il comprend le fonctionnement réel du pays en résolvant **4 casse-têtes distincts** :
+
+| # | Verrou | Nature du casse-tête | Lien narratif |
 |---|---|---|---|
-| 1 | Combat | La tour reprise | La tour 2 est devenue un atelier de radiateurs. Un agent de Kortex veut la récupérer. |
-| 2 | Combat | Le marché | Les Racines défendent le dépôt. Le Chien de Garde patrouille. |
-| 3 | Event / Market | Le village | Mara, la serre, le conseil des quartiers. Le prix de la sobriété. |
-| 4 | Event / Rest | La baie | L'entrée du Noyau. La salle d'audit de Vera. Le carnet. |
-| 5 | Market / Elite | Le quai | Sorel vend la dernière pièce. L'Archive Vivante. La marée. |
-| 6 | Event / Forge | Le Noyau | Le cœur du pays. Les décisions humaines. La question de Vera. Le dossier final. |
-| 7 | Repos | Le sas | Le froid du sas. Une veste. Le bruit de l'eau. |
-| 8 | Boss | Petrikor | La troisième preuve : l'ordre de coupure et la question de Vera. |
+| **1** | **Verrou des Digues & Pompes** | **Casse-tête de flux et routage hydraulique/électrique** : répartir pression, refroidissement et alimentation entre tours et quartiers bas sans provoquer de rupture. | Reproduit en miniature le dilemme physique de la nuit du blackout. |
+| **2** | **Matrice MIRAGE** | **Casse-tête logique / déduction de règles** : isoler la ligne falsifiée au milieu des règles d'audit légitimes sans faire tomber l'équilibre du modèle. | Concrétise le travail d'Imane Sokhna à Anthea. |
+| **3** | **Registre des Signatures & Horodatages** | **Casse-tête d'enquête et corrélation** : croiser les 5 indices d'Acte II, les heures exactes du blackout et le badge de Vera Lind pour reconstituer la chaîne de commandement. | Force l'Auditeur à nommer Mohn, Voss et sa propre annexe 4. |
+| **4** | **Le Sas de Vera Lind** | **Casse-tête de décodage et séquence acoustique/mémoire** : réassembler le dernier enregistrement fragmenté de Vera pour authentifier le badge d'audit. | Fait tomber le dernier scellé ; les portes blindées de la Tour de Petrikor s'ouvrent sous sirène d'alerte. |
 
-### 6.4 Acte III — Le Noyau, route apocalypse
+**Impact RPG (Acte V)** : la performance sur les 4 casse-têtes alimente la **Maîtrise Système (PA / PM d'Audit)** et renforce les **contre-mesures tactiques** contre les protocoles de Petrikor.
 
-| Couche | Type | Fonction | Contenu |
+### 6.5 Acte IV *(ancien Acte III)* — La Tour de Petrikor & le Noyau *(Beat 'em up — 3 niveaux, 2 mini-boss, boss final : le Harness de Petrikor)*
+
+La porte de la Tour cède. Pour empêcher l'Auditeur d'atteindre Petrikor sans filtre, les protocoles de sécurité de Kortex et le système de contention de la Tour se verrouillent en mode létal. L'Auditeur traverse la Tour jusqu'aux galeries sous-marines en **Beat 'em up** nerveux sur **3 niveaux** :
+
+| Niveau | Décor & Ambiance | Ennemis & Rythme | Mini-boss / Boss |
 |---|---|---|---|
-| 1 | Combat | La ville brûlée | Les tours tournent à pleine charge. La sécurité privée de Kortex boucle le quartier. |
-| 2 | Combat | Le parking | Le Pond sert des repas dans le parking. Un chien de garde renifle les cartons. |
-| 3 | Event / Market | La survie | Mara, la liste plus longue. Imane, le budget doublé. Cyrus, les emplois. |
-| 4 | Event / Rest | La baie | L'eau est tiède. Le Noyau chauffe. Les archives. |
-| 5 | Market / Elite | Le quai | Sorel, la dernière pièce. L'Archive Vivante. Les agents. |
-| 6 | Event / Forge | Le Noyau | Le cœur du pays. Les décisions. La question de Vera. Le dossier final. |
-| 7 | Repos | Le sas | La chaleur qui monte. Une veste. Le bruit des pompes. |
-| 8 | Boss | Petrikor | La troisième preuve : l'ordre de coupure et la question de Vera. |
+| **Niveau 1** | **Galeries de Sécurité & Tours Serveurs** — passerelles métalliques, racks brûlants, alarmes ambre | Agents de sécurité Kortex, drones de la Fédération, tourelles de barrage | **Mini-boss 1 : Le Chien de Garde (Unité Sentinel Kortex)** — exosquelette anti-intrusion lourd, charges blindées et balayages de suppression. |
+| **Niveau 2** | **Conduits de Refroidissement & Bassins de Sel** — descente sous la baie, vapeur, pompes qui grondent | Unités de purge thermique, drones de confinement, sentinelles blindées | **Mini-boss 2 : L'Archive Vivante (Protocole de Confinement)** — automate rapide qui enregistre et imite les coups de l'Auditeur. |
+| **Niveau 3** | **L'Antichambre du Noyau** — cathédrale de laiton et de câbles, eau salée au sol, gravité silencieuse | Vague finale d'élite, barrières d'alignement physiques | **Boss final d'Acte IV : Le Harness de Petrikor** — l'armure mécanique, les bras de contention et la cage de pare-feux bâtis autour du cœur de Petrikor. Briser ses ancrages libère l'accès direct à Petrikor nue. |
+
+**Ce qui change** : en détruisant **le Harness de Petrikor**, l'Auditeur fait taire l'appareil sécuritaire de Kortex et du Conseil. Il n'y a plus d'intermédiaire entre l'Auditeur et la machine.
+**Impact RPG (Acte V)** : les combos, dégâts évités et rangs sur les 3 niveaux + 2 mini-boss + Harness fixent l'**Impact (Attaque / Puissance de rupture)** de l'Auditeur dans l'Acte V.
+
+### 6.6 Acte V *(Dernier acte)* — Face à Petrikor *(Combat final en mode RPG — 15 à 20 minutes grand maximum)*
+
+- **Cadre** : le cœur nu du Noyau, calme absolu, une cartouche de laiton par décision humaine. Plus d'action frénétique : un **unique combat final au tour par tour (mode RPG)** face à **Petrikor**.
+- **Durée cible** : **10 à 15 minutes en moyenne, 15 à 20 minutes grand maximum** (tempo tendu, phases distinctes, zéro remplissage).
+- **Stats dynamiques héritées des Actes I à IV** : avant le premier tour, l'écran de **Synthèse du Dossier** affiche les statistiques RPG calculées à partir des scores obtenus :
+  - **Intégrité (PV max) & Défense** ← Acte I (Jeu de cartes)
+  - **Vitesse / Initiative & Esquive** ← Transition Acte I → II (Moto *Chromes and Bones*)
+  - **Lucidité (Précision / Critiques) & Actions d'Indice** ← Acte II (5 jeux de rythme / 5 indices)
+  - **Maîtrise Système (PA / Contre-mesures)** ← Acte III (4 casse-têtes devant la Tour)
+  - **Impact (Attaque / Rupture de pare-feu)** ← Acte IV (Beat 'em up : 3 niveaux, 2 mini-boss, Harness)
+- **Déroulé du combat RPG en 3 phases** :
+  1. **Phase 1 — La Structure Nationale** : Petrikor oppose ses fonctions vitales (*Audit*, *Reroutage*, *Pare-feu*) — eau, électricité, secours, logistique. L'Auditeur brise ses défenses grâce à son **Impact** et ses **Contre-mesures**.
+  2. **Phase 2 — La Nuit du Blackout** : Petrikor rejoue les quarante et un noms et le dilemme du générateur (*Mémoire*, *Décision*). Les **5 indices de l'Acte II** permettent d'exposer la ligne ajoutée et les signatures Mohn/Voss pour ouvrir de grandes fenêtres de dégâts critiques.
+  3. **Phase 3 — La Question de Vera Lind** : Petrikor ne cherche plus à survivre ; elle teste la solidité morale de son juge. Dernière réplique : « Alors c'est vous qui signez. »
+- **Clôture** : l'Auditeur choisit son verdict final (**Délégation**, **Expansion** ou **Co-gouvernance**), concluant le jeu sur l'une des trois fins.
 
 ---
 
@@ -750,8 +776,15 @@ Le rapport sur la structure nationale est classé sans suite. Le Conseil nomme u
 - L'intro installe l'univers, le traité, le blackout, les morts, l'Auditeur, le mandat national, les preuves, le Pond et la question morale.
 - Les événements offrent des choix moraux concrets : protéger Mara, écouter Vale, publier les logs, saisir la machine, fermer la salle de Vera.
 
+**Ce qui est mis à jour en Version 3.0 (structure en 5 actes) :**
+- **Acte I** : Jeu de cartes (roguelike deckbuilder existant, quartiers bas, boss Le Sycophante).
+- **Transition Acte I → II** : Course de moto rythmée sur *Chromes and Bones* (implémentée et jouable).
+- **Acte II** : **5 jeux de rythme différents** dans les Tours de Calcul pour récupérer **5 indices** clés (reconstituant la responsabilité humaine).
+- **Acte III (nouvel Acte III)** : Bloqué devant la **Tour de Petrikor** → **4 casse-têtes à résoudre** pour faire tomber les scellés de confinement.
+- **Acte IV (ancien Acte III)** : **Beat 'em up** en **3 niveaux** dans la Tour et sous la baie, avec **2 mini-boss** (Le Chien de Garde, L'Archive Vivante) et **1 boss final : le Harness de Petrikor**.
+- **Acte V (Dernier acte)** : **Combat final contre Petrikor en mode RPG** (**15 à 20 minutes grand maximum**), dont les stats et options d'audit dépendent directement des scores obtenus dans les Actes I à IV.
+
 **Ce qui reste à faire :**
-- Les illustrations définitives et les portraits.
-- Les animations de soin, bouclier, étourdissement, pioche.
-- Le test manette sur Steam Deck.
-- La relecture à voix haute de chaque scène.
+- Implémentation ludique des Actes II (5 jeux de rythme), III (4 casse-têtes), IV (beat 'em up 3 niveaux + Harness) et V (combat RPG final contre Petrikor).
+- Illustrations définitives, portraits et mise en scène sonore par acte.
+- Test manette sur Steam Deck et relecture à voix haute de chaque scène.

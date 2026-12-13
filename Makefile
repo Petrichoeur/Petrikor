@@ -2,10 +2,16 @@
 
 GODOT ?= godot
 
-.PHONY: run test smoke audit shots balance assets frames text check import
+.PHONY: run test smoke audit shots balance assets frames text check import test_moe moe
 
 run: ## lance le jeu
 	$(GODOT) --path .
+
+test_moe: ## lance directement le mini-jeu rythmique Mixture of Experts
+	$(GODOT) --path . res://scenes/TestMoe.tscn
+
+moe: ## régénère la grille de beats, les pitches et les paroles du MoE
+	uv run --with librosa --with scipy --with numpy python tools/refine_moe_data.py
 
 test: ## tests moteur headless
 	$(GODOT) --headless --path . -s tests/run_tests.gd

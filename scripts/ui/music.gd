@@ -34,7 +34,9 @@ static var _streams: Dictionary = {}
 static var _current_file := ""
 static var _active: AudioStreamPlayer = null
 static var _fading: AudioStreamPlayer = null
+static var _stopping: Array[AudioStreamPlayer] = []
 static var _tween: Tween = null
+static var _generation: int = 0
 static var _muted := false
 static var _app_paused := false
 static var _target_db := DEFAULT_VOLUME_DB
@@ -67,11 +69,18 @@ static func play(cue: String, fade_seconds: float = DEFAULT_FADE, volume_db: flo
 		return
 
 	_kill_tween()
+	for old_p in _stopping:
+		if is_instance_valid(old_p):
+			old_p.stop()
+			old_p.queue_free()
+	_stopping.clear()
 	if is_instance_valid(_fading):
 		_fading.stop()
 		_fading.queue_free()
 		_fading = null
 
+	_generation += 1
+	var my_gen := _generation
 	var previous := _active
 	var next := AudioStreamPlayer.new()
 	next.name = "MusicPlayer"
@@ -79,13 +88,18 @@ static func play(cue: String, fade_seconds: float = DEFAULT_FADE, volume_db: flo
 	next.volume_db = SILENT_DB if fade_seconds > 0.0 else desired_db
 	next.tree_exiting.connect(next.stop)
 	next.ready.connect(func():
+		if my_gen != _generation:
+			if is_instance_valid(next):
+				next.stop()
+				next.queue_free()
+			return
 		if is_instance_valid(next) and next.is_inside_tree():
 			next.play()
 			if _muted or _app_paused:
 				next.stream_paused = _app_paused
 				next.volume_db = SILENT_DB
 	, CONNECT_ONE_SHOT)
-	loop.root.add_child.call_deferred(next)
+	_attach_player.call_deferred(next, my_gen)
 
 	_active = next
 	_fading = previous
@@ -113,8 +127,14 @@ static func play(cue: String, fade_seconds: float = DEFAULT_FADE, volume_db: flo
 
 
 static func stop(fade_seconds: float = 0.8) -> void:
+	_generation += 1
 	_current_file = ""
 	_kill_tween()
+	for old_p in _stopping:
+		if is_instance_valid(old_p):
+			old_p.stop()
+			old_p.queue_free()
+	_stopping.clear()
 	var loop := Engine.get_main_loop()
 	if fade_seconds <= 0.0 or loop == null or loop.root == null:
 		for player in [_active, _fading]:
@@ -123,9 +143,15 @@ static func stop(fade_seconds: float = 0.8) -> void:
 				player.queue_free()
 		_active = null
 		_fading = null
+		# Nuclear sweep: guarantee ZERO orphaned MusicPlayer nodes remain on root!
+		if loop != null and loop.root != null:
+			for ch in loop.root.get_children():
+				if is_instance_valid(ch) and not ch.is_queued_for_deletion() and ch is AudioStreamPlayer and str(ch.name).begins_with("MusicPlayer"):
+					(ch as AudioStreamPlayer).stop()
+					ch.queue_free()
 		return
 
-	var to_stop: Array = []
+	var to_stop: Array[AudioStreamPlayer] = []
 	if is_instance_valid(_active):
 		to_stop.append(_active)
 	if is_instance_valid(_fading):
@@ -134,6 +160,7 @@ static func stop(fade_seconds: float = 0.8) -> void:
 	_fading = null
 	if to_stop.is_empty():
 		return
+	_stopping = to_stop
 	_tween = loop.root.create_tween()
 	_tween.set_parallel(true)
 	for player in to_stop:
@@ -143,6 +170,7 @@ static func stop(fade_seconds: float = 0.8) -> void:
 			if is_instance_valid(player):
 				player.stop()
 				player.queue_free()
+		_stopping.clear()
 	)
 
 
@@ -167,6 +195,17 @@ static func is_muted() -> bool:
 
 static func current_track() -> String:
 	return _current_file
+
+
+static func _attach_player(player: Variant, gen: int) -> void:
+	if gen != _generation:
+		if is_instance_valid(player) and player is AudioStreamPlayer:
+			(player as AudioStreamPlayer).stop()
+			(player as AudioStreamPlayer).queue_free()
+		return
+	var loop := Engine.get_main_loop()
+	if loop != null and loop.root != null and is_instance_valid(player) and player is AudioStreamPlayer and not (player as AudioStreamPlayer).is_queued_for_deletion():
+		loop.root.add_child(player as AudioStreamPlayer)
 
 
 static func _kill_tween() -> void:

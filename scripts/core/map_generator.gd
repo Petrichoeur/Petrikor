@@ -1,23 +1,30 @@
 class_name MapGenerator
 extends RefCounted
 
-## One act is a simple, wide expedition map: ten layers, two to three seals per
-## layer, and only four real forks. Most seals continue the current path; the
-## branches appear at layers 2, 4, 5 and 7, spread horizontally, then merge
-## again before the two gateways and the Gardien. The player climbs the tall
-## map with the camera; the silhouette stays readable at a glance.
+## L'acte I est LE deckbuilder : quinze couches, de l'entrée des quartiers
+## inondés jusqu'au boss du refuge. Les actes II et III gardent la carte de
+## dix couches (contenu dormant, en attendant d'autres systèmes de jeu) ;
+## la géométrie ne change jamais — seules la longueur et la pression
+## diffèrent.
 ##
-## 23 nodes per act, 14 combats (63.6 % of the 22 non-boss nodes), 2 elites,
-## 3 events, 1 market, 1 rest, 1 forge and the boss.
+##   Acte I   (deckbuilder) 15 couches, ~38 sceaux : ~21 combats, 3 élites
+##                          en détours (milieu et fin de parcours), 2 marchés,
+##                          2 forges, 3 repos dont la porte avant le boss,
+##                          4 événements, boss unique en couche 15 ;
+##   Acte II  (dormant)    10 couches, 10 combats, 2 élites précoces,
+##                          3 repos dont un juste avant le Gardien,
+##                          un marché, une forge ;
+##   Acte III (dormant)    10 couches, 10 combats, 3 élites, 2 repos dont
+##                          un juste avant Petrikor, un marché, une forge.
+##
+## Les fenêtres de placement par acte sont dans ACT_SPECIALS ; le tronc
+## principal doré traverse les combats et évite les détours.
 
-const ROWS := 10
-const BOSS_ROW := ROWS - 1
-const LAYER_SIZES := [2, 2, 3, 2, 3, 3, 2, 3, 2, 1]
+const ACT_ROWS := { 1: 15, 2: 10, 3: 10 }
 
-## Fixed, hand-shaped wiring. Each entry lists the target indices on the next
-## layer for the source nodes, in order. Only four sources open two exits:
-## row 1 left, row 3 right, row 4 centre, row 6 right.
-const NEXT_PLAN := [
+## Ten-layer layout, shared by the dormant acts II-III.
+const PLAN_10_SIZES := [2, 2, 3, 2, 3, 3, 2, 3, 2, 1]
+const PLAN_10_NEXT := [
 	[[0], [1]],
 	[[0, 1], [2]],
 	[[0], [0], [1]],
@@ -28,11 +35,7 @@ const NEXT_PLAN := [
 	[[0], [0], [1]],
 	[[0], [0]],
 ]
-
-## Wide, deliberately different x layouts per layer: the branches fan out
-## across the parchment instead of stacking in display columns. Seeds add a
-## small drift to every seal.
-const X_PLANS := [
+const PLAN_10_X := [
 	[0.44, 0.56],
 	[0.40, 0.60],
 	[0.10, 0.46, 0.88],
@@ -45,21 +48,107 @@ const X_PLANS := [
 	[0.50],
 ]
 
-## Eleven detours spread over the eight non-boss layers; the entry event makes
-## the fourth event of the act. Combat is now a minority (10/22 non-boss).
-const SPECIAL_TYPES := [
-	"elite", "elite", "elite",
-	"event", "event", "event",
-	"rest", "rest", "rest",
-	"market", "forge",
-]
+## Fifteen-layer layout: the full Act I deckbuilder ascent. Two entry
+## branches, seven real forks, merges before the closing boss.
+const ACT_LAYER_SIZES := {
+	1: [2, 2, 3, 3, 3, 3, 3, 2, 3, 3, 3, 2, 3, 2, 1],
+	2: PLAN_10_SIZES,
+	3: PLAN_10_SIZES,
+}
+
+## Fixed, hand-shaped wiring. Each entry lists the target indices on the
+## next layer for the source nodes, in order.
+const ACT_NEXT_PLAN := {
+	1: [
+		[[0], [1]],
+		[[0, 1], [2]],
+		[[0], [1], [2]],
+		[[0], [1, 2], [2]],
+		[[0], [1], [2]],
+		[[0], [1], [1, 2]],
+		[[0], [0], [1]],
+		[[0, 1], [2]],
+		[[0], [1], [2]],
+		[[0], [1, 2], [2]],
+		[[0], [0], [1]],
+		[[0, 1], [2]],
+		[[0], [0], [1]],
+		[[0], [0]],
+	],
+	2: PLAN_10_NEXT,
+	3: PLAN_10_NEXT,
+}
+
+## Wide, deliberately different x layouts per layer: the branches fan out
+## across the parchment instead of stacking in display columns. Seeds add a
+## small drift to every seal.
+const ACT_X_PLANS := {
+	1: [
+		[0.44, 0.56],
+		[0.40, 0.60],
+		[0.10, 0.46, 0.88],
+		[0.24, 0.50, 0.76],
+		[0.14, 0.52, 0.86],
+		[0.10, 0.50, 0.90],
+		[0.22, 0.78],
+		[0.16, 0.48, 0.84],
+		[0.10, 0.50, 0.88],
+		[0.12, 0.50, 0.88],
+		[0.26, 0.64],
+		[0.30, 0.70],
+		[0.14, 0.50, 0.86],
+		[0.34, 0.66],
+		[0.50],
+	],
+	2: PLAN_10_X,
+	3: PLAN_10_X,
+}
+
+## Répartition différenciée par acte : chaque entrée est [type, couche_min,
+## couche_max], les indices étant ceux de `row` (0 = entrée, dernière = boss).
+## Le générateur tire un sceau encore en combat dans la fenêtre ; si elle est
+## saturée, il élargit aux couches intérieures restées libres. L'ordre des
+## entrées fixe la priorité : les élites se réservent leurs fenêtres avant
+## les détours de soutien.
+const ACT_SPECIALS := {
+	1: [
+		["elite", 6, 7], ["elite", 9, 10], ["elite", 12, 13],
+		["market", 4, 5], ["market", 10, 11],
+		["forge", 7, 8], ["forge", 12, 13],
+		["rest", 2, 3], ["rest", 8, 9], ["rest", 13, 13],
+		["event", 1, 2], ["event", 5, 6], ["event", 9, 10], ["event", 11, 12],
+	],
+	2: [
+		["elite", 2, 3], ["elite", 5, 6],
+		["market", 4, 5],
+		["forge", 6, 7],
+		["rest", 3, 4], ["rest", 6, 7], ["rest", 8, 8],
+		["event", 1, 2], ["event", 3, 5], ["event", 6, 7], ["event", 8, 8],
+	],
+	3: [
+		["elite", 2, 3], ["elite", 4, 5], ["elite", 6, 7],
+		["market", 3, 4],
+		["forge", 5, 6],
+		["rest", 3, 4], ["rest", 8, 8],
+		["event", 1, 2], ["event", 4, 5], ["event", 6, 7], ["event", 7, 8],
+	],
+}
+
+static func rows_for(act: int) -> int:
+	return int(ACT_ROWS.get(act, 10))
+
+static func boss_row_for(act: int) -> int:
+	return rows_for(act) - 1
+
 const COMBAT_VARIANTS := ["Patrouille", "Barrage", "Verrou", "Escorte", "Relais"]
 
 static func generate(act: int, rng: GameRng) -> Dictionary:
+	var rows_count := rows_for(act)
+	var layer_sizes: Array = ACT_LAYER_SIZES.get(act, PLAN_10_SIZES)
 	var rows: Array = []
-	for row_index in range(ROWS):
+	for row_index in range(rows_count):
 		var nodes: Array = []
-		for index in range(int(LAYER_SIZES[row_index])):
+		for index in range(int(layer_sizes[row_index])):
 			nodes.append({
 				"id": "a%d_r%d_n%d" % [act, row_index, index],
 				"type": "combat",
@@ -77,57 +166,37 @@ static func generate(act: int, rng: GameRng) -> Dictionary:
 			})
 		rows.append(nodes)
 
-	_assign_types(rows, rng)
-	for row_index in range(ROWS - 1):
-		_wire(rows[row_index], rows[row_index + 1], row_index)
-	_place_nodes(rows, rng)
+	_assign_types(rows, act, rng)
+	for row_index in range(rows_count - 1):
+		_wire(rows[row_index], rows[row_index + 1], row_index, act)
+	_place_nodes(rows, act, rng)
 	_mark_main_route(rows)
 
 	var direction := "descente" if act >= 3 else "ascension"
 	return { "act": act, "direction": direction, "rows": rows }
 
 # ---------------------------------------------------------------------------
-# Types: one special detour on seven layers out of eight, the rest combat.
+# Types : l'entrée reste combat + événement, le boss reste seul, et chaque
+# nœud spécial est placé dans la fenêtre de couches prévue par son acte.
 # ---------------------------------------------------------------------------
 
-static func _assign_types(rows: Array, rng: GameRng) -> void:
-	rows[BOSS_ROW][0]["type"] = "boss"
+static func _assign_types(rows: Array, act: int, rng: GameRng) -> void:
+	var rows_count := rows.size()
+	var boss_row := rows_count - 1
+	rows[boss_row][0]["type"] = "boss"
 	rows[0][0]["type"] = "combat"
 	rows[0][1]["type"] = "event"
 
-	var specials: Array = SPECIAL_TYPES.duplicate()
-	rng.shuffle(specials)
-	var layers: Array = []
-	for row_index in range(1, ROWS - 1):
-		layers.append(row_index)
-	rng.shuffle(layers)
-	var special_index := 0
-	for row_index in layers:
-		if special_index >= specials.size():
-			break
-		var row: Array = rows[int(row_index)]
-		var node: Dictionary = row[rng.range_int(0, row.size() - 1)]
-		node["type"] = str(specials[special_index])
-		special_index += 1
-	# The remaining detours go to free seals on random interior layers.
-	var free_nodes: Array = []
-	for row_index in range(1, ROWS - 1):
-		for node in rows[row_index]:
-			if str(node["type"]) == "combat":
-				free_nodes.append(node)
-	rng.shuffle(free_nodes)
-	for node in free_nodes:
-		if special_index >= specials.size():
-			break
-		node["type"] = str(specials[special_index])
-		special_index += 1
+	var specials: Array = ACT_SPECIALS.get(act, ACT_SPECIALS[3])
+	for entry in specials:
+		_place_special(rows, str(entry[0]), int(entry[1]), int(entry[2]), rng)
 
 	for row in rows:
 		for node in row:
 			var node_type := str(node["type"])
 			node["risk"] = _risk(node_type)
 			node["reward"] = _reward(node_type)
-	for row_index in range(ROWS):
+	for row_index in range(rows_count):
 		var row: Array = rows[row_index]
 		for index in range(row.size()):
 			var node: Dictionary = row[index]
@@ -135,12 +204,48 @@ static func _assign_types(rows: Array, rng: GameRng) -> void:
 				var pick_index := (row_index * 2 + index) % COMBAT_VARIANTS.size()
 				node["variant"] = str(COMBAT_VARIANTS[pick_index])
 
+## Place un nœud spécial dans sa fenêtre de couches, en tirant au hasard
+## l'ordre des couches puis un sceau libre dedans. Le repli élargit la
+## recherche aux couches intérieures : le budget par acte (au plus onze
+## spéciaux pour vingt sceaux) garantit qu'il reste toujours une place.
+static func _place_special(rows: Array, node_type: String, low: int, high: int, rng: GameRng) -> void:
+	var rows_count := rows.size()
+	var lo := clampi(low, 1, maxi(1, rows_count - 2))
+	var hi := clampi(high, lo, maxi(lo, rows_count - 2))
+	var window: Array = []
+	for row_index in range(lo, hi + 1):
+		window.append(row_index)
+	rng.shuffle(window)
+	for row_index in window:
+		if _fill_free_slot(rows, int(row_index), node_type, rng):
+			return
+	var wider: Array = []
+	for row_index in range(1, rows_count - 1):
+		wider.append(row_index)
+	rng.shuffle(wider)
+	for row_index in wider:
+		if _fill_free_slot(rows, int(row_index), node_type, rng):
+			return
+
+static func _fill_free_slot(rows: Array, row_index: int, node_type: String, rng: GameRng) -> bool:
+	var row: Array = rows[row_index]
+	var free: Array = []
+	for index in range(row.size()):
+		if str(row[index]["type"]) == "combat":
+			free.append(index)
+	if free.is_empty():
+		return false
+	var pick := int(free[rng.range_int(0, free.size() - 1)])
+	row[pick]["type"] = node_type
+	return true
+
 # ---------------------------------------------------------------------------
 # Fixed wiring: one or two exits per node, four forks, merges before the boss.
 # ---------------------------------------------------------------------------
 
-static func _wire(current: Array, following: Array, row_index: int) -> void:
-	var plan: Array = NEXT_PLAN[row_index]
+static func _wire(current: Array, following: Array, row_index: int, act: int = 1) -> void:
+	var next_plans: Array = ACT_NEXT_PLAN.get(act, PLAN_10_NEXT)
+	var plan: Array = next_plans[row_index]
 	for index in range(current.size()):
 		for target_index in plan[index]:
 			if int(target_index) < following.size():
@@ -156,23 +261,26 @@ static func _add_edge(from_node: Dictionary, to_node: Dictionary) -> void:
 # to layer; jitter keeps the silhouette from looking like a printed grid.
 # ---------------------------------------------------------------------------
 
-static func _place_nodes(rows: Array, rng: GameRng) -> void:
-	for row_index in range(ROWS):
+static func _place_nodes(rows: Array, act: int, rng: GameRng) -> void:
+	var rows_count := rows.size()
+	var boss_row := rows_count - 1
+	var x_plans: Array = ACT_X_PLANS.get(act, PLAN_10_X)
+	for row_index in range(rows_count):
 		var row: Array = rows[row_index]
-		var plan: Array = X_PLANS[row_index]
+		var plan: Array = x_plans[row_index]
 		for index in range(row.size()):
 			var node: Dictionary = row[index]
 			var base := float(plan[index]) if index < plan.size() else 0.5
-			var drift := 0.0 if row_index == 0 or row_index == BOSS_ROW else float(rng.range_int(-32, 32)) / 1000.0
+			var drift := 0.0 if row_index == 0 or row_index == boss_row else float(rng.range_int(-32, 32)) / 1000.0
 			node["x"] = clampf(base + drift, 0.10, 0.90)
-			node["y_jitter"] = 0.0 if row_index == 0 or row_index == BOSS_ROW else float(rng.range_int(-14, 14))
+			node["y_jitter"] = 0.0 if row_index == 0 or row_index == boss_row else float(rng.range_int(-14, 14))
 
 ## One continuous audit trunk is marked for orientation. It prefers a combat
 ## child near the current axis, so the golden thread leads through fights.
 static func _mark_main_route(rows: Array) -> void:
 	var current: Dictionary = rows[0][0]
 	current["main"] = true
-	for _row in range(ROWS - 1):
+	for _row in range(rows.size() - 1):
 		var nexts: Array = current.get("next", [])
 		if nexts.is_empty():
 			return
@@ -209,12 +317,12 @@ static func _risk(node_type: String) -> String:
 static func _reward(node_type: String) -> String:
 	match node_type:
 		"combat": return "Une carte."
-		"elite": return "Carte rare + FLOPs."
+		"elite": return "Carte rare garantie + FLOPs."
 		"event": return "Preuve, Empreinte ou Emprise."
 		"market": return "Cartes et artefacts."
 		"rest": return "PV, Empreinte ou Emprise."
 		"forge": return "Retirer une carte du deck."
-		"boss": return "Une Preuve, puis l'acte suivant."
+		"boss": return "Une Preuve et une carte rare, puis l'acte suivant."
 	return ""
 
 static func node_by_id(map_data: Dictionary, node_id: String) -> Dictionary:

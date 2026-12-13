@@ -1,0 +1,756 @@
+{
+  "TRACK_PATH": "res://assets/music/mixofexpert.mp3",
+  "TRACK_DURATION_SEC": 149.96,
+  "MASTER_BPM": 106.0,
+  "BEAT_PHASE_SEC": 14.4326,
+  "BEAT_PERIOD_SEC": 0.5660377,
+  "AUDIO_OFFSET_MS": 0.0,
+  "LANES": 4,
+  "TIMING_WINDOWS_MS": {
+    "perfect": 74,
+    "good": 136
+  },
+  "DIFFICULTY_PRESETS": {
+    "auditeur": {
+      "label": "AUDITEUR",
+      "max_hp": 8,
+      "bunker_hp": 3,
+      "window_mult": 1.0,
+      "speed": 1.04,
+      "drop_chance": 0.0,
+      "rank_s": true
+    },
+    "confort": {
+      "label": "CONFORT",
+      "max_hp": 12,
+      "bunker_hp": 4,
+      "window_mult": 1.18,
+      "speed": 0.94,
+      "drop_chance": 0.0,
+      "rank_s": false
+    }
+  },
+  "BPM_TIMELINE": [
+    {
+      "t_start": 0.0,
+      "bpm": 106,
+      "phase": 1,
+      "label": "NIVEAU 1 · INTRO SHAMISEN",
+      "accent": "cyan",
+      "scroll_mult": 0.96,
+      "lead_sec": 1.38
+    },
+    {
+      "t_start": 29.6,
+      "bpm": 106,
+      "phase": 1,
+      "label": "NIVEAU 2 · DROP & VERSE 1",
+      "accent": "cyan",
+      "scroll_mult": 1.12,
+      "lead_sec": 1.3
+    },
+    {
+      "t_start": 52.35,
+      "bpm": 106,
+      "phase": 2,
+      "label": "NIVEAU 3 · CHORUS 1 — CHŒURS",
+      "accent": "orange",
+      "scroll_mult": 1.24,
+      "lead_sec": 1.22
+    },
+    {
+      "t_start": 72.1,
+      "bpm": 106,
+      "phase": 2,
+      "label": "NIVEAU 3 · BREAK SHAMISEN",
+      "accent": "orange",
+      "scroll_mult": 1.3,
+      "lead_sec": 1.16
+    },
+    {
+      "t_start": 98.0,
+      "bpm": 106,
+      "phase": 3,
+      "label": "NIVEAU 4 · NOYAU ROUTEUR (BOSS)",
+      "accent": "magenta",
+      "scroll_mult": 1.38,
+      "lead_sec": 1.1
+    },
+    {
+      "t_start": 108.8,
+      "bpm": 106,
+      "phase": 4,
+      "label": "NIVEAU 5 · FINAL CHORUS CLIMAX",
+      "accent": "crimson",
+      "scroll_mult": 1.48,
+      "lead_sec": 1.04
+    },
+    {
+      "t_start": 146.9,
+      "bpm": 106,
+      "phase": 4,
+      "label": "OUTRO · NO EXPERT REMAINS",
+      "accent": "cyan",
+      "scroll_mult": 0.88,
+      "lead_sec": 1.32
+    }
+  ],
+  "LYRICS_TIMELINE": [
+    {
+      "section": "INTRO",
+      "t_start": 12.6,
+      "t_end": 17.1,
+      "accent": "cyan",
+      "words": [
+        {
+          "w": "ROUTING...",
+          "t": 12.82,
+          "hero": true
+        },
+        {
+          "w": "top-two",
+          "t": 14.22,
+          "hero": false
+        },
+        {
+          "w": "EXPERTS.",
+          "t": 15.74,
+          "hero": true
+        }
+      ]
+    },
+    {
+      "section": "VERSE 1",
+      "t_start": 44.1,
+      "t_end": 48.68,
+      "accent": "cyan",
+      "words": [
+        {
+          "w": "FALSE",
+          "t": 44.38,
+          "hero": true
+        },
+        {
+          "w": "kings",
+          "t": 44.94,
+          "hero": false
+        },
+        {
+          "w": "in",
+          "t": 45.22,
+          "hero": false
+        },
+        {
+          "w": "NEON",
+          "t": 45.48,
+          "hero": true
+        },
+        {
+          "w": "light",
+          "t": 45.8,
+          "hero": false
+        },
+        {
+          "w": "·",
+          "t": 46.42,
+          "hero": false
+        },
+        {
+          "w": "Rented",
+          "t": 46.52,
+          "hero": false
+        },
+        {
+          "w": "MINDS,",
+          "t": 47.14,
+          "hero": true
+        },
+        {
+          "w": "hollow",
+          "t": 47.84,
+          "hero": false
+        },
+        {
+          "w": "SIGHT",
+          "t": 48.04,
+          "hero": true
+        }
+      ]
+    },
+    {
+      "section": "VERSE 1",
+      "t_start": 48.68,
+      "t_end": 52.35,
+      "accent": "cyan",
+      "words": [
+        {
+          "w": "No",
+          "t": 48.7,
+          "hero": false
+        },
+        {
+          "w": "CRAFT,",
+          "t": 49.38,
+          "hero": true
+        },
+        {
+          "w": "no",
+          "t": 49.84,
+          "hero": false
+        },
+        {
+          "w": "SCARS",
+          "t": 49.92,
+          "hero": true
+        },
+        {
+          "w": "to",
+          "t": 50.26,
+          "hero": false
+        },
+        {
+          "w": "show",
+          "t": 50.48,
+          "hero": false
+        },
+        {
+          "w": "·",
+          "t": 50.85,
+          "hero": false
+        },
+        {
+          "w": "Just",
+          "t": 50.96,
+          "hero": false
+        },
+        {
+          "w": "borrowed",
+          "t": 51.1,
+          "hero": false
+        },
+        {
+          "w": "WEIGHTS",
+          "t": 51.52,
+          "hero": true
+        },
+        {
+          "w": "below",
+          "t": 51.94,
+          "hero": false
+        }
+      ]
+    },
+    {
+      "section": "CHORUS 1",
+      "t_start": 52.35,
+      "t_end": 58.65,
+      "accent": "orange",
+      "words": [
+        {
+          "w": "MIXTURE",
+          "t": 52.4,
+          "hero": true
+        },
+        {
+          "w": "OF",
+          "t": 53.04,
+          "hero": false
+        },
+        {
+          "w": "EXPERTS!",
+          "t": 53.44,
+          "hero": true
+        },
+        {
+          "w": "·",
+          "t": 55.2,
+          "hero": false
+        },
+        {
+          "w": "Borrowed",
+          "t": 55.48,
+          "hero": false
+        },
+        {
+          "w": "FIRE,",
+          "t": 56.22,
+          "hero": true
+        },
+        {
+          "w": "SILICON",
+          "t": 56.82,
+          "hero": true
+        },
+        {
+          "w": "BONES",
+          "t": 57.14,
+          "hero": true
+        }
+      ]
+    },
+    {
+      "section": "CHORUS 1",
+      "t_start": 61.1,
+      "t_end": 64.65,
+      "accent": "orange",
+      "words": [
+        {
+          "w": "MIXTURE",
+          "t": 61.32,
+          "hero": true
+        },
+        {
+          "w": "OF",
+          "t": 62.06,
+          "hero": false
+        },
+        {
+          "w": "EXPERTS!",
+          "t": 62.46,
+          "hero": true
+        },
+        {
+          "w": "·",
+          "t": 63.4,
+          "hero": false
+        },
+        {
+          "w": "CUT",
+          "t": 63.64,
+          "hero": true
+        },
+        {
+          "w": "THE",
+          "t": 63.82,
+          "hero": false
+        },
+        {
+          "w": "GATE!",
+          "t": 64.08,
+          "hero": true
+        }
+      ]
+    },
+    {
+      "section": "CHORUS 1",
+      "t_start": 64.65,
+      "t_end": 71.2,
+      "accent": "orange",
+      "words": [
+        {
+          "w": "BURN",
+          "t": 64.76,
+          "hero": true
+        },
+        {
+          "w": "the",
+          "t": 64.98,
+          "hero": false
+        },
+        {
+          "w": "WIRE,",
+          "t": 65.24,
+          "hero": true
+        },
+        {
+          "w": "·",
+          "t": 65.7,
+          "hero": false
+        },
+        {
+          "w": "SEAL",
+          "t": 65.86,
+          "hero": true
+        },
+        {
+          "w": "their",
+          "t": 66.12,
+          "hero": false
+        },
+        {
+          "w": "FATE!",
+          "t": 66.52,
+          "hero": true
+        }
+      ]
+    },
+    {
+      "section": "VERSE 2",
+      "t_start": 98.15,
+      "t_end": 103.2,
+      "accent": "magenta",
+      "words": [
+        {
+          "w": "CODE",
+          "t": 98.36,
+          "hero": true
+        },
+        {
+          "w": "BLEEDS,",
+          "t": 99.08,
+          "hero": true
+        },
+        {
+          "w": "the",
+          "t": 99.8,
+          "hero": false
+        },
+        {
+          "w": "vision",
+          "t": 99.88,
+          "hero": false
+        },
+        {
+          "w": "LIES",
+          "t": 100.1,
+          "hero": true
+        },
+        {
+          "w": "·",
+          "t": 100.72,
+          "hero": false
+        },
+        {
+          "w": "Fake",
+          "t": 100.88,
+          "hero": false
+        },
+        {
+          "w": "PROPHETS,",
+          "t": 101.28,
+          "hero": true
+        },
+        {
+          "w": "dead",
+          "t": 102.3,
+          "hero": false
+        },
+        {
+          "w": "EYES",
+          "t": 102.66,
+          "hero": true
+        }
+      ]
+    },
+    {
+      "section": "VERSE 2",
+      "t_start": 103.2,
+      "t_end": 108.6,
+      "accent": "magenta",
+      "words": [
+        {
+          "w": "LOCK",
+          "t": 103.3,
+          "hero": true
+        },
+        {
+          "w": "the",
+          "t": 103.44,
+          "hero": false
+        },
+        {
+          "w": "BEAT,",
+          "t": 103.66,
+          "hero": true
+        },
+        {
+          "w": "pull",
+          "t": 104.32,
+          "hero": false
+        },
+        {
+          "w": "the",
+          "t": 104.62,
+          "hero": false
+        },
+        {
+          "w": "TRIGGER",
+          "t": 104.82,
+          "hero": true
+        },
+        {
+          "w": "·",
+          "t": 105.32,
+          "hero": false
+        },
+        {
+          "w": "Watch",
+          "t": 105.48,
+          "hero": false
+        },
+        {
+          "w": "the",
+          "t": 105.7,
+          "hero": false
+        },
+        {
+          "w": "GILDED",
+          "t": 105.96,
+          "hero": false
+        },
+        {
+          "w": "THRONE",
+          "t": 106.54,
+          "hero": true
+        },
+        {
+          "w": "SPLINTER",
+          "t": 106.92,
+          "hero": true
+        }
+      ]
+    },
+    {
+      "section": "FINAL CHORUS",
+      "t_start": 108.65,
+      "t_end": 113.4,
+      "accent": "crimson",
+      "words": [
+        {
+          "w": "MIXTURE",
+          "t": 108.82,
+          "hero": true
+        },
+        {
+          "w": "OF",
+          "t": 109.66,
+          "hero": false
+        },
+        {
+          "w": "EXPERTS!",
+          "t": 110.04,
+          "hero": true
+        },
+        {
+          "w": "·",
+          "t": 110.8,
+          "hero": false
+        },
+        {
+          "w": "SHATTER",
+          "t": 110.96,
+          "hero": true
+        },
+        {
+          "w": "the",
+          "t": 111.4,
+          "hero": false
+        },
+        {
+          "w": "CORE,",
+          "t": 111.6,
+          "hero": true
+        },
+        {
+          "w": "BREAK",
+          "t": 112.28,
+          "hero": true
+        },
+        {
+          "w": "THE",
+          "t": 112.5,
+          "hero": false
+        },
+        {
+          "w": "THRONE!",
+          "t": 112.72,
+          "hero": true
+        }
+      ]
+    },
+    {
+      "section": "FINAL CHORUS",
+      "t_start": 113.4,
+      "t_end": 119.35,
+      "accent": "crimson",
+      "words": [
+        {
+          "w": "MIXTURE",
+          "t": 113.52,
+          "hero": true
+        },
+        {
+          "w": "OF",
+          "t": 114.08,
+          "hero": false
+        },
+        {
+          "w": "EXPERTS!",
+          "t": 114.56,
+          "hero": true
+        },
+        {
+          "w": "·",
+          "t": 115.4,
+          "hero": false
+        },
+        {
+          "w": "STAND",
+          "t": 115.7,
+          "hero": true
+        },
+        {
+          "w": "ALONE!",
+          "t": 116.14,
+          "hero": true
+        }
+      ]
+    },
+    {
+      "section": "FINAL CHORUS",
+      "t_start": 119.35,
+      "t_end": 124.5,
+      "accent": "crimson",
+      "words": [
+        {
+          "w": "NO",
+          "t": 119.58,
+          "hero": true
+        },
+        {
+          "w": "FAKE",
+          "t": 119.88,
+          "hero": true
+        },
+        {
+          "w": "GODS",
+          "t": 120.16,
+          "hero": true
+        },
+        {
+          "w": "left",
+          "t": 120.68,
+          "hero": false
+        },
+        {
+          "w": "to",
+          "t": 121.02,
+          "hero": false
+        },
+        {
+          "w": "OWN!",
+          "t": 121.3,
+          "hero": true
+        }
+      ]
+    },
+    {
+      "section": "CLIMAX",
+      "t_start": 128.55,
+      "t_end": 132.4,
+      "accent": "crimson",
+      "words": [
+        {
+          "w": "NO",
+          "t": 128.82,
+          "hero": true
+        },
+        {
+          "w": "EXPERT",
+          "t": 129.88,
+          "hero": true
+        },
+        {
+          "w": "REMAINS!",
+          "t": 130.2,
+          "hero": true
+        }
+      ]
+    },
+    {
+      "section": "OUTRO",
+      "t_start": 146.9,
+      "t_end": 149.7,
+      "accent": "cyan",
+      "words": [
+        {
+          "w": "No",
+          "t": 147.24,
+          "hero": false
+        },
+        {
+          "w": "EXPERT",
+          "t": 147.6,
+          "hero": true
+        },
+        {
+          "w": "REMAINS.",
+          "t": 148.04,
+          "hero": true
+        }
+      ]
+    }
+  ],
+  "WAVE_SCRIPT": [
+    {
+      "t": 0.0,
+      "phase": 1,
+      "title": "VAGUE 1 · INTRO SHAMISEN",
+      "frontline": [
+        "code",
+        "maths",
+        "vision",
+        "audio"
+      ]
+    },
+    {
+      "t": 29.6,
+      "phase": 1,
+      "title": "VAGUE 2 · DROP & VERSE 1",
+      "frontline": [
+        "code",
+        "maths",
+        "vision",
+        "audio"
+      ]
+    },
+    {
+      "t": 52.35,
+      "phase": 2,
+      "title": "VAGUE 3 · CHORUS 1 · CHŒURS",
+      "frontline": [
+        "code",
+        "maths",
+        "vision",
+        "audio"
+      ]
+    },
+    {
+      "t": 72.1,
+      "phase": 2,
+      "title": "VAGUE 4 · BREAK SHAMISEN",
+      "frontline": [
+        "code",
+        "maths",
+        "vision",
+        "audio"
+      ]
+    },
+    {
+      "t": 98.0,
+      "phase": 3,
+      "title": "BOSS · NOYAU ROUTEUR (TOP-2 GATING)",
+      "boss_enter": true,
+      "top2_gating": true,
+      "frontline": [
+        "code",
+        "maths",
+        "vision",
+        "audio"
+      ]
+    },
+    {
+      "t": 108.8,
+      "phase": 4,
+      "title": "CLIMAX · OVERDRIVE FINAL !",
+      "top2_gating": true,
+      "frontline": [
+        "code",
+        "maths",
+        "vision",
+        "audio"
+      ]
+    }
+  ],
+  "SOURCE_BEATMAP": "res://moe/mixofexpert_mapperatorinator.osu"
+}

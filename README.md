@@ -47,10 +47,20 @@ make text      # audit des textes : smileys hors IA, placeholders, tics
 make shots     # captures d'écran + planche-contact (nécessite X11)
 make frames    # redécoupe les cadres depuis Images/basecard
 make assets    # génère les illustrations manquantes avec AGY
+make moe       # régénère la grille rythmique/pitch/paroles du mini-jeu MoE
+make test_moe  # lance le mini-jeu rythmique Mixture of Experts
 make check     # import + tests + smoke + audit + texte
 ```
 
-Dernier bilan : 1 679 vérifications moteur, 200 cartes jouables, run complète
+### Mini-jeu Mixture of Experts
+
+`make test_moe` ouvre l'épreuve rythmique de l'Acte II. On se place devant la
+note avec `Q S D F` / `← →` / clic ; le tir part automatiquement. Presser
+`Espace` (ou `A` manette) au bon moment gratte la note pour un bonus, un son
+plus franc et un tir doré. Les params de synchro, de difficulté et les paroles
+sont décrits dans `docs/MOE_RHYTHM.md`.
+
+Dernier bilan : 1 687 vérifications moteur, 200 cartes jouables, run complète
 terminée en STABILITY, audit propre sur 18 vues d’écrans, 0 erreur de texte. Détails
 dans `docs/TEST_REPORT.md`. Captures et planche-contact dans `docs/captures/`.
 

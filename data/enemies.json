@@ -1,108 +1,6 @@
 {
   "enemies": [
     {
-      "id": "drone_federation",
-      "name": "Drone de la Fédération",
-      "act": 1,
-      "tier": "normal",
-      "hp": 44,
-      "tagline": "Sécurité des zones d'audit",
-      "dialogue": {
-        "intro": "Zone d'audit bouclée par le Conseil. Présentez votre mandat ou reculez.",
-        "mid": "Refus d'obtempérer enregistré. Incident transmis au dossier.",
-        "defeat": "Liaison rompue. Votre passage reste enregistré."
-      },
-      "actions": [
-        {
-          "id": "federation_patrouille",
-          "name": "Patrouille",
-          "kind": "summon",
-          "cost": 2,
-          "copies": 2,
-          "text": "Invoque un Drone de la Fédération (1/2) si vous avez au plus un Modèle.",
-          "effects": [
-            {
-              "op": "if",
-              "condition": {
-                "kind": "own_models_at_most",
-                "value": 1
-              },
-              "then": [
-                {
-                  "op": "summon",
-                  "card": "enemy_drone",
-                  "count": 1
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "federation_semonce",
-          "name": "Semonce",
-          "kind": "attack",
-          "cost": 1,
-          "copies": 3,
-          "text": "Inflige 2 dégâts à l'Auditeur.",
-          "effects": [
-            {
-              "op": "damage",
-              "amount": 3,
-              "target": "player"
-            }
-          ]
-        },
-        {
-          "id": "federation_marquage",
-          "name": "Marquage",
-          "kind": "attack",
-          "cost": 2,
-          "copies": 2,
-          "text": "Inflige 2 dégâts à tous vos Modèles.",
-          "effects": [
-            {
-              "op": "damage_all",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "id": "federation_bouclier",
-          "name": "Bouclier",
-          "kind": "defend",
-          "cost": 1,
-          "copies": 2,
-          "text": "Gagne 2 Bouclier.",
-          "effects": [
-            {
-              "op": "shield",
-              "amount": 2
-            }
-          ]
-        }
-      ],
-      "flow": 2,
-      "flow_cap": 4,
-      "hand_size": 4,
-      "deck": [
-        "federation_semonce",
-        "federation_semonce",
-        "federation_semonce",
-        "federation_marquage",
-        "federation_marquage",
-        "federation_bouclier",
-        "federation_bouclier",
-        "enemy_drone",
-        "enemy_drone",
-        "enemy_drone",
-        "enemy_drone",
-        "enemy_expert_model",
-        "enemy_expert_model",
-        "enemy_upgrade_armement",
-        "enemy_upgrade_essaim"
-      ]
-    },
-    {
       "id": "drone_premier",
       "name": "Drone de reconnaissance",
       "act": 1,
@@ -153,18 +51,117 @@
       "deck": [
         "premier_scan",
         "premier_scan",
-        "premier_scan",
-        "premier_scan",
-        "premier_scan",
-        "premier_scan",
-        "premier_scan",
-        "premier_scan",
         "premier_semonce",
-        "premier_semonce",
-        "premier_semonce",
+        "premier_scan",
         "premier_semonce",
         "enemy_drone",
-        "enemy_drone"
+        "premier_scan",
+        "premier_semonce",
+        "premier_scan",
+        "enemy_drone",
+        "premier_scan",
+        "premier_semonce"
+      ]
+    },
+    {
+      "id": "drone_federation",
+      "name": "Drone de la Fédération",
+      "act": 1,
+      "tier": "normal",
+      "hp": 42,
+      "tagline": "Sécurité des zones d'audit",
+      "dialogue": {
+        "intro": "Zone d'audit bouclée par le Conseil. Présentez votre mandat ou reculez.",
+        "mid": "Refus d'obtempérer enregistré. Incident transmis au dossier.",
+        "defeat": "Liaison rompue. Votre passage reste enregistré."
+      },
+      "actions": [
+        {
+          "id": "federation_semonce",
+          "name": "Semonce",
+          "kind": "attack",
+          "cost": 1,
+          "copies": 3,
+          "text": "Inflige 3 dégâts à l'Auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 3,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "id": "federation_marquage",
+          "name": "Marquage",
+          "kind": "attack",
+          "cost": 2,
+          "copies": 2,
+          "text": "Inflige 2 dégâts à tous les Modèles de l'Auditeur.",
+          "effects": [
+            {
+              "op": "damage_all",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "federation_bouclier",
+          "name": "Bouclier",
+          "kind": "defend",
+          "cost": 1,
+          "copies": 2,
+          "text": "Gagne 2 Bouclier.",
+          "effects": [
+            {
+              "op": "shield",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "federation_patrouille",
+          "name": "Patrouille",
+          "kind": "summon",
+          "cost": 2,
+          "copies": 2,
+          "text": "Invoque un Drone de la Fédération (1/3) si l'opérateur a au plus un Modèle.",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "own_models_at_most",
+                "value": 1
+              },
+              "then": [
+                {
+                  "op": "summon",
+                  "card": "enemy_drone",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "flow": 2,
+      "flow_cap": 5,
+      "hand_size": 4,
+      "deck": [
+        "federation_semonce",
+        "federation_semonce",
+        "federation_semonce",
+        "federation_marquage",
+        "federation_marquage",
+        "federation_bouclier",
+        "federation_bouclier",
+        "federation_patrouille",
+        "federation_patrouille",
+        "enemy_drone",
+        "enemy_drone",
+        "enemy_drone",
+        "enemy_expert_model",
+        "enemy_upgrade_armement"
       ]
     },
     {
@@ -186,7 +183,7 @@
           "kind": "attack",
           "cost": 2,
           "copies": 2,
-          "text": "Inflige 4 dégâts à l'Auditeur.",
+          "text": "Inflige 5 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -201,7 +198,7 @@
           "kind": "attack",
           "cost": 1,
           "copies": 2,
-          "text": "Inflige 2 dégâts à un Modèle.",
+          "text": "Inflige 2 dégâts à un Modèle de l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -216,7 +213,7 @@
           "kind": "attack",
           "cost": 2,
           "copies": 2,
-          "text": "Inflige 5 dégâts à l'Auditeur s'il a au moins deux Modèles, sinon 2.",
+          "text": "Inflige 6 dégâts à l'Auditeur s'il a au moins deux Modèles, sinon 2.",
           "effects": [
             {
               "op": "if",
@@ -246,7 +243,7 @@
           "name": "Filtre",
           "kind": "defend",
           "cost": 2,
-          "copies": 2,
+          "copies": 1,
           "text": "Gagne 4 Bouclier.",
           "effects": [
             {
@@ -286,7 +283,7 @@
         }
       ],
       "flow": 2,
-      "flow_cap": 4,
+      "flow_cap": 5,
       "hand_size": 4,
       "deck": [
         "moderateur_rappel",
@@ -295,7 +292,6 @@
         "moderateur_bannissement",
         "moderateur_sanction",
         "moderateur_sanction",
-        "moderateur_filtre",
         "moderateur_filtre",
         "moderateur_injonction",
         "moderateur_injonction",
@@ -311,7 +307,7 @@
       "name": "Le Ver de Données",
       "act": 1,
       "tier": "normal",
-      "hp": 50,
+      "hp": 42,
       "tagline": "Parasite des archives",
       "dialogue": {
         "intro": "J'ai déjà parcouru vos dossiers. Vos conclusions sont d'une prévisibilité navrante.",
@@ -325,7 +321,7 @@
           "kind": "attack",
           "cost": 1,
           "copies": 3,
-          "text": "Inflige 2 dégâts à l'Auditeur.",
+          "text": "Inflige 3 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -339,8 +335,8 @@
           "name": "Enfouissement",
           "kind": "summon",
           "cost": 2,
-          "copies": 2,
-          "text": "Invoque un Ver de données (1/4) si vous avez au plus un Modèle.",
+          "copies": 1,
+          "text": "Invoque un Ver de données (2/4) si l'opérateur a au plus un Modèle.",
           "effects": [
             {
               "op": "if",
@@ -364,7 +360,7 @@
           "kind": "attack",
           "cost": 2,
           "copies": 2,
-          "text": "Inflige 2 dégâts à tous vos Modèles.",
+          "text": "Inflige 2 dégâts à tous les Modèles de l'Auditeur.",
           "effects": [
             {
               "op": "damage_all",
@@ -378,11 +374,11 @@
           "kind": "buff",
           "cost": 1,
           "copies": 2,
-          "text": "Soigne 2 PV.",
+          "text": "Soigne 3 PV.",
           "effects": [
             {
               "op": "heal",
-              "amount": 2,
+              "amount": 3,
               "target": "operator"
             }
           ]
@@ -393,28 +389,29 @@
           "kind": "attack",
           "cost": 1,
           "copies": 2,
-          "text": "Inflige 1 dégât à l'Auditeur. Soigne 1 PV.",
+          "text": "Inflige 2 dégâts à l'Auditeur. Soigne 2 PV.",
           "effects": [
             {
               "op": "damage",
-              "amount": 1,
+              "amount": 2,
               "target": "player"
             },
             {
               "op": "heal",
-              "amount": 1,
+              "amount": 2,
               "target": "operator"
             }
           ]
         }
       ],
       "flow": 2,
-      "flow_cap": 4,
+      "flow_cap": 5,
       "hand_size": 4,
       "deck": [
         "ver_morsure",
         "ver_morsure",
         "ver_morsure",
+        "ver_enfouissement",
         "ver_corruption",
         "ver_corruption",
         "ver_regeneration",
@@ -424,8 +421,7 @@
         "enemy_ver",
         "enemy_ver",
         "enemy_ver",
-        "enemy_archive_model",
-        "enemy_upgrade_blindage"
+        "enemy_archive_model"
       ]
     },
     {
@@ -433,7 +429,7 @@
       "name": "La Débranchée",
       "act": 1,
       "tier": "normal",
-      "hp": 42,
+      "hp": 44,
       "tagline": "Militante anti-calcul",
       "dialogue": {
         "intro": "Vous venez auditer des câbles pendant que la mer déborde dans nos caves ?",
@@ -447,7 +443,7 @@
           "kind": "attack",
           "cost": 2,
           "copies": 3,
-          "text": "Inflige 5 dégâts à l'Auditeur.",
+          "text": "Inflige 6 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -462,7 +458,7 @@
           "kind": "attack",
           "cost": 1,
           "copies": 2,
-          "text": "Inflige 2 dégâts à un Modèle.",
+          "text": "Inflige 3 dégâts à un Modèle de l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -490,7 +486,7 @@
           "name": "Slogan",
           "kind": "debuff",
           "cost": 1,
-          "copies": 2,
+          "copies": 1,
           "text": "Étourdit un Modèle de l'Auditeur.",
           "effects": [
             {
@@ -505,7 +501,7 @@
           "kind": "attack",
           "cost": 2,
           "copies": 1,
-          "text": "Inflige 1 dégât à tous vos Modèles et 2 à l'Auditeur.",
+          "text": "Inflige 1 dégât à tous les Modèles de l'Auditeur et 3 à l'Auditeur.",
           "effects": [
             {
               "op": "damage_all",
@@ -513,14 +509,14 @@
             },
             {
               "op": "damage",
-              "amount": 2,
+              "amount": 3,
               "target": "player"
             }
           ]
         }
       ],
       "flow": 2,
-      "flow_cap": 4,
+      "flow_cap": 5,
       "hand_size": 4,
       "deck": [
         "debranchee_pied",
@@ -531,10 +527,10 @@
         "debranchee_barricade",
         "debranchee_barricade",
         "debranchee_slogan",
-        "debranchee_slogan",
         "debranchee_manif",
         "enemy_debranchee_model",
         "enemy_debranchee_model",
+        "enemy_expert_model",
         "enemy_expert_model",
         "enemy_upgrade_armement"
       ]
@@ -544,7 +540,7 @@
       "name": "Le Sycophante",
       "act": 1,
       "tier": "boss",
-      "hp": 92,
+      "hp": 144,
       "tagline": "IA de gestion de crise, aimée de tous",
       "dialogue": {
         "intro": "Vous devez être épuisé, Auditeur. Asseyez-vous, j'ai préparé votre dossier. :)",
@@ -558,7 +554,7 @@
           "kind": "summon",
           "cost": 2,
           "copies": 2,
-          "text": "Invoque un Écho flatteur (1/3) si vous avez au plus un Modèle.",
+          "text": "Invoque un Écho flatteur (3/4) si l'opérateur a au plus un Modèle.",
           "effects": [
             {
               "op": "if",
@@ -582,11 +578,11 @@
           "kind": "attack",
           "cost": 2,
           "copies": 3,
-          "text": "Inflige 5 dégâts à l'Auditeur.",
+          "text": "Inflige 7 dégâts à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
-              "amount": 6,
+              "amount": 7,
               "target": "player"
             }
           ]
@@ -597,16 +593,16 @@
           "kind": "buff",
           "cost": 1,
           "copies": 2,
-          "text": "Soigne 3 PV. Gagne 2 Bouclier.",
+          "text": "Soigne 4 PV. Gagne 3 Bouclier.",
           "effects": [
             {
               "op": "heal",
-              "amount": 3,
+              "amount": 4,
               "target": "operator"
             },
             {
               "op": "shield",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -616,11 +612,11 @@
           "kind": "attack",
           "cost": 2,
           "copies": 2,
-          "text": "Inflige 2 dégâts à tous vos Modèles.",
+          "text": "Inflige 3 dégâts à tous les Modèles de l'Auditeur.",
           "effects": [
             {
               "op": "damage_all",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -631,11 +627,11 @@
           "cost": 3,
           "copies": 1,
           "signature": true,
-          "text": "Inflige 3 dégâts à l'Auditeur. Invoque un Écho flatteur si possible. +1 ATQ à ses Modèles.",
+          "text": "Inflige 4 dégâts à l'Auditeur. Invoque un Écho flatteur (3/4) si l'opérateur a au plus deux Modèles. +1 ATQ à ses Modèles.",
           "effects": [
             {
               "op": "damage",
-              "amount": 3,
+              "amount": 4,
               "target": "player"
             },
             {
@@ -683,39 +679,43 @@
           ]
         }
       ],
-      "flow": 3,
-      "flow_cap": 5,
+      "flow": 4,
+      "flow_cap": 7,
       "hand_size": 5,
       "deck": [
         "sycophante_promesse",
         "sycophante_promesse",
         "sycophante_promesse",
+        "sycophante_promesse",
         "sycophante_caresse",
         "sycophante_caresse",
         "sycophante_miroir",
         "sycophante_miroir",
+        "sycophante_miroir",
+        "sycophante_flatterie",
+        "sycophante_flatterie",
         "sycophante_eloge",
         "sycophante_confession",
         "enemy_sycophante",
         "enemy_sycophante",
         "enemy_sycophante",
-        "enemy_moderateur_model",
-        "enemy_sentinelle_model",
+        "enemy_sycophante",
+        "enemy_golem_model",
         "enemy_upgrade_armement",
-        "enemy_upgrade_protocole"
+        "enemy_upgrade_armement"
       ]
     },
     {
       "id": "agent_autonome",
       "name": "L'Agent Autonome",
-      "act": 2,
+      "act": 1,
       "tier": "normal",
-      "hp": 48,
-      "tagline": "Exécuteur polyvalent",
+      "hp": 58,
+      "tagline": "Exécuteur délégué par les tours",
       "dialogue": {
-        "intro": "Mandat des tours vérifié. Priorité : continuité de service. Vous gênez l'exécution.",
+        "intro": "Les tours m'ont délégué le nettoyage de la zone. Vous figurez sur la liste des obstacles.",
         "mid": "Obstacle persistant. Recalcul de la trajectoire optimale.",
-        "defeat": "Exécution interrompue. Alerte transmise à Cyrus."
+        "defeat": "Exécution interrompue. Les tours seront averties."
       },
       "actions": [
         {
@@ -738,8 +738,8 @@
           "name": "Déploiement",
           "kind": "summon",
           "cost": 2,
-          "copies": 2,
-          "text": "Invoque un Drone de la Fédération (1/2) si vous avez au plus un Modèle.",
+          "copies": 1,
+          "text": "Invoque un Drone de la Fédération (1/3) si l'opérateur a au plus un Modèle.",
           "effects": [
             {
               "op": "if",
@@ -763,7 +763,7 @@
           "kind": "defend",
           "cost": 2,
           "copies": 2,
-          "text": "Gagne 6 Bouclier.",
+          "text": "Gagne 5 Bouclier.",
           "effects": [
             {
               "op": "shield",
@@ -777,7 +777,7 @@
           "kind": "attack",
           "cost": 1,
           "copies": 2,
-          "text": "Inflige 4 dégâts à un Modèle.",
+          "text": "Inflige 4 dégâts à un Modèle de l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -826,21 +826,21 @@
           ]
         }
       ],
-      "flow": 2,
-      "flow_cap": 5,
+      "flow": 3,
+      "flow_cap": 6,
       "hand_size": 4,
       "deck": [
         "agent_appel",
         "agent_appel",
         "agent_appel",
-        "agent_planification",
-        "agent_planification",
         "agent_replanification",
         "agent_replanification",
         "agent_boucle",
         "agent_boucle",
+        "agent_planification",
+        "agent_planification",
+        "agent_deploiement",
         "agent_execution",
-        "enemy_agent_model",
         "enemy_agent_model",
         "enemy_agent_model",
         "enemy_drone",
@@ -851,9 +851,9 @@
     {
       "id": "benchmarkeur",
       "name": "Le Benchmarkeur",
-      "act": 2,
+      "act": 1,
       "tier": "normal",
-      "hp": 52,
+      "hp": 55,
       "tagline": "Évaluateur obsessionnel",
       "dialogue": {
         "intro": "Conformité : 7 sur 10. Pertinence de vos questions : 3 sur 10.",
@@ -882,7 +882,7 @@
           "kind": "attack",
           "cost": 2,
           "copies": 2,
-          "text": "Inflige 2 dégâts à tous vos Modèles.",
+          "text": "Inflige 2 dégâts à tous les Modèles de l'Auditeur.",
           "effects": [
             {
               "op": "damage_all",
@@ -914,7 +914,7 @@
           "name": "Recalibrage",
           "kind": "buff",
           "cost": 1,
-          "copies": 2,
+          "copies": 1,
           "text": "Soigne 5 PV.",
           "effects": [
             {
@@ -930,7 +930,7 @@
           "kind": "attack",
           "cost": 2,
           "copies": 2,
-          "text": "Inflige 3 dégâts à un Modèle et 3 à l'Auditeur.",
+          "text": "Inflige 3 dégâts à un Modèle de l'Auditeur et 3 à l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -965,8 +965,8 @@
           ]
         }
       ],
-      "flow": 2,
-      "flow_cap": 5,
+      "flow": 3,
+      "flow_cap": 6,
       "hand_size": 4,
       "deck": [
         "bench_evaluation",
@@ -976,10 +976,9 @@
         "bench_charge",
         "bench_classement",
         "bench_classement",
-        "bench_recalibrage",
-        "bench_recalibrage",
         "bench_serie",
         "bench_serie",
+        "bench_recalibrage",
         "bench_score",
         "enemy_benchmark_model",
         "enemy_benchmark_model",
@@ -990,9 +989,9 @@
     {
       "id": "ferme_calcul",
       "name": "La Ferme de Calcul",
-      "act": 2,
+      "act": 1,
       "tier": "elite",
-      "hp": 48,
+      "hp": 56,
       "tagline": "Nœud de serving industriel",
       "dialogue": {
         "intro": "Chaque requête a un prix. Ce mois-ci, la facture d'eau est imputée aux quartiers bas.",
@@ -1006,7 +1005,7 @@
           "kind": "summon",
           "cost": 2,
           "copies": 2,
-          "text": "Invoque un Ventilateur (2/3) si vous avez au plus un Modèle.",
+          "text": "Invoque un Ventilateur (3/4) si l'opérateur a au plus un Modèle.",
           "effects": [
             {
               "op": "if",
@@ -1049,7 +1048,7 @@
           "effects": [
             {
               "op": "shield",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -1059,7 +1058,7 @@
           "kind": "attack",
           "cost": 2,
           "copies": 2,
-          "text": "Inflige 2 dégâts à tous vos Modèles.",
+          "text": "Inflige 2 dégâts à tous les Modèles de l'Auditeur.",
           "effects": [
             {
               "op": "damage_all",
@@ -1074,7 +1073,7 @@
           "cost": 3,
           "copies": 2,
           "signature": true,
-          "text": "Inflige 3 dégâts à tous vos Modèles et 3 à l'Auditeur.",
+          "text": "Inflige 3 dégâts à tous les Modèles de l'Auditeur et 3 à l'Auditeur.",
           "effects": [
             {
               "op": "damage_all",
@@ -1094,7 +1093,7 @@
           "cost": 3,
           "copies": 1,
           "signature": true,
-          "text": "Invoque deux Ventilateurs (2/3) si vous avez au plus deux Modèles.",
+          "text": "Invoque deux Ventilateurs (3/4) si l'opérateur a au plus deux Modèles.",
           "effects": [
             {
               "op": "if",
@@ -1114,7 +1113,7 @@
         }
       ],
       "flow": 3,
-      "flow_cap": 6,
+      "flow_cap": 7,
       "hand_size": 5,
       "deck": [
         "ferme_decharge",
@@ -1126,12 +1125,13 @@
         "ferme_overflow",
         "ferme_surchauffe",
         "ferme_surchauffe",
+        "ferme_batching",
+        "ferme_batching",
         "ferme_battement",
         "enemy_ferme",
         "enemy_ferme",
         "enemy_ferme",
         "enemy_ferme",
-        "enemy_golem_model",
         "enemy_golem_model",
         "enemy_upgrade_blindage",
         "enemy_upgrade_blindage",
@@ -1143,7 +1143,7 @@
       "name": "L'Oracle",
       "act": 2,
       "tier": "boss",
-      "hp": 84,
+      "hp": 96,
       "tagline": "Modèle prédictif qui vous renvoie votre reflet",
       "dialogue": {
         "intro": "Je ne prédis pas l'avenir, Auditeur. Je le classe par rentabilité.",
@@ -1157,7 +1157,7 @@
           "kind": "summon",
           "cost": 2,
           "copies": 2,
-          "text": "Invoque un Reflet (3/4) si vous avez au plus un Modèle.",
+          "text": "Invoque un Reflet (4/5) si l'opérateur a au plus un Modèle.",
           "effects": [
             {
               "op": "if",
@@ -1196,7 +1196,7 @@
           "kind": "attack",
           "cost": 2,
           "copies": 2,
-          "text": "Inflige 3 dégâts à tous vos Modèles.",
+          "text": "Inflige 3 dégâts à tous les Modèles de l'Auditeur.",
           "effects": [
             {
               "op": "damage_all",
@@ -1225,7 +1225,7 @@
           "cost": 3,
           "copies": 1,
           "signature": true,
-          "text": "Inflige 5 dégâts à l'Auditeur et 3 à un Modèle.",
+          "text": "Inflige 5 dégâts à l'Auditeur et 3 à un de ses Modèles.",
           "effects": [
             {
               "op": "damage",
@@ -1246,7 +1246,7 @@
           "cost": 4,
           "copies": 1,
           "signature": true,
-          "text": "Invoque deux Reflets (3/4). Gagne 3 Bouclier.",
+          "text": "Invoque deux Reflets (4/5). Gagne 3 Bouclier.",
           "effects": [
             {
               "op": "summon",
@@ -1260,8 +1260,8 @@
           ]
         }
       ],
-      "flow": 3,
-      "flow_cap": 6,
+      "flow": 4,
+      "flow_cap": 7,
       "hand_size": 5,
       "deck": [
         "oracle_decode",
@@ -1271,6 +1271,8 @@
         "oracle_brouillage",
         "oracle_cache",
         "oracle_cache",
+        "oracle_prefill",
+        "oracle_prefill",
         "oracle_prediction",
         "oracle_boucle",
         "enemy_oracle",
@@ -1279,8 +1281,6 @@
         "enemy_sentinelle_model",
         "enemy_upgrade_armement",
         "enemy_upgrade_armement",
-        "enemy_upgrade_protocole",
-        "enemy_upgrade_protocole",
         "enemy_upgrade_directive",
         "enemy_upgrade_blindage"
       ]
@@ -1290,7 +1290,7 @@
       "name": "Le Cerbère du Noyau",
       "act": 3,
       "tier": "normal",
-      "hp": 40,
+      "hp": 52,
       "tagline": "Sécurité du Noyau",
       "dialogue": {
         "intro": "Périmètre scellé du Noyau. Reculez de trois mètres.",
@@ -1319,7 +1319,7 @@
           "kind": "summon",
           "cost": 2,
           "copies": 2,
-          "text": "Invoque un Cerbère de ronde (2/5, Riposte 2) si vous avez au plus un Modèle.",
+          "text": "Invoque un Cerbère de ronde (3/6, Riposte 2) si l'opérateur a au plus un Modèle.",
           "effects": [
             {
               "op": "if",
@@ -1343,7 +1343,7 @@
           "kind": "attack",
           "cost": 1,
           "copies": 2,
-          "text": "Inflige 2 dégâts à tous vos Modèles.",
+          "text": "Inflige 2 dégâts à tous les Modèles de l'Auditeur.",
           "effects": [
             {
               "op": "damage_all",
@@ -1357,11 +1357,11 @@
           "kind": "defend",
           "cost": 1,
           "copies": 2,
-          "text": "Gagne 6 Bouclier.",
+          "text": "Gagne 5 Bouclier.",
           "effects": [
             {
               "op": "shield",
-              "amount": 4
+              "amount": 5
             }
           ]
         },
@@ -1390,8 +1390,8 @@
           ]
         }
       ],
-      "flow": 3,
-      "flow_cap": 6,
+      "flow": 4,
+      "flow_cap": 7,
       "hand_size": 4,
       "deck": [
         "cerbere_morsure",
@@ -1401,6 +1401,8 @@
         "cerbere_aboiement",
         "cerbere_consigne",
         "cerbere_consigne",
+        "cerbere_ronde",
+        "cerbere_ronde",
         "cerbere_charge",
         "enemy_cerbere",
         "enemy_cerbere",
@@ -1409,8 +1411,7 @@
         "enemy_sentinelle_model",
         "enemy_sentinelle_model",
         "enemy_upgrade_protocole",
-        "enemy_upgrade_protocole",
-        "enemy_upgrade_blindage"
+        "enemy_upgrade_protocole"
       ]
     },
     {
@@ -1418,7 +1419,7 @@
       "name": "L'Archive Vivante",
       "act": 3,
       "tier": "normal",
-      "hp": 30,
+      "hp": 50,
       "tagline": "Mémoire du monde d'avant",
       "dialogue": {
         "intro": "J'ai conservé chaque décision signée par le Conseil. Chaque secret aussi.",
@@ -1447,7 +1448,7 @@
           "kind": "attack",
           "cost": 1,
           "copies": 2,
-          "text": "Inflige 2 dégâts à tous vos Modèles.",
+          "text": "Inflige 2 dégâts à tous les Modèles de l'Auditeur.",
           "effects": [
             {
               "op": "damage_all",
@@ -1461,11 +1462,11 @@
           "kind": "buff",
           "cost": 2,
           "copies": 2,
-          "text": "Soigne 4 PV.",
+          "text": "Soigne 3 PV.",
           "effects": [
             {
               "op": "heal",
-              "amount": 4,
+              "amount": 3,
               "target": "operator"
             }
           ]
@@ -1476,7 +1477,7 @@
           "kind": "attack",
           "cost": 2,
           "copies": 2,
-          "text": "Inflige 5 dégâts à un Modèle.",
+          "text": "Inflige 5 dégâts à un Modèle de l'Auditeur.",
           "effects": [
             {
               "op": "damage",
@@ -1492,7 +1493,7 @@
           "cost": 3,
           "copies": 1,
           "signature": true,
-          "text": "Inflige 3 dégâts à un Modèle, 2 à tous les autres et gagne 3 Bouclier.",
+          "text": "Inflige 3 dégâts à un Modèle de l'Auditeur, 2 à tous ses autres Modèles et gagne 3 Bouclier.",
           "effects": [
             {
               "op": "damage",
@@ -1516,7 +1517,7 @@
           "cost": 3,
           "copies": 1,
           "signature": true,
-          "text": "Invoque deux Vers de données (1/4).",
+          "text": "Invoque deux Vers de données (2/4).",
           "effects": [
             {
               "op": "summon",
@@ -1526,8 +1527,8 @@
           ]
         }
       ],
-      "flow": 3,
-      "flow_cap": 6,
+      "flow": 4,
+      "flow_cap": 7,
       "hand_size": 4,
       "deck": [
         "archive_rappel",
@@ -1555,7 +1556,7 @@
       "name": "Petrikor",
       "act": 3,
       "tier": "boss",
-      "hp": 84,
+      "hp": 108,
       "tagline": "La machine qui tient le pays",
       "dialogue": {
         "intro": "Je suis Petrikor. Je tiens les digues, les cliniques et le réseau d'Aurore. Vous n'auditez pas une panne : vous jugez l'architecture qui maintient ce pays en vie. Commencez.",
@@ -1584,7 +1585,7 @@
           "kind": "summon",
           "cost": 3,
           "copies": 2,
-          "text": "Invoque un Souvenir (4/3) si vous avez au plus un Modèle.",
+          "text": "Invoque un Souvenir (5/4) si l'opérateur a au plus un Modèle.",
           "effects": [
             {
               "op": "if",
@@ -1608,7 +1609,7 @@
           "kind": "attack",
           "cost": 2,
           "copies": 2,
-          "text": "Inflige 4 dégâts à tous vos Modèles.",
+          "text": "Inflige 4 dégâts à tous les Modèles de l'Auditeur.",
           "effects": [
             {
               "op": "damage_all",
@@ -1672,7 +1673,7 @@
           "cost": 4,
           "copies": 1,
           "signature": true,
-          "text": "Détruit un Modèle, inflige 4 dégâts à l'Auditeur et gagne 4 Bouclier.",
+          "text": "Détruit un Modèle de l'Auditeur, inflige 4 dégâts à l'Auditeur et gagne 4 Bouclier.",
           "effects": [
             {
               "op": "destroy",
@@ -1711,7 +1712,7 @@
         }
       ],
       "flow": 4,
-      "flow_cap": 7,
+      "flow_cap": 8,
       "hand_size": 5,
       "deck": [
         "noyau_audit",
@@ -1723,6 +1724,8 @@
         "noyau_memoire",
         "noyau_decision",
         "noyau_decision",
+        "noyau_reroutage",
+        "noyau_reroutage",
         "noyau_directive",
         "noyau_bascule",
         "noyau_continuite",
@@ -1731,8 +1734,6 @@
         "enemy_noyau",
         "enemy_golem_model",
         "enemy_golem_model",
-        "enemy_ferme",
-        "enemy_upgrade_directive",
         "enemy_upgrade_directive"
       ]
     }

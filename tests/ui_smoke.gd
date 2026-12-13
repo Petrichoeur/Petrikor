@@ -12,6 +12,13 @@ func _ready() -> void:
 	var main = load("res://scenes/Main.tscn").instantiate()
 	add_child(main)
 	await get_tree().process_frame
+	main._show_launch_cinematic()
+	await get_tree().process_frame
+	var intro_video = main.get_child(0) if main.get_child_count() > 0 else null
+	if intro_video is IntroVideoView:
+		intro_video.skip()
+		await get_tree().create_timer(0.65).timeout
+		print("UI SMOKE: cinématique d'ouverture OK (menu=%s)" % str(main.get_child(0) is MenuView))
 	main._start_run("dense")
 	await get_tree().process_frame
 	main._show_map()
@@ -94,6 +101,22 @@ func _ready() -> void:
 	await get_tree().process_frame
 	deck.queue_free()
 
+	var moe := MoeRhythmView.new()
+	moe.setup(true, false)
+	add_child(moe)
+	await get_tree().process_frame
+	moe._open_pause()
+	await get_tree().process_frame
+	moe._close_pause()
+	moe._open_calibration()
+	await get_tree().process_frame
+	moe._close_calibration(false)
+	await get_tree().process_frame
+	moe._emit_finished()
+	await get_tree().process_frame
+	moe.queue_free()
+	print("UI SMOKE: événement Mixture of Experts OK")
+
 	var story := StoryView.new()
 	story.setup([{ "speaker": "CONSEIL DES SIX", "text": "Auditez-la." }])
 	add_child(story)
@@ -135,6 +158,8 @@ func _auto_run(main, first: bool) -> void:
 			await get_tree().create_timer(0.85).timeout
 		elif view is StoryView:
 			view.finished.emit()
+		elif view is MotoTransitionView:
+			view._emit_finished()
 		elif view is MapView:
 			if main.run.reachable.is_empty():
 				break

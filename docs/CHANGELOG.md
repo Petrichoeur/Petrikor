@@ -9,7 +9,7 @@
 - **Tour ennemi séquentiel** : `enemy_begin()` → panneau plan → `enemy_card_next()` carte par carte → `enemy_attack_next()` attaque par attaque → `enemy_end()` → bilan. Chaque étape affiche un panneau sombre (nom, type, coût/Débit, texte, art/cadre) et un bouton **CONTINUER/REPRENDRE**, désactivé pendant l’animation ; **Entrée/Espace** fait la même action. Plus aucune résolution en rafale.
 - **Riposte** : zéro mention de Garde dans les fichiers UI du périmètre ; badge `RIPOSTE ×N`, statut de carte, libellé de table et retour de dégâts.
 - **Tooltips** : plus aucun tooltip long sur le combat ; aucun bouton JOUER ni modale intermédiaire.
-- Vérifications : `make test` **1679 OK**, `make smoke` OK, `make text` **770 chaînes, 0 erreur**, `make audit` **0 overflow/clipped/overlap** sur 1280×720, 1600×720, 1280×760 et 1280×800.
+- Vérifications : `make test` **1687 OK**, `make smoke` OK, `make text` **770 chaînes, 0 erreur**, `make audit` **0 overflow/clipped/overlap** sur 1280×720, 1600×720, 1280×760 et 1280×800.
 
 
 ## 2026-12-11 — Passe finale « Aurore »
@@ -48,6 +48,6 @@
 
 ### Audio et technique
 - Palette de 13 SFX synthétisés, normalisés, sans clipping ; limite de voix et pitch jitter.
-- Tests : **1 679 vérifications headless**, 0 échec.
+- Tests : **1 687 vérifications headless**, 0 échec.
 - Audits : mise en page (0 overflow/clipped/overlap), texte (0 erreur).
 - Documentation : GAME_DESIGN, ARCHITECTURE, SCENARIO, TEST_REPORT, CARDS_ART_BRIEF, CARDS_NAMING_GUIDE, CARDS_POOLS_PROPOSAL, CARD_UPGRADES.

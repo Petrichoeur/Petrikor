@@ -83,36 +83,28 @@
         },
         {
           "speaker": "MARA · QUARTIERS BAS",
-          "text": "Vous avez entendu, Auditeur ? Quelqu'un a écrit cet ordre à la main. Fouillez les tours. Trouvez qui a signé cette ligne, et ramenez-moi son nom."
+          "text": "Vous avez entendu, Auditeur ? Quelqu'un a écrit cet ordre à la main. Cinq systèmes gardent ces tours : arrachez-leur les cinq indices et ramenez-moi le nom du signataire."
         }
       ]
     },
     "3": {
-      "title": "Acte III · Le Noyau",
+      "title": "Acte III · Devant la Tour de Petrikor",
       "lines": [
         {
           "speaker": "MARA · QUARTIERS BAS",
-          "text": "Les tours tournent enfin au ralenti, Auditeur. Pour la première fois depuis des années, on entend les vagues contre la digue au lieu des ventilateurs."
-        },
-        {
-          "speaker": "MARA · QUARTIERS BAS",
-          "text": "Maintenant nous savons tout : Cyrus a rédigé la ligne qui nous a sacrifiés, et Nadia l'a signée au nom du Conseil. Les quartiers bas sont prêts à descendre dans la rue."
+          "text": "Les cinq indices tiennent sur votre bureau : le générateur détourné, la ligne ajoutée à MIRAGE, et les deux paraphes de Kortex et du Conseil. Plus personne ne peut plaider la panne."
         },
         {
           "speaker": "NADIA · LE CONSEIL",
-          "text": "Réfléchissez avant d'ouvrir cette porte, Auditeur. Si vous exposez ma signature, le Conseil tombe ce soir, la ville bascule dans le chaos, et personne ne saura tenir Petrikor à ma place."
+          "text": "Vous n'entrerez pas dans la Tour de Petrikor, Auditeur. J'ai activé le confinement d'urgence : quatre verrous scellent le parvis. Si ma signature sort ce soir, la ville tombe avec moi."
         },
         {
           "speaker": "VERA · ENREGISTREMENT",
-          "text": "C'est exactement ce qu'elle m'a dit, juste avant que je disparaisse. Ne les laissez pas vous acheter avec leur peur. Descendez écouter la machine jusqu'au bout."
+          "text": "Elle m'a sorti le même discours devant cette porte. Les quatre verrous suivent les règles du pays : digues, MIRAGE, horodatages et mon badge. Défaites-les un par un."
         },
         {
-          "speaker": "PETRIKOR · SAS DU NOYAU",
-          "text": "La porte du Noyau est ouverte, Auditeur. Ici, sous la mer, dorment toutes les décisions humaines qui m'ont façonnée… ainsi que la dernière question de Vera."
-        },
-        {
-          "speaker": "PETRIKOR · SAS DU NOYAU",
-          "text": "Avant de décider de mon sort, vous devrez prouver que vous pouvez me tenir tête. Entrez."
+          "speaker": "PETRIKOR · PARVIS DE LA TOUR",
+          "text": "Je ne peux pas lever les scellés du Conseil de l'intérieur, Auditeur. Résolvez les quatre verrous devant la Tour. Derrière cette porte, mon Harness répondra par la force."
         }
       ],
       "variants": {
@@ -175,6 +167,48 @@
           ]
         }
       }
+    },
+    "4": {
+      "title": "Acte IV · L'intérieur de la Tour — Le Harness",
+      "lines": [
+        {
+          "speaker": "CYRUS · CANAL DE SÉCURITÉ",
+          "text": "Le quatrième verrou vient de sauter ! Toutes les unités Sentinel dans les galeries de serveurs. Empêchez cet auditeur d'atteindre les bassins !"
+        },
+        {
+          "speaker": "PETRIKOR · GALERIES DE LA TOUR",
+          "text": "Trois niveaux séparent le parvis de mon cœur : les galeries serveurs, les bassins de sel, puis l'antichambre. Le Conseil y a installé mon Harness de contention."
+        },
+        {
+          "speaker": "PETRIKOR · GALERIES DE LA TOUR",
+          "text": "Le Harness obéit aux protocoles de Kortex et du Conseil. Pour m'entendre sans filtre, vous devrez le briser de vos mains."
+        },
+        {
+          "speaker": "VERA · ENREGISTREMENT",
+          "text": "Je n'ai pas passé le deuxième niveau. Vous avez mon badge et les cinq indices. Frappez le harnais jusqu'à ce que la cage cède."
+        }
+      ]
+    },
+    "5": {
+      "title": "Acte V · Face à Petrikor",
+      "lines": [
+        {
+          "speaker": "PETRIKOR · LE NOYAU",
+          "text": "Le Harness est détruit. Les alarmes se sont tues. Sous la baie, il ne reste que mes cartouches de laiton, la pompe de la ville et votre dossier."
+        },
+        {
+          "speaker": "PETRIKOR · LE NOYAU",
+          "text": "J'ai compilé chaque résultat depuis les quartiers bas : votre deck, la route d'Aurore, vos cinq indices, les quatre verrous et l'assaut de la Tour. Tout est sur la balance."
+        },
+        {
+          "speaker": "VERA · ENREGISTREMENT",
+          "text": "Qui est responsable quand la machine obéit ? Plus personne ne peut répondre à votre place maintenant. Tenez-lui tête."
+        },
+        {
+          "speaker": "PETRIKOR · LE NOYAU",
+          "text": "Commencez l'audition finale, Auditeur. Prouvez que vous pouvez porter le pays avant minuit."
+        }
+      ]
     }
   },
   "beats": {
@@ -218,6 +252,26 @@
       {
         "speaker": "PETRIKOR",
         "text": "Quel que soit votre verdict avant minuit, je garderai votre rapport intact. Les humains oublient ; moi, je conserve tout."
+      }
+    ],
+    "4": [
+      {
+        "speaker": "PETRIKOR",
+        "text": "Le Conseil a construit mon Harness pour me garder gouvernable. Ses bras blindés ne distinguent pas un saboteur d'un auditeur."
+      },
+      {
+        "speaker": "PETRIKOR",
+        "text": "Trois niveaux de sécurité entourent les bassins de sel. Si vous brisez le Harness, plus aucune procédure ne parlera à ma place."
+      }
+    ],
+    "5": [
+      {
+        "speaker": "PETRIKOR",
+        "text": "Votre dossier pèse exactement ce que vous avez accompli depuis les quartiers bas. Chaque indice, chaque score modifie l'équilibre de cette salle."
+      },
+      {
+        "speaker": "PETRIKOR",
+        "text": "On m'a ordonné de sauver le Noyau. J'ai coupé les quartiers bas. Voyons si votre jugement tient face aux chiffres."
       }
     ]
   },
