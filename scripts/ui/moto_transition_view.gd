@@ -32,9 +32,9 @@ const HIT_Y := 0.84
 const ROAD_HALF_AT_HIT := 0.38
 const VISIBLE_BEATS := 6.2
 
-# Spring-Lerp damped analog steering (smooth inertia, zero stiff snapping!)
-const STEER_KEY_SPEED := 3.35
-const SPRING_LAMBDA := 14.0
+# Spring-Lerp damped analog steering (identical silky mouse-grade curve for both mouse & keyboard!)
+const STEER_KEY_SPEED := 2.75
+const SPRING_LAMBDA := 12.5
 const ROAD_X_SCALE := 0.82             # Maps bike_x [-1..1] onto road width [-0.82..+0.82]
 
 # Exact dark-body visual center X & ground contact Y for every plan1.png frame
@@ -46,26 +46,26 @@ const BIKE_BODY_PIVOT := {
 	"bike_left_1": Vector2(0.498, 0.966),
 	"bike_left_2": Vector2(0.496, 0.965),
 	"bike_left_3": Vector2(0.498, 0.963),
-	"bike_left_drift": Vector2(0.545, 0.905),
+	"bike_left_drift": Vector2(0.545, 0.942),
 	"bike_left_recover": Vector2(0.496, 0.966),
 	"bike_right_1": Vector2(0.496, 0.966),
 	"bike_right_2": Vector2(0.496, 0.966),
 	"bike_right_3": Vector2(0.498, 0.963),
-	"bike_right_drift": Vector2(0.595, 0.945),
+	"bike_right_drift": Vector2(0.585, 0.958),
 	"bike_right_recover": Vector2(0.500, 0.970),
 	"bike_jump": Vector2(0.498, 0.892),
 	"bike_land": Vector2(0.497, 0.966),
-	"bike_boost": Vector2(0.498, 0.908),
+	"bike_boost": Vector2(0.498, 0.940),
 	"bike_brake": Vector2(0.510, 0.985),
 	"bike_overdrive": Vector2(0.500, 0.959),
 	"bike_victory": Vector2(0.502, 0.988),
 	"bike_victory_both": Vector2(0.500, 0.964),
 }
 
-# Crisp analog steering constants (responsive, buttery, zero lag!)
-const STEER_ACCEL := 26.0
-const STEER_MAX_VEL := 3.20
-const STEER_DAMP := 14.5
+# Unified keyboard/mouse steering constants
+const STEER_ACCEL := 22.0
+const STEER_MAX_VEL := 3.15
+const STEER_DAMP := 13.5
 
 # Object pooling cap for rock-solid 60 FPS & zero visual clutter
 const MAX_PARTICLES := 40
@@ -142,6 +142,8 @@ var _bike_rotation := 0.0              # Residual tilt compensation for continuo
 var _drift_vfx_cd := 0.0
 var _mouse_dragging := false
 var _mouse_target_x := 0.0
+var _steer_hold := 0.0
+var _last_steer_sign := 0.0
 var _drift_timer := 0.0
 var _drift_dir := 0
 var _boost_timer := 0.0
@@ -616,6 +618,8 @@ func _reset_ride() -> void:
 	_bike_rotation = 0.0
 	_drift_vfx_cd = 0.0
 	_mouse_dragging = false
+	_steer_hold = 0.0
+	_last_steer_sign = 0.0
 	_drift_timer = 0.0
 	_drift_dir = 0
 	_boost_timer = 0.0
@@ -1202,39 +1206,44 @@ func _process(delta: float) -> void:
 		if Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D):
 			steer_input += 1.0
 
+		var prev_x := _bike_x
 		if absf(steer_input) > 0.01:
 			_mouse_dragging = false
-			# Crisp, buttery keyboard analog steering (instant counter-steer, smooth damped momentum!)
-			if steer_input * _bike_vx < 0.0:
-				_bike_vx *= 0.25
-			_bike_vx = clampf(_bike_vx + steer_input * STEER_ACCEL * dt, -STEER_MAX_VEL, STEER_MAX_VEL)
-			_bike_x += _bike_vx * dt
-			_target_bike_x = _bike_x
+			if steer_input * _last_steer_sign < 0.0:
+				_steer_hold = 0.0
+				_target_bike_x = lerpf(_target_bike_x, _bike_x, 0.65)
+			_last_steer_sign = steer_input
+			_steer_hold = minf(1.0, _steer_hold + dt / 0.16)
+			var tap_curve := lerpf(0.58, 1.16, _steer_hold * _steer_hold * (3.0 - 2.0 * _steer_hold))
+			_target_bike_x = clampf(_target_bike_x + steer_input * STEER_KEY_SPEED * tap_curve * dt, -0.94, 0.94)
 		elif _mouse_dragging:
-			# Smooth Spring-Lerp tracking for mouse/touch drag
+			_steer_hold = 0.0
+			_last_steer_sign = 0.0
 			_target_bike_x = clampf(_mouse_target_x, -0.94, 0.94)
-			var prev_x := _bike_x
-			_bike_x += (_target_bike_x - _bike_x) * (1.0 - exp(-SPRING_LAMBDA * dt))
-			_bike_vx = (_bike_x - prev_x) / maxf(0.0001, dt)
 		else:
-			_bike_vx = lerpf(_bike_vx, 0.0, 1.0 - exp(-STEER_DAMP * dt))
-			_bike_x += _bike_vx * dt
-			_target_bike_x = _bike_x
+			_steer_hold = maxf(0.0, _steer_hold - dt * 6.0)
+			_last_steer_sign = 0.0
+			_target_bike_x = lerpf(_target_bike_x, _bike_x, 1.0 - exp(-9.0 * dt))
+
+		_bike_x += (_target_bike_x - _bike_x) * (1.0 - exp(-SPRING_LAMBDA * dt))
+		_bike_vx = (_bike_x - prev_x) / maxf(0.0001, dt)
 
 		if _bike_x < -0.94:
 			_bike_x = -0.94
+			_target_bike_x = maxf(_target_bike_x, -0.94)
 			_bike_vx = maxf(0.0, _bike_vx)
 		elif _bike_x > 0.94:
 			_bike_x = 0.94
+			_target_bike_x = minf(_target_bike_x, 0.94)
 			_bike_vx = minf(0.0, _bike_vx)
 	else:
 		var prev_x := _bike_x
 		_bike_x = lerpf(_bike_x, 0.0, 1.0 - exp(-3.5 * dt))
 		_bike_vx = (_bike_x - prev_x) / maxf(0.0001, dt)
 
-	# Smooth responsive continuous lean [-1..+1]
-	var target_lean := clampf(_bike_vx / (STEER_MAX_VEL * 0.82) + _curve * 0.12, -1.0, 1.0)
-	_bike_lean = lerpf(_bike_lean, target_lean, 1.0 - exp(-18.0 * dt))
+	# Weighted smooth continuous lean [-1..+1] (glides cleanly through lean angles, zero nervousness!)
+	var target_lean := clampf(_bike_vx / (STEER_MAX_VEL * 0.85) + _curve * 0.06, -1.0, 1.0)
+	_bike_lean = lerpf(_bike_lean, target_lean, 1.0 - exp(-11.0 * dt))
 
 	# Clean discrete lean tier [-4..+4] with gentle hysteresis (zero oscillation!)
 	var abs_l := absf(_bike_lean)
@@ -1448,21 +1457,21 @@ func _update_real_spectrum(dt: float) -> void:
 		var f1: PackedFloat32Array = _spec_frames[i1]
 		for b in range(_spec_bands):
 			var raw := lerpf(f0[b], f1[b], frac)
-			var avg := lerpf(_spec_avg[b], raw, 1.0 - exp(-2.4 * dt))
+			var avg := lerpf(_spec_avg[b], raw, 1.0 - exp(-2.8 * dt))
 			_spec_avg[b] = avg
-			var punch := maxf(0.0, raw - avg * 0.84) * 2.5
-			var target := clampf(pow(raw, 1.35) * 0.70 + punch, 0.03, 1.25)
+			var punch := maxf(0.0, raw - avg * 0.78) * 3.1
+			var target := clampf(pow(raw, 1.40) * 0.62 + punch, 0.02, 1.30)
 			var cur := _spec_vals[b]
-			var k := 46.0 if target > cur else 11.5
+			var k := 62.0 if target > cur else 13.5
 			cur = lerpf(cur, target, 1.0 - exp(-k * dt))
 			_spec_vals[b] = cur
 			if cur >= _spec_peaks[b]:
 				_spec_peaks[b] = cur
-				_spec_peak_hold[b] = 0.14
+				_spec_peak_hold[b] = 0.17
 			elif _spec_peak_hold[b] > 0.0:
 				_spec_peak_hold[b] = maxf(0.0, _spec_peak_hold[b] - dt)
 			else:
-				_spec_peaks[b] = maxf(cur, _spec_peaks[b] - dt * 0.56)
+				_spec_peaks[b] = maxf(cur, _spec_peaks[b] - dt * 0.62)
 
 	# Drive the 36-bar symmetric horizon equalizer directly from the REAL 24 FFT bands
 	var eq_n := _eq_bars.size()
@@ -1473,7 +1482,7 @@ func _update_real_spectrum(dt: float) -> void:
 		var b0 := int(floor(fb))
 		var b1 := mini(b0 + 1, _spec_bands - 1)
 		var bval := lerpf(_spec_vals[b0], _spec_vals[b1], fb - float(b0))
-		_eq_bars[i] = clampf(bval * 1.10, 0.04, 1.25)
+		_eq_bars[i] = clampf(bval * 1.18, 0.03, 1.35)
 
 
 func _compute_target_speed_scale(t: float) -> float:
@@ -1628,7 +1637,7 @@ func _advance_cursors_and_collisions(dt: float) -> void:
 			var scol := Color("ffae38") if (inst == "cello" and not bool(item["arc2"])) else (Color("c77dff") if inst == "cello" else (Color("ff47d1") if inst == "lead" else (UiTheme.CYAN if bool(item["arc2"]) else UiTheme.GOLD)))
 			if _song_time >= t_start - 0.08 and _song_time <= t_end + 0.08:
 				var expected_x := _slide_x_at(item, _song_time)
-				if absf(expected_x - _bike_x) < 0.28:
+				if absf(expected_x - _bike_x) < 0.24:
 					_riding_slide = true
 					_score += int(round(420.0 * dt))
 					_hit_flash = maxf(_hit_flash, 0.48)
@@ -1640,7 +1649,7 @@ func _advance_cursors_and_collisions(dt: float) -> void:
 			elif _song_time > t_end + 0.08:
 				item["resolved"] = true
 				_resolved_elements += 1
-				var needed := maxi(2, int(floor((t_end - t_start) / 0.50)))
+				var needed := maxi(2, int(floor((t_end - t_start) / 0.36)))
 				if int(item["ticks"]) >= needed:
 					_slides_cleared += 1
 					_validated_elements += 1
@@ -2087,33 +2096,11 @@ func _render_scene(c: Control) -> void:
 	var pivot := Vector2(w * 0.5, horizon_px)
 	c.draw_set_transform(pivot - pivot.rotated(-_cam_roll), -_cam_roll, Vector2.ONE)
 
-	# 1. Real-time 24-band FFT symmetric horizon spectrum (with WMP-XP peak caps!)
-	var eq_count := _eq_bars.size()
-	var eq_span := w * 0.72
-	var eq_x0 := (w - eq_span) * 0.5 - _curve * 54.0
-	var eq_w := (eq_span / float(eq_count)) * 0.64
-	var half_eq := float(eq_count - 1) * 0.5
-	var eq_max_h := h * (0.21 if _arc_blend > 0.4 else 0.14)
-	for i in range(eq_count):
-		var bh := _eq_bars[i] * eq_max_h
-		var bx := eq_x0 + float(i) * (eq_span / float(eq_count))
-		var norm_pos := absf(float(i) - half_eq) / maxf(1.0, half_eq)
-		var bcol := accent.lerp(hot_accent, clampf(_eq_bars[i] * 0.7 + _sub_bass * 0.3, 0.0, 1.0))
-		bcol.a = 0.22 + _arc_blend * 0.18 + _slide_vis_blend * 0.22 + _sub_bass * 0.16
-		c.draw_rect(Rect2(bx, horizon_px - bh, eq_w, bh), bcol)
-		# Crisp WMP XP falling peak-hold cap on horizon spectrum!
-		var fb := norm_pos * float(_spec_bands - 1)
-		var b0 := int(floor(fb))
-		var b1 := mini(b0 + 1, _spec_bands - 1)
-		var pk := lerpf(_spec_peaks[b0], _spec_peaks[b1], fb - float(b0)) * 1.15 * eq_max_h
-		if pk > 4.0:
-			c.draw_rect(Rect2(bx, horizon_px - pk - 2.0, eq_w, 2.2), Color(1.0, 0.98, 0.92, 0.36 + _slide_vis_blend * 0.42))
-
-	# 2. Layered Horizon World:
+	# 1. Layered Horizon World:
 	#    (a) Distant Arc 1 ochre desert/mine panorama
 	#    (b) MONUMENTAL 300m HORIZON LYRICS rising from the horizon in deep parallax!
-	#    (c) Foreground Skyline Occluders (Arc 1 cranes + Arc 2 cyberpunk skyscrapers
-	#        cutout) passing IN FRONT of the giant horizon lyrics for true 3D depth!
+	#    (c) Foreground Skyline Occluders (Arc 1 cranes + Arc 2 cyberpunk skyscrapers cutout)
+	#    (d) Real-time 24-band FFT Horizon WMP-XP Spectrum Needles + Oscilloscope Crest (ONLY when riding a slide!)
 	if _arc_blend < 0.99:
 		_draw_seamless_skyline(c, "arc1_skyline", horizon_px + 12.0, h * 0.28, _sky_scroll * 0.32, 1.0 - _arc_blend, Vector2.ZERO)
 
@@ -2124,6 +2111,38 @@ func _render_scene(c: Control) -> void:
 	if _arc_blend > 0.01:
 		var city_key := "arc2_skyline_cutout" if _textures.has("arc2_skyline_cutout") else "arc2_skyline"
 		_draw_seamless_skyline(c, city_key, horizon_px + 14.0, h * 0.34, _sky_scroll * 0.38, _arc_blend, Vector2.ZERO)
+
+	if _slide_vis_blend > 0.01:
+		var vis_bg := _slide_vis_blend
+		var eq_count := _eq_bars.size()
+		var eq_span := w * 0.78
+		var eq_x0 := (w - eq_span) * 0.5 - _curve * 54.0
+		var eq_step := eq_span / float(eq_count)
+		var half_eq := float(eq_count - 1) * 0.5
+		var eq_max_h := h * (0.34 if _arc_blend > 0.4 else 0.28) * vis_bg
+		var osc_horizon := PackedVector2Array()
+		osc_horizon.resize(eq_count)
+		for i in range(eq_count):
+			var bar_v := _eq_bars[i]
+			var bh := bar_v * eq_max_h
+			var bx := eq_x0 + (float(i) + 0.5) * eq_step
+			var norm_pos := absf(float(i) - half_eq) / maxf(1.0, half_eq)
+			var bcol := accent.lerp(hot_accent, clampf(bar_v * 0.72 + _sub_bass * 0.28, 0.0, 1.0))
+			bcol.a = clampf((0.46 + _arc_blend * 0.18 + _sub_bass * 0.18) * vis_bg, 0.0, 0.85)
+			c.draw_line(Vector2(bx, horizon_px), Vector2(bx, horizon_px - bh), Color(bcol.r, bcol.g, bcol.b, bcol.a * 0.32), 4.0)
+			c.draw_line(Vector2(bx, horizon_px), Vector2(bx, horizon_px - bh), bcol, 1.7)
+			var fb := norm_pos * float(_spec_bands - 1)
+			var b0 := int(floor(fb))
+			var b1 := mini(b0 + 1, _spec_bands - 1)
+			var pk := lerpf(_spec_peaks[b0], _spec_peaks[b1], fb - float(b0)) * 1.18 * eq_max_h
+			if pk > 5.0:
+				var pcol := Color(1.0, 0.98, 0.92, clampf(0.88 * vis_bg, 0.0, 0.92))
+				c.draw_line(Vector2(bx - eq_step * 0.25, horizon_px - pk), Vector2(bx + eq_step * 0.25, horizon_px - pk), pcol, 1.7)
+			osc_horizon[i] = Vector2(bx, horizon_px - bh * 0.76 - 3.0)
+		if eq_count >= 2:
+			var osc_a := clampf((0.76 + _sub_bass * 0.16) * vis_bg, 0.0, 0.92)
+			c.draw_polyline(osc_horizon, Color(hot_accent.r, hot_accent.g, hot_accent.b, osc_a * 0.42), 3.2, true)
+			c.draw_polyline(osc_horizon, Color(1.0, 0.98, 0.92, osc_a * 0.90), 1.3, true)
 
 	# 2b. Curated 3-Depth Parallax Landmarks (Far ~0.18 spires/cranes + Mid ~0.45 spinning wind turbines/transformers)
 	_draw_far_and_mid_parallax(c, w, h, fog_col, accent, hot_accent, shake_off)
@@ -2573,9 +2592,10 @@ func _draw_curved_slide(c: Control, it: Dictionary, w: float, h: float, lookahea
 	var hot_c := Color("ff245b") if not is_a2 else (Color("ff2be6") if inst == "cello" else Color("00f0ff"))
 	var peak_col := Color(1.0, 0.99, 0.95)
 
-	var segs := clampi(int(ceil((t1 - t0) * 60.0)), 30, 96)
+	var segs := clampi(int(ceil((t1 - t0) * 60.0)), 32, 96)
 	var is_this_slide := _song_time >= t_full_0 - 0.10 and _song_time <= t_full_1 + 0.15
-	var vis := _slide_vis_blend if is_this_slide else 0.0
+	# Approaching slides preview delicate acoustic contour waves; riding ignites full wing expansion past the shoulders!
+	var vis := lerpf(0.24, 1.0, _slide_vis_blend) if is_this_slide else 0.18
 
 	var rail_l := PackedVector2Array()
 	var rail_r := PackedVector2Array()
@@ -2588,18 +2608,19 @@ func _draw_curved_slide(c: Control, it: Dictionary, w: float, h: float, lookahea
 	var fogs := PackedFloat32Array()
 	var scales := PackedFloat32Array()
 	var infls := PackedFloat32Array()
+	var spec_samples := PackedFloat32Array()
 	rail_l.resize(segs + 1)
 	rail_r.resize(segs + 1)
 	center_pts.resize(segs + 1)
+	wing_l.resize(segs + 1)
+	wing_r.resize(segs + 1)
+	echo_l.resize(segs + 1)
+	echo_r.resize(segs + 1)
+	osc_pts.resize(segs + 1)
 	fogs.resize(segs + 1)
 	scales.resize(segs + 1)
-	if vis > 0.01:
-		wing_l.resize(segs + 1)
-		wing_r.resize(segs + 1)
-		echo_l.resize(segs + 1)
-		echo_r.resize(segs + 1)
-		osc_pts.resize(segs + 1)
-		infls.resize(segs + 1)
+	infls.resize(segs + 1)
+	spec_samples.resize(segs + 1)
 
 	var live_harm := (_spec_vals[4] + _spec_vals[7] + _spec_vals[10] + _spec_vals[13]) * 0.25
 	for s in range(segs + 1):
@@ -2620,30 +2641,36 @@ func _draw_curved_slide(c: Control, it: Dictionary, w: float, h: float, lookahea
 		fogs[s] = fog_s
 		scales[s] = sc_s
 
-		if vis > 0.01:
-			# Real musical inflection at exact song timestamp `st` (harmonic phrase contour + local FFT energy)
-			var env_st := _slide_env_at(it, st)
-			var band_st := _sample_spectrum_band(st, clampi(int(round(u_s * 14.0)) + 2, 0, _spec_bands - 1))
-			var musical_raw := clampf(env_st * 0.62 + band_st * 0.24 + live_harm * 0.14, 0.0, 1.0)
-			# High-contrast shaping: quiet notes stay sleek inside rails, musical swells bloom wide outside!
-			var infl := pow(musical_raw, 1.55)
-			infls[s] = infl
+		# High-contrast real musical inflection at exact song timestamp `st`
+		var env_st := _slide_env_at(it, st)
+		var lo_st := _sample_spectrum_band(st, 2)
+		var mid_st := _sample_spectrum_band(st, 9)
+		var hi_st := _sample_spectrum_band(st, 17)
+		var band_st := _sample_spectrum_band(st, clampi(int(round(u_s * 18.0)) + 2, 0, _spec_bands - 1))
+		var musical_raw := clampf(env_st * 0.56 + band_st * 0.28 + live_harm * 0.16, 0.0, 1.0)
+		var infl := pow(musical_raw, 1.45)
+		infls[s] = infl
+		spec_samples[s] = clampf(band_st * 0.70 + live_harm * 0.30, 0.0, 1.2)
 
-			# Nested symmetric WMP-XP "Ocean Mist" wave contours breaking cleanly past the slide rails
-			var outer_hw := rw * lerpf(0.55, 2.45, infl) * vis + rw * (1.0 - vis)
-			var inner_hw := rw * lerpf(0.28, 1.55, infl) * vis + rw * 0.5 * (1.0 - vis)
-			wing_l[s] = Vector2(px - outer_hw, py)
-			wing_r[s] = Vector2(px + outer_hw, py)
-			echo_l[s] = Vector2(px - inner_hw, py)
-			echo_r[s] = Vector2(px + inner_hw, py)
+		# Crisp nested WMP-XP "Ocean Mist" wings that clearly break wide outside the slide rails on musical accents!
+		var outer_hw := lerpf(rw, rw * lerpf(0.45, 3.45, infl), vis)
+		var inner_hw := lerpf(rw * 0.52, rw * lerpf(0.24, 2.15, infl), vis)
+		wing_l[s] = Vector2(px - outer_hw, py)
+		wing_r[s] = Vector2(px + outer_hw, py)
+		echo_l[s] = Vector2(px - inner_hw, py)
+		echo_r[s] = Vector2(px + inner_hw, py)
 
-			# Single graceful continuous oscilloscope ribbon whose swing directly tracks musical inflections!
-			var wave_phase := st * 5.2 - _song_time * 5.6
-			var osc_swing := sin(wave_phase) * rw * (0.14 + infl * 2.10) * vis
-			osc_pts[s] = Vector2(px + osc_swing, py)
+		# Multi-band FFT harmonic oscilloscope ribbon (bass arch + cello mid + sparkle harmonics, zero messy noise!)
+		var wave := (
+			sin(st * 11.5 - _song_time * 12.0) * (0.20 + mid_st * 1.10) +
+			sin(st * 23.0 - _song_time * 19.0) * (hi_st * 0.46) +
+			cos(st * 5.4 - _song_time * 6.0) * (lo_st * 0.62)
+		)
+		var osc_swing := wave * rw * (0.14 + infl * 1.65) * vis
+		osc_pts[s] = Vector2(px + osc_swing, py)
 
 	# -------------------------------------------------------------------------
-	# 1. BASE CALM GUIDE TRACK (sleek & readable before contact)
+	# 1. BASE SLEEK GUIDE TRACK (readable rails at exact collision width 0.24)
 	# -------------------------------------------------------------------------
 	for s in range(segs):
 		if absf(center_pts[s + 1].y - center_pts[s].y) <= 0.25:
@@ -2651,75 +2678,74 @@ func _draw_curved_slide(c: Control, it: Dictionary, w: float, h: float, lookahea
 		var fog_s := fogs[s]
 		c.draw_colored_polygon(PackedVector2Array([
 			rail_l[s], rail_r[s], rail_r[s + 1], rail_l[s + 1],
-		]), Color(0.03, 0.035, 0.08, fog_s * (0.36 + vis * 0.12)))
+		]), Color(0.03, 0.035, 0.08, fog_s * (0.38 + vis * 0.12)))
 		c.draw_colored_polygon(PackedVector2Array([
 			rail_l[s], rail_r[s], rail_r[s + 1], rail_l[s + 1],
-		]), Color(main_col.r, main_col.g, main_col.b, fog_s * 0.16))
+		]), Color(main_col.r, main_col.g, main_col.b, fog_s * 0.18))
 
-	var near_a := clampf(fogs[0] * (0.80 + vis * 0.18), 0.42, 0.96)
-	c.draw_polyline(rail_l, Color(main_col.r, main_col.g, main_col.b, near_a * 0.78), maxf(1.2, 2.0 * scales[0]), true)
-	c.draw_polyline(rail_r, Color(hot_c.r, hot_c.g, hot_c.b, near_a * 0.78), maxf(1.2, 2.0 * scales[0]), true)
-	c.draw_polyline(center_pts, Color(peak_col.r, peak_col.g, peak_col.b, near_a * (0.68 - vis * 0.35)), maxf(1.0, 1.4 * scales[0]), true)
+	var near_a := clampf(fogs[0] * (0.82 + vis * 0.16), 0.44, 0.96)
+	c.draw_polyline(rail_l, Color(main_col.r, main_col.g, main_col.b, near_a * 0.80), maxf(1.2, 2.0 * scales[0]), true)
+	c.draw_polyline(rail_r, Color(hot_c.r, hot_c.g, hot_c.b, near_a * 0.80), maxf(1.2, 2.0 * scales[0]), true)
+	c.draw_polyline(center_pts, Color(peak_col.r, peak_col.g, peak_col.b, near_a * (0.72 - vis * 0.34)), maxf(1.0, 1.4 * scales[0]), true)
 
 	# -------------------------------------------------------------------------
-	# 2. REFINED WMP-XP VISUALIZER ON ACTIVE SLIDE — FINE LINES, CLEAR INFLECTIONS!
+	# 2. PRONOUNCED, FINE-LINED WMP-XP AUDIO SPECTRUM & INFLECTIONS
 	# -------------------------------------------------------------------------
-	if vis > 0.01:
-		# A. Whisper-soft translucent WMP silk ribbons expanding gracefully outside the rails
-		for s in range(segs):
-			if absf(center_pts[s + 1].y - center_pts[s].y) <= 0.25:
-				continue
-			var fog_s := fogs[s]
-			var inf := infls[s]
-			c.draw_colored_polygon(PackedVector2Array([
-				wing_l[s], wing_r[s], wing_r[s + 1], wing_l[s + 1],
-			]), Color(hot_c.r, hot_c.g, hot_c.b, fog_s * (0.06 + inf * 0.16) * vis))
-			c.draw_colored_polygon(PackedVector2Array([
-				echo_l[s], echo_r[s], echo_r[s + 1], echo_l[s + 1],
-			]), Color(main_col.r, main_col.g, main_col.b, fog_s * (0.08 + inf * 0.18) * vis))
+	# A. Whisper-soft translucent wing aura breaking past the slide rails
+	for s in range(segs):
+		if absf(center_pts[s + 1].y - center_pts[s].y) <= 0.25:
+			continue
+		var fog_s := fogs[s]
+		var inf := infls[s]
+		c.draw_colored_polygon(PackedVector2Array([
+			wing_l[s], wing_r[s], wing_r[s + 1], wing_l[s + 1],
+		]), Color(hot_c.r, hot_c.g, hot_c.b, fog_s * (0.04 + inf * 0.18) * vis))
+		c.draw_colored_polygon(PackedVector2Array([
+			echo_l[s], echo_r[s], echo_r[s + 1], echo_l[s + 1],
+		]), Color(main_col.r, main_col.g, main_col.b, fog_s * (0.05 + inf * 0.20) * vis))
 
-		# B. Ultra-fine, crisp vertical WMP-XP Equalizer hairline needles along the outer wing edges!
-		var n_bars := mini(24, segs - 1)
-		for bi in range(n_bars):
-			var u_b := (float(bi) + 0.5) / float(n_bars)
-			var s_idx := clampi(int(round(u_b * float(segs))), 0, segs)
-			var fog_s := fogs[s_idx]
-			var sc_s := scales[s_idx]
-			if fog_s < 0.08 or sc_s < 0.14:
-				continue
-			var band_idx := clampi(int(round(u_b * float(_spec_bands - 1))), 0, _spec_bands - 1)
-			var val := _spec_vals[band_idx]
-			var pk := _spec_peaks[band_idx]
-			var bar_h := (4.0 + val * 38.0) * sc_s * vis
-			var pk_h := (4.0 + pk * 38.0) * sc_s * vis
-			var hair_w := maxf(1.0, 1.7 * sc_s)
-			var ba := fog_s * vis * (0.45 + val * 0.45)
-			var bar_col := main_col.lerp(hot_c, clampf(val, 0.0, 1.0))
+	# B. Razor-fine, tall 3D FFT Equalizer needles + floating WMP peak caps along BOTH wings!
+	var n_bars := mini(32, segs - 1)
+	for bi in range(n_bars):
+		var u_b := (float(bi) + 0.5) / float(n_bars)
+		var s_idx := clampi(int(round(u_b * float(segs))), 0, segs)
+		var fog_s := fogs[s_idx]
+		var sc_s := scales[s_idx]
+		if fog_s < 0.07 or sc_s < 0.12:
+			continue
+		var band_idx := clampi(int(round(u_b * float(_spec_bands - 1))), 0, _spec_bands - 1)
+		var val := clampf(_spec_vals[band_idx] * 0.62 + spec_samples[s_idx] * 0.38, 0.0, 1.35)
+		var pk := maxf(val, _spec_peaks[band_idx])
+		var inf := infls[s_idx]
+		var bar_h := (8.0 + pow(val, 1.12) * (92.0 + 78.0 * inf)) * sc_s * vis
+		var pk_h := (8.0 + pow(pk, 1.12) * (92.0 + 78.0 * inf)) * sc_s * vis
+		var hair_w := maxf(1.0, 1.45 * sc_s)
+		var ba := clampf(fog_s * (0.35 + vis * 0.60) * (0.45 + val * 0.55), 0.0, 0.94)
+		var bar_col := main_col.lerp(hot_c, clampf(val * 0.85, 0.0, 1.0))
 
-			var lp := wing_l[s_idx]
-			var rp := wing_r[s_idx]
-			c.draw_line(lp, Vector2(lp.x, lp.y - bar_h), Color(bar_col.r, bar_col.g, bar_col.b, ba), hair_w)
-			c.draw_line(rp, Vector2(rp.x, rp.y - bar_h), Color(bar_col.r, bar_col.g, bar_col.b, ba), hair_w)
-			if pk > 0.08:
-				var dot_r := maxf(1.0, 1.6 * sc_s)
-				var pcol := Color(peak_col.r, peak_col.g, peak_col.b, fog_s * vis * 0.85)
-				c.draw_circle(Vector2(lp.x, lp.y - pk_h), dot_r, pcol)
-				c.draw_circle(Vector2(rp.x, rp.y - pk_h), dot_r, pcol)
+		var lp := wing_l[s_idx]
+		var rp := wing_r[s_idx]
+		c.draw_line(lp, Vector2(lp.x, lp.y - bar_h), Color(bar_col.r, bar_col.g, bar_col.b, ba), hair_w)
+		c.draw_line(rp, Vector2(rp.x, rp.y - bar_h), Color(bar_col.r, bar_col.g, bar_col.b, ba), hair_w)
+		if pk > 0.10:
+			var dot_r := maxf(1.0, 1.6 * sc_s)
+			var pcol := Color(peak_col.r, peak_col.g, peak_col.b, clampf(fog_s * vis * 0.92, 0.0, 0.95))
+			c.draw_circle(Vector2(lp.x, lp.y - pk_h), dot_r, pcol)
+			c.draw_circle(Vector2(rp.x, rp.y - pk_h), dot_r, pcol)
 
-		# C. Razor-fine silky contour waves (1.2-1.8px crisp cores + soft 3.5px glow — ZERO coarse blobs!)
-		var g_w := maxf(2.0, 3.6 * scales[0])
-		var f_w := maxf(1.0, 1.6 * scales[0])
-		c.draw_polyline(wing_l, Color(hot_c.r, hot_c.g, hot_c.b, near_a * 0.28 * vis), g_w, true)
-		c.draw_polyline(wing_r, Color(hot_c.r, hot_c.g, hot_c.b, near_a * 0.28 * vis), g_w, true)
-		c.draw_polyline(wing_l, Color(hot_c.r, hot_c.g, hot_c.b, near_a * 0.88 * vis), f_w, true)
-		c.draw_polyline(wing_r, Color(hot_c.r, hot_c.g, hot_c.b, near_a * 0.88 * vis), f_w, true)
+	# C. Fine luminous contour edges & crisp FFT oscilloscope ribbon (1.0-1.6px cores + soft glow)
+	var g_w := maxf(1.8, 3.2 * scales[0])
+	var f_w := maxf(1.0, 1.5 * scales[0])
+	c.draw_polyline(wing_l, Color(hot_c.r, hot_c.g, hot_c.b, near_a * 0.28 * vis), g_w, true)
+	c.draw_polyline(wing_r, Color(hot_c.r, hot_c.g, hot_c.b, near_a * 0.28 * vis), g_w, true)
+	c.draw_polyline(wing_l, Color(hot_c.r, hot_c.g, hot_c.b, near_a * (0.65 + 0.30 * vis)), f_w, true)
+	c.draw_polyline(wing_r, Color(hot_c.r, hot_c.g, hot_c.b, near_a * (0.65 + 0.30 * vis)), f_w, true)
 
-		c.draw_polyline(echo_l, Color(main_col.r, main_col.g, main_col.b, near_a * 0.70 * vis), maxf(0.9, 1.3 * scales[0]), true)
-		c.draw_polyline(echo_r, Color(main_col.r, main_col.g, main_col.b, near_a * 0.70 * vis), maxf(0.9, 1.3 * scales[0]), true)
+	c.draw_polyline(echo_l, Color(main_col.r, main_col.g, main_col.b, near_a * 0.72 * vis), maxf(0.9, 1.2 * scales[0]), true)
+	c.draw_polyline(echo_r, Color(main_col.r, main_col.g, main_col.b, near_a * 0.72 * vis), maxf(0.9, 1.2 * scales[0]), true)
 
-		# Primary clean harmonic oscilloscope wave gliding smoothly across the road!
-		c.draw_polyline(osc_pts, Color(main_col.r, main_col.g, main_col.b, near_a * 0.36 * vis), maxf(2.2, 4.2 * scales[0]), true)
-		c.draw_polyline(osc_pts, Color(peak_col.r, peak_col.g, peak_col.b, near_a * 0.94 * vis), maxf(1.1, 1.8 * scales[0]), true)
+	c.draw_polyline(osc_pts, Color(main_col.r, main_col.g, main_col.b, near_a * 0.36 * vis), maxf(2.0, 3.6 * scales[0]), true)
+	c.draw_polyline(osc_pts, Color(peak_col.r, peak_col.g, peak_col.b, near_a * 0.94 * vis), maxf(1.0, 1.6 * scales[0]), true)
 
 	var dt_entry := t_full_0 - _song_time
 	if dt_entry > 0.0 and dt_entry < lookahead_sec * 0.88:
@@ -3391,8 +3417,8 @@ func _draw_rider(c: Control, w: float, h: float, hit_cx: float, hit_y_px: float,
 		var jt := 1.0 - (_jump_timer / maxf(0.1, _jump_duration))
 		var peak_h := 152.0 if _super_jump else (82.0 if _snare_hop else 98.0)
 		jump_arc = sin(jt * PI) * peak_h * scale_ui
-	# Zero vertical jitter when surfing a musical cello wave!
-	var beat_bob := 0.0 if _riding_slide else -(_beat_pulse * 1.6 + _sub_bass * 1.0) * scale_ui
+	# Rear tire stays firmly planted on the road (zero fake vertical beat-hopping!)
+	var beat_bob := 0.0
 	var base_y := hit_y_px + 12.0 * scale_ui
 
 	var takeoff_flame := _jump_timer > _jump_duration * 0.78
@@ -3421,7 +3447,7 @@ func _draw_rider(c: Control, w: float, h: float, hit_cx: float, hit_y_px: float,
 			3: sprite_key = "bike_right_3"
 			2: sprite_key = "bike_right_2"
 			_: sprite_key = "bike_right_1"
-	elif (_hyper_timer > 0.0 or (_boost_timer > 0.15 and not _riding_slide)) and not _ended:
+	elif _hyper_timer > 0.0 and not _ended:
 		sprite_key = "bike_boost"
 	else:
 		sprite_key = "bike_neutral"

@@ -125,16 +125,28 @@ def extract_smooth_swipe_pts(
     n_pts: int = 8,
     contour_weight: float = 0.48,
     amp: float = 0.76,
+    anchors: list[float] | None = None,
+    max_slope: float = 2.25,
 ) -> list[list[float]]:
     us = np.linspace(0.0, 1.0, n_pts)
-    base_xs = x0 + (x1 - x0) * (us * us * (3.0 - 2.0 * us))
+    if anchors is not None and len(anchors) >= 2:
+        anchor_us = np.linspace(0.0, 1.0, len(anchors))
+        base_xs = np.interp(us, anchor_us, anchors)
+        if n_pts >= 5:
+            sm = gaussian_filter1d(base_xs, sigma=0.85, mode="nearest")
+            pin_a = np.sin(us * np.pi)
+            base_xs = base_xs * (1.0 - 0.65 * pin_a) + sm * (0.65 * pin_a)
+        base_xs[0] = anchors[0]
+        base_xs[-1] = anchors[-1]
+    else:
+        base_xs = x0 + (x1 - x0) * (us * us * (3.0 - 2.0 * us))
 
     m = (times >= t0) & (times <= t1)
     if np.sum(m) >= 5 and contour_weight > 0.01:
         sample_ts = np.linspace(t0, t1, n_pts)
         vals = np.interp(sample_ts, times[m], log_cent_smooth[m])
         v_min, v_max = float(np.min(vals)), float(np.max(vals))
-        if v_max - v_min > 0.12:
+        if v_max - v_min > 0.10:
             norm = ((vals - v_min) / (v_max - v_min)) * 2.0 - 1.0
             if abs(x1 - x0) > 0.3 and np.sign(norm[-1] - norm[0]) != 0 and np.sign(norm[-1] - norm[0]) != np.sign(x1 - x0):
                 norm = -norm
@@ -148,8 +160,8 @@ def extract_smooth_swipe_pts(
 
     dur_s = max(0.20, t1 - t0)
     dt_seg = dur_s / max(1, n_pts - 1)
-    max_step = 1.65 * dt_seg
-    for _ in range(3):
+    max_step = max_slope * dt_seg
+    for _ in range(4):
         for i in range(1, n_pts - 1):
             dx = xs[i] - xs[i - 1]
             if abs(dx) > max_step:
@@ -160,13 +172,13 @@ def extract_smooth_swipe_pts(
                 xs[i] = xs[i + 1] + np.sign(dx) * max_step
 
     if n_pts >= 5:
-        smoothed = gaussian_filter1d(xs, sigma=1.1, mode="nearest")
+        smoothed = gaussian_filter1d(xs, sigma=0.75, mode="nearest")
         pin_s = np.sin(us * np.pi)
-        xs = xs * (1.0 - pin_s) + smoothed * pin_s
+        xs = xs * (1.0 - 0.85 * pin_s) + smoothed * (0.85 * pin_s)
 
-    xs[0] = x0
-    xs[-1] = x1
-    xs = np.clip(xs, -0.78, 0.78)
+    xs[0] = anchors[0] if (anchors and len(anchors) >= 2) else x0
+    xs[-1] = anchors[-1] if (anchors and len(anchors) >= 2) else x1
+    xs = np.clip(xs, -0.76, 0.76)
     return [[round(float(u), 3), round(float(x), 3)] for u, x in zip(us, xs)]
 
 
@@ -175,21 +187,23 @@ def extract_slide_envelope(
     t1: float,
     times: np.ndarray,
     harm_env: np.ndarray,
-    n_env: int = 24,
+    n_env: int = 28,
 ) -> list[float]:
-    """Extract per-slide normalized [0.0..1.0] real harmonic cello/lead acoustic inflections."""
+    """Extract per-slide high-contrast [0.0..1.0] real harmonic cello/lead acoustic inflections."""
     m = (times >= t0) & (times <= t1)
     if np.sum(m) < 4:
         return [0.5] * n_env
     sample_ts = np.linspace(t0, t1, n_env)
     vals = np.interp(sample_ts, times[m], harm_env[m])
-    # Smooth gently so micro-noise disappears while real bow swells/accents pop crisply!
-    vals = gaussian_filter1d(vals, sigma=0.85, mode="nearest")
-    lo = float(np.percentile(vals, 8))
-    hi = float(np.percentile(vals, 96))
+    # Light smoothing only so real bow swells, vibrato accents & drops stand out vividly!
+    vals = gaussian_filter1d(vals, sigma=0.55, mode="nearest")
+    lo = float(np.percentile(vals, 5))
+    hi = float(np.percentile(vals, 97))
     if hi - lo < 1e-4:
         return [0.5] * n_env
     norm = np.clip((vals - lo) / (hi - lo), 0.0, 1.0)
+    # Enhance dynamic contrast so quiet phrases drop sleek and accented notes pop unmistakably!
+    norm = norm ** 1.35
     return [round(float(v), 3) for v in norm]
 
 
@@ -341,10 +355,12 @@ def main() -> None:
     mel_cent = (S_mel * f_mel).sum(axis=0) / (S_mel.sum(axis=0) + 1e-9)
     log_cent_smooth = gaussian_filter1d(np.log2(np.clip(mel_cent, 100.0, 1600.0)), sigma=11)
 
-    # Real harmonic cello/lead acoustic envelope (110Hz..2400Hz) for living per-slide musical inflections!
+    # Real harmonic cello/lead acoustic envelope (110Hz..2400Hz) using dominant 92nd-percentile harmonics
+    # so individual bowed notes, vocal swells & lead bends produce dramatic crisp peaks instead of flat averages!
     m_cello = (freqs >= 110) & (freqs <= 2400)
-    harm_cello_env = np.log1p(16.0 * S_h[m_cello].mean(axis=0))
-    harm_cello_env = gaussian_filter1d(harm_cello_env, sigma=4.0)
+    harm_dom = np.percentile(S_h[m_cello], 92, axis=0) * 0.72 + S_h[m_cello].mean(axis=0) * 0.28
+    harm_cello_env = np.log1p(14.0 * harm_dom)
+    harm_cello_env = gaussian_filter1d(harm_cello_env, sigma=1.6)
 
     bpm, phase, bar25_anchor, beat_times = build_zero_drift_beat_grid(
         times, kick_flux, snare_flux, arp_flux, dur
@@ -390,11 +406,11 @@ def main() -> None:
         S=S_all ** 2, sr=sr, n_mels=spec_bands, fmin=45.0, fmax=10500.0
     )
     mel_log = np.log1p(28.0 * np.sqrt(mel_spec))
-    # Contrast-shaped per-band normalization so real kicks, cello bows & synth highs jump cleanly!
-    band_floor = np.percentile(mel_log, 12.0, axis=1, keepdims=True)
-    band_ceil = np.percentile(mel_log, 98.8, axis=1, keepdims=True)
+    # Contrast-shaped per-band normalization so real kicks, cello bows & synth highs jump cleanly with crisp dynamic valleys!
+    band_floor = np.percentile(mel_log, 18.0, axis=1, keepdims=True)
+    band_ceil = np.percentile(mel_log, 98.5, axis=1, keepdims=True)
     mel_norm = np.clip((mel_log - band_floor) / np.maximum(band_ceil - band_floor, 1e-5), 0.0, 1.0)
-    mel_norm = mel_norm ** 1.45
+    mel_norm = mel_norm ** 1.65
     b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
     spec_frames = int(np.ceil(dur / spec_step))
     spec_packed: list[str] = []
@@ -444,11 +460,15 @@ def main() -> None:
         label: str,
         n_pts: int = 10,
         contour_weight: float = 0.62,
+        anchors: list[float] | None = None,
+        max_slope: float = 2.25,
     ) -> None:
         pts = extract_smooth_swipe_pts(
-            t0, t1, times, log_cent_smooth, x0, x1, n_pts=n_pts, contour_weight=contour_weight
+            t0, t1, times, log_cent_smooth, x0, x1,
+            n_pts=n_pts, contour_weight=contour_weight,
+            anchors=anchors, max_slope=max_slope,
         )
-        n_env = max(16, min(36, int(round((t1 - t0) * 10.0))))
+        n_env = max(20, min(48, int(round((t1 - t0) * 14.0))))
         env = extract_slide_envelope(t0, t1, times, harm_cello_env, n_env=n_env)
         events.append({
             "t": round(t0, 3),
@@ -562,13 +582,13 @@ def main() -> None:
         elif kind_b == "chicane":
             add_chicane(bt_b, val_b, 0.33)
 
-    # Verse 1 ("The pressure rises... Once we cross the wire...")
-    add_slide(bar_beat_t(15, 2.0), bar_beat_t(17, 2.5), -0.56, 0.58, "cello", "PRESSURE ↗", n_pts=7, contour_weight=0.42)
+    # Verse 1 ("The pressure rises... Once we cross the wire...") — S-curve technical carve!
+    add_slide(bar_beat_t(15, 2.0), bar_beat_t(17, 2.5), -0.56, 0.58, "cello", "PRESSURE ↗", n_pts=11, contour_weight=0.38, anchors=[-0.56, 0.54, -0.34, 0.58], max_slope=2.15)
     add_barrier(36.30, subkind="word_wall", label="CRACK", word="CRACK")
     add_gate(bar_beat_t(19, 1.0, kick_flux), -0.52, "kick")
     add_wall(bar_beat_t(19, 3.0, kick_flux), -0.44, 0.35)  # dodge right (+0.62)
     add_chicane(bar_beat_t(20, 1.0, kick_flux), 0.24, 0.33)
-    add_slide(bar_beat_t(20, 4.0), bar_beat_t(22, 4.0), 0.24, 0.0, "vocal", "NO BACK ↗", n_pts=8, contour_weight=0.48)
+    add_slide(bar_beat_t(20, 4.0), bar_beat_t(22, 4.0), 0.24, 0.0, "vocal", "NO BACK ↗", n_pts=12, contour_weight=0.40, anchors=[0.24, -0.62, 0.58, -0.38, 0.0], max_slope=2.25)
 
     # =========================================================================
     # TIER 2 — CHORUS 1 (46.54s - 63.2s): EXACT EAR-VERIFIED "CHROMES" / "AND" / "BONES"!
@@ -610,13 +630,13 @@ def main() -> None:
     add_barrier(bar_beat_t(31, 3.0, snare_flux), subkind="snare", label="SNARE")
     add_gate(bar_beat_t(31, 4.0, kick_flux), -0.56, "kick")
 
-    # Bar 32: "...FOREVERMOOOORE!"
-    add_slide(bar_beat_t(32, 1.5), bar_beat_t(33, 3.5), -0.58, 0.64, "vocal", "FOREVER ↗", n_pts=9, contour_weight=0.62)
+    # Bar 32: "...FOREVERMOOOORE!" — demanding full-width serpentine S-bend!
+    add_slide(bar_beat_t(32, 1.5), bar_beat_t(33, 3.5), -0.58, 0.64, "vocal", "FOREVER ↗", n_pts=12, contour_weight=0.42, anchors=[-0.58, 0.60, -0.44, 0.64], max_slope=2.35)
 
     # =========================================================================
     # TIER 3 — BRIDGE: EXACT EAR-VERIFIED "CHROMES AND BONES, CHROMES AND BONES!"
     # =========================================================================
-    add_slide(bar_beat_t(34, 1.0), 65.00, 0.60, -0.05, "cello", "CELLO ↘", n_pts=5, contour_weight=0.42)
+    add_slide(bar_beat_t(34, 1.0), 65.00, 0.60, -0.05, "cello", "CELLO ↘", n_pts=8, contour_weight=0.38, anchors=[0.60, -0.48, 0.32, -0.05], max_slope=2.25)
 
     # EXACT ear-verified syllables: 65.40 CHROMES, 66.34 AND, 66.84 BONES, 67.96 CHROMES, 68.48 AND, 68.88 BONES!
     add_barrier(65.40, subkind="word_wall", label="CHROMES", word="CHROMES")
@@ -626,8 +646,8 @@ def main() -> None:
     add_barrier(68.48, subkind="word_wall", label="AND", word="AND")
     add_barrier(68.88, subkind="word_wall", label="BONES", word="BONES")
 
-    # Rising Cello + Vocal Build ("ALIVE inside the STATIC on our OWN!") -> centers for the Firewall Ramp!
-    add_slide(69.55, 74.95, -0.58, 0.0, "cello", "STATIC ↗", n_pts=9, contour_weight=0.46)
+    # Rising Cello + Vocal Build ("ALIVE inside the STATIC on our OWN!") -> intense 5.4s serpentine slalom!
+    add_slide(69.55, 74.95, -0.58, 0.0, "cello", "STATIC ↗", n_pts=15, contour_weight=0.36, anchors=[-0.58, 0.60, -0.64, 0.58, -0.40, 0.0], max_slope=2.30)
 
     # =========================================================================
     # TIER 4 — ARC 2 DROP 1 & HYPER ARPEGGIO TUNNEL (75.69s - 104.7s)
@@ -652,19 +672,19 @@ def main() -> None:
     add_barrier(bar_beat_t(44, 4.0, snare_flux), subkind="snare", label="SNARE")
 
     # Bars 45-48: High-energy Wailing Lead Swipes + Beat 3 Snares + Beat 4 Kick Gates!
-    add_slide(bar_beat_t(45, 1.0), bar_beat_t(45, 2.65), -0.56, 0.58, "lead", "LEAD ↗", n_pts=7, contour_weight=0.52)
+    add_slide(bar_beat_t(45, 1.0), bar_beat_t(45, 2.65), -0.56, 0.58, "lead", "LEAD ↗", n_pts=8, contour_weight=0.58, anchors=[-0.56, -0.18, 0.44, 0.58], max_slope=2.40)
     add_barrier(bar_beat_t(45, 3.0, snare_flux), subkind="snare", label="SNARE")
     add_gate(bar_beat_t(45, 4.0, kick_flux), 0.58, "kick")
 
-    add_slide(bar_beat_t(46, 1.0), bar_beat_t(46, 2.65), 0.58, -0.58, "lead", "LEAD ↘", n_pts=7, contour_weight=0.52)
+    add_slide(bar_beat_t(46, 1.0), bar_beat_t(46, 2.65), 0.58, -0.58, "lead", "LEAD ↘", n_pts=8, contour_weight=0.58, anchors=[0.58, 0.16, -0.46, -0.58], max_slope=2.40)
     add_barrier(bar_beat_t(46, 3.0, snare_flux), subkind="snare", label="SNARE")
     add_gate(bar_beat_t(46, 4.0, kick_flux), -0.58, "kick")
 
-    add_slide(bar_beat_t(47, 1.0), bar_beat_t(47, 2.65), -0.58, 0.60, "lead", "LEAD ↗", n_pts=7, contour_weight=0.52)
+    add_slide(bar_beat_t(47, 1.0), bar_beat_t(47, 2.65), -0.58, 0.60, "lead", "LEAD ↗", n_pts=8, contour_weight=0.58, anchors=[-0.58, 0.34, -0.12, 0.60], max_slope=2.45)
     add_barrier(bar_beat_t(47, 3.0, snare_flux), subkind="snare", label="SNARE")
     add_gate(bar_beat_t(47, 4.0, kick_flux), 0.60, "kick")
 
-    add_slide(bar_beat_t(48, 1.0), bar_beat_t(48, 2.65), 0.60, -0.60, "lead", "DIVE ↘", n_pts=7, contour_weight=0.55)
+    add_slide(bar_beat_t(48, 1.0), bar_beat_t(48, 2.65), 0.60, -0.60, "lead", "DIVE ↘", n_pts=8, contour_weight=0.60, anchors=[0.60, -0.22, 0.18, -0.60], max_slope=2.45)
     add_barrier(bar_beat_t(48, 3.0, snare_flux), subkind="snare", label="SNARE")
     add_gate(bar_beat_t(48, 4.0, kick_flux), -0.60, "kick")
 
@@ -736,15 +756,15 @@ def main() -> None:
     add_barrier(bar_beat_t(64, 4.0, snare_flux), subkind="snare", label="SNARE")
 
     # GRAND CLIMAX (Bars 65-72): Blistering Cello Swipes + Beat 3 Snares + Beat 4 Gates + SNARE VOLLEYS!
-    add_slide(bar_beat_t(65, 1.0), bar_beat_t(65, 2.65), -0.58, 0.60, "cello", "CELLO ↗", n_pts=7, contour_weight=0.52)
+    add_slide(bar_beat_t(65, 1.0), bar_beat_t(65, 2.65), -0.62, 0.62, "cello", "CELLO ↗", n_pts=8, contour_weight=0.55, anchors=[-0.62, 0.24, -0.14, 0.62], max_slope=2.45)
     add_barrier(bar_beat_t(65, 3.0, snare_flux), subkind="snare", label="SNARE")
     add_gate(bar_beat_t(65, 4.0, kick_flux), 0.60, "kick")
 
-    add_slide(bar_beat_t(66, 1.0), bar_beat_t(66, 2.65), 0.60, -0.60, "cello", "CELLO ↘", n_pts=7, contour_weight=0.52)
+    add_slide(bar_beat_t(66, 1.0), bar_beat_t(66, 2.65), 0.62, -0.62, "cello", "CELLO ↘", n_pts=8, contour_weight=0.55, anchors=[0.62, -0.22, 0.14, -0.62], max_slope=2.45)
     add_barrier(bar_beat_t(66, 3.0, snare_flux), subkind="snare", label="SNARE")
     add_gate(bar_beat_t(66, 4.0, kick_flux), -0.60, "kick")
 
-    add_slide(bar_beat_t(67, 1.0), bar_beat_t(67, 2.65), -0.60, 0.58, "cello", "CELLO ↗", n_pts=7, contour_weight=0.52)
+    add_slide(bar_beat_t(67, 1.0), bar_beat_t(67, 2.65), -0.62, 0.58, "cello", "CELLO ↗", n_pts=8, contour_weight=0.55, anchors=[-0.62, 0.42, -0.16, 0.58], max_slope=2.45)
     add_barrier(bar_beat_t(67, 3.0, snare_flux), subkind="snare", label="SNARE")
     add_gate(bar_beat_t(67, 4.0, kick_flux), 0.0, "kick")
 
@@ -755,8 +775,8 @@ def main() -> None:
     add_barrier(bar_beat_t(68, 4.0, snare_flux), subkind="snare", label="SNARE")
     add_barrier(bar_beat_t(69, 1.0, snare_flux + kick_flux), subkind="slam", label="CLIMAX")
 
-    # Quick Cello Whip Swipe across Bar 69 Beat 2..4!
-    add_slide(bar_beat_t(69, 2.0), bar_beat_t(69, 4.2), 0.46, -0.46, "cello", "CELLO ↘", n_pts=5, contour_weight=0.28)
+    # Quick Technical Cello Whip S-Curve across Bar 69 Beat 2..4!
+    add_slide(bar_beat_t(69, 2.0), bar_beat_t(69, 4.2), 0.52, -0.50, "cello", "CELLO ↘", n_pts=8, contour_weight=0.30, anchors=[0.52, -0.56, 0.24, -0.50], max_slope=2.45)
 
     # Bars 70..71: ACCELERATING FINALE SNARE MARCH!
     add_barrier(bar_beat_t(70, 1.0, snare_flux + kick_flux), subkind="snare", label="SNARE")
