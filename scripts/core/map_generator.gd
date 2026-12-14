@@ -1,16 +1,16 @@
 class_name MapGenerator
 extends RefCounted
 
-## L'acte I est LE deckbuilder : quinze couches, de l'entrée des quartiers
+## L'acte I est LE deckbuilder : vingt couches, de l'entrée des quartiers
 ## inondés jusqu'au boss du refuge. Les actes II et III gardent la carte de
 ## dix couches (contenu dormant, en attendant d'autres systèmes de jeu) ;
 ## la géométrie ne change jamais — seules la longueur et la pression
 ## diffèrent.
 ##
-##   Acte I   (deckbuilder) 15 couches, ~38 sceaux : ~21 combats, 3 élites
-##                          en détours (milieu et fin de parcours), 2 marchés,
-##                          2 forges, 3 repos dont la porte avant le boss,
-##                          4 événements, boss unique en couche 15 ;
+##   Acte I   (deckbuilder) 20 couches, ~47 sceaux : ~25 combats, 4 élites
+##                          en détours, 3 marchés, 3 forges, 4 repos dont
+##                          la porte avant le boss, 5 événements, boss
+##                          unique en couche 20 ;
 ##   Acte II  (dormant)    10 couches, 10 combats, 2 élites précoces,
 ##                          3 repos dont un juste avant le Gardien,
 ##                          un marché, une forge ;
@@ -20,7 +20,7 @@ extends RefCounted
 ## Les fenêtres de placement par acte sont dans ACT_SPECIALS ; le tronc
 ## principal doré traverse les combats et évite les détours.
 
-const ACT_ROWS := { 1: 15, 2: 10, 3: 10 }
+const ACT_ROWS := { 1: 20, 2: 10, 3: 10 }
 
 ## Ten-layer layout, shared by the dormant acts II-III.
 const PLAN_10_SIZES := [2, 2, 3, 2, 3, 3, 2, 3, 2, 1]
@@ -48,10 +48,10 @@ const PLAN_10_X := [
 	[0.50],
 ]
 
-## Fifteen-layer layout: the full Act I deckbuilder ascent. Two entry
-## branches, seven real forks, merges before the closing boss.
+## Twenty-layer layout: the full Act I ascent, built for variety over
+## grinding — narrow bands, one pinch gate mid-route, dense detours.
 const ACT_LAYER_SIZES := {
-	1: [2, 2, 3, 3, 3, 3, 3, 2, 3, 3, 3, 2, 3, 2, 1],
+	1: [2, 2, 2, 3, 2, 3, 2, 2, 2, 3, 2, 3, 1, 2, 3, 2, 3, 2, 2, 1],
 	2: PLAN_10_SIZES,
 	3: PLAN_10_SIZES,
 }
@@ -61,18 +61,23 @@ const ACT_LAYER_SIZES := {
 const ACT_NEXT_PLAN := {
 	1: [
 		[[0], [1]],
+		[[0], [0, 1]],
 		[[0, 1], [2]],
-		[[0], [1], [2]],
-		[[0], [1, 2], [2]],
-		[[0], [1], [2]],
-		[[0], [1], [1, 2]],
-		[[0], [0], [1]],
-		[[0, 1], [2]],
-		[[0], [1], [2]],
-		[[0], [1, 2], [2]],
 		[[0], [0], [1]],
 		[[0, 1], [2]],
 		[[0], [0], [1]],
+		[[0], [1]],
+		[[0], [1]],
+		[[0, 1], [2]],
+		[[0], [0], [1]],
+		[[0, 1], [2]],
+		[[0], [0], [0]],
+		[[0, 1]],
+		[[0, 1], [2]],
+		[[0], [0], [1]],
+		[[0, 1], [2]],
+		[[0], [0], [1]],
+		[[0], [1]],
 		[[0], [0]],
 	],
 	2: PLAN_10_NEXT,
@@ -84,20 +89,25 @@ const ACT_NEXT_PLAN := {
 ## small drift to every seal.
 const ACT_X_PLANS := {
 	1: [
-		[0.44, 0.56],
+		[0.42, 0.58],
+		[0.38, 0.62],
+		[0.38, 0.62],
+		[0.26, 0.50, 0.74],
+		[0.38, 0.62],
+		[0.26, 0.50, 0.74],
+		[0.38, 0.62],
+		[0.38, 0.62],
+		[0.38, 0.62],
+		[0.26, 0.50, 0.74],
+		[0.38, 0.62],
+		[0.26, 0.50, 0.74],
+		[0.50],
+		[0.38, 0.62],
+		[0.26, 0.50, 0.74],
+		[0.38, 0.62],
+		[0.26, 0.50, 0.74],
+		[0.38, 0.62],
 		[0.40, 0.60],
-		[0.10, 0.46, 0.88],
-		[0.24, 0.50, 0.76],
-		[0.14, 0.52, 0.86],
-		[0.10, 0.50, 0.90],
-		[0.22, 0.78],
-		[0.16, 0.48, 0.84],
-		[0.10, 0.50, 0.88],
-		[0.12, 0.50, 0.88],
-		[0.26, 0.64],
-		[0.30, 0.70],
-		[0.14, 0.50, 0.86],
-		[0.34, 0.66],
 		[0.50],
 	],
 	2: PLAN_10_X,
@@ -112,11 +122,11 @@ const ACT_X_PLANS := {
 ## les détours de soutien.
 const ACT_SPECIALS := {
 	1: [
-		["elite", 6, 7], ["elite", 9, 10], ["elite", 12, 13],
-		["market", 4, 5], ["market", 10, 11],
-		["forge", 7, 8], ["forge", 12, 13],
-		["rest", 2, 3], ["rest", 8, 9], ["rest", 13, 13],
-		["event", 1, 2], ["event", 5, 6], ["event", 9, 10], ["event", 11, 12],
+		["elite", 5, 6], ["elite", 9, 10], ["elite", 12, 14], ["elite", 15, 16], ["elite", 17, 18],
+		["market", 4, 5], ["market", 10, 11], ["market", 14, 15],
+		["forge", 7, 8], ["forge", 12, 14], ["forge", 16, 17],
+		["rest", 2, 3], ["rest", 8, 9], ["rest", 13, 15], ["rest", 16, 17], ["rest", 17, 18],
+		["event", 1, 2], ["event", 5, 6], ["event", 9, 10], ["event", 11, 12], ["event", 14, 15], ["event", 16, 17],
 	],
 	2: [
 		["elite", 2, 3], ["elite", 5, 6],
@@ -141,6 +151,15 @@ static func boss_row_for(act: int) -> int:
 	return rows_for(act) - 1
 
 const COMBAT_VARIANTS := ["Patrouille", "Barrage", "Verrou", "Escorte", "Relais"]
+
+## Acte I : les variantes racontent la remontée. Chaque zone de couches porte
+## ses propres mots, pour que la carte se lise comme un itinéraire.
+const ACT1_VARIANTS := [
+	[0, 5, ["Palplanches", "Pompage de nuit", "Marée", "Gouttière"]],
+	[6, 9, ["Ronde du marché", "Guetteurs de toit", "Filet de secours", "Patrouille"]],
+	[10, 12, ["Escorte", "Convocation", "Clause", "Verrou"]],
+	[13, 14, ["Écluse", "Vanne", "Centrifugeuse", "Gardienne"]],
+]
 
 static func generate(act: int, rng: GameRng) -> Dictionary:
 	var rows_count := rows_for(act)
@@ -201,8 +220,19 @@ static func _assign_types(rows: Array, act: int, rng: GameRng) -> void:
 		for index in range(row.size()):
 			var node: Dictionary = row[index]
 			if str(node["type"]) == "combat":
-				var pick_index := (row_index * 2 + index) % COMBAT_VARIANTS.size()
-				node["variant"] = str(COMBAT_VARIANTS[pick_index])
+				node["variant"] = _variant_for(act, row_index, index)
+
+## Le libellé de variantes suit la remontée de l'acte I : la ligne de
+## flottaison, les quartiers habités, les délégations, la digue. Les actes
+## dormants gardent le cycle générique.
+static func _variant_for(act: int, row_index: int, index: int) -> String:
+	if act == 1:
+		for window in ACT1_VARIANTS:
+			if row_index >= int(window[0]) and row_index <= int(window[1]):
+				var words: Array = window[2]
+				return str(words[(row_index + index) % words.size()])
+	var pick_index := (row_index * 2 + index) % COMBAT_VARIANTS.size()
+	return str(COMBAT_VARIANTS[pick_index])
 
 ## Place un nœud spécial dans sa fenêtre de couches, en tirant au hasard
 ## l'ordre des couches puis un sceau libre dedans. Le repli élargit la

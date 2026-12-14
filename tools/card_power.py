@@ -184,6 +184,13 @@ def check_texts(cards):
 
     for entry, text, effects in entries:
         entry_id = entry["id"]
+        modes = entry.get("modes", [])
+        if entry.get("tree") or modes:
+            for mode in modes:
+                if isinstance(mode, dict):
+                    entries.append(({"id": f"{entry_id} · {mode.get('name', '?')}"},
+                                    mode.get("text", ""), mode.get("effects", [])))
+            continue
         payload = collect_amounts(effects)
         costs = collect_amounts(effects, costs_only=True)
         costs = Counter({key: (abs(v) if key == ("resource", "gpu") else v)
@@ -200,8 +207,8 @@ def check_texts(cards):
                payload.get(("shield", ""), 0), "bouclier")
         expect(entry_id, text, r"[Pp]iochez\s+(\d+)\s+cartes?",
                payload.get(("draw", ""), 0), "pioche")
-        expect(entry_id, text, r"[Ss]oigne\w*\s+(\d+)\s+PV",
-               payload.get(("heal", "operator"), 0), "soin")
+        heal_total = payload.get(("heal", "operator"), 0) + payload.get(("heal", "player"), 0)
+        expect(entry_id, text, r"[Ss]oigne\w*\s+(\d+)\s+PV", heal_total, "soin")
         expect(entry_id, text, r"perdez\s+(\d+)\s+Intégrité",
                costs.get(("damage", "player"), 0), "coût PV")
         # Invocations : stats annoncées vs carte réelle.

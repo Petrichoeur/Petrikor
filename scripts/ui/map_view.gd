@@ -311,7 +311,20 @@ func _act_plate() -> Control:
 	objective.clip_text = true
 	objective.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	titles.add_child(objective)
+	titles.add_child(_gauge_chip("EMPREINTE %d" % run.empreinte, UiTheme.CYAN,
+		"L'humanité que votre audit laisse derrière lui.\nEmpreinte ≥ 50 : main de départ +1 carte en combat."))
+	titles.add_child(_gauge_chip("EMPRISE %d" % run.emprise, UiTheme.PURPLE,
+		"Ce que Petrikor vous accorde en retour.\nEmprise ≥ 50 : +1 GPU au premier tour de chaque combat."))
 	return plate
+
+## Jauges visibles : chaque choix narratif pèse, et le joueur voit ce que
+## ça lui offre en combat.
+func _gauge_chip(text_value: String, color: Color, tip: String) -> Control:
+	var chip := UiTheme.label(text_value, 9, color, "bold")
+	chip.clip_text = true
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.tooltip_text = tip
+	return chip
 
 func _header_button(text_value: String, width: int, accent: bool = false) -> Button:
 	var node := Button.new()
@@ -457,6 +470,14 @@ func _build_path() -> Control:
 	overlay.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	overlay.mouse_filter = Control.MOUSE_FILTER_PASS
 	frame.add_child(overlay)
+	# The engraved table: the painted backdrop is laid under a deep plate of
+	# dark lacquer, so the map reads as one quiet carved surface instead of
+	# a bright illustration. Seals, edges and labels all sit on it.
+	var lacquer := ColorRect.new()
+	lacquer.color = Color(0.028, 0.024, 0.019, 0.62)
+	lacquer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	lacquer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(lacquer)
 	_viewport = Control.new()
 	_viewport.clip_contents = true
 	_viewport.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -677,7 +698,7 @@ func _build_choice_card(node: Dictionary) -> PanelContainer:
 	var node_id := str(node["id"])
 	var node_type := str(node.get("type", ""))
 	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(0, 64)
+	card.custom_minimum_size = Vector2(0, 56)
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	card.gui_input.connect(func(event: InputEvent):
@@ -728,22 +749,11 @@ func _build_choice_card(node: Dictionary) -> PanelContainer:
 	top.add_child(arrow)
 	column.add_child(top)
 
-	var risk := UiTheme.label(_risk_line(node_type), 9, _risk_color(node_type))
-	risk.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	risk.clip_text = true
-	column.add_child(risk)
-	var bottom := HBoxContainer.new()
-	bottom.add_theme_constant_override("separation", 4)
-	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var reward := UiTheme.label(_choice_line(node_type), 9, UiTheme.TEXT_DIM)
-	reward.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	reward.clip_text = true
-	reward.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bottom.add_child(reward)
-	var go := UiTheme.label("ALLER", 9, UiTheme.GOLD, "bold")
-	go.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bottom.add_child(go)
-	column.add_child(bottom)
+	var info := UiTheme.label(_choice_line(node_type), 10, UiTheme.TEXT_DIM)
+	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	info.clip_text = true
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_child(info)
 	return card
 
 func _fork_mark(node: Dictionary) -> Control:
@@ -1262,12 +1272,12 @@ class MapCanvas extends Control:
 		_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		_backdrop.size = Vector2(_width, _height)
-		_backdrop.modulate = Color(1.0, 0.93, 0.82, 0.82)
+		_backdrop.modulate = Color(0.46, 0.42, 0.36, 1.0)
 		_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_backdrop.show_behind_parent = true
 		add_child(_backdrop)
 		_veil = ColorRect.new()
-		_veil.color = Color(0.028, 0.026, 0.023, 0.40)
+		_veil.color = Color(0.024, 0.021, 0.017, 0.55)
 		_veil.size = Vector2(_width, _height)
 		_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_veil.show_behind_parent = true
@@ -1344,8 +1354,21 @@ class MapCanvas extends Control:
 		var norm := float(node.get("x", -1.0))
 		if norm < 0.0:
 			norm = 0.12 + clampf(float(node.get("col", 0)) / 4.0, 0.0, 1.0) * 0.76
-		var x := SIDE + clampf(norm, 0.0, 1.0) * (_width - SIDE * 2.0)
-		var y := TOP + float(depth) * STEP + float(node.get("y_jitter", 0.0))
+		# The trail winds: a slow lateral drift per layer and a vertical
+		# stagger per column break the parallel rails of a plain grid.
+		var wave := sin(float(row) * 0.85) * 0.045
+		var x := SIDE + clampf(norm + wave, 0.0, 1.0) * (_width - SIDE * 2.0)
+		var col := int(node.get("col", 0))
+		var column_count := 1
+		var rows: Array = run.map_data.get("rows", [])
+		if row >= 0 and row < rows.size():
+			column_count = maxi(1, (rows[row] as Array).size())
+		var stagger := 0.0
+		if column_count == 2:
+			stagger = 18.0 if col == 0 else -18.0
+		elif column_count >= 3:
+			stagger = (float(col) - float(column_count - 1) * 0.5) * 22.0
+		var y := TOP + float(depth) * STEP + stagger + float(node.get("y_jitter", 0.0)) * 0.6
 		return Vector2(x, y)
 
 	func row_count() -> int:
@@ -1665,11 +1688,29 @@ class MapCanvas extends Control:
 		)
 
 	func _draw() -> void:
-		# Quiet expedition routes first, then accessible branches, then the lit route.
+		# The engraved plate first: quiet dark field, double gold rule.
+		_draw_engraved_frame()
+		# Quiet expedition routes, then accessible branches, then the lit route.
 		_draw_fog_marks()
 		_draw_edges(0)
 		_draw_edges(1)
 		_draw_edges(2)
+
+	## The plate of the engraved table: a dark lacquered field with a
+	## double gold rule inset and corner ticks, under every seal and route.
+	func _draw_engraved_frame() -> void:
+		var frame := Rect2(10, 10, _width - 20.0, _height - 20.0)
+		draw_rect(frame, Color(0.78, 0.62, 0.33, 0.34), false, 1.2)
+		var inner := Rect2(16, 16, _width - 32.0, _height - 32.0)
+		draw_rect(inner, Color(0.78, 0.62, 0.33, 0.16), false, 1.0)
+		for corner in [Vector2(10, 10), Vector2(_width - 10.0, 10), Vector2(10, _height - 10.0), Vector2(_width - 10.0, _height - 10.0)]:
+			var dir_x := -1.0 if corner.x < _width * 0.5 else 1.0
+			var dir_y := -1.0 if corner.y < _height * 0.5 else 1.0
+			draw_line(corner, corner + Vector2(16.0 * dir_x, 0), Color(0.86, 0.70, 0.38, 0.55), 2.0, true)
+			draw_line(corner, corner + Vector2(0, 16.0 * dir_y), Color(0.86, 0.70, 0.38, 0.55), 2.0, true)
+		var band := Color(0.02, 0.017, 0.013, 0.16)
+		draw_rect(Rect2(0, 0, _width, 26), band, true)
+		draw_rect(Rect2(0, _height - 26.0, _width, 26), band, true)
 
 	func _draw_fog_marks() -> void:
 		for entry in nodes:

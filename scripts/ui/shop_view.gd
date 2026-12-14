@@ -122,8 +122,19 @@ func _cards_section() -> Control:
 	head.add_child(UiTheme.label("%d offres · achat immédiat" % count, 12, UiTheme.TEXT_MUTED))
 	section.add_child(head)
 
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	var row: Control
+	var card_count := _card_offer_count()
+	if card_count >= 4:
+		# Quatre offres : comptoir en deux étages, jamais de débordement.
+		var grid := GridContainer.new()
+		grid.columns = 2
+		grid.add_theme_constant_override("h_separation", 10)
+		grid.add_theme_constant_override("v_separation", 10)
+		row = grid
+	else:
+		var hbox := HBoxContainer.new()
+		hbox.add_theme_constant_override("separation", 10)
+		row = hbox
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	section.add_child(row)
 
@@ -158,7 +169,6 @@ func _card_offer(index: int, number: int, offer: Dictionary) -> Control:
 	var stall := _flat_panel(UiTheme.SURFACE, UiTheme.LINE_SOFT, 10, 8)
 	stall.custom_minimum_size = Vector2(display_size.x + 16, 0)
 	stall.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stall.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 6)
@@ -237,8 +247,8 @@ func _card_offer(index: int, number: int, offer: Dictionary) -> Control:
 	return stall
 
 func _services_panel() -> Control:
-	var frame := _banner("panel_modal", Vector4(54, 42, 54, 42), Vector4(64, 60, 64, 76))
-	frame.custom_minimum_size = Vector2(336, 0)
+	var frame := _banner("panel_modal", Vector4(54, 42, 54, 42), Vector4(26, 20, 26, 20))
+	frame.custom_minimum_size = Vector2(300, 0)
 	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 	var column := VBoxContainer.new()
@@ -247,7 +257,9 @@ func _services_panel() -> Control:
 
 	column.add_child(_section_label("Services", UiTheme.AMBER))
 	column.add_child(UiTheme.heading("Le comptoir", 22))
-	column.add_child(UiTheme.wrapped("Le comptoir répare votre Intégrité et allège votre deck.", 12, UiTheme.TEXT_MUTED))
+	var intro := UiTheme.wrapped("Le comptoir répare votre Intégrité et allège votre deck.", 12, UiTheme.TEXT_MUTED, 240)
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(intro)
 	column.add_child(UiTheme.divider(Color(0.72, 0.56, 0.30, 0.36)))
 
 	var scroll := ScrollContainer.new()
@@ -272,7 +284,9 @@ func _services_panel() -> Control:
 
 	column.add_child(UiTheme.divider(UiTheme.LINE_SOFT))
 	column.add_child(UiTheme.label("Deck : %d cartes." % _run.deck.size(), 12, UiTheme.TEXT_DIM, "medium"))
-	column.add_child(UiTheme.label("Achats immédiats, solde conservé.", 12, UiTheme.TEXT_MUTED))
+	var note := UiTheme.wrapped("Achats immédiats, solde conservé.", 11, UiTheme.TEXT_MUTED, 240)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(note)
 	return frame
 
 func _service_offer(index: int, offer: Dictionary) -> Control:
@@ -536,7 +550,7 @@ func _card_offer_count() -> int:
 func _card_offer_size() -> Vector2:
 	var count := maxi(1, _card_offer_count())
 	var viewport_width := UiTheme.viewport_size(self).x
-	var available := maxf(640.0, viewport_width - 48.0 - 336.0 - 18.0)
-	var stall_width := clampi(int((available - 10.0 * float(count - 1)) / float(count)), 212, 284)
+	var available := maxf(560.0, viewport_width - 48.0 - 300.0 - 18.0)
+	var stall_width := clampi(int((available - 10.0 * float(count - 1)) / float(count)), 212, 284 if count <= 3 else 260)
 	var inner := stall_width - 16
 	return Vector2(inner, int(float(inner) * 300.0 / 268.0))

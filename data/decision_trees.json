@@ -1,0 +1,905 @@
+{
+  "trees": [
+    {
+      "id": "bifurcation",
+      "name": "Bifurcation",
+      "cost": 1,
+      "theme": "Le premier embranchement",
+      "steps": {
+        "s1": {
+          "text": "À la croisée, que fait l'auditeur ?",
+          "choices": [
+            {
+              "label": "Tirer une fiche",
+              "text": "Piochez 1 carte.",
+              "effects": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ],
+              "next": "a"
+            },
+            {
+              "label": "Tenir la position",
+              "text": "Gagnez 4 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 4
+                }
+              ],
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "La fiche les désigne.",
+          "choices": [
+            {
+              "label": "Bouclier",
+              "text": "Gagnez 4 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 4
+                }
+              ]
+            },
+            {
+              "label": "Frappe",
+              "text": "Infligez 2 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 2,
+                  "target": "operator"
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "La position tient.",
+          "choices": [
+            {
+              "label": "Observer",
+              "text": "Piochez 1 carte.",
+              "effects": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ]
+            },
+            {
+              "label": "Frapper",
+              "text": "Infligez 2 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 2,
+                  "target": "operator"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dilemme",
+      "name": "Dilemme",
+      "cost": 2,
+      "theme": "Engager ou étudier",
+      "steps": {
+        "s1": {
+          "text": "Engager les Modèles, ou étudier le dossier ?",
+          "choices": [
+            {
+              "label": "Engager",
+              "text": "Infligez 3 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 3,
+                  "target": "operator"
+                }
+              ],
+              "next": "a"
+            },
+            {
+              "label": "Étudier",
+              "text": "Piochez 1 carte. Gagnez 2 Bouclier.",
+              "effects": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                },
+                {
+                  "op": "shield",
+                  "amount": 2
+                }
+              ],
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "L'engagement porte.",
+          "choices": [
+            {
+              "label": "Enfoncer",
+              "text": "Infligez 3 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 3,
+                  "target": "operator"
+                }
+              ]
+            },
+            {
+              "label": "Couvrir",
+              "text": "Gagnez 6 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 6
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "Le dossier s'ouvre.",
+          "choices": [
+            {
+              "label": "Frapper",
+              "text": "Infligez 3 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 3,
+                  "target": "operator"
+                }
+              ]
+            },
+            {
+              "label": "Se retrancher",
+              "text": "Gagnez 6 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 6
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "contre_audit",
+      "name": "Contre-audit",
+      "cost": 2,
+      "theme": "Verdict ou clôture",
+      "steps": {
+        "s1": {
+          "text": "Rendre un verdict, ou clore le dossier ?",
+          "choices": [
+            {
+              "label": "Verdict",
+              "text": "Infligez 4 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 4,
+                  "target": "operator"
+                }
+              ],
+              "next": "a"
+            },
+            {
+              "label": "Clôture",
+              "text": "Gagnez 8 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 8
+                }
+              ],
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Le verdict tombe.",
+          "choices": [
+            {
+              "label": "Confirmer",
+              "text": "Piochez 1 carte.",
+              "effects": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ]
+            },
+            {
+              "label": "Durcir",
+              "text": "Infligez 2 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 2,
+                  "target": "operator"
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "Le dossier se referme.",
+          "choices": [
+            {
+              "label": "Relire",
+              "text": "Piochez 1 carte.",
+              "effects": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ]
+            },
+            {
+              "label": "Poursuivre",
+              "text": "Infligez 2 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 2,
+                  "target": "operator"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dualite",
+      "name": "Dualité",
+      "cost": 3,
+      "theme": "Nier ou prouver",
+      "steps": {
+        "s1": {
+          "text": "Nier les faits, ou les prouver ?",
+          "choices": [
+            {
+              "label": "Nier",
+              "text": "Infligez 2 dégâts aux Modèles ennemis.",
+              "effects": [
+                {
+                  "op": "damage_all_enemy_models",
+                  "amount": 2
+                }
+              ],
+              "next": "a"
+            },
+            {
+              "label": "Prouver",
+              "text": "Soignez 6 PV.",
+              "effects": [
+                {
+                  "op": "heal",
+                  "amount": 6,
+                  "target": "player"
+                }
+              ],
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Le déni se propage.",
+          "choices": [
+            {
+              "label": "Continuer",
+              "text": "Infligez 2 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 3,
+                  "target": "operator"
+                }
+              ]
+            },
+            {
+              "label": "Se cuirasser",
+              "text": "Gagnez 6 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 6
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "La preuve est acceptée.",
+          "choices": [
+            {
+              "label": "Frapper",
+              "text": "Infligez 2 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 2,
+                  "target": "operator"
+                }
+              ]
+            },
+            {
+              "label": "Couvrir",
+              "text": "Gagnez 4 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 4
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "filtrage",
+      "name": "Filtrage",
+      "cost": 1,
+      "theme": "Trier ou garder",
+      "steps": {
+        "s1": {
+          "text": "Trier les fiches, ou les garder ?",
+          "choices": [
+            {
+              "label": "Trier",
+              "text": "Piochez 2 cartes.",
+              "effects": [
+                {
+                  "op": "draw",
+                  "amount": 2
+                }
+              ],
+              "next": "a"
+            },
+            {
+              "label": "Garder",
+              "text": "Gagnez 8 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 8
+                }
+              ],
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Le tri révèle l'essentiel.",
+          "choices": [
+            {
+              "label": "Frappe courte",
+              "text": "Infligez 2 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 2,
+                  "target": "operator"
+                }
+              ]
+            },
+            {
+              "label": "Bouclier",
+              "text": "Gagnez 4 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 4
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "Les fiches restent closes.",
+          "choices": [
+            {
+              "label": "Frappe courte",
+              "text": "Infligez 2 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 2,
+                  "target": "operator"
+                }
+              ]
+            },
+            {
+              "label": "Pioche",
+              "text": "Piochez 1 carte.",
+              "effects": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "desaccord",
+      "name": "Désaccord",
+      "cost": 2,
+      "theme": "Rompre ou concéder",
+      "steps": {
+        "s1": {
+          "text": "Rompre le désaccord, ou le concéder ?",
+          "choices": [
+            {
+              "label": "Rompre",
+              "text": "Infligez 4 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 4,
+                  "target": "operator"
+                }
+              ],
+              "next": "a"
+            },
+            {
+              "label": "Concéder",
+              "text": "Soignez 4 PV.",
+              "effects": [
+                {
+                  "op": "heal",
+                  "amount": 4,
+                  "target": "player"
+                }
+              ],
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "La rupture est nette.",
+          "choices": [
+            {
+              "label": "Achever",
+              "text": "Infligez 2 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 2,
+                  "target": "operator"
+                }
+              ]
+            },
+            {
+              "label": "Bouclier",
+              "text": "Gagnez 4 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 4
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "La concession est enregistrée.",
+          "choices": [
+            {
+              "label": "Frapper",
+              "text": "Infligez 2 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 2,
+                  "target": "operator"
+                }
+              ]
+            },
+            {
+              "label": "Se protéger",
+              "text": "Gagnez 4 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 4
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "precedent",
+      "name": "Précédent",
+      "cost": 2,
+      "theme": "Suivre ou trancher",
+      "steps": {
+        "s1": {
+          "text": "Suivre le précédent, ou trancher ?",
+          "choices": [
+            {
+              "label": "Suivre",
+              "text": "Piochez 1 carte. Gagnez 2 Bouclier.",
+              "effects": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                },
+                {
+                  "op": "shield",
+                  "amount": 2
+                }
+              ],
+              "next": "a"
+            },
+            {
+              "label": "Trancher",
+              "text": "Infligez 3 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 3,
+                  "target": "operator"
+                }
+              ],
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Le précédent éclaire.",
+          "choices": [
+            {
+              "label": "Étendre",
+              "text": "Piochez 1 carte. Gagnez 2 Bouclier.",
+              "effects": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                },
+                {
+                  "op": "shield",
+                  "amount": 2
+                }
+              ]
+            },
+            {
+              "label": "Frapper",
+              "text": "Infligez 3 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 3,
+                  "target": "operator"
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "La tranche est nette.",
+          "choices": [
+            {
+              "label": "Continuer",
+              "text": "Infligez 3 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 3,
+                  "target": "operator"
+                }
+              ]
+            },
+            {
+              "label": "Se couvrir",
+              "text": "Gagnez 6 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 6
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "restriction",
+      "name": "Restriction",
+      "cost": 3,
+      "theme": "Restreindre ou élargir",
+      "steps": {
+        "s1": {
+          "text": "Restreindre le champ, ou l'élargir ?",
+          "choices": [
+            {
+              "label": "Restreindre",
+              "text": "Étourdissez tous les Modèles ennemis. Infligez 2 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "stun",
+                  "target": "all_enemy_models"
+                },
+                {
+                  "op": "damage",
+                  "amount": 2,
+                  "target": "operator"
+                }
+              ],
+              "next": "a"
+            },
+            {
+              "label": "Élargir",
+              "text": "Infligez 5 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 5,
+                  "target": "operator"
+                }
+              ],
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Le champ se resserre.",
+          "choices": [
+            {
+              "label": "Bouclier",
+              "text": "Gagnez 5 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 5
+                }
+              ]
+            },
+            {
+              "label": "Pression",
+              "text": "Infligez 3 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 3,
+                  "target": "operator"
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "Le champ s'ouvre.",
+          "choices": [
+            {
+              "label": "Bouclier",
+              "text": "Gagnez 5 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 5
+                }
+              ]
+            },
+            {
+              "label": "Poursuivre",
+              "text": "Infligez 3 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 3,
+                  "target": "operator"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "reparation",
+      "name": "Réparation",
+      "cost": 2,
+      "theme": "Réparer ou frapper",
+      "steps": {
+        "s1": {
+          "text": "Réparer l'architecture, ou frapper ?",
+          "choices": [
+            {
+              "label": "Réparer",
+              "text": "Soignez 6 PV.",
+              "effects": [
+                {
+                  "op": "heal",
+                  "amount": 6,
+                  "target": "player"
+                }
+              ],
+              "next": "a"
+            },
+            {
+              "label": "Frapper",
+              "text": "Infligez 6 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 6,
+                  "target": "operator"
+                }
+              ],
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "L'architecture tient.",
+          "choices": [
+            {
+              "label": "Bouclier",
+              "text": "Gagnez 4 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 4
+                }
+              ]
+            },
+            {
+              "label": "Piocher",
+              "text": "Piochez 1 carte.",
+              "effects": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "Le coup porte.",
+          "choices": [
+            {
+              "label": "Bouclier",
+              "text": "Gagnez 4 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 4
+                }
+              ]
+            },
+            {
+              "label": "Piocher",
+              "text": "Piochez 1 carte.",
+              "effects": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "arbitrage_final",
+      "name": "Arbitrage final",
+      "cost": 4,
+      "theme": "Le dernier choix",
+      "steps": {
+        "s1": {
+          "text": "Dernier arbitrage : la table ou le Poing ?",
+          "choices": [
+            {
+              "label": "La table",
+              "text": "+4 ATQ à tous vos Modèles. Piochez 2 cartes.",
+              "effects": [
+                {
+                  "op": "buff",
+                  "attack": 4,
+                  "health": 0,
+                  "target": "all_friendly_models"
+                },
+                {
+                  "op": "draw",
+                  "amount": 2
+                }
+              ],
+              "next": "a"
+            },
+            {
+              "label": "Le Poing",
+              "text": "Infligez 6 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 6,
+                  "target": "operator"
+                }
+              ],
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "La table se prononce.",
+          "choices": [
+            {
+              "label": "Bouclier",
+              "text": "Gagnez 6 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 6
+                }
+              ]
+            },
+            {
+              "label": "Frapper",
+              "text": "Infligez 3 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 3,
+                  "target": "operator"
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "Le Poing s'abat.",
+          "choices": [
+            {
+              "label": "Bouclier",
+              "text": "Gagnez 6 Bouclier.",
+              "effects": [
+                {
+                  "op": "shield",
+                  "amount": 6
+                }
+              ]
+            },
+            {
+              "label": "Continuer",
+              "text": "Infligez 3 dégâts à l'Opérateur.",
+              "effects": [
+                {
+                  "op": "damage",
+                  "amount": 3,
+                  "target": "operator"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -46,6 +46,12 @@ var _compact_rules: Label
 var _status_box: VBoxContainer
 var _upgrade_halo: Control
 var _upgraded_badge: PanelContainer
+var _oracle_overlay: Control
+var _oracle_badge: PanelContainer
+var _mutation_overlay: Control
+var _mutation_badge: PanelContainer
+var _oracle_marked := false
+var _mutation_ready := false
 var _cost: Coin
 var _attack: Coin
 var _health: Coin
@@ -191,6 +197,12 @@ func _build() -> void:
 	_status_box = null
 	_upgrade_halo = null
 	_upgraded_badge = null
+	_oracle_overlay = null
+	_oracle_badge = null
+	_mutation_overlay = null
+	_mutation_badge = null
+	_oracle_marked = false
+	_mutation_ready = false
 	_cost = null
 	_attack = null
 	_health = null
@@ -582,6 +594,14 @@ func _layout() -> void:
 	if _health != null:
 		_place_coin(_health, LAYOUT["health"], coin_diameter)
 		_health.font_size = int(coin_diameter * 0.5)
+	if _oracle_overlay != null:
+		_place(_oracle_overlay, Rect2(0.0, 0.0, 1.0, 1.0))
+	if _oracle_badge != null:
+		_place(_oracle_badge, Rect2(0.305, 0.012, 0.39, 0.068))
+	if _mutation_overlay != null:
+		_place(_mutation_overlay, Rect2(0.0, 0.0, 1.0, 1.0))
+	if _mutation_badge != null:
+		_place(_mutation_badge, Rect2(0.02, 0.012, 0.27, 0.068))
 
 func _place(control: Control, rect: Rect2) -> void:
 	if control == null:
@@ -619,6 +639,74 @@ func show_model(model) -> void:
 func set_selected(selected: bool) -> void:
 	modulate = Color(1.18, 1.10, 0.95, 1.0) if selected else Color(1, 1, 1, 1)
 	z_index = 10 if selected else 0
+
+## Oracle — Prédiction : the marked card gets a thin violet ring and a
+## readable tab, without changing its cost, frame or play behaviour.
+func set_oracle_marked(marked: bool) -> void:
+	if _oracle_marked == marked and (not marked or _oracle_overlay != null):
+		return
+	_oracle_marked = marked
+	if _oracle_overlay == null:
+		_oracle_overlay = _state_overlay(Color("c79bf2"))
+		add_child(_oracle_overlay)
+	if _oracle_badge == null:
+		_oracle_badge = _state_badge("MARQUÉE", Color("c79bf2"))
+		add_child(_oracle_badge)
+	_oracle_overlay.visible = marked
+	_oracle_badge.visible = marked
+	_layout()
+
+## Latent — Mutation : during the hand selection, eligible cards carry a cyan
+## ring and a MUTABLE tab, so the player knows exactly which clicks will work.
+func set_mutation_ready(ready: bool) -> void:
+	if _mutation_ready == ready and (not ready or _mutation_overlay != null):
+		return
+	_mutation_ready = ready
+	if _mutation_overlay == null:
+		_mutation_overlay = _state_overlay(UiTheme.CYAN)
+		add_child(_mutation_overlay)
+	if _mutation_badge == null:
+		_mutation_badge = _state_badge("MUTABLE", UiTheme.CYAN)
+		add_child(_mutation_badge)
+	_mutation_overlay.visible = ready
+	_mutation_badge.visible = ready
+	_layout()
+
+func _state_overlay(color: Color) -> Panel:
+	var panel := Panel.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0, 0, 0, 0)
+	style.border_color = Color(color.r, color.g, color.b, 0.92)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(6)
+	panel.add_theme_stylebox_override("panel", style)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return panel
+
+func _state_badge(text_value: String, color: Color) -> PanelContainer:
+	var frame := PanelContainer.new()
+	frame.clip_contents = true
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.045, 0.036, 0.055, 0.94)
+	style.border_color = Color(color.r, color.g, color.b, 0.88)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	style.content_margin_left = 3
+	style.content_margin_right = 3
+	style.content_margin_top = 0
+	style.content_margin_bottom = 0
+	frame.add_theme_stylebox_override("panel", style)
+	var label := UiTheme.label(text_value, 8, color, "bold")
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.clip_text = true
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_color_override("font_outline_color", Color(0.02, 0.015, 0.03, 0.9))
+	label.add_theme_constant_override("outline_size", 2)
+	frame.add_child(label)
+	return frame
 
 
 ## A round badge: dark disc, brass ring, mono number.

@@ -50,8 +50,12 @@ Le catalogue de 200 cartes joueur était un moule : 4 familles × (22 modèles,
 
 ## 3. Curation du catalogue
 
-200 cartes joueur → **86** (Dense 22, MoE 21, Latent 21, GOFAI 22), toutes
-re-spécifiées. Les 83 cartes ennemies sont conservées (les decks ennemis
+200 cartes joueur → **86**, puis extension à **118** (Dense 31, MoE 29,
+Latent 29, GOFAI 29) pour nourrir un acte I long : chaque famille gagne
+huit rôles manquants (mur à 1 GPU, machines à piocher, contrôles ciblés,
+burst conditionnel lisible). Un deck de 20 cartes ne porte jamais plus de
+**2 exemplaires** d'une même carte (`RunState.DECK_COPIES_LIMIT`,
+vérifié par le deck builder). Les 83 cartes ennemies sont conservées (les decks ennemis
 s'y réfèrent), avec des stats de jetons légèrement rehaussées pour rendre
 les boards adverses menaçants.
 
@@ -86,6 +90,35 @@ Benchmarkeur = évaluation + soin, Ferme = swarm + AoE, Oracle = reflets,
 Cerbère = riposte défensive, Archive = suppression, Petrikor = tout) et ses
 textes d'actions sont réalignés sur les effets exacts.
 
+### Rencontres de l'acte I (passe de qualité 2026)
+
+Le deckbuilder traverse désormais **neuf ennemis normaux, deux élites et un
+boss**. Quatre rencontres nouvelles, générées par le même pipeline
+(`data/enemies.json` → cartes ennemies) :
+
+| Ennemi | Zone | PV | Gimmick |
+|---|---|---:|---|
+| La Rongeuse | quartiers (7-9) | 44 | parasite des câbles : nichées de Rongeuses (1/3) et soins |
+| Le Collecteur | quartiers (7-9) | 42 | huissier de crise : défausse ciblée + prélèvements |
+| Le Représentant | délégation (10-12) | 56 | lobbyiste des tours : buffs, Experts invités, filibuster |
+| La Station de Pompage | élite (10-14) | 60 | le cœur de la digue : écluses, vannes de Mécaniciens, centrifugeuse |
+
+La tension par nœud (`main.gd::_act1_enemy`) les répartit : couches 2-6
+rampe douce (PV imposés par la couche), 7-9 le pool des quartiers (six
+variétés), 10-12 les délégations des tours (trois variétés), 13-14
+pression (+10 % PV et dégâts) puis le boss du refuge. Les libellés de
+variantes suivent la remontée : palplanches et pompages sous la ligne de
+flottaison, rondes et guetteurs dans les quartiers, convocations et clauses
+chez les délégations, écluses et vannes sur la digue.
+
+### Clôture de l'acte I
+
+La victoire sur le Sycophante débouche sur **la scène du refuge**
+(`story.json → acts["1_closing"]`) : Mara y remet la liste des quarante et
+un, Petrikor répond depuis les haut-parleurs du refuge, avant la route des
+tours (mini-jeu moto). Elle ne joue qu'une fois par run
+(`main.gd::_act1_closing_shown`).
+
 ## 5. Decks de départ
 
 Les quatre starters (`RunState.STARTERS`) sont recomposés : 20 cartes,
@@ -106,8 +139,9 @@ plus aucune triple copie redondante (l'ancien GOFAI jouait 3 × Heuristique).
 Statut : implémenté dans `scripts/core/map_generator.gd` (longueur et
 répartition par acte) et `scripts/ui/map_view.gd` (libellés élite/boss
 honnêtes). Le deckbuilder vit désormais ENTIÈREMENT dans l'acte I, qui
-s'allonge : **quinze couches, ~38 sceaux**, de l'entrée des quartiers
-inondés jusqu'au boss du refuge. Les actes II et III gardent la carte de
+s'allonge : **vingt couches, 44 sceaux**, de l'entrée des quartiers
+inondés jusqu'au boss du refuge — **20 combats seulement**, la longueur
+vient des détours, pas du grinding. Les actes II et III gardent la carte de
 dix couches — contenu dormant, en attendant d'autres systèmes de jeu.
 
 `MapGenerator.generate(act, rng)` garde sa signature et son format de
@@ -120,19 +154,23 @@ dernière couche. `MapGenerator.rows_for(act)` expose la hauteur par acte
 
 | Type | Nombre | Fenêtres de couches |
 |---|---|---|
-| Combat | ~21 | partout (tronc et détours) |
-| Élite | 3 | ~6-7, ~9-10, ~12-13 |
-| Marché | 2 | ~4-5 et ~10-11 |
-| Forge | 2 | ~7-8 et ~12-13 |
-| Repos | 3 | ~2-3, ~8-9, et la porte en couche 13 |
-| Événement | 4 | ~1-2, ~5-6, ~9-10, ~11-12 |
-| Boss | 1 | couche 15 (le Sycophante) |
+| Combat | 20 | partout (tronc et détours) |
+| Élite | 5 | ~5-6, ~9-10, ~12-14, ~15-16, ~17-18 |
+| Marché | 3 | ~4-5, ~10-11, ~14-15 |
+| Forge | 3 | ~7-8, ~12-14, ~16-17 |
+| Repos | 5 | ~2-3, ~8-9, ~13-15, ~16-17, ~17-18 (la porte) |
+| Événement | 6 | ~1-2, ~5-6, ~9-10, ~11-12, ~14-15, ~16-17 |
+| Boss | 1 | couche 20 (le Sycophante) |
+
+La couche 13 est une **porte charnière** à sceau unique : le tronc se
+resserre, toutes les routes se rejoignent un instant avant de se rouvrir.
+Casse le rythme et rend la silhouette lisible d'un coup d'œil.
 
 La tension suit la carte : couches 2-6 rampe douce (12/20/25/34/39 PV,
-dégâts réduits), couches 7-9 les habités des quartiers, couches 10-12 les
-exécuteurs délégués des tours (Agent autonome, Benchmarkeur), couches
-13-14 pression (+10 % PV et dégâts, annoncés honnêtement), couche 15 le
-boss du refuge.
+dégâts réduits), couches 7-10 les habités des quartiers, couches 11-14 les
+exécuteurs délégués des tours (Agent autonome, Benchmarkeur, Représentant),
+couches 17-18 pression (+10 % PV et dégâts, annoncés honnêtement),
+couche 20 le boss du refuge.
 
 ### Actes II-III (dormants)
 
@@ -245,3 +283,208 @@ Validation : `godot --headless --path . -s tests/run_tests.gd`
 (structure de carte vérifiée sur 20 seeds × 3 actes, 1621 vérifications)
 puis `godot --headless --path . res://tests/UiSmoke.tscn` (run
 automatique complète sur la nouvelle carte).
+
+## 9. HUD de combat (règles de composition)
+
+Le HUD de combat suit une grille stricte, vérifiée par l'audit de layout :
+
+- **Deux plaques forgées** (`hud_bar_player`, `hud_bar_turn`) en 9-slice natif :
+  l'ornement garde ses proportions, seul le centre s'étire. L'art reste
+  visible — il est le cadre, jamais masqué par un aplat.
+- **Grille 3 × 3** dans la plaque de gauche : chaque colonne (intégrité, GPU,
+  piles) a une ligne libellé (16 px), une ligne valeur (58 px) et une ligne
+  repère (16 px). Les hauteurs sont imposées, donc les colonnes s'alignent
+  quelle que soit la taille des chiffres.
+- **Écrin de valeur** : fond sombre quasi opaque, cerclage de la couleur de
+  l'information, chiffre blanc cassé `fff9ec` à 42 px (31 px de hauteur de
+  glyphe réelle). Contraste mesuré 13–18:1 ; le seuil « excellent » est 7:1.
+- **Une couleur par information** : vert = intégrité, or = GPU, rouge = PV
+  adverse, cyan = pioche, violet = défausse. Le blanc est réservé aux valeurs.
+- **Aucun texte permanent non essentiel** : pas de revenu affiché (infobulle
+  sur le bloc GPU), pas de rappel de passif d'archétype, pas de badge
+  Riposte, pas de journal de combat. L'essentiel seulement.
+- **Contour sombre sur tous les glyphes** (3 à 5 px selon la taille) : c'est
+  lui qui rend le texte lisible sur le métal, pas un voile sur l'art.
+
+Vérification : `make audit` (0 débordement, 0 chevauchement, 0 contraste
+faible sur combat desktop/mobile/Steam Deck) et captures dans
+`docs/captures/`.
+
+## 10. Pistes suivantes
+
+- Appliquer la même grille aux écrans hors combat (boutique, récompense,
+  carte) pour homogénéiser la mise en page.
+- Actes II et III : systèmes de jeu dédiés (la carte à dix couches est
+  dormante et correcte en attendant).
+- Différencier les récompenses par zone de l'acte I (élites de digue →
+  cartes défensives, quartiers → cartes de valeur).
+
+## 11. L'arbre de décision, pour de vrai (GOFAI)
+
+Les cartes-décision GOFAI portent un champ `modes` : **deux branches
+libellées, et le joueur choisit** au moment de jouer. Un panneau
+« ARBRE DE DÉCISION » s'ouvre, chaque branche affiche son texte exact,
+rien n'est payé avant le choix, ANNULER referme sans coût.
+
+| Carte | Coût | Branche A | Branche B |
+|---|---|---|---|
+| Bifurcation | 1 | Piochez 1 carte | Gagnez 4 Bouclier |
+| Dilemme | 2 | +2 ATQ à tous vos Modèles | Piochez 2 cartes |
+| Contre-audit | 2 | Infligez 5 dégâts à l'Opérateur | Gagnez 8 Bouclier |
+| Dualité | 3 | Infligez 4 dégâts aux Modèles ennemis | Soignez 6 PV |
+
+La mécanique du moteur : `CombatState.play_card(inst, target, mode_index)`
+résout `modes[mode_index].effects` ; sans index (bots, replays), la branche
+1 s'applique — les données garantissent qu'elle est toujours un choix
+honnête. L'auditeur de textes vérifie chaque branche indépendamment, et
+les tests jouent chaque branche de chaque carte.
+
+## 12. Carte d'expédition : nettoyage StS
+
+- **Colonnes nettes** : deux voies à 0.38/0.62, trois voies à
+  0.26/0.50/0.74 — plus d'éventails extrêmes de 0.10 à 0.90, la
+  silhouette se lit comme une colonne d'embranchements.
+- **Rail de choix allégé** : une seule ligne d'information par nœud
+  (nom + bénéfice), sans doublon de risque ni bouton « ALLER ».
+- La porte charnière, le brouillard à deux couches et le tronc doré
+  restent.
+
+## 13. Carte : la table gravée
+
+La planche peinte (luminance mesurée 86–147, bruit ~35) rendait la carte
+comme une illustration claire, pas comme un objet de jeu. Traitement
+« table gravée » :
+
+- **Planche laquée sombre** : le fond passe sous un modulate chaud sombre
+  (×0,46) et un voile profond (0,55) — luminance mesurée en capture :
+  ~72 → **27**, le bruit visuel disparaît avec elle.
+- **Filet gravé** : double règle dorée en encadrement, traits de coin,
+  bandeaux d'assombrissement haut/bas pour asseoir la vignette —
+  dessinés sous les routes, au-dessus de la planche.
+- Les sceaux vectoriels (épées, étoile, œil, pièce, tente, marteau,
+  couronne), le tronc doré et le brouillard à deux couches restent :
+  ils ressortent désormais sur un champ calme, façon Inscryption.
+
+## 14. Arbres de décision préfabriqués (plus de tirage à la volée)
+
+Dix arbres sont **écrits une fois** dans `data/decision_trees.json`, jamais
+générés. Chaque carte-décision GOFAI référence l'un d'eux (`tree: "id"`) :
+dix arbres, dix cartes. Un arbre = **deux étages de deux choix**, donc
+quatre feuilles.
+
+Le joueur voit l'énoncé de l'étage, choisit, puis l'étage suivant
+s'affiche ; le chemin accumulé sélectionne la feuille. ANNULER au premier
+étage ne coûte rien. Les bots et les rejoueries empruntent le chemin
+[0,0] par défaut.
+
+**Équilibrage par construction** : dans chaque arbre, les quatre
+feuilles ont la même puissance (1 dégât = 1 SP, 2 bouclier = 1 SP,
+1 pioche = 2 SP, 1 soin = 1 SP, étourdissement = 2,5 SP). Écart最大
+autorisé : 1 SP ; mesuré : 0 pour neuf arbres, 1 pour `restriction`.
+`tools/curate_cards.py::validate_trees` vérifie l'existence des dix
+arbres, leur structure et leur équilibre à chaque régénération.
+
+Les tests jouent **les quatre chemins de chaque carte** (2169 vérifications),
+et une suite dédiée contrôle les dix arbres et leurs deux étages.
+
+
+## 15. Mécaniques visibles, cadence fluide, jauges qui servent
+
+**Cadence adverse type Hearthstone** : chaque étape du tour adverse
+s'écoule en **0,7 s** (0,3 s après un premier clic), contre 2 s avant.
+Le clic et Entrée restent prioritaires, et un clic accélère tout le reste
+du tour.
+
+**Les passifs d'archétype s'affichent à l'instant où ils agissent** :
+- Surparamétrage (Dense) : un float **« +1 VIE »** sur chaque Modèle posé ;
+- Routage (MoE) : toast **« ROUTAGE · PIOCHE 1 · +1 GPU »** au premier
+  Modèle du tour ;
+- Cache latent : toast **« CACHE LATENT · +N BOUCLIER »** en fin de tour ;
+- Arbre de décision : toast au déclenchement, arbres préfabriqués en jeu.
+
+**Empreinte et Emprise servent en combat** (seuils à 50, gagnés par les
+événements) :
+- Empreinte ≥ 50 : **main de départ +1 carte** (« LA VILLE VEILLE ») ;
+- Emprise ≥ 50 : **+1 GPU au premier tour** (« EMPRISE · +1 GPU »).
+
+Les deux jauges sont affichées en permanence dans l'en-tête de la carte
+d'expédition, avec infobulle expliquant le seuil. `RunState.combat_profile()`
+porte les perks, `CombatState` les applique (profil : `extra_start_hand`,
+`gpu_turn_one_bonus`).
+
+**Boutique** : comptoir en deux étages (grille 2×2) dès quatre offres,
+padding du panneau services réduit — l'audit de layout ne signale plus
+**aucun débordement sur les 42 écrans testés**.
+
+## 16. IA adverse, dynamique et jalons invariants
+
+**L'ennemi joue mieux** :
+- **Combo létal** : si deux cartes d'attaque tuent l'Auditeur ce tour, le
+  plan les réserve (vérifié par sonde : deux frappes de 4 contre 6 PV →
+  plan = Frappe B + Frappe A).
+- **Menace lue** : la table adverse télégraphie ses dégâts ; quand
+  l'opérateur est menacé, soin et bouclier passent devant le rush.
+- **Pas de suicide** : un Modèle ne se jette plus sur une Riposte qui le
+  tue sans tuer sa cible.
+- **Étourdissement chirurgical** : le ciblage auto vise le Modèle le
+  plus dangereux, plus le premier venu.
+- **Les élites et boss accélèrent** : dès le cinquième tour, leur plan
+  peut porter trois cartes (toujours annoncé, toujours lisible).
+
+**Durée cible ~1 heure** : un chemin moyen traverse 12,4 combats,
+1,35 élite, le boss, 3,5 repos, 2,3 événements et les quatre jalons
+(mesuré sur 20 seeds). À ~25 s par tour complet, l'acte I se joue en
+55-65 minutes.
+
+**Jalons narratifs invariants** (`story.json → act1_milestones`) : quel
+que soit l'embranchement, quatre beats tombent aux couches 5, 10, 15 et
+19 — les digues, les bureaux d'en bas, la ligne de Vera, la dernière
+marche. Ils se jouent une fois par run (`RunState.milestones_shown`,
+persisté en sauvegarde) et s'affichent en pleine carte, avant le retour
+au plateau.
+
+## 17. Signatures d'archétype et passifs de boss (implémenté)
+
+Quatre mécaniques signature, une par archétype, toutes annoncées
+honnêtement et vérifiées par le contrôleur de textes :
+
+- **Dense · Fondation** : l'effet ne s'applique qu'avec ≥3 Modèles en jeu.
+  Plus deux champs de croissance — `growth` (gain chaque tour) et la
+  condition « PV perdus » (payoff du setup lent). 8 cartes nouvelles
+  (Contrefort, Colosse, Fournaise, Mastodonte, Assise, Poids du passé,
+  Dette, Gravitation).
+- **MoE · Chaîne** : l'effet se déclenche si la carte est la N-ième jouée
+  ce tour. Compteur visible dans le HUD (« CHAÎNE ×N »). 8 cartes
+  (Relais, Aiguilleur, Enchaîné, Ballotage, Vague experte, Cascade,
+  Maillon, Chorale) + 3 existantes passées à la Chaîne.
+- **Latent · Évolution** : op `evolve` (paye des GPU, +ATQ/+VIE
+  permanents, attaque immédiate) et op `merge` (fusion de deux Modèles).
+  Champs `hatch` : des Modèles entrent en dormance et éclosent au tour
+  suivant. 8 cartes (Évolution ciblée, Incubation, Métamorphose, Fusion
+  latente, Chrysalide, Cocon, Rêve éveillé, Mue).
+- **GOFAI · Jet** : op `roll` (Jet X-Y) — le premier Jet du tour vaut
+  toujours la borne haute ; condition `top_card_family_is` : le dessus
+  de pioche est visible en permanence (« JET MAX · ⟨nom⟩ »). 8 cartes
+  (Estimation, Échantillonnage, Grand nombre, Intervalle, Hypothèse
+  nulle, Preuve a priori, Aléa, Borne sup).
+
+**Passifs de boss/élite** (bloc `passive` dans `data/enemies.json`,
+aucun check d'id dans le code) :
+- **Sycophante · IL SE NOURRIT** : +1 PV (et max) par carte jouée par
+  l'Auditeur. Contre-jeu : fermer vite.
+- **Ferme de Calcul · CUVES CHAUDES** : dès le tour 6, ses invocations
+  arrivent +1/+1. Contre-jeu : presser le rythme.
+- **Station de Pompage · VEILLE MÉCANIQUE** : +2 Bouclier/tour tant
+  qu'un Mécanicien vit. Contre-jeu : tuer les Mécaniciens d'abord.
+
+**Itérations d'équilibrage (5)** :
+1. Sycophante 144 → 136 PV (PV restants au boss : 0,4-10,5 → 2,7-14,9) ;
+2. `GOFAI_RESET_FLOOR` 4 → 5 (GOFAI au boss : 0,4 → 4,4 PV restants) ;
+3. Ferme de Calcul 56 → 52 PV (dense : 14,6 → 14,0 tours, OK) ;
+4. Non-régression : couches 2-14 toutes à 8/8, aucun étage n'a bougé ;
+5. Gel sur 16 seeds : dense 12/16, moe 14/16, latent 14/16, gofai 15/16
+   au boss — toutes dans la cible 5-8/8, tours 10-17.
+
+Validations : 2 232 vérifications (30 nouvelles sur les signatures),
+`make audit` 42 écrans sans défaut, smoke complet, `curate_cards --check`
+verts. Le catalogue atteint **158 cartes joueur**.

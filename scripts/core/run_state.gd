@@ -148,15 +148,23 @@ func start_run(chosen_family: String, run_seed: int) -> void:
 	completed = false
 	ending = ""
 	act_scores = {}
+	milestones_shown = []
 	deck = STARTERS[family].duplicate()
 	collection = deck.duplicate()
 	map_data = MapGenerator.generate(act, rng)
 	reachable = _first_row_ids()
 
-## The combat profile carries the archetype identity. Economy is now driven by
-## the single GPU progression; archetype side-effects live in CombatState.
+## The combat profile carries the archetype identity plus the perks earned
+## by the run's gauges: Empreinte >= 50 opens a wider hand, Emprise >= 50
+## grants a GPU on the first turn. The gauges are earned in events, so
+## narrative choices become mechanics.
 func combat_profile() -> Dictionary:
-	return { "family": family }
+	var profile := { "family": family }
+	if empreinte >= 50:
+		profile["extra_start_hand"] = 1
+	if emprise >= 50:
+		profile["gpu_turn_one_bonus"] = 1
+	return profile
 
 func family_label() -> String:
 	match family:
@@ -243,8 +251,11 @@ func add_card_to_collection(card_id: String) -> bool:
 	collection.append(canonical)
 	return true
 
-## Replaces the active deck from the builder. Exactly 20 cards, and every copy
-## must already exist in the collection (duplicates included).
+## Replaces the active deck from the builder. Exactly 20 cards, every copy
+## must already exist in the collection (duplicates included) and a deck
+## never carries more than two copies of the same card.
+const DECK_COPIES_LIMIT := 2
+
 func set_deck(deck_ids: Array) -> bool:
 	if deck_ids.size() != DECK_SIZE:
 		return false
@@ -259,6 +270,8 @@ func set_deck(deck_ids: Array) -> bool:
 		if not CardDB.has_card(card_id):
 			return false
 		used[card_id] = int(used.get(card_id, 0)) + 1
+		if int(used[card_id]) > DECK_COPIES_LIMIT:
+			return false
 		if int(used[card_id]) > int(available.get(card_id, 0)):
 			return false
 		next_deck.append(card_id)
@@ -394,6 +407,25 @@ func random_enemy(tier: String) -> Dictionary:
 func record_act_score(stage_id: String, metrics: Dictionary) -> void:
 	act_scores[stage_id] = metrics.duplicate(true)
 
+## Narrative milestones that fire on every branch, at fixed floors of the
+## Act I climb. `milestones_shown` persists across saves.
+var milestones_shown: Array = []
+
+## The next unplayed invariant milestone for the current floor, or {}.
+func pending_milestone(story: Dictionary) -> Dictionary:
+	var beats: Array = story.get("act1_milestones", [])
+	for beat in beats:
+		if not beat is Dictionary:
+			continue
+		var floor_target := int(beat.get("floor", 0))
+		if floor_index >= floor_target and not milestones_shown.has(floor_target):
+			return beat
+	return {}
+
+func mark_milestone_shown(floor_target: int) -> void:
+	if not milestones_shown.has(floor_target):
+		milestones_shown.append(floor_target)
+
 func to_dict() -> Dictionary:
 	return {
 		"version": 3,
@@ -405,6 +437,7 @@ func to_dict() -> Dictionary:
 		"reachable": reachable, "visited": visited, "deck": deck, "collection": collection,
 		"floor": floor_index, "route": route, "awaiting_final_choice": awaiting_final_choice,
 		"completed": completed, "ending": ending, "act_scores": act_scores.duplicate(true),
+		"milestones": milestones_shown.duplicate(true),
 	}
 
 static func from_dict(data: Dictionary) -> RunState:
@@ -434,6 +467,11 @@ static func from_dict(data: Dictionary) -> RunState:
 	run.ending = str(data.get("ending", ""))
 	var saved_scores = data.get("act_scores", {})
 	run.act_scores = saved_scores.duplicate(true) if saved_scores is Dictionary else {}
+	run.milestones_shown = []
+	var saved_milestones = data.get("milestones", [])
+	if saved_milestones is Array:
+		for raw_floor in saved_milestones:
+			run.milestones_shown.append(int(raw_floor))
 	return run
 
 static func _canonical_ids(raw_ids: Array) -> Array:

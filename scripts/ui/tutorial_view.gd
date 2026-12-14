@@ -156,10 +156,10 @@ func _content_style() -> StyleBoxFlat:
 	style.border_color = Color(0.32, 0.24, 0.15, 0.75)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(12)
-	style.content_margin_left = 42
-	style.content_margin_right = 42
-	style.content_margin_top = 26
-	style.content_margin_bottom = 28
+	style.content_margin_left = 38
+	style.content_margin_right = 38
+	style.content_margin_top = 20
+	style.content_margin_bottom = 20
 	return style
 
 # ---------------------------------------------------------------------------
@@ -207,100 +207,109 @@ func _fill_combat_page(column: VBoxContainer) -> void:
 	column.add_child(_gap(10))
 
 	column.add_child(_body(
-		"Une seule ressource : le GPU. Votre revenu progresse de 1 à 6 par tour ; le GPU non dépensé reste en batterie. "
-		+ "Jouer une carte GOFAI ramène cette progression à 3 au tour suivant. "
-		+ "Les Modèles ne produisent rien : à vous de doser votre puissance.",
+		"Une seule ressource : le GPU (1→6 par tour, surplus en batterie). Un clic joue une carte ; les dégâts demandent une cible. "
+		+ "GOFAI ramène la progression à 5 au tour suivant.",
 		14,
 		UiTheme.TEXT_DIM
 	))
-	column.add_child(_gap(6))
+	column.add_child(_gap(4))
 
 	var resources := HBoxContainer.new()
 	resources.add_theme_constant_override("separation", 12)
 	resources.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(resources)
 	resources.add_child(_resource_tile("icon_gpu", "pill_gpu", "1-6", "GPU", "Progression 1, 2, 3… jusqu'à 6 par tour. Le surplus reste en batterie (6, 7 en Dense)."))
-	resources.add_child(_resource_tile("intent_buff", "pill_gpu", "1", "GOFAI", "Jouer une carte GOFAI ramène la progression à 3 au tour suivant. La première du tour pioche 1 carte."))
+	resources.add_child(_resource_tile("intent_buff", "pill_gpu", "1", "JET", "Le premier Jet GOFAI du tour vaut la borne haute. Relance 1 GPU ensuite : deux dés, gardez le meilleur."))
 	resources.add_child(_resource_tile("icon_draw", "pill_gpu", "20", "DECK", "Deck de 20 cartes. Pioche vide : -10 % d'Intégrité max et recompilation."))
 
-	column.add_child(_gap(6))
+	column.add_child(_gap(4))
 
 	var rules := HBoxContainer.new()
 	rules.add_theme_constant_override("separation", 12)
 	rules.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(rules)
 	rules.add_child(_rule_card(
-		"intent_attack",
-		"Cibler",
-		"Les cartes de dégâts demandent une cible : un Modèle adverse, ou l'Opérateur."
+		"stat_armor",
+		"Fondation",
+		"Dense : armure n/6. +1 ATQ à 2, +2 à 4. +1/tour dès le tour 2 avec 2 Modèles."
 	))
 	rules.add_child(_rule_card(
-		"stat_attack",
-		"Automatique",
-		"En fin de tour, vos Modèles attaquent automatiquement. Sans défenseur, le coup touche l'Opérateur."
+		"intent_buff",
+		"Chaîne",
+		"MoE : cartes d'affilée. 2 : +1 GPU · 3 : +2 Bouclier · 4 : pioche 1."
+	))
+	rules.add_child(_rule_card(
+		"icon_draw",
+		"Mutation",
+		"Latent : MUTER 1 GPU, 1/tour. Une carte en main devient +, coût -1, pioche 1."
+	))
+	rules.add_child(_rule_card(
+		"intent_attack",
+		"Jet / Relance",
+		"GOFAI : 1er Jet maximal. RELANCE 1 GPU : le prochain Jet lance deux dés."
 	))
 
-	column.add_child(_gap(6))
+	column.add_child(_gap(4))
 	column.add_child(_end_turn_strip())
 
 func _resource_tile(icon_name: String, pill_name: String, value: String, title: String, line: String) -> Control:
 	var tile := PanelContainer.new()
-	tile.custom_minimum_size = Vector2(0, 108)
+	tile.custom_minimum_size = Vector2(0, 96)
 	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tile.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tile.add_theme_stylebox_override("panel", _tile_style(false))
 
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 4)
+	column.add_theme_constant_override("separation", 3)
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
 	tile.add_child(column)
 
 	var head := HBoxContainer.new()
 	head.alignment = BoxContainer.ALIGNMENT_CENTER
 	head.add_theme_constant_override("separation", 10)
-	head.add_child(CombatUi.icon(icon_name, Vector2(40, 28)))
-	head.add_child(CombatUi.pill(pill_name, value, Vector2(74, 28), 12))
+	head.add_child(CombatUi.icon(icon_name, Vector2(34, 24)))
+	head.add_child(CombatUi.pill(pill_name, value, Vector2(68, 24), 11))
 	column.add_child(head)
 
-	var name_label := UiTheme.label(title, 14, UiTheme.TEXT, "bold")
+	var name_label := UiTheme.label(title, 13, UiTheme.TEXT, "bold")
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(name_label)
 
-	var body := UiTheme.wrapped(line, 12, UiTheme.TEXT_DIM)
+	var body := UiTheme.wrapped(line, 11, UiTheme.TEXT_DIM)
 	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	body.custom_minimum_size = Vector2(0, 34)
+	body.custom_minimum_size = Vector2(0, 30)
 	column.add_child(body)
 	return tile
 
 func _rule_card(icon_name: String, title: String, line: String) -> Control:
 	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(0, 118)
+	card.custom_minimum_size = Vector2(0, 104)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	card.add_theme_stylebox_override("panel", _tile_style(false))
 
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 4)
+	column.add_theme_constant_override("separation", 3)
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
 	card.add_child(column)
 
-	var icon := CombatUi.icon(icon_name, Vector2(38, 38))
+	var icon := CombatUi.icon(icon_name, Vector2(32, 32))
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	column.add_child(icon)
 
-	var heading := UiTheme.label(title, 14, UiTheme.TEXT, "bold")
+	var heading := UiTheme.label(title, 13, UiTheme.TEXT, "bold")
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(heading)
 
-	var body := UiTheme.wrapped(line, 13, UiTheme.TEXT_DIM)
+	var body := UiTheme.wrapped(line, 11, UiTheme.TEXT_DIM)
 	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	body.custom_minimum_size = Vector2(0, 36)
+	body.custom_minimum_size = Vector2(0, 30)
 	column.add_child(body)
 	return card
 
 func _end_turn_strip() -> Control:
 	var strip := PanelContainer.new()
-	strip.custom_minimum_size = Vector2(0, 66)
+	strip.custom_minimum_size = Vector2(0, 74)
 	strip.add_theme_stylebox_override("panel", _tile_style(true))
 
 	var row := HBoxContainer.new()
@@ -308,20 +317,24 @@ func _end_turn_strip() -> Control:
 	row.add_theme_constant_override("separation", 12)
 	strip.add_child(row)
 
-	row.add_child(CombatUi.icon("btn_end_turn_round", Vector2(44, 44)))
+	row.add_child(CombatUi.icon("btn_end_turn_round", Vector2(40, 40)))
 
 	var text := VBoxContainer.new()
-	text.add_theme_constant_override("separation", 1)
+	text.add_theme_constant_override("separation", 0)
 	text.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(text)
 
-	var title := UiTheme.label("FIN DU TOUR", 14, UiTheme.TEXT, "bold")
+	var title := UiTheme.label("FIN DU TOUR", 13, UiTheme.TEXT, "bold")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.add_child(title)
 
-	var line := UiTheme.label("reste actif, même si vous ne jouez aucune carte.", 12, UiTheme.TEXT_DIM)
+	var line := UiTheme.label("reste actif, même si vous ne jouez aucune carte.", 11, UiTheme.TEXT_DIM)
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.add_child(line)
+
+	var bosses := UiTheme.label("Boss : Approbation 4 · carte marquée de l'Oracle · Mémoire 3/3.", 10, UiTheme.TEXT_MUTED)
+	bosses.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	text.add_child(bosses)
 	return strip
 
 func _tile_style(accent: bool) -> StyleBoxFlat:
@@ -330,10 +343,10 @@ func _tile_style(accent: bool) -> StyleBoxFlat:
 	style.border_color = Color(0.70, 0.49, 0.20, 0.55) if accent else Color(0.32, 0.25, 0.17, 0.85)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(8)
-	style.content_margin_left = 12
-	style.content_margin_right = 12
-	style.content_margin_top = 10
-	style.content_margin_bottom = 10
+	style.content_margin_left = 10
+	style.content_margin_right = 10
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
 	return style
 
 # ---------------------------------------------------------------------------

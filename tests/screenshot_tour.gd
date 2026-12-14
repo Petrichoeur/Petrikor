@@ -67,7 +67,7 @@ func _ready() -> void:
 	for node in main.run.map_data["rows"][5]:
 		main.run.reachable.append(node["id"])
 	main._show_map()
-	await _frames(3)
+	await _frames(8)
 	await _shot("03_map")
 	var map_view = main.get_child(0)
 	if map_view is MapView and map_view._canvas != null and not main.run.reachable.is_empty():

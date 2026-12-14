@@ -20,7 +20,15 @@ const SECTIONS := [
 	},
 	{
 		"title": "Les ressources",
-		"body": "Une seule ressource : le GPU (ambre).\nVotre revenu progresse de 1 à 6 par tour : 1, 2, 3, 4, 5, 6. Le GPU non dépensé est conservé en batterie d'un tour à l'autre, plafond 6 (7 en Dense).\n\nGOFAI : jouer une carte de cette famille ramène votre progression GPU à 3 au tour suivant. La première carte GOFAI du tour pioche 1 carte. C'est le prix de son contrôle : votre revenu ne remonte vers 6 que si vous cessez de jouer GOFAI.\n\nLe chiffre en haut à gauche d'une carte indique son coût en GPU. Vos Modèles ne produisent aucune ressource.",
+		"body": "Une seule ressource : le GPU (ambre).\nVotre revenu progresse de 1 à 6 par tour : 1, 2, 3, 4, 5, 6. Le GPU non dépensé est conservé en batterie d'un tour à l'autre, plafond 6 (7 en Dense).\n\nGOFAI : jouer une carte de cette famille ramène votre progression GPU à 5 au tour suivant. La première carte GOFAI du tour pioche 1 carte. C'est le prix de son contrôle : votre revenu ne remonte vers 6 que si vous cessez de jouer GOFAI.\n\nLe chiffre en haut à gauche d'une carte indique son coût en GPU. Vos Modèles ne produisent aucune ressource.",
+	},
+	{
+		"title": "Les quatre mécaniques",
+		"body": "DENSE · FONDATION — armure persistante notée n/6. Elle absorbe les dégâts avant l'intégrité et n'est pas soignée par le Bouclier. +1 au début de votre tour dès le tour 2 si vous avez 2 Modèles. Aura : +1 ATQ à 2 Fondation, +2 à 4.\n\nMOE · CHAÎNE — les cartes MoE jouées consécutivement montent la Chaîne. Paliers payés une fois par tour : 2 = +1 GPU, 3 = +2 Bouclier, 4 = pioche 1. Une carte d'une autre famille rompt la Chaîne ; elle repart à 0 chaque tour.\n\nLATENT · MUTATION — le bouton MUTER coûte 1 GPU, une fois par tour. Cliquez-le puis choisissez une carte Latent en main : elle devient sa version +, coût -1, et pioche 1. Un second clic sur MUTER applique la meilleure carte.\n\nGOFAI · JET / RELANCE — le premier Jet du tour vaut sa borne haute. Après ce Jet, RELANCE coûte 1 GPU, une fois par tour : le prochain Jet lance deux dés et garde le meilleur. Le résultat est affiché dans le HUD.",
+	},
+	{
+		"title": "Les boss",
+		"body": "LE SYCOPHANTE · APPROBATION — chaque carte jouée donne +1 Approbation. À 4, au début de son tour, il consomme 4 charges, soigne 2 PV et gagne 2 Bouclier. Surveillez la jauge APPROBATION n/4.\n\nL'ORACLE · PRÉDICTION — il marque une carte de votre main. La jouer en premier lui donne 2 Bouclier. Jouer une autre carte d'abord, puis la carte marquée, lui inflige 2 dégâts et vous fait piocher 1. Non jouée, la marque lui donne 1 Bouclier.\n\nPETRIKOR · MÉMOIRE — vos Tactiques sûres chargent MÉMOIRE n/3. À 3, Petrikor ajoute la dernière Tactique mémorisée à la fin de son plan : une Contradiction peut l'annuler.",
 	},
 	{
 		"title": "Améliorer une carte",
@@ -115,7 +123,7 @@ func _sections() -> Array:
 		if touch and title == "Un tour":
 			body = body.replace(
 				"3. Un clic sur une carte la joue. Les cartes de dégâts demandent une cible ; les Améliorations s'équipent sur un Modèle allié. Clic droit : aperçu complet.",
-				"3. Tapez une carte pour la voir puis JOUER (ou glissez vers le haut). Les cartes de dégâts demandent une cible ; les Améliorations s'équipent sur un Modèle allié. Appui long : aperçu complet."
+				"3. Tapez une carte pour la jouer (ou glissez vers le haut). Les cartes de dégâts demandent une cible ; les Améliorations s'équipent sur un Modèle allié. Appui long : aperçu complet."
 			).replace(
 				"4. Cliquez sur FIN DU TOUR",
 				"4. Tapez sur FIN DU TOUR"

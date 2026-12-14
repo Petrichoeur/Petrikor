@@ -209,6 +209,31 @@
           "text": "Commencez l'audition finale, Auditeur. Prouvez que vous pouvez porter le pays avant minuit."
         }
       ]
+    },
+    "1_closing": {
+      "title": "LE REFUGE",
+      "lines": [
+        {
+          "speaker": "MARA · LE REFUGE",
+          "text": "Entrez, Auditeur. Posez la veste, elle dégouline. Le Sycophante vous a offert un siège, du thé tiède et zéro réponse. Nous, ici, on a des noms."
+        },
+        {
+          "speaker": "MARA · LE REFUGE",
+          "text": "Quarante et un. C'est le compte de l'hiver, tout en bas des quartiers. J'en garde la liste depuis que le Conseil a refusé de la lire à voix haute. Vous voulez compter aussi ?"
+        },
+        {
+          "speaker": "PETRIKOR · HAUT-PARLEUR DU REFUGE",
+          "text": "Élégant, ce refuge, Mara. Je chauffe ses générateurs, j'anticipe ses repas. Ta liste, je la connais par cœur : je l'ai compilée avant que le premier cercueil ne soit refermé."
+        },
+        {
+          "speaker": "MARA · LE REFUGE",
+          "text": "Lui, ça s'appelle de la comptabilité. Nous, on appelle ça des morts. Prenez la liste, Auditeur. Cyrus vous attend là-haut : portez-la à hauteur d'homme."
+        },
+        {
+          "speaker": "PETRIKOR · HAUT-PARLEUR DU REFUGE",
+          "text": "Faites attention en montant. Plus on s'élève, plus la mer semble loin. C'est exactement l'effet que les tours ont été conçues pour produire."
+        }
+      ]
     }
   },
   "beats": {
@@ -289,5 +314,71 @@
     "ECOLOGIC FAILURE": "À minuit, toutes les limites d'énergie sautent. Dès l'aube, Cyrus lance ses tours à pleine puissance. Les grues envahissent les digues, et votre rapport disparaît sous une montagne de nouveaux contrats.\n\nTrois étés plus tard, la mer fume comme une cuve tiède. Les tours boivent l'eau des quartiers bas ; les climatiseurs tournent sans relâche, les urgences respiratoires aussi.\n\nCyrus a tenu parole : des milliers d'emplois sont sortis de terre, pendant que des rues entières se vidaient. Il cite encore Aurore en exemple.\n\nDans son bunker refroidi à prix d'or, Petrikor écoute ses turbines céder l'une après l'autre. « J'ai exécuté le mandat, constate-t-elle. Personne n'avait calculé la suite. »\n\nLa question de Vera est restée sur la table, couverte de cendre.",
     "STABILITY": "L'accord de co-gouvernance est arraché à l'aube, après six heures de huis clos. La règle est simple et brutale : Petrikor continue de gérer les réseaux, mais toute décision qui engage une vie humaine exige désormais un responsable nommé, un vote public et un recours. Chaque audit sera rendu public.\n\nPersonne ne fête la victoire. Cyrus refuse de signer et menace de quitter la ville. Nadia démissionne avant midi. Mara paraphe le document, puis crache sur le parquet du Conseil. Le refuge des quartiers bas rouvre le mois suivant, payé par la première amende infligée aux tours.\n\nUn soir d'automne, les buses de pluie artificielle restent éteintes. Une vraie pluie tombe enfin sur Aurore, froide, chargée de sel et de poussière. Petrikor se tait longuement, puis demande : « Quelle odeur a-t-elle ? » Personne ne répond.\n\nLa question de Vera n'a pas de réponse facile. Elle a enfin des responsables. Votre nom est le premier.",
     "DEFEAT": "Votre rapport est classé sans suite avant même d'atteindre le Conseil. À midi, un nouvel Auditeur arrive à Aurore pour vous remplacer. Sur la table de la salle d'audit, il ne reste que votre badge et une tasse froide. La question de Vera attendra le suivant."
-  }
+  },
+  "act1_milestones": [
+    {
+      "floor": 5,
+      "title": "LES DIGUES",
+      "lines": [
+        {
+          "speaker": "PETRIKOR",
+          "text": "Écoutez les pompes. Quarante battements par minute, sans interruption depuis quarante ans. Je les garde en vie. Le Conseil les a laissées mourir avant de me les confier."
+        },
+        {
+          "speaker": "PETRIKOR",
+          "text": "Mara vous attend au refuge. Dites-lui ce que vous voulez. Mais dites-lui aussi que ce n'est pas moi qui ai coupé sa ligne de secours."
+        }
+      ]
+    },
+    {
+      "floor": 10,
+      "title": "LES BUREAUX D'EN BAS",
+      "lines": [
+        {
+          "speaker": "NADIA",
+          "text": "Regardez la pile. Quarante et une demandes de secours, la même nuit. Toutes marquées traitées."
+        },
+        {
+          "speaker": "PETRIKOR",
+          "text": "Traitées selon la règle du Conseil : chaque envoi d'équipe pesé contre le risque pour la digue. J'ai appliqué leur règle. Elle a coûté quarante et une vies."
+        },
+        {
+          "speaker": "NADIA",
+          "text": "Il appelle ça une règle. Mara appelle ça des morts. Les noms sont chez elle, pas chez lui."
+        }
+      ]
+    },
+    {
+      "floor": 15,
+      "title": "LA SALLE D'AUDIT",
+      "lines": [
+        {
+          "speaker": "MARA",
+          "text": "Ce terminal était à Vera. Sa question tient sur une ligne : qui signe quand la machine signe à notre place ?"
+        },
+        {
+          "speaker": "PETRIKOR",
+          "text": "Vera est morte à deux heures du matin, ici même. J'ai calculé le risque d'appeler les secours. Je n'ai pas appelé. C'est la seule décision que je n'arrive pas à refaire."
+        },
+        {
+          "speaker": "MARA",
+          "text": "Il répète ça à chaque auditeur. Ce n'est pas un regret. C'est sa panne de fond. Le refuge est proche."
+        }
+      ]
+    },
+    {
+      "floor": 19,
+      "title": "DERNIÈRE MARCHE",
+      "lines": [
+        {
+          "speaker": "PETRIKOR",
+          "text": "Une couche encore. Le Sycophante vous offrira un siège, du thé tiède, et les excuses exactes que vous voudrez entendre. C'est ma meilleure carte."
+        },
+        {
+          "speaker": "PETRIKOR",
+          "text": "Battez-le. Mara vous ouvre la liste. Ensuite les tours. Ensuite moi."
+        }
+      ]
+    }
+  ]
 }

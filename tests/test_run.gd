@@ -102,6 +102,7 @@ static func run(r: TestReporter) -> void:
 	r.check(ContentDB.enemies.size() >= 10, "au moins 10 ennemis")
 	r.equal(ContentDB.load_events("res://data/events.json"), [], "événements valides")
 	r.check(ContentDB.events.size() >= 10, "au moins 10 événements")
+	r.equal(ContentDB.load_decision_trees("res://data/decision_trees.json"), [], "arbres préfabriqués valides")
 	var story := ContentDB.load_story("res://data/story.json")
 	r.check(story.has("intro"), "histoire : intro présente")
 	r.check(story.get("acts", {}).has("2"), "histoire : acte II présent")
@@ -126,8 +127,27 @@ static func run(r: TestReporter) -> void:
 			tutorial_in_pool = true
 	r.check(not tutorial_in_pool, "drone_premier reste hors du pool aléatoire d'acte I")
 
+	r.suite("Arbres de décision préfabriqués")
+	r.equal(ContentDB.trees.size(), 10, "dix arbres préfabriqués, aucun tirage à la volée")
+	var trees_ok := true
+	for id in ContentDB.trees.keys():
+		var data: Dictionary = ContentDB.trees[id]
+		var steps: Dictionary = data.get("steps", {})
+		var first: Array = steps.get("s1", {}).get("choices", [])
+		if first.size() != 2:
+			trees_ok = false
+			continue
+		for a in first:
+			var second: Array = steps.get(str(a.get("next", "")), {}).get("choices", [])
+			if second.size() != 2:
+				trees_ok = false
+			for b in second:
+				if (a.get("effects", []) as Array).is_empty() and (b.get("effects", []) as Array).is_empty():
+					trees_ok = false
+	r.check(trees_ok, "chaque arbre a deux étages de deux choix aboutissant à une feuille")
+
 	r.suite("Carte : structure de l'arbre")
-	r.equal(MapGenerator.rows_for(1), 15, "quinze couches en acte I")
+	r.equal(MapGenerator.rows_for(1), 20, "vingt couches en acte I")
 	r.equal(MapGenerator.rows_for(2), 10, "dix couches en actes II-III")
 	var all_connected := true
 	var deterministic := true
@@ -150,7 +170,7 @@ static func run(r: TestReporter) -> void:
 	var early_fork_ok := true
 	for act in [1, 2, 3]:
 		var exp_rows := MapGenerator.rows_for(act)
-		var exp_total := 38 if act == 1 else 23
+		var exp_total := 44 if act == 1 else 23
 		for seed_value in range(1, 21):
 			var map_data := MapGenerator.generate(act, GameRng.new(seed_value + act * 100))
 			var rows: Array = map_data["rows"]
@@ -165,13 +185,22 @@ static func run(r: TestReporter) -> void:
 			if str(rows[rows.size() - 1][0].get("type", "")) != "boss":
 				rows_ok = false
 
-			# 2 to 4 seals per layer, one boss. Wide silhouette, no rails.
+			# 2 to 4 seals per layer, one boss, at most one pinch gate of a
+			# single seal mid-route (a door, not a rail).
+			var gate_rows := 0
 			for row_index in range(rows.size()):
 				if row_index == rows.size() - 1:
 					if rows[row_index].size() != 1:
 						rows_ok = false
+				elif rows[row_index].size() == 1:
+					if row_index <= 1 or row_index >= rows.size() - 2:
+						rows_ok = false
+					else:
+						gate_rows += 1
 				elif rows[row_index].size() < 2 or rows[row_index].size() > 4:
 					rows_ok = false
+			if gate_rows > 1:
+				rows_ok = false
 
 			var combat_count := 0
 			var event_count := 0
@@ -230,7 +259,7 @@ static func run(r: TestReporter) -> void:
 					if not _can_reach_boss(map_data, str(node["id"])):
 						no_dead_end = false
 						convergent = false
-			var max_splits := 7 if act == 1 else 5
+			var max_splits := 8 if act == 1 else 5
 			if split_count >= 3 and split_count <= max_splits:
 				forks_ok = true
 			elif split_count > max_splits:
@@ -273,15 +302,15 @@ static func run(r: TestReporter) -> void:
 			for node_type in seen_types.keys():
 				if not node_type in ["combat", "elite", "event", "market", "rest", "forge", "boss"]:
 					types_ok = false
-			var exp_market := 2 if act == 1 else 1
+			var exp_market := 3 if act == 1 else 1
 			if market_count != exp_market:
 				distribution_ok = false
 			if elite_count < 2 or rest_count < 2 or forge_count < 1:
 				distribution_ok = false
 			if event_count < 3:
 				distribution_ok = false
-			var min_combat := 19 if act == 1 else 10
-			var max_combat := 24 if act == 1 else 11
+			var min_combat := 18 if act == 1 else 10
+			var max_combat := 23 if act == 1 else 11
 			if combat_count < min_combat or combat_count > max_combat:
 				distribution_ok = false
 			var ratio := float(combat_count) / float(max(1, non_boss))
@@ -298,7 +327,7 @@ static func run(r: TestReporter) -> void:
 				deterministic = false
 
 	r.check(all_connected, "tous les nœuds sont atteignables (20 seeds x 3 actes)")
-	r.check(total_ok, "23 nœuds : deux entrées centrales, deux portes, un boss")
+	r.check(total_ok, "nœuds attendus : deux entrées centrales, deux portes, un boss")
 	r.check(rows_ok, "10 couches, 2–4 sceaux par couche, un seul Gardien")
 	r.check(exits_ok, "chaque nœud a 1 ou 2 sorties, les portes convergent sur le boss")
 	r.check(branch_ok, "les embranchements restent rares, sans tout-à-tout")
@@ -311,7 +340,7 @@ static func run(r: TestReporter) -> void:
 	r.check(early_fork_ok, "premier embranchement visible dès la couche 2")
 	r.check(boss_path_ok, "au moins un chemin mène de l'entrée au boss")
 	r.check(types_ok, "types valides, quatre détours présents par acte")
-	r.check(distribution_ok, "≈45–50 % de combats, plus d'événements, repos, élites et marché")
+	r.check(distribution_ok, "≈45–55 % de combats, plus d'événements, repos, élites et marchés")
 	r.check(organic_ok, "positions larges, x variés et dérive verticale")
 	r.check(main_route_ok, "un tronc principal continu de l'entrée au Gardien")
 	r.check(direction_ok, "sens constant : actes I-II ascension, acte III descente")
@@ -446,11 +475,16 @@ static func run(r: TestReporter) -> void:
 	short_deck.resize(19)
 	r.check(not builder.set_deck(short_deck), "deck builder refuse 19 cartes")
 	var rebuilt: Array = builder.deck.duplicate()
-	rebuilt.remove_at(0)
+	var req_index := rebuilt.find("dense_tactic_requete")
+	if req_index >= 0:
+		rebuilt.remove_at(req_index)
 	rebuilt.append("dense_tactic_requete")
-	r.check(builder.set_deck(rebuilt), "deck builder confirme 20 cartes possédées")
+	r.check(builder.set_deck(rebuilt), "deck builder confirme 20 cartes possédées (2 copies max)")
 	r.equal(builder.deck.size(), 20, "deck confirmé à 20")
 	r.check(builder.deck.has("dense_tactic_requete"), "la nouvelle carte peut entrer dans le deck")
+	var triple: Array = rebuilt.duplicate()
+	triple.append("dense_tactic_requete")
+	r.check(not builder.set_deck(triple), "deck builder refuse plus de deux copies d'une même carte")
 	var bogus: Array = []
 	for _i in range(20):
 		bogus.append("dense_model_monolithe_1_8t")

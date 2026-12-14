@@ -32,7 +32,7 @@ static func atlas(asset: String, region: Rect2) -> AtlasTexture:
 	slice.region = region
 	return slice
 
-static func stylebox(asset: String, margins: Vector4, content: Vector4 = Vector4.ZERO, tint: Color = Color.WHITE) -> StyleBoxTexture:
+static func stylebox(asset: String, margins: Vector4, content: Vector4 = Vector4.ZERO, tint: Color = Color.WHITE, draw_center: bool = true) -> StyleBoxTexture:
 	var box := StyleBoxTexture.new()
 	box.texture = tex(asset)
 	box.texture_margin_left = margins.x
@@ -44,11 +44,12 @@ static func stylebox(asset: String, margins: Vector4, content: Vector4 = Vector4
 	box.content_margin_right = content.z
 	box.content_margin_bottom = content.w
 	box.modulate_color = tint
+	box.draw_center = draw_center
 	return box
 
-static func panel(asset: String, margins: Vector4, content: Vector4 = Vector4.ZERO, tint: Color = Color.WHITE) -> PanelContainer:
+static func panel(asset: String, margins: Vector4, content: Vector4 = Vector4.ZERO, tint: Color = Color.WHITE, draw_center: bool = true) -> PanelContainer:
 	var node := PanelContainer.new()
-	node.add_theme_stylebox_override("panel", stylebox(asset, margins, content, tint))
+	node.add_theme_stylebox_override("panel", stylebox(asset, margins, content, tint, draw_center))
 	return node
 
 ## Dark flat plate placed inside an ornate frame: text always sits on this,
