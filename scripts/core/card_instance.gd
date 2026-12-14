@@ -39,6 +39,24 @@ func rarity() -> String:
 func text() -> String:
 	return str(data.get("text", ""))
 
+## Latent mutation: replaces this instance's data with the upgraded variant
+## without changing card_id, so deck ownership and save aliases stay intact.
+func apply_upgraded_variant() -> bool:
+	if upgraded:
+		return false
+	var upgraded_data := CardDB.get_card(card_id + CardDB.UPGRADE_SUFFIX)
+	if upgraded_data.is_empty():
+		return false
+	data = upgraded_data
+	# Latent transformation also makes the card easier to deploy: the first
+	# mutation discounts it by 1 GPU for the rest of the combat.
+	var cost: Dictionary = data.get("cost", {})
+	if not cost.is_empty():
+		cost["amount"] = maxi(0, int(cost.get("amount", 0)) - 1)
+		data["cost"] = cost
+	upgraded = true
+	return true
+
 func cost() -> Dictionary:
 	var raw: Dictionary = data.get("cost", {})
 	var result: Dictionary = {}

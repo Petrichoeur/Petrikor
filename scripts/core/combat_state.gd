@@ -24,6 +24,22 @@ const START_HAND := 4
 const START_ENEMY_HAND := 4
 const MAX_ENEMY_CARDS_PER_TURN := 2
 const RIPOSTE_DAMAGE := 2
+## Dense — Fondation. Persistent armour built by holding a board. It absorbs
+## damage before integrity, powers a damage aura, and enables the Fondation
+## payoffs printed on Dense cards.
+const FOUNDATION_START := 2
+const FOUNDATION_MAX := 6
+const FOUNDATION_ATK_STEP := 2
+const FOUNDATION_ATK_CAP := 2
+## MoE — Chaîne. Consecutive MoE cards played in one turn. Breaking the chain
+## with another family resets it. Threshold rewards fire once per turn.
+const MOE_CHAIN_MAX := 6
+const MOE_CHAIN_REWARDS := { 2: "gpu", 3: "shield", 4: "draw" }
+## Latent — Mutation. Once per turn, upgrade one Latent card in hand for GPU.
+const LATENT_MUTATION_COST := 1
+## GOFAI — Relance. Once per turn, pay 1 GPU to roll the next Jet twice and
+## keep the better result.
+const GOFAI_REROLL_COST := 1
 ## Safety valve: a fight that reaches turn 16 starts overheating. Both
 ## operators lose an increasing share of their maximum integrity, ignoring
 ## shields, so no combat can drift past ~20 turns.
@@ -42,11 +58,11 @@ var gofai_reset_turn := 0
 ## Tests and balance probes can switch the anti-stall clock off.
 var overtime_enabled := true
 
-## GOFAI resets the next income to 4 instead of 1: a deck made only of GOFAI
+## GOFAI resets the next income to 5 instead of 1: a deck made only of GOFAI
 ## cards would otherwise be locked at 1 GPU per turn. The floor keeps the
 ## archetype playable in acts II-III while preserving its loss of scaling:
-## with the 2026 pacing (higher enemy Débits), 4 proved the right trade-off.
-const GOFAI_RESET_FLOOR := 4
+## with the 2026 pacing (higher enemy Débits), 5 proved the right trade-off.
+const GOFAI_RESET_FLOOR := 5
 
 var board: Array = []
 var hand: Array = []
@@ -61,6 +77,36 @@ var enemy_data: Dictionary = {}
 var enemy_intent: Dictionary = {}
 var family := ""
 var last_archetype := ""
+## Perk de run : Empreinte/Emprise franchissent 50 → le combat en profite.
+## `extra_start_hand` : une carte de plus en main de départ.
+## `gpu_turn_one_bonus` : un GPU offert au premier tour.
+var profile_flags: Dictionary = {}
+## Cartes jouées ce tour, toutes familles confondues (compatibilité).
+var cards_played_this_turn := 0
+## Chaîne (MoE) : cartes MoE jouées successivement, carte en cours incluse.
+## Toute carte d'une autre famille remet le compteur à zéro.
+var moe_chain := 0
+var moe_chain_peak := 0
+var _chain_rewards: Dictionary = {}
+## Fondation (Dense) : armure persistante et palier de puissance.
+var foundation := 0
+## Mutation (Latent) : une carte en main améliorée par tour.
+var latent_mutations_this_turn := 0
+var latent_mutations_total := 0
+## Jet (GOFAI) : le premier Jet d'un tour GOFAI vaut la borne haute.
+var gofai_first_roll_used := false
+## Relance (GOFAI) : armée avant un Jet, une fois par tour.
+var gofai_reroll_used := false
+var gofai_reroll_armed := false
+var last_roll: Dictionary = {}
+## Passif d'élite/boss (bloc "passive" de data/enemies.json).
+var enemy_passive: Dictionary = {}
+var enemy_feed_count := 0
+var enemy_approval := 0
+var oracle_mark: Dictionary = {}
+var petrikor_memory: Dictionary = {}
+var petrikor_memory_charge := 0
+var last_replayed_card: Dictionary = {}
 var _routed := false
 var _gofai_bonus_used := false
 
@@ -89,6 +135,7 @@ func setup(stack_ids: Array, enemy_source: Dictionary, hp: int, max_hp: int, com
 	seed_value = combat_seed
 	rng = GameRng.new(combat_seed)
 	family = str(profile.get("family", ""))
+	profile_flags = profile.duplicate()
 	player_hp = hp
 	player_max_hp = max_hp
 	player_shield = 0
@@ -106,6 +153,24 @@ func setup(stack_ids: Array, enemy_source: Dictionary, hp: int, max_hp: int, com
 	exhaustions = 0
 	last_exhaustion_loss = 0
 	turn = 0
+	cards_played_this_turn = 0
+	moe_chain = 0
+	moe_chain_peak = 0
+	_chain_rewards.clear()
+	foundation = FOUNDATION_START if family == "dense" else 0
+	latent_mutations_this_turn = 0
+	latent_mutations_total = 0
+	gofai_first_roll_used = false
+	gofai_reroll_used = false
+	gofai_reroll_armed = false
+	last_roll = {}
+	enemy_passive = enemy_source.get("passive", {}).duplicate(true)
+	enemy_feed_count = 0
+	enemy_approval = 0
+	oracle_mark = {}
+	petrikor_memory = {}
+	petrikor_memory_charge = 0
+	last_replayed_card = {}
 	run_empreinte_gain = 0
 	_next_enemy_id = 0
 	_next_enemy_card_uid = 1
@@ -150,8 +215,10 @@ func setup(stack_ids: Array, enemy_source: Dictionary, hp: int, max_hp: int, com
 		_draw_enemy_card()
 	_plan_enemy_turn()
 
-	# opening hands
-	for i in range(START_HAND):
+	# opening hands. Empreinte >= 50 : la ville veille sur l'Auditeur,
+	# une carte de plus pour préparer le coup.
+	var extra_hand := clampi(int(profile_flags.get("extra_start_hand", 0)), 0, 3)
+	for i in range(START_HAND + extra_hand):
 		_draw_one()
 	start_player_turn()
 
@@ -162,8 +229,20 @@ func start_player_turn() -> void:
 	player_shield = 0
 	_routed = false
 	_gofai_bonus_used = false
+	gofai_first_roll_used = false
+	gofai_reroll_used = false
+	gofai_reroll_armed = false
+	cards_played_this_turn = 0
+	moe_chain = 0
+	_chain_rewards.clear()
+	latent_mutations_this_turn = 0
 	last_archetype = ""
 	_begin_player_models_turn()
+	# Fondation (Dense) : la forteresse gagne une couche par tour tant qu'elle
+	# tient au moins deux Modèles. L'armure est consommée par les dégâts.
+	if family == "dense" and turn > 1 and board.size() >= 2 and foundation < FOUNDATION_MAX:
+		foundation += 1
+		log_lines.append("Fondation : +1 armure (%d/%d)." % [foundation, FOUNDATION_MAX])
 	# One resource: GPU. Income progresses 1, 2, 3... up to 6. A GOFAI card
 	# played last turn sets the next income to 3. Unspent GPU carries
 	# over in the battery, capped at 6 (7 for Dense).
@@ -174,8 +253,16 @@ func start_player_turn() -> void:
 	else:
 		gpu_progress = mini(gpu_progress + 1, GPU_CAP)
 	resources["gpu"] = mini(gpu_cap(), int(resources.get("gpu", 0)) + gpu_progress)
+	# Emprise >= 50 : Petrikor prête ses circuits, +1 GPU au premier tour
+	# de chaque combat. Le HUD l'expose via gpu_turn_one_bonus.
+	if turn == 1:
+		var bonus := clampi(int(profile_flags.get("gpu_turn_one_bonus", 0)), 0, 3)
+		if bonus > 0:
+			resources["gpu"] = mini(gpu_cap(), int(resources["gpu"]) + bonus)
+			log_lines.append("Emprise : +%d GPU au premier tour." % bonus)
 	_draw_one()
 	log_lines.append("Tour %d. %d GPU." % [turn, resources["gpu"]])
+	_refresh_oracle_mark()
 	if overtime_enabled and turn >= OVERTIME_TURN:
 		_apply_overtime()
 	_trim_log()
@@ -258,7 +345,7 @@ func _target_scope_in(value: Variant) -> String:
 	elif value is Dictionary:
 		var op := str(value.get("op", ""))
 		var target := str(value.get("target", ""))
-		if op in ["damage", "destroy", "stun", "buff"]:
+		if op in ["damage", "destroy", "stun", "buff", "evolve", "merge"]:
 			match target:
 				"enemy_model_or_operator":
 					return "enemy_model_or_operator"
@@ -290,36 +377,162 @@ func can_play(inst: CardInstance) -> bool:
 		return false
 	return true
 
-func play_card(inst: CardInstance, target = null) -> bool:
+func play_card(inst: CardInstance, target = null, mode_index := -1, path: Array = []) -> bool:
 	if not can_play(inst):
 		return false
+	var was_first_card := cards_played_this_turn == 0
 	_play_cost(inst)
 	hand.erase(inst)
+	cards_played_this_turn += 1
+	_update_moe_chain(inst)
 	if inst.family() == "gofai":
 		_trigger_gofai()
+	_check_oracle_prediction(inst, was_first_card)
 	match inst.type():
 		"model":
 			_play_model(inst)
 		"upgrade":
 			_attach_upgrade(inst, target)
 		"tactic":
-			_resolve(inst.data.get("effects", []), inst, target)
+			_resolve(_tactic_effects(inst, mode_index, path), inst, target)
 	discard_pile.append(inst)
+	_record_petrikor_memory(inst)
+	_feed_enemy_passive(inst)
 	changed.emit()
 	return true
+
+## MoE — Chaîne. A MoE card extends the chain; any other family breaks it.
+## Reaching 2, 3 and 4 grants a small once-per-turn reward so sequencing is
+## always useful, even without a conditional card in hand.
+func _update_moe_chain(inst: CardInstance) -> void:
+	if inst.family() == "moe":
+		moe_chain = mini(MOE_CHAIN_MAX, moe_chain + 1)
+		moe_chain_peak = maxi(moe_chain_peak, moe_chain)
+		if moe_chain >= 2 and not _chain_rewards.has(2):
+			_chain_rewards[2] = true
+			gain_resource("gpu", 1)
+			last_archetype = "Chaîne %d · +1 GPU" % moe_chain
+			log_lines.append("Chaîne %d : +1 GPU remboursé." % moe_chain)
+		if moe_chain >= 3 and not _chain_rewards.has(3):
+			_chain_rewards[3] = true
+			shield_player(2)
+			last_archetype = "Chaîne %d · +2 Bouclier" % moe_chain
+			log_lines.append("Chaîne %d : +2 Bouclier." % moe_chain)
+		if moe_chain >= 4 and not _chain_rewards.has(4):
+			_chain_rewards[4] = true
+			draw_cards(1)
+			last_archetype = "Chaîne %d · pioche 1" % moe_chain
+			log_lines.append("Chaîne %d : pioche 1 carte." % moe_chain)
+	elif moe_chain > 0:
+		log_lines.append("Chaîne rompue (%d → 0) par %s." % [moe_chain, inst.family()])
+		moe_chain = 0
+
+## UI helpers: which Chaîne thresholds are already paid this turn.
+func moe_chain_reward_claimed(threshold: int) -> bool:
+	return bool(_chain_rewards.get(threshold, false))
+
+func moe_chain_next_threshold() -> int:
+	for threshold in [2, 3, 4]:
+		if not moe_chain_reward_claimed(threshold):
+			return threshold
+	return 0
+
+## GOFAI — Relance. The player arms it before playing a card with a Jet.
+## The next roll is thrown twice and the best die is kept.
+func can_arm_gofai_reroll() -> bool:
+	return family == "gofai" and not ended and gofai_first_roll_used \
+		and not gofai_reroll_used and not gofai_reroll_armed \
+		and int(resources.get("gpu", 0)) >= GOFAI_REROLL_COST
+
+func arm_gofai_reroll() -> bool:
+	if not can_arm_gofai_reroll():
+		return false
+	gain_resource("gpu", -GOFAI_REROLL_COST)
+	gofai_reroll_armed = true
+	last_archetype = "Relance armée · %d GPU" % GOFAI_REROLL_COST
+	log_lines.append("Relance armée : le prochain Jet lance deux dés.")
+	_trim_log()
+	changed.emit()
+	return true
+
+## Latent — Mutation. Once per turn, a Latent card in hand becomes its
+## upgraded variant for the rest of the combat. The run deck is untouched.
+func mutation_cost() -> int:
+	return LATENT_MUTATION_COST
+
+func mutation_available() -> bool:
+	return family == "latent" and not ended and latent_mutations_this_turn == 0 \
+		and int(resources.get("gpu", 0)) >= LATENT_MUTATION_COST
+
+func can_mutate(inst: CardInstance) -> bool:
+	return mutation_available() and hand.has(inst) and inst.family() == "latent" and not inst.upgraded
+
+func mutate_card(inst: CardInstance) -> bool:
+	if not can_mutate(inst):
+		return false
+	if not inst.apply_upgraded_variant():
+		return false
+	gain_resource("gpu", -LATENT_MUTATION_COST)
+	latent_mutations_this_turn += 1
+	latent_mutations_total += 1
+	last_archetype = "Mutation · %s · pioche 1" % inst.name()
+	log_lines.append("Mutation latente : %s devient %s, pioche 1." % [inst.card_id, inst.name()])
+	draw_cards(1)
+	_trim_log()
+	changed.emit()
+	return true
+
+## Highest-value mutation candidate for bots and the UI button.
+func best_mutation_candidate():
+	var best = null
+	var best_score := -9999.0
+	var budget := int(resources.get("gpu", 0)) - LATENT_MUTATION_COST
+	for inst in hand:
+		if not can_mutate(inst):
+			continue
+		var score := float(inst.cost_amount()) * 10.0
+		if inst.is_model():
+			score += float(inst.attack()) * 2.0 + float(inst.health())
+		# A mutation that leaves the card unplayable this turn is much less
+		# attractive than one the player can immediately use.
+		if inst.cost_amount() > budget:
+			score -= 100.0
+		if score > best_score:
+			best_score = score
+			best = inst
+	return best
+
+## Effects of a tactic. GOFAI cards point to one of the ten prefabricated
+## decision trees: the chosen `path` selects a leaf. Without a path (bots,
+## probes, old saves) the first choice resolves at every step — the trees
+## are authored so that every leaf has the same power.
+func _tactic_effects(inst: CardInstance, mode_index: int = -1, path: Array = []) -> Array:
+	var tree_id := str(inst.data.get("tree", ""))
+	if not tree_id.is_empty():
+		return ContentDB.tree_effects(tree_id, path)
+	var effects: Array = inst.data.get("effects", [])
+	var modes: Array = inst.data.get("modes", [])
+	if modes.is_empty() or mode_index < 0:
+		return effects
+	if mode_index >= modes.size():
+		mode_index = 0
+	var mode = modes[mode_index]
+	if mode is Dictionary and mode.get("effects", []) is Array:
+		return mode["effects"].duplicate(true)
+	return effects
 
 ## GOFAI trades future economy for immediate control: the next turn's income
 ## is capped at 3, then climbs again. The first GOFAI card of the turn draws 1.
 func _trigger_gofai() -> void:
 	gofai_reset_pending = true
 	if _gofai_bonus_used:
-		last_archetype = "Progression GPU ramenée à 4"
-		log_lines.append("Arbre de décision : progression GPU ramenée à 4 au prochain tour.")
+		last_archetype = "Progression GPU ramenée à 5"
+		log_lines.append("Arbre de décision : progression GPU ramenée à 5 au prochain tour.")
 		return
 	_gofai_bonus_used = true
 	draw_cards(1)
-	last_archetype = "Arbre de décision · pioche 1 · progression ramenée à 4"
-	log_lines.append("Arbre de décision : pioche 1, progression GPU ramenée à 4 au prochain tour.")
+	last_archetype = "Arbre de décision · pioche 1 · progression ramenée à 5"
+	log_lines.append("Arbre de décision : pioche 1, progression GPU ramenée à 5 au prochain tour.")
 	_trim_log()
 
 func _play_model(inst: CardInstance) -> void:
@@ -358,7 +571,7 @@ func attack_with(model, target_kind: String, target_index: int = -1) -> bool:
 		return false
 	if target_kind == "operator":
 		model.can_attack = false
-		var damage: int = model.attack
+		var damage: int = model_attack_power(model)
 		damage_enemy_operator(damage)
 		log_lines.append("%s attaque l'opérateur (%d)." % [model.name(), damage])
 		last_hit = { "attacker": model.name(), "target": "operator", "damage": damage, "side": "player", "attacker_index": board.find(model) }
@@ -367,8 +580,8 @@ func attack_with(model, target_kind: String, target_index: int = -1) -> bool:
 			return false
 		var defender = enemy_board[target_index]
 		model.can_attack = false
-		var atk: int = model.attack
-		var retaliation: int = defender.attack + _riposte_damage(defender)
+		var atk: int = model_attack_power(model)
+		var retaliation: int = model_attack_power(defender) + _riposte_damage(defender)
 		defender.health -= atk
 		model.health -= retaliation
 		log_lines.append("%s attaque %s (%d / riposte %d)." % [model.name(), defender.name(), atk, _riposte_damage(defender)])
@@ -502,12 +715,18 @@ func enemy_flow_for_turn(enemy_turn_number: int) -> int:
 	return mini(base + int(maxi(0, enemy_turn_number - 1) / 2), cap)
 
 func _enemy_hand_card(card: Dictionary) -> bool:
+	# Mémoire de Petrikor is a virtual card built from the player's last
+	# Tactic: it is announced in the plan but never lives in the enemy hand.
+	if bool(card.get("memory", false)):
+		return true
 	for hand_card in enemy.get("hand", []):
 		if int(hand_card.get("hand_uid", -1)) == int(card.get("hand_uid", -1)):
 			return true
 	return false
 
 func _discard_enemy_card(card: Dictionary) -> void:
+	if bool(card.get("memory", false)):
+		return
 	var hand_cards: Array = enemy.get("hand", [])
 	for index in range(hand_cards.size()):
 		if int(hand_cards[index].get("hand_uid", -1)) == int(card.get("hand_uid", -1)):
@@ -546,6 +765,11 @@ func _plan_enemy_turn() -> void:
 	var turn_number := int(enemy.get("turns_taken", 0)) + 1
 	var flow_available := enemy_flow_for_turn(turn_number)
 	enemy["flow_next"] = flow_available
+	# Les élites et les boss accélèrent : au cinquième tour, leur débit
+	# peut porter trois cartes. Le plan reste lisible et annoncé.
+	var max_cards := MAX_ENEMY_CARDS_PER_TURN
+	if turn_number >= 5 and str(enemy_data.get("tier", "")) in ["elite", "boss"]:
+		max_cards = 3
 	var candidates: Array = (enemy.get("hand", []) as Array).duplicate()
 	candidates.sort_custom(func(a, b):
 		var score_a := _enemy_card_score(a)
@@ -558,8 +782,17 @@ func _plan_enemy_turn() -> void:
 	var chosen_ids: Array = []
 	var remaining := flow_available
 	var projected_models := enemy_board.size()
+	# Combo létal : si deux cartes d'attaque tuent l'Auditeur ce tour, le plan
+	# les réserve d'abord. C'est la décision la plus humaine de l'IA.
+	var lethal_combo := _find_lethal_combo(candidates, flow_available)
+	for card in lethal_combo:
+		chosen.append(card)
+		chosen_ids.append(str(card.get("id", "")))
+		if str(card.get("type", "")) == "model":
+			projected_models += 1
+		remaining -= int(card.get("cost", 1))
 	for card in candidates:
-		if chosen.size() >= MAX_ENEMY_CARDS_PER_TURN:
+		if chosen.size() >= max_cards:
 			break
 		var card_id := str(card.get("id", ""))
 		if chosen_ids.has(card_id):
@@ -589,7 +822,69 @@ func _plan_enemy_turn() -> void:
 			return int(a.get("hand_uid", 0)) < int(b.get("hand_uid", 0))
 		return pa < pb
 	)
+	# Mémoire de Petrikor : la dernière Tactique du joueur rejoint le plan,
+	# en dernier, pour que Contradiction puisse encore l'annuler.
+	var memory := _planned_memory_card()
+	if not memory.is_empty():
+		chosen.append(memory)
 	_rebuild_enemy_intent(chosen, flow_available)
+
+## Virtual enemy card replaying the player's last eligible Tactic. Only
+## announced when the memory is charged; resolving it clears the memory.
+func _planned_memory_card() -> Dictionary:
+	if str(enemy_passive.get("kind", "")) != "memory":
+		return {}
+	if petrikor_memory.is_empty():
+		return {}
+	var threshold := maxi(1, int(enemy_passive.get("threshold", 2)))
+	if petrikor_memory_charge < threshold:
+		return {}
+	var data: Dictionary = petrikor_memory.duplicate(true)
+	var effects = data.get("effects", [])
+	if not effects is Array or effects.is_empty():
+		return {}
+	return {
+		"id": "petrikor_memoire",
+		"card_id": str(data.get("id", "")),
+		"name": "Mémoire · %s" % str(data.get("name", "?")),
+		"type": "tactic",
+		"kind": "attack",
+		"cost": 0,
+		"debit": 0,
+		"text": "Rejoue votre dernière Tactique : %s" % str(data.get("text", "")),
+		"effects": effects.duplicate(true),
+		"signature": true,
+		"family": "enemy",
+		"art_id": str(data.get("art_id", data.get("id", ""))),
+		"memory": true,
+		"hand_uid": -1,
+	}
+
+## Deux cartes d'attaque dont la somme tue l'Auditeur : l'IA les voit et
+## les réserve. Renvoie [] si aucune paire abordable n'est létale.
+func _find_lethal_combo(candidates: Array, flow_available: int) -> Array:
+	var hp_target := player_hp + player_shield + (foundation if family == "dense" else 0)
+	if hp_target <= 0:
+		return []
+	var attacks: Array = []
+	for card in candidates:
+		if str(card.get("type", "tactic")) != "tactic":
+			continue
+		var dmg := _effect_amount(card.get("effects", []), "damage", "player")
+		if dmg <= 0:
+			continue
+		var cost := int(card.get("cost", 1))
+		if cost > flow_available:
+			continue
+		attacks.append({ "card": card, "dmg": dmg, "cost": cost })
+	attacks.sort_custom(func(a, b): return int(a["dmg"]) > int(b["dmg"]))
+	for i in range(attacks.size()):
+		for j in range(i + 1, attacks.size()):
+			var total := int(attacks[i]["dmg"]) + int(attacks[j]["dmg"])
+			var cost := int(attacks[i]["cost"]) + int(attacks[j]["cost"])
+			if total >= hp_target and cost <= flow_available:
+				return [attacks[i]["card"], attacks[j]["card"]]
+	return []
 
 func _enemy_play_priority(card: Dictionary) -> int:
 	match str(card.get("type", "tactic")):
@@ -658,6 +953,13 @@ func _enemy_card_score(card: Dictionary, projected_models: int = -1) -> float:
 	var own_max := int(enemy.get("max_hp", 1))
 	var card_type := str(card.get("type", "tactic"))
 	var card_cost := int(card.get("cost", 1))
+	# Menace : ce que la table adverse peut infliger au prochain tour.
+	# Si l'opérateur est en danger, défense et soin prennent le dessus.
+	var incoming := 0
+	for model in board:
+		if model.is_alive() and model.attack > 0:
+			incoming += model.attack
+	var threatened := (own_hp + int(enemy.get("shield", 0))) <= incoming * 2
 	if card_type == "model":
 		if own_models >= BOARD_LIMIT:
 			return -100.0
@@ -697,9 +999,15 @@ func _enemy_card_score(card: Dictionary, projected_models: int = -1) -> float:
 	score += float(damage) * 6.0
 	score += float(aoe) * (2.0 + float(player_models) * 2.5)
 	if heal > 0:
-		score += float(heal) * (2.0 if own_hp < own_max * 0.6 else 0.6)
+		if threatened:
+			score += float(heal) * 3.0
+		else:
+			score += float(heal) * (2.0 if own_hp < own_max * 0.6 else 0.6)
 	if shield > 0:
-		score += float(shield) * (1.2 if player_models >= 2 or own_hp < own_max * 0.6 else 0.6)
+		if threatened:
+			score += float(shield) * 2.0
+		else:
+			score += float(shield) * (1.2 if player_models >= 2 or own_hp < own_max * 0.6 else 0.6)
 	if summons > 0:
 		if own_models >= BOARD_LIMIT:
 			score -= 40.0
@@ -772,6 +1080,7 @@ func enemy_turn() -> void:
 func enemy_begin() -> void:
 	if ended:
 		return
+	_apply_enemy_turn_passive()
 	_enemy_acted.clear()
 	_begin_enemy_models_turn()
 	var plan := enemy_intent
@@ -833,6 +1142,15 @@ func enemy_cards_resolved() -> int:
 ## summoning sickness; Upgrades attach to the best enemy Model; Tactics resolve
 ## their effects. This is the public behaviour the UI can animate card by card.
 func _play_enemy_card(card: Dictionary) -> void:
+	# Petrikor's Mémoire: the announced virtual card replays the player's last
+	# Tactic with the enemy as source, then the memory is spent.
+	if bool(card.get("memory", false)):
+		last_replayed_card = card.duplicate(true)
+		log_lines.append("  Mémoire de Petrikor : %s." % str(card.get("name", "?")))
+		_resolve(card.get("effects", []), { "side": "enemy" }, null)
+		petrikor_memory = {}
+		petrikor_memory_charge = 0
+		return
 	var card_type := str(card.get("type", "tactic"))
 	if card_type == "model":
 		if enemy_board.size() >= BOARD_LIMIT:
@@ -845,6 +1163,7 @@ func _play_enemy_card(card: Dictionary) -> void:
 		var model := ModelInstance.create(inst, turn, "enemy")
 		model.can_attack = false
 		enemy_board.append(model)
+		_enemy_summon_boost(model)
 		log_lines.append("  %s pose %s (%d/%d)." % [
 			str(enemy.get("name", "L'adversaire")), model.name(), model.attack, model.health])
 		_resolve(card.get("effects", []), model, null)
@@ -894,7 +1213,7 @@ func enemy_attack_next() -> bool:
 		var target = _enemy_attack_target(model)
 		if target != null:
 			var damage: int = model.attack
-			var retaliation: int = target.attack + _riposte_damage(target)
+			var retaliation: int = model_attack_power(target) + _riposte_damage(target)
 			target.health -= damage
 			model.health -= retaliation
 			log_lines.append("%s attaque %s (%d / riposte %d)." % [model.name(), target.name(), damage, _riposte_damage(target)])
@@ -923,8 +1242,9 @@ func enemy_end() -> void:
 	_trim_log()
 	start_player_turn()
 
-## Enemy models choose a readable target: a lethal operator hit, otherwise the
-## most threatening player Model (killable targets first, Riposte discounted).
+## Enemy models choose a readable target: a lethal operator hit, otherwise
+## the most threatening player Model. A Model that would die to the trade
+## without killing its target is skipped — l'IA ne se suicide plus pour rien.
 func _enemy_attack_target(attacker):
 	if player_hp <= attacker.attack:
 		return null
@@ -933,11 +1253,15 @@ func _enemy_attack_target(attacker):
 	for model in board:
 		if not model.is_alive():
 			continue
+		var retaliation: int = model_attack_power(model) + _riposte_damage(model)
+		var suicidal: bool = attacker.health <= retaliation and attacker.attack < model.health
 		var score := float(model.attack) * 10.0 + float(model.health)
 		if attacker.attack >= model.health:
 			score += 100.0
 		if model.has_keyword("riposte"):
 			score -= 5.0
+		if suicidal:
+			score -= 120.0
 		if score > best_score:
 			best_score = score
 			best = model
@@ -985,8 +1309,31 @@ func damage_player(amount: int, ignore_shield: bool = false, from_enemy: bool = 
 		var blocked: int = mini(amount, player_shield)
 		player_shield -= blocked
 		amount -= blocked
+		# Fondation (Dense) is persistent armour: shield first, then the
+		# fortress, then integrity. Direct damage bypasses both.
+		if amount > 0 and family == "dense" and foundation > 0:
+			var absorbed: int = mini(amount, foundation)
+			foundation -= absorbed
+			amount -= absorbed
+			if absorbed > 0:
+				log_lines.append("Fondation absorbe %d dégât(s) (%d restants)." % [absorbed, foundation])
 	player_hp = max(0, player_hp - amount)
 	_check_end()
+
+## Dense damage aura: every three Fondation points grant +1 ATQ to Models.
+func foundation_attack_bonus() -> int:
+	if family != "dense":
+		return 0
+	return mini(FOUNDATION_ATK_CAP, foundation / FOUNDATION_ATK_STEP)
+
+## Attack value actually dealt by a Model, including the Dense aura.
+func model_attack_power(model) -> int:
+	if model == null:
+		return 0
+	var power: int = int(model.attack)
+	if family == "dense" and model.owner == "player":
+		power += foundation_attack_bonus()
+	return max(0, power)
 
 func damage_model(model, amount: int) -> void:
 	if model == null or amount <= 0:
@@ -1042,8 +1389,207 @@ func summon_model(card_id: String, side: String = "player") -> void:
 		if enemy_board.size() >= BOARD_LIMIT:
 			return
 		enemy_board.append(model)
+		_enemy_summon_boost(model)
 	log_lines.append("%s est invoqué." % model.name())
 	_trim_log()
+
+## Passif d'élite/boss. Le Sycophante accumule l'Approbation, l'Oracle marque
+## une carte, Petrikor mémorise les Tactiques. Les ennemis sans bloc "passive"
+## ne déclenchent rien.
+func _feed_enemy_passive(inst: CardInstance = null) -> void:
+	var kind := str(enemy_passive.get("kind", ""))
+	if kind == "feed_on_activity":
+		var every := maxi(1, int(enemy_passive.get("every", 1)))
+		if enemy_feed_count > 0 and (enemy_feed_count + 1) % every != 0:
+			enemy_feed_count += 1
+			return
+		enemy_feed_count += 1
+		var gain := maxi(0, int(enemy_passive.get("amount", 1)))
+		enemy["max_hp"] = int(enemy.get("max_hp", 0)) + gain
+		enemy["hp"] = int(enemy.get("hp", 0)) + gain
+		log_lines.append("%s se nourrit : +%d PV." % [str(enemy.get("name", "L'ennemi")), gain])
+	elif kind == "approval":
+		var amount := maxi(1, int(enemy_passive.get("amount", 1)))
+		var threshold := maxi(1, int(enemy_passive.get("threshold", 3)))
+		var before := enemy_approval
+		enemy_approval = mini(9, enemy_approval + amount)
+		if before < threshold and enemy_approval >= threshold:
+			log_lines.append("Approbation %d/%d : le Sycophante se prépare." % [enemy_approval, threshold])
+
+## Petrikor's Mémoire: only safe Tactics are recorded, so a replay can never
+## execute a sacrifice cost or destroy the boss's own board by accident.
+func _record_petrikor_memory(inst: CardInstance) -> void:
+	if str(enemy_passive.get("kind", "")) != "memory":
+		return
+	if inst == null or inst.type() != "tactic":
+		return
+	if not _memory_replayable(inst.data):
+		return
+	petrikor_memory = inst.data.duplicate(true)
+	var threshold := maxi(1, int(enemy_passive.get("threshold", 2)))
+	petrikor_memory_charge = mini(threshold, petrikor_memory_charge + 1)
+	if petrikor_memory_charge >= threshold:
+		log_lines.append("Mémoire prête : %s." % str(petrikor_memory.get("name", "?")))
+
+func _memory_replayable(data: Dictionary) -> bool:
+	var effects = data.get("effects", [])
+	if not effects is Array or effects.is_empty():
+		return false
+	return _memory_effects_safe(effects)
+
+func _memory_effects_safe(value: Variant) -> bool:
+	var allowed := ["damage", "damage_all", "damage_all_enemy_models",
+		"damage_random_enemy_model", "heal", "shield", "draw", "buff", "stun",
+		"discard", "roll", "if", "repeat"]
+	if value is Array:
+		for entry in value:
+			if not _memory_effects_safe(entry):
+				return false
+		return true
+	if value is Dictionary:
+		if bool(value.get("cost", false)):
+			return false
+		if not allowed.has(str(value.get("op", ""))):
+			return false
+		for key in ["then", "else", "effects"]:
+			if not _memory_effects_safe(value.get(key, [])):
+				return false
+		return true
+	return true
+
+## Oracle — Prédiction. At the start of the player's turn, mark the most
+## expensive affordable card in hand. Playing it first confirms the
+## prediction (boss shield); playing another card first breaks it (damage +
+## draw); ignoring it lets the boss bank a smaller shield.
+func _refresh_oracle_mark() -> void:
+	oracle_mark = {}
+	if str(enemy_passive.get("kind", "")) != "prediction" or hand.is_empty():
+		return
+	var budget := int(resources.get("gpu", 0))
+	var marked = null
+	var marked_score := -1
+	for inst in hand:
+		if inst.cost_amount() > budget:
+			continue
+		var score: int = inst.cost_amount() * 100
+		if inst.is_tactic():
+			score += 10
+		if score > marked_score:
+			marked_score = score
+			marked = inst
+	if marked == null:
+		return
+	oracle_mark = {
+		"uid": int(marked.uid),
+		"card_id": str(marked.card_id),
+		"name": marked.name(),
+		"cost": marked.cost_amount(),
+	}
+	log_lines.append("Prédiction de l'Oracle : %s est marquée." % marked.name())
+
+func _check_oracle_prediction(inst: CardInstance, was_first_card: bool) -> void:
+	if oracle_mark.is_empty():
+		return
+	if int(oracle_mark.get("uid", -1)) != int(inst.uid):
+		return
+	var first_shield := maxi(0, int(enemy_passive.get("first_shield", 3)))
+	var break_damage := maxi(0, int(enemy_passive.get("break_damage", 2)))
+	var break_draw := maxi(0, int(enemy_passive.get("break_draw", 1)))
+	if was_first_card:
+		enemy["shield"] = int(enemy.get("shield", 0)) + first_shield
+		log_lines.append("Prédiction confirmée : +%d Bouclier pour l'Oracle." % first_shield)
+	else:
+		damage_enemy_operator(break_damage, true)
+		draw_cards(break_draw)
+		log_lines.append("Prédiction contredite : %d dégâts à l'Oracle, pioche %d." % [break_damage, break_draw])
+	oracle_mark = {}
+
+## Appelé en tête de enemy_begin : effets de début de tour adverse.
+func _apply_enemy_turn_passive() -> void:
+	var kind := str(enemy_passive.get("kind", ""))
+	match kind:
+		"mechanic_guard":
+			var want := str(enemy_passive.get("model", ""))
+			for model in enemy_board:
+				if model.is_alive() and model.card.card_id == want:
+					var amount := maxi(0, int(enemy_passive.get("amount", 2)))
+					enemy["shield"] = int(enemy.get("shield", 0)) + amount
+					log_lines.append("Station : +%d Bouclier (Mécanicien en jeu)." % amount)
+					break
+		"late_bloom":
+			var from_turn := int(enemy_passive.get("from_turn", 6))
+			if turn == from_turn:
+				log_lines.append("%s accélère : ses Modèles arrivent avec +%d/+%d." % [
+					str(enemy.get("name", "L'ennemi")),
+					int(enemy_passive.get("amount", 1)), int(enemy_passive.get("amount", 1))])
+		"approval":
+			var threshold := maxi(1, int(enemy_passive.get("threshold", 3)))
+			if enemy_approval >= threshold:
+				enemy_approval -= threshold
+				var heal := maxi(0, int(enemy_passive.get("heal", 3)))
+				var shield := maxi(0, int(enemy_passive.get("shield", 3)))
+				var attack := maxi(0, int(enemy_passive.get("attack", 0)))
+				enemy["hp"] = mini(int(enemy.get("max_hp", 0)), int(enemy.get("hp", 0)) + heal)
+				enemy["shield"] = int(enemy.get("shield", 0)) + shield
+				if attack > 0:
+					for model in enemy_board:
+						buff_model(model, attack, 0)
+				log_lines.append("Approbation : soin %d, bouclier %d%s." % [
+					heal, shield, ", +%d ATQ" % attack if attack > 0 else ""])
+		"prediction":
+			if not oracle_mark.is_empty():
+				var shield := maxi(0, int(enemy_passive.get("unresolved_shield", 2)))
+				enemy["shield"] = int(enemy.get("shield", 0)) + shield
+				log_lines.append("Prédiction non contredite : +%d Bouclier pour l'Oracle." % shield)
+				oracle_mark = {}
+
+## Invocations ennemies renforcées (Ferme, à partir de son tour déclenché).
+func _enemy_summon_boost(model) -> void:
+	if str(enemy_passive.get("kind", "")) != "late_bloom":
+		return
+	if turn < int(enemy_passive.get("from_turn", 6)):
+		return
+	var bonus := maxi(0, int(enemy_passive.get("amount", 1)))
+	if bonus > 0:
+		buff_model(model, bonus, bonus)
+
+## Nom de la carte au-dessus de la pioche (visible pour les runs GOFAI).
+func top_card_name() -> String:
+	if draw_pile.is_empty():
+		return ""
+	var top = draw_pile[draw_pile.size() - 1]
+	return str(top.name()) if top is CardInstance else ""
+
+## Libellé court du passif ennemi, pour le HUD.
+func enemy_passive_label() -> String:
+	match str(enemy_passive.get("kind", "")):
+		"feed_on_activity":
+			var gain := int(enemy_passive.get("amount", 1))
+			return "SE NOURRIT · +%d PV/carte" % gain
+		"approval":
+			var threshold := maxi(1, int(enemy_passive.get("threshold", 3)))
+			return "APPROBATION %d/%d · soin %d, bouclier %d" % [
+				enemy_approval, threshold,
+				int(enemy_passive.get("heal", 3)), int(enemy_passive.get("shield", 3))]
+		"prediction":
+			if oracle_mark.is_empty():
+				return "PRÉDICTION · aucune carte marquée"
+			return "PRÉDICTION · %s marquée" % str(oracle_mark.get("name", "?"))
+		"memory":
+			var threshold := maxi(1, int(enemy_passive.get("threshold", 2)))
+			if petrikor_memory.is_empty():
+				return "MÉMOIRE 0/%d" % threshold
+			if petrikor_memory_charge >= threshold:
+				return "MÉMOIRE PRÊTE · %s" % str(petrikor_memory.get("name", "?"))
+			return "MÉMOIRE %d/%d · %s" % [
+				petrikor_memory_charge, threshold, str(petrikor_memory.get("name", "?"))]
+		"mechanic_guard":
+			return "VEILLE MÉCANIQUE · +%d Bouclier/tour" % int(enemy_passive.get("amount", 2))
+		"late_bloom":
+			if turn >= int(enemy_passive.get("from_turn", 6)):
+				return "CUVES CHAUDES · invocations +%d/+%d" % [
+					int(enemy_passive.get("amount", 1)), int(enemy_passive.get("amount", 1))]
+	return ""
 
 func stun_model(model) -> void:
 	if model == null:
@@ -1140,19 +1686,40 @@ func _play_cost(inst: CardInstance) -> void:
 
 func _begin_player_models_turn() -> void:
 	for model in board:
-		if model.stunned:
-			model.stunned = false
-			model.can_attack = false
-		else:
-			model.can_attack = true
+		_model_turn_start(model)
 
 func _begin_enemy_models_turn() -> void:
 	for model in enemy_board:
-		if model.stunned:
-			model.stunned = false
-			model.can_attack = false
-		else:
-			model.can_attack = true
+		_model_turn_start(model)
+
+## Début de tour d'un Modèle : l'étourdissement se consomme, et les deux
+## mécaniques de croissance s'appliquent — « growth » chaque tour,
+## « hatch » une seule fois au tour suivant sa pose.
+func _model_turn_start(model) -> void:
+	if model.stunned:
+		model.stunned = false
+		model.can_attack = false
+	else:
+		model.can_attack = true
+	if not model.is_alive():
+		return
+	var data: Dictionary = model.card.data
+	var growth: Dictionary = data.get("growth", {})
+	if not growth.is_empty() and model.summoned_turn < turn:
+		var atk := int(growth.get("attack", 0))
+		var hp := int(growth.get("health", 0))
+		if atk > 0 or hp > 0:
+			buff_model(model, atk, hp)
+			log_lines.append("%s grandit : +%d ATQ, +%d VIE." % [model.name(), atk, hp])
+	if not model.hatched:
+		var hatch: Dictionary = data.get("hatch", {})
+		if not hatch.is_empty() and model.summoned_turn < turn:
+			model.hatched = true
+			var atk := int(hatch.get("attack", 0))
+			var hp := int(hatch.get("health", 0))
+			if atk > 0 or hp > 0:
+				buff_model(model, atk, hp)
+				log_lines.append("%s éclot : +%d ATQ, +%d VIE." % [model.name(), atk, hp])
 
 func _cleanup_player_board() -> void:
 	for model in board.duplicate():
@@ -1225,10 +1792,10 @@ static func family_short(value: String) -> String:
 
 static func family_passive(value: String) -> String:
 	match value:
-		"dense": return "Surparamétrage · chaque Modèle posé gagne +1 VIE · batterie 7 GPU"
-		"moe": return "Routage · le premier Modèle du tour pioche 1 carte et rembourse 1 GPU"
-		"latent": return "Cache latent · le GPU non dépensé devient Bouclier en fin de tour"
-		"gofai": return "Arbre de décision · la première carte GOFAI du tour pioche 1 carte ; jouer GOFAI ramène la progression GPU à 4"
+		"dense": return "Surparamétrage · chaque Modèle posé gagne +1 VIE · Fondation : armure persistante, +1 ATQ tous les 2 points · batterie 7 GPU"
+		"moe": return "Routage · le premier Modèle du tour pioche 1 et rembourse 1 GPU · Chaîne : cartes MoE consécutives, +1 GPU (2), +2 Bouclier (3), pioche 1 (4)"
+		"latent": return "Cache latent · le GPU non dépensé devient Bouclier en fin de tour · Mutation : 1 GPU pour améliorer une carte Latent en main (1/tour, pioche 1, coût -1)"
+		"gofai": return "Arbre de décision · la première carte GOFAI du tour pioche 1 ; jouer GOFAI ramène la progression GPU à 5 ; le premier Jet du tour vaut sa borne haute ; Relance 1 GPU après le premier Jet"
 	return "Aucun passif d'archétype"
 
 static func resource_short(resource: String) -> String:

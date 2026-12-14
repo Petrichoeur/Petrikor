@@ -11,7 +11,7 @@ const VALID_OPS := [
 	"damage", "damage_all", "damage_all_enemy_models", "damage_random_enemy_model",
 	"heal", "shield", "draw", "resource", "buff", "destroy", "stun",
 	"summon", "add_card", "if", "repeat", "discard", "max_hp",
-	"cancel_enemy_plan",
+	"cancel_enemy_plan", "evolve", "merge", "roll",
 ]
 const VALID_TARGETS := [
 	"operator", "enemy_model", "enemy_model_or_operator", "any_model",

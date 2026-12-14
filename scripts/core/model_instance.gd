@@ -16,6 +16,8 @@ var max_health: int = 1
 var upgrades: Array = []
 var can_attack: bool = true
 var stunned: bool = false
+## Dormance (Latent) : le gain d'éclosion n'est appliqué qu'une seule fois.
+var hatched: bool = false
 var summoned_turn: int = 0
 var keywords: Dictionary = {}
 var owner: String = "player"

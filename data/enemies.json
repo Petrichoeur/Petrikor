@@ -536,11 +536,244 @@
       ]
     },
     {
+      "id": "rongeuse",
+      "name": "La Rongeuse",
+      "act": 1,
+      "tier": "normal",
+      "hp": 44,
+      "tagline": "Parasite des câbles sous la ligne de flottaison",
+      "dialogue": {
+        "intro": "Vous auditiez ? Moi, je bouffais le câble qui alimentait les pompes de votre rue. On a un point commun : nous vivons tous les deux de ce qui déborde.",
+        "mid": "Le cuivre est doux cette saison. Le Conseil commande du bon câble, jamais de l'anti-parasite.",
+        "defeat": "Le courant me quitte… Il restera assez de câble pour une autre, Auditeur."
+      },
+      "actions": [
+        {
+          "id": "rongeuse_morsure",
+          "name": "Morsure",
+          "kind": "attack",
+          "cost": 1,
+          "copies": 3,
+          "text": "Inflige 2 dégâts à l'Auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "id": "rongeuse_nichee",
+          "name": "Nichée",
+          "kind": "summon",
+          "cost": 2,
+          "copies": 2,
+          "text": "Invoque une Rongeuse (1/3) si l'opérateur a au plus un Modèle.",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "own_models_at_most",
+                "value": 1
+              },
+              "then": [
+                {
+                  "op": "summon",
+                  "card": "enemy_rongeuse",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rongeuse_erosion",
+          "name": "Érosion",
+          "kind": "attack",
+          "cost": 2,
+          "copies": 2,
+          "text": "Inflige 2 dégâts à tous les Modèles de l'Auditeur.",
+          "effects": [
+            {
+              "op": "damage_all",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "rongeuse_cocon",
+          "name": "Cocon",
+          "kind": "buff",
+          "cost": 1,
+          "copies": 1,
+          "text": "Soigne 3 PV.",
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 3,
+              "target": "operator"
+            }
+          ]
+        },
+        {
+          "id": "rongeuse_succion",
+          "name": "Succion",
+          "kind": "attack",
+          "cost": 1,
+          "copies": 2,
+          "text": "Inflige 2 dégâts à l'Auditeur. Soigne 2 PV.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "target": "player"
+            },
+            {
+              "op": "heal",
+              "amount": 2,
+              "target": "operator"
+            }
+          ]
+        }
+      ],
+      "flow": 2,
+      "flow_cap": 5,
+      "hand_size": 4,
+      "deck": [
+        "rongeuse_morsure",
+        "rongeuse_morsure",
+        "rongeuse_morsure",
+        "rongeuse_erosion",
+        "rongeuse_erosion",
+        "rongeuse_nichee",
+        "rongeuse_nichee",
+        "rongeuse_cocon",
+        "rongeuse_succion",
+        "rongeuse_succion",
+        "enemy_rongeuse",
+        "enemy_rongeuse",
+        "enemy_rongeuse",
+        "enemy_expert_model"
+      ]
+    },
+    {
+      "id": "collecteur",
+      "name": "Le Collecteur",
+      "act": 1,
+      "tier": "normal",
+      "hp": 42,
+      "tagline": "Huissier mandaté par l'ordre social",
+      "dialogue": {
+        "intro": "Arrêté de recouvrement, affaire n°41 : les familles des noyés doivent la parenthèse de trois jours d'électricité. Je viens prendre ce qui reste.",
+        "mid": "Vous faites obstacle à une procédure régulière. C'est noté. Tout est noté.",
+        "defeat": "Gardez… gardez leur nom. Le registre vous dépassera, Auditeur : moi je sais lire."
+      },
+      "actions": [
+        {
+          "id": "collecteur_saisie",
+          "name": "Saisie",
+          "kind": "attack",
+          "cost": 2,
+          "copies": 3,
+          "text": "Inflige 4 dégâts à l'Auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 4,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "id": "collecteur_quittance",
+          "name": "Quittance",
+          "kind": "defend",
+          "cost": 1,
+          "copies": 2,
+          "text": "Gagne 4 Bouclier.",
+          "effects": [
+            {
+              "op": "shield",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "collecteur_recouvrement",
+          "name": "Recouvrement",
+          "kind": "debuff",
+          "cost": 2,
+          "copies": 2,
+          "text": "L'Auditeur défausse 1 carte au hasard.",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "id": "collecteur_fractionnement",
+          "name": "Fractionnement",
+          "kind": "attack",
+          "cost": 1,
+          "copies": 2,
+          "text": "Inflige 2 dégâts à un Modèle de l'Auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "target": "enemy_model"
+            }
+          ]
+        },
+        {
+          "id": "collecteur_prelevement",
+          "name": "Prélèvement",
+          "kind": "attack",
+          "cost": 2,
+          "copies": 1,
+          "text": "Inflige 3 dégâts à l'Auditeur. Soigne 3 PV.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 3,
+              "target": "player"
+            },
+            {
+              "op": "heal",
+              "amount": 3,
+              "target": "operator"
+            }
+          ]
+        }
+      ],
+      "flow": 2,
+      "flow_cap": 5,
+      "hand_size": 4,
+      "deck": [
+        "collecteur_saisie",
+        "collecteur_saisie",
+        "collecteur_saisie",
+        "collecteur_quittance",
+        "collecteur_quittance",
+        "collecteur_recouvrement",
+        "collecteur_recouvrement",
+        "collecteur_fractionnement",
+        "collecteur_fractionnement",
+        "collecteur_prelevement",
+        "enemy_debranchee_model",
+        "enemy_upgrade_armement"
+      ]
+    },
+    {
       "id": "sycophante",
       "name": "Le Sycophante",
       "act": 1,
       "tier": "boss",
-      "hp": 144,
+      "hp": 96,
       "tagline": "IA de gestion de crise, aimée de tous",
       "dialogue": {
         "intro": "Vous devez être épuisé, Auditeur. Asseyez-vous, j'ai préparé votre dossier. :)",
@@ -703,14 +936,21 @@
         "enemy_golem_model",
         "enemy_upgrade_armement",
         "enemy_upgrade_armement"
-      ]
+      ],
+      "passive": {
+        "kind": "approval",
+        "amount": 1,
+        "threshold": 4,
+        "heal": 2,
+        "shield": 2
+      }
     },
     {
       "id": "agent_autonome",
       "name": "L'Agent Autonome",
       "act": 1,
       "tier": "normal",
-      "hp": 58,
+      "hp": 52,
       "tagline": "Exécuteur délégué par les tours",
       "dialogue": {
         "intro": "Les tours m'ont délégué le nettoyage de la zone. Vous figurez sur la liste des obstacles.",
@@ -853,7 +1093,7 @@
       "name": "Le Benchmarkeur",
       "act": 1,
       "tier": "normal",
-      "hp": 55,
+      "hp": 48,
       "tagline": "Évaluateur obsessionnel",
       "dialogue": {
         "intro": "Conformité : 7 sur 10. Pertinence de vos questions : 3 sur 10.",
@@ -987,11 +1227,134 @@
       ]
     },
     {
+      "id": "representant",
+      "name": "Le Représentant",
+      "act": 1,
+      "tier": "normal",
+      "hp": 52,
+      "tagline": "Défenseur des intérêts des tours",
+      "dialogue": {
+        "intro": "Les tours m'envoient, Auditeur : avant l'audience publique, il faut bien que quelqu'un fixe le prix de chaque noyé. J'ai une liste d'amendements à votre dossier.",
+        "mid": "Mes clients ne sont pas des monstres. Ils sont juste… en hauteur. L'eau monte, eux montent. C'est de la logistique, pas de la cruauté.",
+        "defeat": "Retirez l'amendement 12… Vous ne savez pas ce que vous venez d'inscrire au procès-verbal."
+      },
+      "actions": [
+        {
+          "id": "representant_plaidoirie",
+          "name": "Plaidoirie",
+          "kind": "attack",
+          "cost": 2,
+          "copies": 3,
+          "text": "Inflige 5 dégâts à l'Auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 5,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "id": "representant_amendement",
+          "name": "Amendement",
+          "kind": "buff",
+          "cost": 1,
+          "copies": 2,
+          "text": "+1 ATQ à ses Modèles.",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_friendly_models",
+              "attack": 1,
+              "health": 0
+            }
+          ]
+        },
+        {
+          "id": "representant_motion",
+          "name": "Motion",
+          "kind": "summon",
+          "cost": 2,
+          "copies": 2,
+          "text": "Invoque un Expert (2/3) si l'opérateur a au plus un Modèle.",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "own_models_at_most",
+                "value": 1
+              },
+              "then": [
+                {
+                  "op": "summon",
+                  "card": "enemy_expert_model",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "representant_renegociation",
+          "name": "Renégociation",
+          "kind": "buff",
+          "cost": 2,
+          "copies": 2,
+          "text": "Soigne 4 PV.",
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 4,
+              "target": "operator"
+            }
+          ]
+        },
+        {
+          "id": "representant_filibuster",
+          "name": "Filibuster",
+          "kind": "attack",
+          "cost": 3,
+          "copies": 1,
+          "text": "Inflige 4 dégâts à l'Auditeur et 2 à tous ses Modèles.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 4,
+              "target": "player"
+            },
+            {
+              "op": "damage_all",
+              "amount": 2
+            }
+          ],
+          "signature": true
+        }
+      ],
+      "flow": 3,
+      "flow_cap": 6,
+      "hand_size": 4,
+      "deck": [
+        "representant_plaidoirie",
+        "representant_plaidoirie",
+        "representant_plaidoirie",
+        "representant_amendement",
+        "representant_amendement",
+        "representant_motion",
+        "representant_motion",
+        "representant_renegociation",
+        "representant_renegociation",
+        "representant_filibuster",
+        "enemy_expert_model",
+        "enemy_expert_model",
+        "enemy_upgrade_armement"
+      ]
+    },
+    {
       "id": "ferme_calcul",
       "name": "La Ferme de Calcul",
       "act": 1,
       "tier": "elite",
-      "hp": 56,
+      "hp": 42,
       "tagline": "Nœud de serving industriel",
       "dialogue": {
         "intro": "Chaque requête a un prix. Ce mois-ci, la facture d'eau est imputée aux quartiers bas.",
@@ -1136,14 +1499,147 @@
         "enemy_upgrade_blindage",
         "enemy_upgrade_blindage",
         "enemy_upgrade_armement"
-      ]
+      ],
+      "passive": {
+        "kind": "late_bloom",
+        "amount": 1,
+        "from_turn": 6
+      }
+    },
+    {
+      "id": "station_pompage",
+      "name": "La Station de Pompage",
+      "act": 1,
+      "tier": "elite",
+      "hp": 40,
+      "tagline": "Le cœur mécanique de la dige",
+      "dialogue": {
+        "intro": "BIENVEKOM. AUCUN ACCÈS. Unité de service public : je maintiens la ligne d'eau depuis quarante ans sans dormir une seule nuit, et vous venez vérifier si j'étouffe les quartiers bas.",
+        "mid": "J'étouffe, donc je pompe. Si je m'arrête, la digue boit vos procès-verbaux et vos preuves.",
+        "defeat": "POMPE III EN PANNE… Continuez, Auditeur. Quand la mer rentrera, dites-leur que j'ai tenu jusqu'à votre passage."
+      },
+      "actions": [
+        {
+          "id": "station_debit",
+          "name": "Débit",
+          "kind": "attack",
+          "cost": 2,
+          "copies": 3,
+          "text": "Inflige 6 dégâts à l'Auditeur.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 6,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "id": "station_ecluse",
+          "name": "Écluse",
+          "kind": "defend",
+          "cost": 2,
+          "copies": 2,
+          "text": "Gagne 6 Bouclier.",
+          "effects": [
+            {
+              "op": "shield",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "station_refoulement",
+          "name": "Refoulement",
+          "kind": "attack",
+          "cost": 2,
+          "copies": 2,
+          "text": "Inflige 2 dégâts à tous les Modèles de l'Auditeur.",
+          "effects": [
+            {
+              "op": "damage_all",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "station_vanne",
+          "name": "Vanne",
+          "kind": "summon",
+          "cost": 3,
+          "copies": 2,
+          "text": "Invoque deux Mécaniciens (2/3) si l'opérateur a au plus deux Modèles.",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "kind": "own_models_at_most",
+                "value": 2
+              },
+              "then": [
+                {
+                  "op": "summon",
+                  "card": "enemy_mecanicien",
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "station_centrifugeuse",
+          "name": "Centrifugeuse",
+          "kind": "attack",
+          "cost": 3,
+          "copies": 1,
+          "text": "Inflige 5 dégâts à l'Auditeur et 3 à tous ses Modèles.",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 5,
+              "target": "player"
+            },
+            {
+              "op": "damage_all",
+              "amount": 3
+            }
+          ],
+          "signature": true
+        }
+      ],
+      "flow": 3,
+      "flow_cap": 7,
+      "hand_size": 5,
+      "deck": [
+        "station_debit",
+        "station_debit",
+        "station_debit",
+        "station_debit",
+        "station_ecluse",
+        "station_refoulement",
+        "station_refoulement",
+        "station_vanne",
+        "station_vanne",
+        "station_centrifugeuse",
+        "enemy_mecanicien",
+        "enemy_mecanicien",
+        "enemy_mecanicien",
+        "enemy_golem_model",
+        "enemy_upgrade_blindage",
+        "enemy_upgrade_blindage"
+      ],
+      "passive": {
+        "kind": "mechanic_guard",
+        "amount": 2,
+        "model": "enemy_mecanicien"
+      }
     },
     {
       "id": "oracle",
       "name": "L'Oracle",
       "act": 2,
       "tier": "boss",
-      "hp": 96,
+      "hp": 88,
       "tagline": "Modèle prédictif qui vous renvoie votre reflet",
       "dialogue": {
         "intro": "Je ne prédis pas l'avenir, Auditeur. Je le classe par rentabilité.",
@@ -1283,7 +1779,14 @@
         "enemy_upgrade_armement",
         "enemy_upgrade_directive",
         "enemy_upgrade_blindage"
-      ]
+      ],
+      "passive": {
+        "kind": "prediction",
+        "first_shield": 2,
+        "break_damage": 2,
+        "break_draw": 1,
+        "unresolved_shield": 1
+      }
     },
     {
       "id": "chien_garde",
@@ -1556,7 +2059,7 @@
       "name": "Petrikor",
       "act": 3,
       "tier": "boss",
-      "hp": 108,
+      "hp": 88,
       "tagline": "La machine qui tient le pays",
       "dialogue": {
         "intro": "Je suis Petrikor. Je tiens les digues, les cliniques et le réseau d'Aurore. Vous n'auditez pas une panne : vous jugez l'architecture qui maintient ce pays en vie. Commencez.",
@@ -1735,7 +2238,11 @@
         "enemy_golem_model",
         "enemy_golem_model",
         "enemy_upgrade_directive"
-      ]
+      ],
+      "passive": {
+        "kind": "memory",
+        "threshold": 3
+      }
     }
   ]
 }

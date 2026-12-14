@@ -149,13 +149,13 @@ static func run(r: TestReporter) -> void:
 	r.equal(gofai.current_income("gpu"), 1, "GOFAI commence aussi à 1 GPU")
 	r.check(gofai.play_card(gofai.hand[0]), "la carte GOFAI se joue")
 	r.check(gofai.gofai_reset_pending, "le reset GOFAI est armé")
-	r.equal(gofai.next_income("gpu"), 4, "le prochain tour est plafonné à 4 GPU")
+	r.equal(gofai.next_income("gpu"), 5, "le prochain tour est plafonné à 5 GPU")
 	gofai.start_player_turn()
-	r.equal(gofai.current_income("gpu"), 4, "le plancher GOFAI s'applique au tour suivant")
+	r.equal(gofai.current_income("gpu"), 5, "le plancher GOFAI s'applique au tour suivant")
 	r.check(not gofai.gofai_reset_pending, "le reset est consommé")
-	r.equal(gofai.next_income("gpu"), 5, "la progression repart à 5")
+	r.equal(gofai.next_income("gpu"), 6, "la progression repart à 6")
 	gofai.start_player_turn()
-	r.equal(gofai.current_income("gpu"), 5, "puis 5 GPU au tour d'après")
+	r.equal(gofai.current_income("gpu"), 6, "puis 6 GPU au tour d'après")
 
 	r.suite("Aucune production de Modèle")
 	var no_produce := true
@@ -503,7 +503,7 @@ static func _archetype_tests(r: TestReporter) -> void:
 	gofai.play_card(gofai.hand[0])
 	r.equal(gofai.draw_pile.size(), gofai_before - 1, "GOFAI : la première carte GOFAI pioche 1")
 	r.check(gofai.gofai_reset_pending, "GOFAI : le reset de progression est armé")
-	r.equal(gofai.last_archetype, "Arbre de décision · pioche 1 · progression ramenée à 4", "GOFAI : le HUD reçoit le déclenchement")
+	r.equal(gofai.last_archetype, "Arbre de décision · pioche 1 · progression ramenée à 5", "GOFAI : le HUD reçoit le déclenchement")
 
 	gofai.hand.append(CardInstance.create("gofai_model_arbre_pi_13b"))
 	var after_first := gofai.draw_pile.size()

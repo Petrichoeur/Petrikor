@@ -19,6 +19,7 @@ static func _fresh() -> CombatState:
 static func run(r: TestReporter) -> void:
 	CardDB.load_file("res://data/cards.json")
 	ContentDB.load_enemies("res://data/enemies.json")
+	ContentDB.load_decision_trees("res://data/decision_trees.json")
 
 	r.suite("Toutes les cartes se résolvent")
 	var played := 0
@@ -27,17 +28,27 @@ static func run(r: TestReporter) -> void:
 		var card_type := str(card.get("type", ""))
 		if str(card.get("family", "")) == "enemy":
 			continue
-		var combat := _fresh()
-		var inst := CardInstance.create(card_id)
-		if card_type == "model":
-			combat.board.clear()
-		var target = combat.board[0] if not combat.board.is_empty() else null
-		var enemy_model = ModelInstance.create(CardInstance.create("gofai_model_index_2b"), 1, "enemy")
-		combat.enemy_board.append(enemy_model)
-		combat.hand.append(inst)
-		r.check(combat.play_card(inst, target), "Carte jouable: %s" % card_id)
-		played += 1
-	r.check(played >= 35, "au moins 35 cartes jouées")
+		var tree_id := str(card.get("tree", ""))
+		var modes: Array = card.get("modes", [])
+		var paths: Array
+		if not tree_id.is_empty():
+			paths = [[0, 0], [0, 1], [1, 0], [1, 1]]
+		elif not modes.is_empty():
+			paths = [[0], [1]]
+		else:
+			paths = [[]]
+		for path in paths:
+			var combat := _fresh()
+			var inst := CardInstance.create(card_id)
+			if card_type == "model":
+				combat.board.clear()
+			var target = combat.board[0] if not combat.board.is_empty() else null
+			var enemy_model = ModelInstance.create(CardInstance.create("gofai_model_index_2b"), 1, "enemy")
+			combat.enemy_board.append(enemy_model)
+			combat.hand.append(inst)
+			r.check(combat.play_card(inst, target, -1, path), "Carte jouable: %s%s" % [card_id, "" if tree_id.is_empty() else " chemin %s" % str(path)])
+			played += 1
+	r.check(played >= 130, "au moins 130 cartes jouées (chemins des arbres inclus)")
 
 	r.suite("Toutes les actions ennemies se résolvent")
 	var resolved := 0

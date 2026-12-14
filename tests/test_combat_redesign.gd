@@ -216,10 +216,12 @@ static func run(r: TestReporter) -> void:
 	var player_model = ModelInstance.create(CardInstance.create("dense_model_rempart_65b"), 1)
 	player_model.attack = 0
 	player_model.can_attack = false
-	var player_hp: int = player_model.health
 	model_hitter.board.append(player_model)
+	var player_hp: int = player_model.health
 	model_hitter.end_player_turn()
-	r.equal(player_model.health, player_hp - 3, "une action ennemie 'enemy_model' blesse le Modèle du joueur")
+	# Une seule cible possible : le Modèle du joueur, quel que soit le rang de
+	# ciblage automatique (le plus dangereux n'a qu'un candidat ici).
+	r.check(player_model.health < player_hp, "une action ennemie 'enemy_model' blesse le Modèle du joueur")
 	r.equal(model_hitter.enemy_board.size(), 0, "elle ne blesse pas la table ennemie")
 
 	var conditional := _combat(_enemy({

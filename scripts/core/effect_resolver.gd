@@ -69,6 +69,12 @@ static func resolve_one(effect: Dictionary, source, target, combat) -> void:
 				combat.add_card_to_hand(str(effect.get("card", "")))
 		"cancel_enemy_plan":
 			combat.cancel_enemy_plan(int(effect.get("amount", 1)))
+		"evolve":
+			_op_evolve(effect, source, target, combat)
+		"merge":
+			_op_merge(effect, source, target, combat)
+		"roll":
+			_op_roll(effect, source, target, combat)
 		"if":
 			if _check(effect.get("condition", {}), source, target, combat):
 				resolve(effect.get("then", []), source, target, combat)
@@ -174,7 +180,13 @@ static func _models(effect: Dictionary, source, target, combat) -> Array:
 			if target is ModelInstance and hostile.has(target):
 				return [target]
 			if not hostile.is_empty():
-				return [hostile[0]]
+				# Ciblage auto : le Modèle le plus dangereux, pas le
+				# premier venu. L'étourdissement d'une IA vise la menace.
+				var strongest = hostile[0]
+				for model in hostile:
+					if model.attack > strongest.attack:
+						strongest = model
+				return [strongest]
 			return []
 		"random_enemy_model":
 			if hostile.is_empty():
@@ -260,6 +272,92 @@ static func _op_damage_all(effect: Dictionary, combat, source) -> void:
 	for model in victims:
 		combat.damage_model(model, amount)
 
+## Évolution : paye `gpu` selon la convention des coûts (chaque GPU manquant
+## vaut 2 dégâts directs, cf. _op_resource), ajoute attack/health en
+## permanent au Modèle allié ciblé et le rend prêt à attaquer.
+static func _op_evolve(effect: Dictionary, source, target, combat) -> void:
+	var gpu_cost := maxi(0, int(effect.get("gpu", 0)))
+	var models := _models(effect, source, target, combat)
+	if models.is_empty():
+		return
+	if gpu_cost > 0 and not _is_enemy(source):
+		var have := int(combat.resources.get("gpu", 0))
+		if have >= gpu_cost:
+			combat.gain_resource("gpu", -gpu_cost)
+		else:
+			combat.gain_resource("gpu", -have)
+			combat.damage_player((gpu_cost - have) * 2, true)
+	var model = models[0]
+	var atk := int(effect.get("attack", 0))
+	var hp := int(effect.get("health", 0))
+	combat.buff_model(model, atk, hp)
+	model.stunned = false
+	model.can_attack = true
+	combat.log_message("%s évolue : +%d ATQ, +%d VIE." % [model.name(), atk, hp])
+
+## Fusion : détruit le Modèle allié ciblé ; le Modèle allié restant avec le
+## plus d'ATQ gagne l'ATQ et la VIE maximale du détruit. Libère un
+## emplacement de table. Ne fait rien avec un seul Modèle en jeu.
+static func _op_merge(effect: Dictionary, source, target, combat) -> void:
+	var friendly := _friendly_models(source, combat)
+	var doomed := _models(effect, source, target, combat)
+	if doomed.is_empty() or friendly.size() < 2:
+		return
+	var absorbed = doomed[0]
+	var keeper = null
+	for model in friendly:
+		if model != absorbed and (keeper == null or model.attack > keeper.attack):
+			keeper = model
+	if keeper == null:
+		return
+	var atk := int(absorbed.attack)
+	var hp := int(absorbed.max_health)
+	absorbed.health = 0
+	if absorbed.owner == "player":
+		combat._cleanup_player_board()
+	else:
+		combat._cleanup_board(combat.enemy_board)
+	combat.buff_model(keeper, atk, hp)
+	combat.log_message("Fusion : %s absorbe %s (+%d ATQ, +%d VIE)." % [keeper.name(), absorbed.name(), atk, hp])
+
+## Jet : valeur aléatoire entre min et max. Le premier Jet d'un tour GOFAI
+## vaut toujours la borne haute ; les suivants sont honnêtes et journalisés.
+## Une Relance armée lance deux dés et garde le meilleur.
+static func _op_roll(effect: Dictionary, source, target, combat) -> void:
+	var lo := maxi(1, int(effect.get("min", 1)))
+	var hi := maxi(lo, int(effect.get("max", lo)))
+	var value := hi
+	var rolls: Array = []
+	var maxed := false
+	var rerolled := false
+	if combat.family == "gofai" and not combat.gofai_first_roll_used:
+		combat.gofai_first_roll_used = true
+		maxed = true
+		rolls.append(hi)
+		combat.log_message("Jet %d-%d : borne haute (%d)." % [lo, hi, value])
+	else:
+		value = combat.rng.range_int(lo, hi)
+		rolls.append(value)
+		if combat.gofai_reroll_armed:
+			combat.gofai_reroll_armed = false
+			combat.gofai_reroll_used = true
+			rerolled = true
+			var second: int = combat.rng.range_int(lo, hi)
+			rolls.append(second)
+			value = maxi(value, second)
+			combat.log_message("Jet %d-%d : %d, relance %d → %d." % [lo, hi, rolls[0], second, value])
+		else:
+			combat.log_message("Jet %d-%d : %d." % [lo, hi, value])
+	combat.last_roll = {
+		"min": lo, "max": hi, "value": value, "rolls": rolls.duplicate(),
+		"advantage": rerolled, "maxed": maxed, "family": combat.family,
+	}
+	var models := _models(effect, source, target, combat)
+	if not models.is_empty():
+		combat.damage_model(models[0], value)
+	else:
+		_damage_opponent_operator(source, combat, value)
+
 static func _op_heal(effect: Dictionary, source, target, combat) -> void:
 	var amount := int(effect.get("amount", 0))
 	match str(effect.get("target", "player")):
@@ -298,6 +396,25 @@ static func _check(condition: Dictionary, source, target, combat) -> bool:
 			return hand_size >= int(condition.get("value", 1))
 		"player_hand_at_least":
 			return combat.hand.size() >= int(condition.get("value", 1))
+		"chain_at_least", "moe_chain_at_least":
+			return combat.moe_chain >= int(condition.get("value", 1))
+		"cards_played_at_least":
+			return combat.cards_played_this_turn >= int(condition.get("value", 1))
+		"foundation_at_least":
+			return combat.foundation >= int(condition.get("value", 1))
+		"foundation_at_most":
+			return combat.foundation <= int(condition.get("value", 1))
+		"hp_lost_at_least":
+			if _is_enemy(source):
+				return (int(combat.enemy.get("max_hp", 1)) - int(combat.enemy.get("hp", 1))) >= int(condition.get("value", 1))
+			return (combat.player_max_hp - combat.player_hp) >= int(condition.get("value", 1))
+		"top_card_family_is":
+			var pile: Array = combat.enemy.get("draw_pile", []) if _is_enemy(source) else combat.draw_pile
+			if pile.is_empty():
+				return false
+			var top = pile[pile.size() - 1]
+			var top_family := str(top.family()) if top is CardInstance else str(top.get("family", ""))
+			return top_family == str(condition.get("family", "gofai"))
 		"is_enemy":
 			return _is_enemy(source)
 	return false

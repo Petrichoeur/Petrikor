@@ -234,12 +234,28 @@
       "cost_delta": 0,
       "attack": 4,
       "health": 4,
-      "text": "Déploiement : +2 ATQ à tous vos Modèles.",
+      "text": "Déploiement : Fondation 3 : +3 ATQ à tous vos Modèles, sinon +2 ATQ.",
       "effects": [
         {
-          "op": "buff",
-          "attack": 2,
-          "target": "all_friendly_models"
+          "op": "if",
+          "condition": {
+            "kind": "foundation_at_least",
+            "value": 3
+          },
+          "then": [
+            {
+              "op": "buff",
+              "attack": 3,
+              "target": "all_friendly_models"
+            }
+          ],
+          "else": [
+            {
+              "op": "buff",
+              "attack": 2,
+              "target": "all_friendly_models"
+            }
+          ]
         }
       ],
       "keywords": [],
