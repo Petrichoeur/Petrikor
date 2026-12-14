@@ -6,6 +6,7 @@ signal continue_requested
 signal rules_requested
 signal moto_test_requested
 signal moe_test_requested
+signal gofai_test_requested
 signal quit_requested
 
 const BG_PATH := "res://assets/menu/hall.jpg"
@@ -276,6 +277,12 @@ func _build_top_controls() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_END
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(row)
+
+	var gofai_btn := UiTheme.ghost_button("TEST GOFAI", 12)
+	gofai_btn.custom_minimum_size = Vector2(128, 44)
+	gofai_btn.focus_mode = Control.FOCUS_NONE
+	gofai_btn.pressed.connect(func(): gofai_test_requested.emit())
+	row.add_child(gofai_btn)
 
 	var moe_btn := UiTheme.ghost_button("TEST MOE", 12)
 	moe_btn.custom_minimum_size = Vector2(118, 44)

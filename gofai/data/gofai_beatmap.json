@@ -1,0 +1,8232 @@
+{
+  "source_osu": "gofai_mapperatorinator.osu",
+  "title": "Lethal Beat GOFAI",
+  "bpm": 110.0,
+  "offset_ms": 522.27,
+  "duration_ms": 179398.0,
+  "duration_sec": 179.398,
+  "beat_period": 0.54545,
+  "total_hit_objects": 487,
+  "beats": [
+    {
+      "index": 0,
+      "time": 0.5223,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 1,
+      "time": 1.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 2,
+      "time": 1.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 3,
+      "time": 2.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 4,
+      "time": 2.7041,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 5,
+      "time": 3.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 6,
+      "time": 3.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 7,
+      "time": 4.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 8,
+      "time": 4.8859,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 9,
+      "time": 5.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 10,
+      "time": 5.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 11,
+      "time": 6.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 12,
+      "time": 7.0677,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 13,
+      "time": 7.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 14,
+      "time": 8.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 15,
+      "time": 8.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 16,
+      "time": 9.2495,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 17,
+      "time": 9.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 18,
+      "time": 10.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 19,
+      "time": 10.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 20,
+      "time": 11.4314,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 21,
+      "time": 11.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 22,
+      "time": 12.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 23,
+      "time": 13.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 24,
+      "time": 13.6132,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 25,
+      "time": 14.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 26,
+      "time": 14.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 27,
+      "time": 15.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 28,
+      "time": 15.795,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 29,
+      "time": 16.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 30,
+      "time": 16.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 31,
+      "time": 17.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 32,
+      "time": 17.9768,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 33,
+      "time": 18.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 34,
+      "time": 19.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 35,
+      "time": 19.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 36,
+      "time": 20.1586,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 37,
+      "time": 20.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 38,
+      "time": 21.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 39,
+      "time": 21.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 40,
+      "time": 22.3405,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 41,
+      "time": 22.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 42,
+      "time": 23.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 43,
+      "time": 23.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 44,
+      "time": 24.5223,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 45,
+      "time": 25.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 46,
+      "time": 25.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 47,
+      "time": 26.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 48,
+      "time": 26.7041,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 49,
+      "time": 27.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 50,
+      "time": 27.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 51,
+      "time": 28.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 52,
+      "time": 28.8859,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 53,
+      "time": 29.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 54,
+      "time": 29.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 55,
+      "time": 30.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 56,
+      "time": 31.0677,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 57,
+      "time": 31.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 58,
+      "time": 32.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 59,
+      "time": 32.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 60,
+      "time": 33.2495,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 61,
+      "time": 33.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 62,
+      "time": 34.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 63,
+      "time": 34.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 64,
+      "time": 35.4314,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 65,
+      "time": 35.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 66,
+      "time": 36.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 67,
+      "time": 37.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 68,
+      "time": 37.6132,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 69,
+      "time": 38.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 70,
+      "time": 38.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 71,
+      "time": 39.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 72,
+      "time": 39.795,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 73,
+      "time": 40.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 74,
+      "time": 40.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 75,
+      "time": 41.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 76,
+      "time": 41.9768,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 77,
+      "time": 42.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 78,
+      "time": 43.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 79,
+      "time": 43.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 80,
+      "time": 44.1586,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 81,
+      "time": 44.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 82,
+      "time": 45.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 83,
+      "time": 45.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 84,
+      "time": 46.3405,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 85,
+      "time": 46.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 86,
+      "time": 47.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 87,
+      "time": 47.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 88,
+      "time": 48.5223,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 89,
+      "time": 49.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 90,
+      "time": 49.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 91,
+      "time": 50.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 92,
+      "time": 50.7041,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 93,
+      "time": 51.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 94,
+      "time": 51.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 95,
+      "time": 52.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 96,
+      "time": 52.8859,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 97,
+      "time": 53.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 98,
+      "time": 53.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 99,
+      "time": 54.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 100,
+      "time": 55.0677,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 101,
+      "time": 55.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 102,
+      "time": 56.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 103,
+      "time": 56.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 104,
+      "time": 57.2495,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 105,
+      "time": 57.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 106,
+      "time": 58.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 107,
+      "time": 58.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 108,
+      "time": 59.4314,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 109,
+      "time": 59.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 110,
+      "time": 60.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 111,
+      "time": 61.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 112,
+      "time": 61.6132,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 113,
+      "time": 62.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 114,
+      "time": 62.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 115,
+      "time": 63.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 116,
+      "time": 63.795,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 117,
+      "time": 64.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 118,
+      "time": 64.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 119,
+      "time": 65.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 120,
+      "time": 65.9768,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 121,
+      "time": 66.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 122,
+      "time": 67.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 123,
+      "time": 67.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 124,
+      "time": 68.1586,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 125,
+      "time": 68.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 126,
+      "time": 69.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 127,
+      "time": 69.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 128,
+      "time": 70.3405,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 129,
+      "time": 70.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 130,
+      "time": 71.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 131,
+      "time": 71.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 132,
+      "time": 72.5223,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 133,
+      "time": 73.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 134,
+      "time": 73.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 135,
+      "time": 74.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 136,
+      "time": 74.7041,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 137,
+      "time": 75.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 138,
+      "time": 75.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 139,
+      "time": 76.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 140,
+      "time": 76.8859,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 141,
+      "time": 77.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 142,
+      "time": 77.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 143,
+      "time": 78.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 144,
+      "time": 79.0677,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 145,
+      "time": 79.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 146,
+      "time": 80.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 147,
+      "time": 80.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 148,
+      "time": 81.2495,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 149,
+      "time": 81.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 150,
+      "time": 82.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 151,
+      "time": 82.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 152,
+      "time": 83.4314,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 153,
+      "time": 83.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 154,
+      "time": 84.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 155,
+      "time": 85.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 156,
+      "time": 85.6132,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 157,
+      "time": 86.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 158,
+      "time": 86.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 159,
+      "time": 87.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 160,
+      "time": 87.795,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 161,
+      "time": 88.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 162,
+      "time": 88.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 163,
+      "time": 89.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 164,
+      "time": 89.9768,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 165,
+      "time": 90.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 166,
+      "time": 91.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 167,
+      "time": 91.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 168,
+      "time": 92.1586,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 169,
+      "time": 92.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 170,
+      "time": 93.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 171,
+      "time": 93.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 172,
+      "time": 94.3405,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 173,
+      "time": 94.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 174,
+      "time": 95.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 175,
+      "time": 95.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 176,
+      "time": 96.5223,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 177,
+      "time": 97.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 178,
+      "time": 97.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 179,
+      "time": 98.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 180,
+      "time": 98.7041,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 181,
+      "time": 99.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 182,
+      "time": 99.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 183,
+      "time": 100.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 184,
+      "time": 100.8859,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 185,
+      "time": 101.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 186,
+      "time": 101.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 187,
+      "time": 102.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 188,
+      "time": 103.0677,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 189,
+      "time": 103.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 190,
+      "time": 104.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 191,
+      "time": 104.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 192,
+      "time": 105.2495,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 193,
+      "time": 105.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 194,
+      "time": 106.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 195,
+      "time": 106.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 196,
+      "time": 107.4314,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 197,
+      "time": 107.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 198,
+      "time": 108.5223,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 199,
+      "time": 109.0677,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 200,
+      "time": 109.6132,
+      "downbeat": true,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 201,
+      "time": 110.1586,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 202,
+      "time": 110.7041,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 203,
+      "time": 111.2495,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 204,
+      "time": 111.795,
+      "downbeat": true,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 205,
+      "time": 112.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 206,
+      "time": 112.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 207,
+      "time": 113.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 208,
+      "time": 113.9768,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 209,
+      "time": 114.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 210,
+      "time": 115.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 211,
+      "time": 115.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 212,
+      "time": 116.1586,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 213,
+      "time": 116.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 214,
+      "time": 117.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 215,
+      "time": 117.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 216,
+      "time": 118.3405,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 217,
+      "time": 118.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 218,
+      "time": 119.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 219,
+      "time": 119.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 220,
+      "time": 120.5223,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 221,
+      "time": 121.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 222,
+      "time": 121.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 223,
+      "time": 122.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 224,
+      "time": 122.7041,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 225,
+      "time": 123.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 226,
+      "time": 123.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 227,
+      "time": 124.3405,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 228,
+      "time": 124.8859,
+      "downbeat": true,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 229,
+      "time": 125.4314,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 230,
+      "time": 125.9768,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 231,
+      "time": 126.5223,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 232,
+      "time": 127.0677,
+      "downbeat": true,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 233,
+      "time": 127.6132,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 234,
+      "time": 128.1586,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 235,
+      "time": 128.7041,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 236,
+      "time": 129.2495,
+      "downbeat": true,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 237,
+      "time": 129.795,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 238,
+      "time": 130.3405,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 239,
+      "time": 130.8859,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 240,
+      "time": 131.4314,
+      "downbeat": true,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 241,
+      "time": 131.9768,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 242,
+      "time": 132.5223,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 243,
+      "time": 133.0677,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 244,
+      "time": 133.6132,
+      "downbeat": true,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 245,
+      "time": 134.1586,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 246,
+      "time": 134.7041,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 247,
+      "time": 135.2495,
+      "downbeat": false,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 248,
+      "time": 135.795,
+      "downbeat": true,
+      "kiai": true,
+      "bpm": 110.0
+    },
+    {
+      "index": 249,
+      "time": 136.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 250,
+      "time": 136.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 251,
+      "time": 137.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 252,
+      "time": 137.9768,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 253,
+      "time": 138.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 254,
+      "time": 139.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 255,
+      "time": 139.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 256,
+      "time": 140.1586,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 257,
+      "time": 140.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 258,
+      "time": 141.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 259,
+      "time": 141.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 260,
+      "time": 142.3405,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 261,
+      "time": 142.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 262,
+      "time": 143.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 263,
+      "time": 143.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 264,
+      "time": 144.5223,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 265,
+      "time": 145.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 266,
+      "time": 145.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 267,
+      "time": 146.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 268,
+      "time": 146.7041,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 269,
+      "time": 147.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 270,
+      "time": 147.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 271,
+      "time": 148.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 272,
+      "time": 148.8859,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 273,
+      "time": 149.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 274,
+      "time": 149.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 275,
+      "time": 150.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 276,
+      "time": 151.0677,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 277,
+      "time": 151.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 278,
+      "time": 152.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 279,
+      "time": 152.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 280,
+      "time": 153.2495,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 281,
+      "time": 153.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 282,
+      "time": 154.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 283,
+      "time": 154.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 284,
+      "time": 155.4314,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 285,
+      "time": 155.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 286,
+      "time": 156.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 287,
+      "time": 157.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 288,
+      "time": 157.6132,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 289,
+      "time": 158.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 290,
+      "time": 158.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 291,
+      "time": 159.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 292,
+      "time": 159.795,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 293,
+      "time": 160.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 294,
+      "time": 160.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 295,
+      "time": 161.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 296,
+      "time": 161.9768,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 297,
+      "time": 162.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 298,
+      "time": 163.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 299,
+      "time": 163.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 300,
+      "time": 164.1586,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 301,
+      "time": 164.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 302,
+      "time": 165.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 303,
+      "time": 165.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 304,
+      "time": 166.3405,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 305,
+      "time": 166.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 306,
+      "time": 167.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 307,
+      "time": 167.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 308,
+      "time": 168.5223,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 309,
+      "time": 169.0677,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 310,
+      "time": 169.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 311,
+      "time": 170.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 312,
+      "time": 170.7041,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 313,
+      "time": 171.2495,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 314,
+      "time": 171.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 315,
+      "time": 172.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 316,
+      "time": 172.8859,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 317,
+      "time": 173.4314,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 318,
+      "time": 173.9768,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 319,
+      "time": 174.5223,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 320,
+      "time": 175.0677,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 321,
+      "time": 175.6132,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 322,
+      "time": 176.1586,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 323,
+      "time": 176.7041,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 324,
+      "time": 177.2495,
+      "downbeat": true,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 325,
+      "time": 177.795,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 326,
+      "time": 178.3405,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    },
+    {
+      "index": 327,
+      "time": 178.8859,
+      "downbeat": false,
+      "kiai": false,
+      "bpm": 110.0
+    }
+  ],
+  "half_beats": [
+    {
+      "index": 0,
+      "time": 0.795,
+      "kiai": false
+    },
+    {
+      "index": 1,
+      "time": 1.3405,
+      "kiai": false
+    },
+    {
+      "index": 2,
+      "time": 1.8859,
+      "kiai": false
+    },
+    {
+      "index": 3,
+      "time": 2.4314,
+      "kiai": false
+    },
+    {
+      "index": 4,
+      "time": 2.9768,
+      "kiai": false
+    },
+    {
+      "index": 5,
+      "time": 3.5223,
+      "kiai": false
+    },
+    {
+      "index": 6,
+      "time": 4.0677,
+      "kiai": false
+    },
+    {
+      "index": 7,
+      "time": 4.6132,
+      "kiai": false
+    },
+    {
+      "index": 8,
+      "time": 5.1586,
+      "kiai": false
+    },
+    {
+      "index": 9,
+      "time": 5.7041,
+      "kiai": false
+    },
+    {
+      "index": 10,
+      "time": 6.2495,
+      "kiai": false
+    },
+    {
+      "index": 11,
+      "time": 6.795,
+      "kiai": false
+    },
+    {
+      "index": 12,
+      "time": 7.3405,
+      "kiai": false
+    },
+    {
+      "index": 13,
+      "time": 7.8859,
+      "kiai": false
+    },
+    {
+      "index": 14,
+      "time": 8.4314,
+      "kiai": false
+    },
+    {
+      "index": 15,
+      "time": 8.9768,
+      "kiai": false
+    },
+    {
+      "index": 16,
+      "time": 9.5223,
+      "kiai": false
+    },
+    {
+      "index": 17,
+      "time": 10.0677,
+      "kiai": false
+    },
+    {
+      "index": 18,
+      "time": 10.6132,
+      "kiai": false
+    },
+    {
+      "index": 19,
+      "time": 11.1586,
+      "kiai": false
+    },
+    {
+      "index": 20,
+      "time": 11.7041,
+      "kiai": false
+    },
+    {
+      "index": 21,
+      "time": 12.2495,
+      "kiai": false
+    },
+    {
+      "index": 22,
+      "time": 12.795,
+      "kiai": false
+    },
+    {
+      "index": 23,
+      "time": 13.3405,
+      "kiai": false
+    },
+    {
+      "index": 24,
+      "time": 13.8859,
+      "kiai": false
+    },
+    {
+      "index": 25,
+      "time": 14.4314,
+      "kiai": false
+    },
+    {
+      "index": 26,
+      "time": 14.9768,
+      "kiai": false
+    },
+    {
+      "index": 27,
+      "time": 15.5223,
+      "kiai": false
+    },
+    {
+      "index": 28,
+      "time": 16.0677,
+      "kiai": false
+    },
+    {
+      "index": 29,
+      "time": 16.6132,
+      "kiai": false
+    },
+    {
+      "index": 30,
+      "time": 17.1586,
+      "kiai": false
+    },
+    {
+      "index": 31,
+      "time": 17.7041,
+      "kiai": false
+    },
+    {
+      "index": 32,
+      "time": 18.2495,
+      "kiai": false
+    },
+    {
+      "index": 33,
+      "time": 18.795,
+      "kiai": false
+    },
+    {
+      "index": 34,
+      "time": 19.3405,
+      "kiai": false
+    },
+    {
+      "index": 35,
+      "time": 19.8859,
+      "kiai": false
+    },
+    {
+      "index": 36,
+      "time": 20.4314,
+      "kiai": false
+    },
+    {
+      "index": 37,
+      "time": 20.9768,
+      "kiai": false
+    },
+    {
+      "index": 38,
+      "time": 21.5223,
+      "kiai": false
+    },
+    {
+      "index": 39,
+      "time": 22.0677,
+      "kiai": false
+    },
+    {
+      "index": 40,
+      "time": 22.6132,
+      "kiai": false
+    },
+    {
+      "index": 41,
+      "time": 23.1586,
+      "kiai": false
+    },
+    {
+      "index": 42,
+      "time": 23.7041,
+      "kiai": false
+    },
+    {
+      "index": 43,
+      "time": 24.2495,
+      "kiai": false
+    },
+    {
+      "index": 44,
+      "time": 24.795,
+      "kiai": false
+    },
+    {
+      "index": 45,
+      "time": 25.3405,
+      "kiai": false
+    },
+    {
+      "index": 46,
+      "time": 25.8859,
+      "kiai": false
+    },
+    {
+      "index": 47,
+      "time": 26.4314,
+      "kiai": false
+    },
+    {
+      "index": 48,
+      "time": 26.9768,
+      "kiai": false
+    },
+    {
+      "index": 49,
+      "time": 27.5223,
+      "kiai": false
+    },
+    {
+      "index": 50,
+      "time": 28.0677,
+      "kiai": false
+    },
+    {
+      "index": 51,
+      "time": 28.6132,
+      "kiai": false
+    },
+    {
+      "index": 52,
+      "time": 29.1586,
+      "kiai": false
+    },
+    {
+      "index": 53,
+      "time": 29.7041,
+      "kiai": false
+    },
+    {
+      "index": 54,
+      "time": 30.2495,
+      "kiai": false
+    },
+    {
+      "index": 55,
+      "time": 30.795,
+      "kiai": false
+    },
+    {
+      "index": 56,
+      "time": 31.3405,
+      "kiai": false
+    },
+    {
+      "index": 57,
+      "time": 31.8859,
+      "kiai": false
+    },
+    {
+      "index": 58,
+      "time": 32.4314,
+      "kiai": false
+    },
+    {
+      "index": 59,
+      "time": 32.9768,
+      "kiai": false
+    },
+    {
+      "index": 60,
+      "time": 33.5223,
+      "kiai": false
+    },
+    {
+      "index": 61,
+      "time": 34.0677,
+      "kiai": false
+    },
+    {
+      "index": 62,
+      "time": 34.6132,
+      "kiai": false
+    },
+    {
+      "index": 63,
+      "time": 35.1586,
+      "kiai": false
+    },
+    {
+      "index": 64,
+      "time": 35.7041,
+      "kiai": false
+    },
+    {
+      "index": 65,
+      "time": 36.2495,
+      "kiai": false
+    },
+    {
+      "index": 66,
+      "time": 36.795,
+      "kiai": false
+    },
+    {
+      "index": 67,
+      "time": 37.3405,
+      "kiai": false
+    },
+    {
+      "index": 68,
+      "time": 37.8859,
+      "kiai": false
+    },
+    {
+      "index": 69,
+      "time": 38.4314,
+      "kiai": false
+    },
+    {
+      "index": 70,
+      "time": 38.9768,
+      "kiai": false
+    },
+    {
+      "index": 71,
+      "time": 39.5223,
+      "kiai": false
+    },
+    {
+      "index": 72,
+      "time": 40.0677,
+      "kiai": false
+    },
+    {
+      "index": 73,
+      "time": 40.6132,
+      "kiai": false
+    },
+    {
+      "index": 74,
+      "time": 41.1586,
+      "kiai": false
+    },
+    {
+      "index": 75,
+      "time": 41.7041,
+      "kiai": false
+    },
+    {
+      "index": 76,
+      "time": 42.2495,
+      "kiai": false
+    },
+    {
+      "index": 77,
+      "time": 42.795,
+      "kiai": false
+    },
+    {
+      "index": 78,
+      "time": 43.3405,
+      "kiai": false
+    },
+    {
+      "index": 79,
+      "time": 43.8859,
+      "kiai": false
+    },
+    {
+      "index": 80,
+      "time": 44.4314,
+      "kiai": false
+    },
+    {
+      "index": 81,
+      "time": 44.9768,
+      "kiai": false
+    },
+    {
+      "index": 82,
+      "time": 45.5223,
+      "kiai": false
+    },
+    {
+      "index": 83,
+      "time": 46.0677,
+      "kiai": false
+    },
+    {
+      "index": 84,
+      "time": 46.6132,
+      "kiai": false
+    },
+    {
+      "index": 85,
+      "time": 47.1586,
+      "kiai": false
+    },
+    {
+      "index": 86,
+      "time": 47.7041,
+      "kiai": false
+    },
+    {
+      "index": 87,
+      "time": 48.2495,
+      "kiai": false
+    },
+    {
+      "index": 88,
+      "time": 48.795,
+      "kiai": false
+    },
+    {
+      "index": 89,
+      "time": 49.3405,
+      "kiai": false
+    },
+    {
+      "index": 90,
+      "time": 49.8859,
+      "kiai": false
+    },
+    {
+      "index": 91,
+      "time": 50.4314,
+      "kiai": false
+    },
+    {
+      "index": 92,
+      "time": 50.9768,
+      "kiai": false
+    },
+    {
+      "index": 93,
+      "time": 51.5223,
+      "kiai": false
+    },
+    {
+      "index": 94,
+      "time": 52.0677,
+      "kiai": false
+    },
+    {
+      "index": 95,
+      "time": 52.6132,
+      "kiai": false
+    },
+    {
+      "index": 96,
+      "time": 53.1586,
+      "kiai": false
+    },
+    {
+      "index": 97,
+      "time": 53.7041,
+      "kiai": false
+    },
+    {
+      "index": 98,
+      "time": 54.2495,
+      "kiai": false
+    },
+    {
+      "index": 99,
+      "time": 54.795,
+      "kiai": false
+    },
+    {
+      "index": 100,
+      "time": 55.3405,
+      "kiai": false
+    },
+    {
+      "index": 101,
+      "time": 55.8859,
+      "kiai": false
+    },
+    {
+      "index": 102,
+      "time": 56.4314,
+      "kiai": false
+    },
+    {
+      "index": 103,
+      "time": 56.9768,
+      "kiai": false
+    },
+    {
+      "index": 104,
+      "time": 57.5223,
+      "kiai": false
+    },
+    {
+      "index": 105,
+      "time": 58.0677,
+      "kiai": false
+    },
+    {
+      "index": 106,
+      "time": 58.6132,
+      "kiai": false
+    },
+    {
+      "index": 107,
+      "time": 59.1586,
+      "kiai": false
+    },
+    {
+      "index": 108,
+      "time": 59.7041,
+      "kiai": false
+    },
+    {
+      "index": 109,
+      "time": 60.2495,
+      "kiai": false
+    },
+    {
+      "index": 110,
+      "time": 60.795,
+      "kiai": false
+    },
+    {
+      "index": 111,
+      "time": 61.3405,
+      "kiai": false
+    },
+    {
+      "index": 112,
+      "time": 61.8859,
+      "kiai": false
+    },
+    {
+      "index": 113,
+      "time": 62.4314,
+      "kiai": false
+    },
+    {
+      "index": 114,
+      "time": 62.9768,
+      "kiai": false
+    },
+    {
+      "index": 115,
+      "time": 63.5223,
+      "kiai": false
+    },
+    {
+      "index": 116,
+      "time": 64.0677,
+      "kiai": false
+    },
+    {
+      "index": 117,
+      "time": 64.6132,
+      "kiai": false
+    },
+    {
+      "index": 118,
+      "time": 65.1586,
+      "kiai": false
+    },
+    {
+      "index": 119,
+      "time": 65.7041,
+      "kiai": false
+    },
+    {
+      "index": 120,
+      "time": 66.2495,
+      "kiai": false
+    },
+    {
+      "index": 121,
+      "time": 66.795,
+      "kiai": false
+    },
+    {
+      "index": 122,
+      "time": 67.3405,
+      "kiai": false
+    },
+    {
+      "index": 123,
+      "time": 67.8859,
+      "kiai": false
+    },
+    {
+      "index": 124,
+      "time": 68.4314,
+      "kiai": false
+    },
+    {
+      "index": 125,
+      "time": 68.9768,
+      "kiai": false
+    },
+    {
+      "index": 126,
+      "time": 69.5223,
+      "kiai": false
+    },
+    {
+      "index": 127,
+      "time": 70.0677,
+      "kiai": false
+    },
+    {
+      "index": 128,
+      "time": 70.6132,
+      "kiai": false
+    },
+    {
+      "index": 129,
+      "time": 71.1586,
+      "kiai": false
+    },
+    {
+      "index": 130,
+      "time": 71.7041,
+      "kiai": false
+    },
+    {
+      "index": 131,
+      "time": 72.2495,
+      "kiai": false
+    },
+    {
+      "index": 132,
+      "time": 72.795,
+      "kiai": false
+    },
+    {
+      "index": 133,
+      "time": 73.3405,
+      "kiai": false
+    },
+    {
+      "index": 134,
+      "time": 73.8859,
+      "kiai": false
+    },
+    {
+      "index": 135,
+      "time": 74.4314,
+      "kiai": false
+    },
+    {
+      "index": 136,
+      "time": 74.9768,
+      "kiai": false
+    },
+    {
+      "index": 137,
+      "time": 75.5223,
+      "kiai": false
+    },
+    {
+      "index": 138,
+      "time": 76.0677,
+      "kiai": false
+    },
+    {
+      "index": 139,
+      "time": 76.6132,
+      "kiai": false
+    },
+    {
+      "index": 140,
+      "time": 77.1586,
+      "kiai": false
+    },
+    {
+      "index": 141,
+      "time": 77.7041,
+      "kiai": false
+    },
+    {
+      "index": 142,
+      "time": 78.2495,
+      "kiai": false
+    },
+    {
+      "index": 143,
+      "time": 78.795,
+      "kiai": false
+    },
+    {
+      "index": 144,
+      "time": 79.3405,
+      "kiai": false
+    },
+    {
+      "index": 145,
+      "time": 79.8859,
+      "kiai": false
+    },
+    {
+      "index": 146,
+      "time": 80.4314,
+      "kiai": false
+    },
+    {
+      "index": 147,
+      "time": 80.9768,
+      "kiai": false
+    },
+    {
+      "index": 148,
+      "time": 81.5223,
+      "kiai": false
+    },
+    {
+      "index": 149,
+      "time": 82.0677,
+      "kiai": false
+    },
+    {
+      "index": 150,
+      "time": 82.6132,
+      "kiai": false
+    },
+    {
+      "index": 151,
+      "time": 83.1586,
+      "kiai": false
+    },
+    {
+      "index": 152,
+      "time": 83.7041,
+      "kiai": false
+    },
+    {
+      "index": 153,
+      "time": 84.2495,
+      "kiai": false
+    },
+    {
+      "index": 154,
+      "time": 84.795,
+      "kiai": false
+    },
+    {
+      "index": 155,
+      "time": 85.3405,
+      "kiai": false
+    },
+    {
+      "index": 156,
+      "time": 85.8859,
+      "kiai": false
+    },
+    {
+      "index": 157,
+      "time": 86.4314,
+      "kiai": false
+    },
+    {
+      "index": 158,
+      "time": 86.9768,
+      "kiai": false
+    },
+    {
+      "index": 159,
+      "time": 87.5223,
+      "kiai": false
+    },
+    {
+      "index": 160,
+      "time": 88.0677,
+      "kiai": false
+    },
+    {
+      "index": 161,
+      "time": 88.6132,
+      "kiai": false
+    },
+    {
+      "index": 162,
+      "time": 89.1586,
+      "kiai": false
+    },
+    {
+      "index": 163,
+      "time": 89.7041,
+      "kiai": false
+    },
+    {
+      "index": 164,
+      "time": 90.2495,
+      "kiai": false
+    },
+    {
+      "index": 165,
+      "time": 90.795,
+      "kiai": false
+    },
+    {
+      "index": 166,
+      "time": 91.3405,
+      "kiai": false
+    },
+    {
+      "index": 167,
+      "time": 91.8859,
+      "kiai": false
+    },
+    {
+      "index": 168,
+      "time": 92.4314,
+      "kiai": false
+    },
+    {
+      "index": 169,
+      "time": 92.9768,
+      "kiai": false
+    },
+    {
+      "index": 170,
+      "time": 93.5223,
+      "kiai": false
+    },
+    {
+      "index": 171,
+      "time": 94.0677,
+      "kiai": false
+    },
+    {
+      "index": 172,
+      "time": 94.6132,
+      "kiai": false
+    },
+    {
+      "index": 173,
+      "time": 95.1586,
+      "kiai": false
+    },
+    {
+      "index": 174,
+      "time": 95.7041,
+      "kiai": false
+    },
+    {
+      "index": 175,
+      "time": 96.2495,
+      "kiai": false
+    },
+    {
+      "index": 176,
+      "time": 96.795,
+      "kiai": false
+    },
+    {
+      "index": 177,
+      "time": 97.3405,
+      "kiai": false
+    },
+    {
+      "index": 178,
+      "time": 97.8859,
+      "kiai": false
+    },
+    {
+      "index": 179,
+      "time": 98.4314,
+      "kiai": false
+    },
+    {
+      "index": 180,
+      "time": 98.9768,
+      "kiai": false
+    },
+    {
+      "index": 181,
+      "time": 99.5223,
+      "kiai": false
+    },
+    {
+      "index": 182,
+      "time": 100.0677,
+      "kiai": false
+    },
+    {
+      "index": 183,
+      "time": 100.6132,
+      "kiai": false
+    },
+    {
+      "index": 184,
+      "time": 101.1586,
+      "kiai": false
+    },
+    {
+      "index": 185,
+      "time": 101.7041,
+      "kiai": false
+    },
+    {
+      "index": 186,
+      "time": 102.2495,
+      "kiai": false
+    },
+    {
+      "index": 187,
+      "time": 102.795,
+      "kiai": false
+    },
+    {
+      "index": 188,
+      "time": 103.3405,
+      "kiai": false
+    },
+    {
+      "index": 189,
+      "time": 103.8859,
+      "kiai": false
+    },
+    {
+      "index": 190,
+      "time": 104.4314,
+      "kiai": false
+    },
+    {
+      "index": 191,
+      "time": 104.9768,
+      "kiai": false
+    },
+    {
+      "index": 192,
+      "time": 105.5223,
+      "kiai": false
+    },
+    {
+      "index": 193,
+      "time": 106.0677,
+      "kiai": false
+    },
+    {
+      "index": 194,
+      "time": 106.6132,
+      "kiai": false
+    },
+    {
+      "index": 195,
+      "time": 107.1586,
+      "kiai": false
+    },
+    {
+      "index": 196,
+      "time": 107.7041,
+      "kiai": false
+    },
+    {
+      "index": 197,
+      "time": 108.2495,
+      "kiai": false
+    },
+    {
+      "index": 198,
+      "time": 108.795,
+      "kiai": true
+    },
+    {
+      "index": 199,
+      "time": 109.3405,
+      "kiai": true
+    },
+    {
+      "index": 200,
+      "time": 109.8859,
+      "kiai": true
+    },
+    {
+      "index": 201,
+      "time": 110.4314,
+      "kiai": true
+    },
+    {
+      "index": 202,
+      "time": 110.9768,
+      "kiai": true
+    },
+    {
+      "index": 203,
+      "time": 111.5223,
+      "kiai": true
+    },
+    {
+      "index": 204,
+      "time": 112.0677,
+      "kiai": true
+    },
+    {
+      "index": 205,
+      "time": 112.6132,
+      "kiai": false
+    },
+    {
+      "index": 206,
+      "time": 113.1586,
+      "kiai": false
+    },
+    {
+      "index": 207,
+      "time": 113.7041,
+      "kiai": false
+    },
+    {
+      "index": 208,
+      "time": 114.2495,
+      "kiai": false
+    },
+    {
+      "index": 209,
+      "time": 114.795,
+      "kiai": false
+    },
+    {
+      "index": 210,
+      "time": 115.3405,
+      "kiai": false
+    },
+    {
+      "index": 211,
+      "time": 115.8859,
+      "kiai": false
+    },
+    {
+      "index": 212,
+      "time": 116.4314,
+      "kiai": false
+    },
+    {
+      "index": 213,
+      "time": 116.9768,
+      "kiai": false
+    },
+    {
+      "index": 214,
+      "time": 117.5223,
+      "kiai": false
+    },
+    {
+      "index": 215,
+      "time": 118.0677,
+      "kiai": false
+    },
+    {
+      "index": 216,
+      "time": 118.6132,
+      "kiai": false
+    },
+    {
+      "index": 217,
+      "time": 119.1586,
+      "kiai": false
+    },
+    {
+      "index": 218,
+      "time": 119.7041,
+      "kiai": false
+    },
+    {
+      "index": 219,
+      "time": 120.2495,
+      "kiai": false
+    },
+    {
+      "index": 220,
+      "time": 120.795,
+      "kiai": false
+    },
+    {
+      "index": 221,
+      "time": 121.3405,
+      "kiai": false
+    },
+    {
+      "index": 222,
+      "time": 121.8859,
+      "kiai": false
+    },
+    {
+      "index": 223,
+      "time": 122.4314,
+      "kiai": false
+    },
+    {
+      "index": 224,
+      "time": 122.9768,
+      "kiai": false
+    },
+    {
+      "index": 225,
+      "time": 123.5223,
+      "kiai": false
+    },
+    {
+      "index": 226,
+      "time": 124.0677,
+      "kiai": false
+    },
+    {
+      "index": 227,
+      "time": 124.6132,
+      "kiai": true
+    },
+    {
+      "index": 228,
+      "time": 125.1586,
+      "kiai": true
+    },
+    {
+      "index": 229,
+      "time": 125.7041,
+      "kiai": true
+    },
+    {
+      "index": 230,
+      "time": 126.2495,
+      "kiai": true
+    },
+    {
+      "index": 231,
+      "time": 126.795,
+      "kiai": true
+    },
+    {
+      "index": 232,
+      "time": 127.3405,
+      "kiai": true
+    },
+    {
+      "index": 233,
+      "time": 127.8859,
+      "kiai": true
+    },
+    {
+      "index": 234,
+      "time": 128.4314,
+      "kiai": true
+    },
+    {
+      "index": 235,
+      "time": 128.9768,
+      "kiai": true
+    },
+    {
+      "index": 236,
+      "time": 129.5223,
+      "kiai": true
+    },
+    {
+      "index": 237,
+      "time": 130.0677,
+      "kiai": true
+    },
+    {
+      "index": 238,
+      "time": 130.6132,
+      "kiai": true
+    },
+    {
+      "index": 239,
+      "time": 131.1586,
+      "kiai": true
+    },
+    {
+      "index": 240,
+      "time": 131.7041,
+      "kiai": true
+    },
+    {
+      "index": 241,
+      "time": 132.2495,
+      "kiai": true
+    },
+    {
+      "index": 242,
+      "time": 132.795,
+      "kiai": true
+    },
+    {
+      "index": 243,
+      "time": 133.3405,
+      "kiai": true
+    },
+    {
+      "index": 244,
+      "time": 133.8859,
+      "kiai": true
+    },
+    {
+      "index": 245,
+      "time": 134.4314,
+      "kiai": true
+    },
+    {
+      "index": 246,
+      "time": 134.9768,
+      "kiai": true
+    },
+    {
+      "index": 247,
+      "time": 135.5223,
+      "kiai": true
+    },
+    {
+      "index": 248,
+      "time": 136.0677,
+      "kiai": true
+    },
+    {
+      "index": 249,
+      "time": 136.6132,
+      "kiai": false
+    },
+    {
+      "index": 250,
+      "time": 137.1586,
+      "kiai": false
+    },
+    {
+      "index": 251,
+      "time": 137.7041,
+      "kiai": false
+    },
+    {
+      "index": 252,
+      "time": 138.2495,
+      "kiai": false
+    },
+    {
+      "index": 253,
+      "time": 138.795,
+      "kiai": false
+    },
+    {
+      "index": 254,
+      "time": 139.3405,
+      "kiai": false
+    },
+    {
+      "index": 255,
+      "time": 139.8859,
+      "kiai": false
+    },
+    {
+      "index": 256,
+      "time": 140.4314,
+      "kiai": false
+    },
+    {
+      "index": 257,
+      "time": 140.9768,
+      "kiai": false
+    },
+    {
+      "index": 258,
+      "time": 141.5223,
+      "kiai": false
+    },
+    {
+      "index": 259,
+      "time": 142.0677,
+      "kiai": false
+    },
+    {
+      "index": 260,
+      "time": 142.6132,
+      "kiai": false
+    },
+    {
+      "index": 261,
+      "time": 143.1586,
+      "kiai": false
+    },
+    {
+      "index": 262,
+      "time": 143.7041,
+      "kiai": false
+    },
+    {
+      "index": 263,
+      "time": 144.2495,
+      "kiai": false
+    },
+    {
+      "index": 264,
+      "time": 144.795,
+      "kiai": false
+    },
+    {
+      "index": 265,
+      "time": 145.3405,
+      "kiai": false
+    },
+    {
+      "index": 266,
+      "time": 145.8859,
+      "kiai": false
+    },
+    {
+      "index": 267,
+      "time": 146.4314,
+      "kiai": false
+    },
+    {
+      "index": 268,
+      "time": 146.9768,
+      "kiai": false
+    },
+    {
+      "index": 269,
+      "time": 147.5223,
+      "kiai": false
+    },
+    {
+      "index": 270,
+      "time": 148.0677,
+      "kiai": false
+    },
+    {
+      "index": 271,
+      "time": 148.6132,
+      "kiai": false
+    },
+    {
+      "index": 272,
+      "time": 149.1586,
+      "kiai": false
+    },
+    {
+      "index": 273,
+      "time": 149.7041,
+      "kiai": false
+    },
+    {
+      "index": 274,
+      "time": 150.2495,
+      "kiai": false
+    },
+    {
+      "index": 275,
+      "time": 150.795,
+      "kiai": false
+    },
+    {
+      "index": 276,
+      "time": 151.3405,
+      "kiai": false
+    },
+    {
+      "index": 277,
+      "time": 151.8859,
+      "kiai": false
+    },
+    {
+      "index": 278,
+      "time": 152.4314,
+      "kiai": false
+    },
+    {
+      "index": 279,
+      "time": 152.9768,
+      "kiai": false
+    },
+    {
+      "index": 280,
+      "time": 153.5223,
+      "kiai": false
+    },
+    {
+      "index": 281,
+      "time": 154.0677,
+      "kiai": false
+    },
+    {
+      "index": 282,
+      "time": 154.6132,
+      "kiai": false
+    },
+    {
+      "index": 283,
+      "time": 155.1586,
+      "kiai": false
+    },
+    {
+      "index": 284,
+      "time": 155.7041,
+      "kiai": false
+    },
+    {
+      "index": 285,
+      "time": 156.2495,
+      "kiai": false
+    },
+    {
+      "index": 286,
+      "time": 156.795,
+      "kiai": false
+    },
+    {
+      "index": 287,
+      "time": 157.3405,
+      "kiai": false
+    },
+    {
+      "index": 288,
+      "time": 157.8859,
+      "kiai": false
+    },
+    {
+      "index": 289,
+      "time": 158.4314,
+      "kiai": false
+    },
+    {
+      "index": 290,
+      "time": 158.9768,
+      "kiai": false
+    },
+    {
+      "index": 291,
+      "time": 159.5223,
+      "kiai": false
+    },
+    {
+      "index": 292,
+      "time": 160.0677,
+      "kiai": false
+    },
+    {
+      "index": 293,
+      "time": 160.6132,
+      "kiai": false
+    },
+    {
+      "index": 294,
+      "time": 161.1586,
+      "kiai": false
+    },
+    {
+      "index": 295,
+      "time": 161.7041,
+      "kiai": false
+    },
+    {
+      "index": 296,
+      "time": 162.2495,
+      "kiai": false
+    },
+    {
+      "index": 297,
+      "time": 162.795,
+      "kiai": false
+    },
+    {
+      "index": 298,
+      "time": 163.3405,
+      "kiai": false
+    },
+    {
+      "index": 299,
+      "time": 163.8859,
+      "kiai": false
+    },
+    {
+      "index": 300,
+      "time": 164.4314,
+      "kiai": false
+    },
+    {
+      "index": 301,
+      "time": 164.9768,
+      "kiai": false
+    },
+    {
+      "index": 302,
+      "time": 165.5223,
+      "kiai": false
+    },
+    {
+      "index": 303,
+      "time": 166.0677,
+      "kiai": false
+    },
+    {
+      "index": 304,
+      "time": 166.6132,
+      "kiai": false
+    },
+    {
+      "index": 305,
+      "time": 167.1586,
+      "kiai": false
+    },
+    {
+      "index": 306,
+      "time": 167.7041,
+      "kiai": false
+    },
+    {
+      "index": 307,
+      "time": 168.2495,
+      "kiai": false
+    },
+    {
+      "index": 308,
+      "time": 168.795,
+      "kiai": false
+    },
+    {
+      "index": 309,
+      "time": 169.3405,
+      "kiai": false
+    },
+    {
+      "index": 310,
+      "time": 169.8859,
+      "kiai": false
+    },
+    {
+      "index": 311,
+      "time": 170.4314,
+      "kiai": false
+    },
+    {
+      "index": 312,
+      "time": 170.9768,
+      "kiai": false
+    },
+    {
+      "index": 313,
+      "time": 171.5223,
+      "kiai": false
+    },
+    {
+      "index": 314,
+      "time": 172.0677,
+      "kiai": false
+    },
+    {
+      "index": 315,
+      "time": 172.6132,
+      "kiai": false
+    },
+    {
+      "index": 316,
+      "time": 173.1586,
+      "kiai": false
+    },
+    {
+      "index": 317,
+      "time": 173.7041,
+      "kiai": false
+    },
+    {
+      "index": 318,
+      "time": 174.2495,
+      "kiai": false
+    },
+    {
+      "index": 319,
+      "time": 174.795,
+      "kiai": false
+    },
+    {
+      "index": 320,
+      "time": 175.3405,
+      "kiai": false
+    },
+    {
+      "index": 321,
+      "time": 175.8859,
+      "kiai": false
+    },
+    {
+      "index": 322,
+      "time": 176.4314,
+      "kiai": false
+    },
+    {
+      "index": 323,
+      "time": 176.9768,
+      "kiai": false
+    },
+    {
+      "index": 324,
+      "time": 177.5223,
+      "kiai": false
+    },
+    {
+      "index": 325,
+      "time": 178.0677,
+      "kiai": false
+    },
+    {
+      "index": 326,
+      "time": 178.6132,
+      "kiai": false
+    },
+    {
+      "index": 327,
+      "time": 179.1586,
+      "kiai": false
+    }
+  ],
+  "sections": [
+    {
+      "name": "ACT_1_CALIBRATION",
+      "label": "ACTE I \u2014 CALIBRATION SYMBOLIQUE",
+      "start": 0.0,
+      "end": 44.85,
+      "target_tier": 1,
+      "kiai": false
+    },
+    {
+      "name": "ACT_2_LABYRINTH",
+      "label": "ACTE II \u2014 LABYRINTHE BOOL\u00c9EN",
+      "start": 44.85,
+      "end": 89.7,
+      "target_tier": 2,
+      "kiai": false
+    },
+    {
+      "name": "ACT_3_EXPERT_BOSS",
+      "label": "ACTE III \u2014 BOSS : LE SYST\u00c8ME EXPERT",
+      "start": 89.7,
+      "end": 148.9,
+      "target_tier": 3,
+      "kiai": true
+    },
+    {
+      "name": "ACT_4_OVERCLOCK_CLIMAX",
+      "label": "ACTE IV \u2014 CLIMAX OVERCLOCK",
+      "start": 148.9,
+      "end": 179.4,
+      "target_tier": 4,
+      "kiai": true
+    }
+  ],
+  "events": [
+    {
+      "time": 6.948,
+      "type": "spawn_target",
+      "kind": "gate_xor",
+      "nx": 0.67,
+      "ny": 0.5,
+      "act": 1
+    },
+    {
+      "time": 9.795,
+      "type": "spawn_target",
+      "kind": "gate_not",
+      "nx": 0.664,
+      "ny": 0.505,
+      "act": 1
+    },
+    {
+      "time": 10.202,
+      "type": "spawn_powerup",
+      "kind": "chip_shield",
+      "nx": 0.63,
+      "ny": 0.656,
+      "act": 1
+    },
+    {
+      "time": 12.246,
+      "type": "spawn_target",
+      "kind": "gate_not",
+      "nx": 0.513,
+      "ny": 0.328,
+      "act": 1
+    },
+    {
+      "time": 14.458,
+      "type": "spawn_target",
+      "kind": "gate_xor",
+      "nx": 0.807,
+      "ny": 0.51,
+      "act": 1
+    },
+    {
+      "time": 16.937,
+      "type": "spawn_target",
+      "kind": "decision_tree",
+      "nx": 0.811,
+      "ny": 0.245,
+      "act": 1
+    },
+    {
+      "time": 19.159,
+      "type": "spawn_target",
+      "kind": "gate_not",
+      "nx": 0.605,
+      "ny": 0.188,
+      "act": 1
+    },
+    {
+      "time": 21.365,
+      "type": "spawn_target",
+      "kind": "gate_xor",
+      "nx": 0.732,
+      "ny": 0.86,
+      "act": 1
+    },
+    {
+      "time": 23.582,
+      "type": "spawn_target",
+      "kind": "truth_cube",
+      "nx": 0.655,
+      "ny": 0.188,
+      "act": 1
+    },
+    {
+      "time": 25.23,
+      "type": "spawn_powerup",
+      "kind": "battery",
+      "nx": 0.63,
+      "ny": 0.573,
+      "act": 1
+    },
+    {
+      "time": 26.329,
+      "type": "spawn_target",
+      "kind": "truth_cube",
+      "nx": 0.652,
+      "ny": 0.604,
+      "act": 1
+    },
+    {
+      "time": 28.802,
+      "type": "spawn_target",
+      "kind": "punchcard",
+      "nx": 0.772,
+      "ny": 0.464,
+      "act": 1
+    },
+    {
+      "time": 31.274,
+      "type": "spawn_target",
+      "kind": "gate_not",
+      "nx": 0.554,
+      "ny": 0.281,
+      "act": 1
+    },
+    {
+      "time": 34.022,
+      "type": "spawn_target",
+      "kind": "gate_not",
+      "nx": 0.851,
+      "ny": 0.14,
+      "act": 1
+    },
+    {
+      "time": 37.323,
+      "type": "spawn_target",
+      "kind": "gate_xor",
+      "nx": 0.747,
+      "ny": 0.86,
+      "act": 1
+    },
+    {
+      "time": 39.242,
+      "type": "spawn_powerup",
+      "kind": "floppy_heal",
+      "nx": 0.71,
+      "ny": 0.156,
+      "act": 1
+    },
+    {
+      "time": 40.063,
+      "type": "spawn_target",
+      "kind": "gate_xor",
+      "nx": 0.545,
+      "ny": 0.458,
+      "act": 1
+    },
+    {
+      "time": 42.526,
+      "type": "spawn_target",
+      "kind": "gate_or",
+      "nx": 0.827,
+      "ny": 0.24,
+      "act": 1
+    },
+    {
+      "time": 44.853,
+      "type": "spawn_obstacle",
+      "kind": "laser_green",
+      "nx": 0.462,
+      "ny": 0.667,
+      "act": 2
+    },
+    {
+      "time": 44.99,
+      "type": "spawn_target",
+      "kind": "gate_xor",
+      "nx": 0.548,
+      "ny": 0.708,
+      "act": 2
+    },
+    {
+      "time": 47.727,
+      "type": "spawn_target",
+      "kind": "gate_and",
+      "nx": 0.64,
+      "ny": 0.14,
+      "act": 2
+    },
+    {
+      "time": 50.327,
+      "type": "spawn_target",
+      "kind": "gate_or",
+      "nx": 0.664,
+      "ny": 0.698,
+      "act": 2
+    },
+    {
+      "time": 50.464,
+      "type": "spawn_obstacle",
+      "kind": "bumper_xor",
+      "nx": 0.562,
+      "ny": 0.646,
+      "act": 2
+    },
+    {
+      "time": 50.464,
+      "type": "spawn_powerup",
+      "kind": "bug_malus",
+      "nx": 0.68,
+      "ny": 0.646,
+      "act": 2
+    },
+    {
+      "time": 52.791,
+      "type": "spawn_target",
+      "kind": "gate_xor",
+      "nx": 0.658,
+      "ny": 0.14,
+      "act": 2
+    },
+    {
+      "time": 55.939,
+      "type": "spawn_target",
+      "kind": "gate_not",
+      "nx": 0.789,
+      "ny": 0.86,
+      "act": 2
+    },
+    {
+      "time": 56.076,
+      "type": "spawn_obstacle",
+      "kind": "bumper_xor",
+      "nx": 0.647,
+      "ny": 0.86,
+      "act": 2
+    },
+    {
+      "time": 58.539,
+      "type": "spawn_target",
+      "kind": "decision_tree",
+      "nx": 0.67,
+      "ny": 0.198,
+      "act": 2
+    },
+    {
+      "time": 61.413,
+      "type": "spawn_target",
+      "kind": "gate_and",
+      "nx": 0.667,
+      "ny": 0.14,
+      "act": 2
+    },
+    {
+      "time": 61.687,
+      "type": "spawn_obstacle",
+      "kind": "laser_amber",
+      "nx": 0.617,
+      "ny": 0.14,
+      "act": 2
+    },
+    {
+      "time": 61.961,
+      "type": "spawn_powerup",
+      "kind": "battery",
+      "nx": 0.62,
+      "ny": 0.219,
+      "act": 2
+    },
+    {
+      "time": 63.87,
+      "type": "spawn_target",
+      "kind": "gate_or",
+      "nx": 0.661,
+      "ny": 0.677,
+      "act": 2
+    },
+    {
+      "time": 66.602,
+      "type": "spawn_target",
+      "kind": "gate_or",
+      "nx": 0.712,
+      "ny": 0.14,
+      "act": 2
+    },
+    {
+      "time": 67.422,
+      "type": "spawn_obstacle",
+      "kind": "laser_amber",
+      "nx": 0.617,
+      "ny": 0.406,
+      "act": 2
+    },
+    {
+      "time": 69.061,
+      "type": "spawn_target",
+      "kind": "truth_cube",
+      "nx": 0.67,
+      "ny": 0.552,
+      "act": 2
+    },
+    {
+      "time": 71.793,
+      "type": "spawn_target",
+      "kind": "truth_cube",
+      "nx": 0.64,
+      "ny": 0.86,
+      "act": 2
+    },
+    {
+      "time": 73.159,
+      "type": "spawn_obstacle",
+      "kind": "laser_green",
+      "nx": 0.435,
+      "ny": 0.396,
+      "act": 2
+    },
+    {
+      "time": 73.432,
+      "type": "spawn_powerup",
+      "kind": "chip_shield",
+      "nx": 0.56,
+      "ny": 0.208,
+      "act": 2
+    },
+    {
+      "time": 74.525,
+      "type": "spawn_target",
+      "kind": "gate_or",
+      "nx": 0.744,
+      "ny": 0.14,
+      "act": 2
+    },
+    {
+      "time": 76.984,
+      "type": "spawn_target",
+      "kind": "gate_or",
+      "nx": 0.551,
+      "ny": 0.833,
+      "act": 2
+    },
+    {
+      "time": 78.897,
+      "type": "spawn_obstacle",
+      "kind": "laser_green",
+      "nx": 0.656,
+      "ny": 0.354,
+      "act": 2
+    },
+    {
+      "time": 79.443,
+      "type": "spawn_target",
+      "kind": "gate_or",
+      "nx": 0.771,
+      "ny": 0.86,
+      "act": 2
+    },
+    {
+      "time": 81.902,
+      "type": "spawn_target",
+      "kind": "gate_not",
+      "nx": 0.51,
+      "ny": 0.14,
+      "act": 2
+    },
+    {
+      "time": 84.361,
+      "type": "spawn_target",
+      "kind": "gate_not",
+      "nx": 0.842,
+      "ny": 0.573,
+      "act": 2
+    },
+    {
+      "time": 84.635,
+      "type": "spawn_obstacle",
+      "kind": "teleporter",
+      "nx": 0.645,
+      "ny": 0.667,
+      "act": 2
+    },
+    {
+      "time": 84.635,
+      "type": "spawn_powerup",
+      "kind": "gold_card",
+      "nx": 0.68,
+      "ny": 0.667,
+      "act": 2
+    },
+    {
+      "time": 86.82,
+      "type": "spawn_target",
+      "kind": "gate_not",
+      "nx": 0.807,
+      "ny": 0.573,
+      "act": 2
+    },
+    {
+      "time": 89.416,
+      "type": "spawn_target",
+      "kind": "decision_tree",
+      "nx": 0.625,
+      "ny": 0.677,
+      "act": 2
+    },
+    {
+      "time": 89.826,
+      "type": "boss_volley",
+      "kind": "fireball_burst",
+      "ny": 0.74,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 92.012,
+      "type": "boss_volley",
+      "kind": "fireball_burst",
+      "ny": 0.146,
+      "intensity": 1,
+      "act": 3
+    },
+    {
+      "time": 93.918,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.854,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 95.828,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.146,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 97.874,
+      "type": "boss_volley",
+      "kind": "turret_beam",
+      "ny": 0.167,
+      "intensity": 1,
+      "act": 3
+    },
+    {
+      "time": 98.556,
+      "type": "spawn_powerup",
+      "kind": "chip_shield",
+      "nx": 0.54,
+      "ny": 0.302,
+      "act": 3
+    },
+    {
+      "time": 99.92,
+      "type": "boss_volley",
+      "kind": "arm_slam",
+      "ny": 0.531,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 101.83,
+      "type": "boss_volley",
+      "kind": "arm_slam",
+      "ny": 0.792,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 103.876,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.396,
+      "intensity": 1,
+      "act": 3
+    },
+    {
+      "time": 106.059,
+      "type": "boss_volley",
+      "kind": "turret_beam",
+      "ny": 0.458,
+      "intensity": 1,
+      "act": 3
+    },
+    {
+      "time": 108.105,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.615,
+      "intensity": 1,
+      "act": 3
+    },
+    {
+      "time": 110.151,
+      "type": "boss_volley",
+      "kind": "fireball_burst",
+      "ny": 0.406,
+      "intensity": 1,
+      "act": 3
+    },
+    {
+      "time": 111.652,
+      "type": "spawn_powerup",
+      "kind": "vacuum_tube",
+      "nx": 0.46,
+      "ny": 0.74,
+      "act": 3
+    },
+    {
+      "time": 112.061,
+      "type": "boss_volley",
+      "kind": "fireball_burst",
+      "ny": 0.344,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 114.653,
+      "type": "boss_volley",
+      "kind": "fireball_burst",
+      "ny": 0.667,
+      "intensity": 1,
+      "act": 3
+    },
+    {
+      "time": 116.563,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.792,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 122.565,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.604,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 124.475,
+      "type": "boss_volley",
+      "kind": "drone_deploy",
+      "ny": 0.823,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 124.747,
+      "type": "spawn_powerup",
+      "kind": "tape_magnet",
+      "nx": 0.62,
+      "ny": 0.844,
+      "act": 3
+    },
+    {
+      "time": 126.384,
+      "type": "boss_volley",
+      "kind": "drone_deploy",
+      "ny": 0.271,
+      "intensity": 1,
+      "act": 3
+    },
+    {
+      "time": 128.431,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.521,
+      "intensity": 1,
+      "act": 3
+    },
+    {
+      "time": 130.477,
+      "type": "boss_volley",
+      "kind": "arm_slam",
+      "ny": 0.469,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 132.387,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.448,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 134.296,
+      "type": "boss_volley",
+      "kind": "turret_beam",
+      "ny": 0.86,
+      "intensity": 1,
+      "act": 3
+    },
+    {
+      "time": 136.206,
+      "type": "boss_volley",
+      "kind": "drone_deploy",
+      "ny": 0.14,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 138.389,
+      "type": "boss_volley",
+      "kind": "drone_deploy",
+      "ny": 0.458,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 140.026,
+      "type": "spawn_powerup",
+      "kind": "gold_card",
+      "nx": 0.62,
+      "ny": 0.75,
+      "act": 3
+    },
+    {
+      "time": 140.571,
+      "type": "boss_volley",
+      "kind": "arm_slam",
+      "ny": 0.635,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 142.753,
+      "type": "boss_volley",
+      "kind": "arm_slam",
+      "ny": 0.156,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 144.935,
+      "type": "boss_volley",
+      "kind": "arm_slam",
+      "ny": 0.5,
+      "intensity": 2,
+      "act": 3
+    },
+    {
+      "time": 147.117,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.188,
+      "intensity": 1,
+      "act": 3
+    },
+    {
+      "time": 149.026,
+      "type": "boss_volley",
+      "kind": "drone_deploy",
+      "ny": 0.562,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 150.389,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.406,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 150.935,
+      "type": "spawn_powerup",
+      "kind": "quartz_slow",
+      "nx": 0.52,
+      "ny": 0.86,
+      "act": 4
+    },
+    {
+      "time": 151.753,
+      "type": "boss_volley",
+      "kind": "arm_slam",
+      "ny": 0.604,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 153.117,
+      "type": "boss_volley",
+      "kind": "fireball_burst",
+      "ny": 0.25,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 154.617,
+      "type": "boss_volley",
+      "kind": "arm_slam",
+      "ny": 0.375,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 156.117,
+      "type": "boss_volley",
+      "kind": "arm_slam",
+      "ny": 0.86,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 157.48,
+      "type": "boss_volley",
+      "kind": "drone_deploy",
+      "ny": 0.208,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 158.98,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.521,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 160.48,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.208,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 161.707,
+      "type": "boss_volley",
+      "kind": "fireball_burst",
+      "ny": 0.396,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 161.838,
+      "type": "spawn_powerup",
+      "kind": "battery",
+      "nx": 0.52,
+      "ny": 0.312,
+      "act": 4
+    },
+    {
+      "time": 162.945,
+      "type": "boss_volley",
+      "kind": "turret_beam",
+      "ny": 0.521,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 164.053,
+      "type": "boss_volley",
+      "kind": "fireball_burst",
+      "ny": 0.542,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 165.174,
+      "type": "boss_volley",
+      "kind": "drone_deploy",
+      "ny": 0.635,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 166.301,
+      "type": "boss_volley",
+      "kind": "arm_slam",
+      "ny": 0.271,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 167.443,
+      "type": "boss_volley",
+      "kind": "proj_volley",
+      "ny": 0.667,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 168.586,
+      "type": "boss_volley",
+      "kind": "turret_beam",
+      "ny": 0.417,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 169.736,
+      "type": "boss_volley",
+      "kind": "fireball_burst",
+      "ny": 0.667,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 170.963,
+      "type": "boss_volley",
+      "kind": "drone_deploy",
+      "ny": 0.823,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 172.138,
+      "type": "boss_volley",
+      "kind": "arm_slam",
+      "ny": 0.198,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 172.57,
+      "type": "spawn_powerup",
+      "kind": "decision_tree",
+      "nx": 0.52,
+      "ny": 0.49,
+      "act": 4
+    },
+    {
+      "time": 173.449,
+      "type": "boss_volley",
+      "kind": "arm_slam",
+      "ny": 0.86,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 174.815,
+      "type": "boss_volley",
+      "kind": "drone_deploy",
+      "ny": 0.375,
+      "intensity": 3,
+      "act": 4
+    },
+    {
+      "time": 175.943,
+      "type": "boss_volley",
+      "kind": "fireball_burst",
+      "ny": 0.323,
+      "intensity": 3,
+      "act": 4
+    }
+  ],
+  "notes": [
+    {
+      "time": 10.609,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 11.016,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 11.423,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 11.831,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 12.246,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 12.522,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 12.799,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 13.075,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 13.628,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 14.181,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 14.458,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 14.734,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 15.011,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 15.287,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 15.701,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 15.974,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 16.246,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 16.937,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 17.493,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 18.048,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 18.604,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 18.882,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 19.159,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 19.437,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 19.715,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 19.993,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 20.548,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 20.837,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 21.365,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 21.92,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 22.476,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 23.033,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 23.582,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 23.857,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 24.131,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 24.681,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 24.956,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 25.23,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 25.78,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 26.329,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 26.879,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 27.428,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 27.978,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 28.252,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 28.802,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 29.351,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 29.626,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 30.45,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 30.725,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 31.274,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 31.824,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 32.373,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 32.648,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 32.923,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 33.472,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 34.022,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 35.12,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 35.395,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 35.67,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 35.945,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 36.219,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 37.323,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 37.873,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 38.148,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 38.421,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 38.968,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 39.242,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 39.515,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 40.063,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 40.473,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 41.158,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 41.705,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 42.253,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 42.526,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 42.8,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 43.074,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 43.348,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 43.621,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 43.895,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 44.442,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 44.853,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 45.537,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 46.085,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 46.632,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 47.18,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "G",
+      "letter_idx": 0
+    },
+    {
+      "time": 47.727,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "O",
+      "letter_idx": 1
+    },
+    {
+      "time": 48.138,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "F",
+      "letter_idx": 2
+    },
+    {
+      "time": 48.548,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "A",
+      "letter_idx": 3
+    },
+    {
+      "time": 48.822,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "I",
+      "letter_idx": 4
+    },
+    {
+      "time": 49.096,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 49.369,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 49.917,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 50.327,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 51.012,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 51.285,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 51.559,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 52.107,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 52.38,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 52.654,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 53.065,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 53.338,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 53.749,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 53.92,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "G",
+      "letter_idx": 0
+    },
+    {
+      "time": 54.16,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "O",
+      "letter_idx": 1
+    },
+    {
+      "time": 54.4,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "F",
+      "letter_idx": 2
+    },
+    {
+      "time": 54.64,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "A",
+      "letter_idx": 3
+    },
+    {
+      "time": 54.88,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "I",
+      "letter_idx": 4
+    },
+    {
+      "time": 55.939,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 56.486,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 56.897,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 57.307,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 57.581,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 57.855,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 58.129,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 58.539,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 58.95,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 59.223,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 59.771,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 60.045,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 60.318,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 60.729,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 61.413,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 61.687,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 61.961,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 62.504,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 62.913,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 63.323,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 63.596,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 63.87,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 64.143,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 64.416,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 64.689,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 65.236,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 65.782,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 66.602,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 67.148,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 67.422,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 67.695,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 68.514,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 69.061,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 69.607,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 69.881,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 70.29,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 70.7,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 70.973,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 71.247,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 71.793,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 72.203,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 72.613,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 72.886,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 73.159,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 73.432,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 73.706,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 73.979,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 74.525,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 74.935,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 75.618,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 75.891,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 76.165,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 76.438,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 76.711,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 76.984,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 77.258,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 77.531,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 77.804,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 78.35,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 78.897,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 79.17,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 79.443,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 79.717,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 79.99,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 80.263,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 80.536,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 80.81,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 81.083,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 81.356,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 81.629,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 81.902,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 82.449,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 82.722,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 83.269,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "G",
+      "letter_idx": 0
+    },
+    {
+      "time": 83.816,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "O",
+      "letter_idx": 1
+    },
+    {
+      "time": 84.227,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "F",
+      "letter_idx": 2
+    },
+    {
+      "time": 84.637,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "A",
+      "letter_idx": 3
+    },
+    {
+      "time": 84.911,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "I",
+      "letter_idx": 4
+    },
+    {
+      "time": 85.181,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 86.001,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 86.547,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 86.82,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 87.094,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 87.367,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 87.64,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 87.913,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 88.187,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 88.596,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 89.143,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 89.416,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 89.826,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 90.0,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "G",
+      "letter_idx": 0
+    },
+    {
+      "time": 90.24,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "O",
+      "letter_idx": 1
+    },
+    {
+      "time": 90.48,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "F",
+      "letter_idx": 2
+    },
+    {
+      "time": 90.72,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "A",
+      "letter_idx": 3
+    },
+    {
+      "time": 90.96,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "I",
+      "letter_idx": 4
+    },
+    {
+      "time": 91.192,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 91.465,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 92.012,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 92.558,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 92.831,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 93.105,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 93.645,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 93.918,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 94.191,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 94.736,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 95.282,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 95.555,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 95.828,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 96.101,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 96.373,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 96.783,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 97.328,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 97.874,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 98.42,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 99.102,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 99.647,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 99.92,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 100.193,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 100.602,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 101.284,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 101.83,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 102.376,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 102.921,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 103.194,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 103.467,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 103.876,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 104.422,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 104.831,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 105.104,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 105.513,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 106.059,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 106.604,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 107.15,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 107.696,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 108.105,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 108.378,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 108.787,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 109.333,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 109.742,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 110.151,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 110.56,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 110.97,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 111.379,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 111.652,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 111.925,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 112.334,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 112.743,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 113.152,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 113.561,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 113.834,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 114.653,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 114.926,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 115.744,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 116.017,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 116.29,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 116.563,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 116.835,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 117.108,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 117.381,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 117.654,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 117.927,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 118.2,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 122.565,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 123.11,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 123.383,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 123.656,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 123.929,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 124.202,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 124.475,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 124.747,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 125.02,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 125.293,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 125.566,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 125.839,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 126.112,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 126.384,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 126.657,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 126.93,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 127.135,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 127.476,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 127.885,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 128.431,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 128.976,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 129.317,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 129.658,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 130.204,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 130.477,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 130.75,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 131.022,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 131.295,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 131.568,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 131.841,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 132.387,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 132.796,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 133.341,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 133.751,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 134.023,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 134.296,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 134.569,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 134.842,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 135.115,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 135.388,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": true,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 135.66,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "G",
+      "letter_idx": 0
+    },
+    {
+      "time": 136.207,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "O",
+      "letter_idx": 1
+    },
+    {
+      "time": 136.618,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "F",
+      "letter_idx": 2
+    },
+    {
+      "time": 137.028,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "A",
+      "letter_idx": 3
+    },
+    {
+      "time": 137.302,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "I",
+      "letter_idx": 4
+    },
+    {
+      "time": 137.57,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 138.389,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 138.934,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 139.207,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 139.48,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 139.753,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 140.026,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 140.571,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 141.117,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 141.662,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 141.935,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 142.207,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 142.38,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "G",
+      "letter_idx": 0
+    },
+    {
+      "time": 142.62,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "O",
+      "letter_idx": 1
+    },
+    {
+      "time": 142.86,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "F",
+      "letter_idx": 2
+    },
+    {
+      "time": 143.1,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "A",
+      "letter_idx": 3
+    },
+    {
+      "time": 143.34,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": true,
+      "letter": "I",
+      "letter_idx": 4
+    },
+    {
+      "time": 143.571,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 143.844,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 144.389,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 144.935,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 145.344,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 145.753,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 146.298,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 146.571,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 147.117,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 147.389,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 147.662,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 148.207,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 148.48,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 148.753,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 149.026,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 149.298,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 149.571,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 149.844,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 150.389,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 150.935,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 151.48,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 151.753,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 152.026,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 152.435,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 152.844,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 153.117,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 153.662,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 153.935,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 154.207,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 154.617,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 155.026,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 155.298,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 155.707,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 156.117,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 156.389,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 156.935,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 157.48,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 158.026,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 158.298,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 158.571,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 158.98,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 159.389,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 159.662,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 160.071,
+      "lane": 0,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 160.48,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 160.753,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 161.298,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 161.707,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 162.393,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 162.945,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 163.786,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 164.613,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 165.174,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 165.735,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 166.301,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 167.158,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 167.443,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 168.301,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 168.586,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 169.158,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 169.736,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 170.643,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 170.963,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 171.622,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 172.138,
+      "lane": 1,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 172.57,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 172.9,
+      "lane": 2,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 173.23,
+      "lane": 3,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 173.551,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 174.24,
+      "lane": 3,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 174.815,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 175.602,
+      "lane": 0,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 175.943,
+      "lane": 1,
+      "kind": "overclock",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    },
+    {
+      "time": 176.284,
+      "lane": 2,
+      "kind": "normal",
+      "kiai": false,
+      "letter": "",
+      "letter_idx": -1
+    }
+  ],
+  "lyrics": [
+    {
+      "t": 2.0,
+      "dur": 3.0,
+      "text": "[ PROTOCOL: GOFAI // 110 BPM ]",
+      "style": "normal"
+    },
+    {
+      "t": 20.5,
+      "dur": 2.6,
+      "text": "JUST RULES ON A TAPE",
+      "style": "normal"
+    },
+    {
+      "t": 29.0,
+      "dur": 2.8,
+      "text": "IF \u00b7 ELSE \u00b7 THEN \u00b7 EXCEPT",
+      "style": "normal"
+    },
+    {
+      "t": 36.7,
+      "dur": 1.6,
+      "text": "(IF, THEN, ELSE)",
+      "style": "normal"
+    },
+    {
+      "t": 38.2,
+      "dur": 2.0,
+      "text": "NO WEIGHTS \u00b7 NO GRADIENT \u00b7 NO GPU!",
+      "style": "chorus"
+    },
+    {
+      "t": 40.3,
+      "dur": 2.0,
+      "text": "ONLY CPU!",
+      "style": "chorus"
+    },
+    {
+      "t": 44.7,
+      "dur": 2.2,
+      "text": "RUN ON YOUR CASIO WATCH",
+      "style": "normal"
+    },
+    {
+      "t": 47.1,
+      "dur": 2.6,
+      "text": "G - O - F - A - I !",
+      "style": "chorus"
+    },
+    {
+      "t": 49.9,
+      "dur": 2.1,
+      "text": "GOOD OLD-FASHIONED A.I.",
+      "style": "normal"
+    },
+    {
+      "t": 52.1,
+      "dur": 1.7,
+      "text": "ZERO ERROR \u00b7 ZERO O-O-M!",
+      "style": "chorus"
+    },
+    {
+      "t": 53.8,
+      "dur": 1.4,
+      "text": "G - O - F - A - I !",
+      "style": "chorus"
+    },
+    {
+      "t": 55.2,
+      "dur": 2.0,
+      "text": "NO HIDDEN LOGIC",
+      "style": "normal"
+    },
+    {
+      "t": 64.0,
+      "dur": 2.8,
+      "text": "MINIMAX & A-STAR",
+      "style": "normal"
+    },
+    {
+      "t": 68.5,
+      "dur": 2.6,
+      "text": "PROLOG & LISP",
+      "style": "normal"
+    },
+    {
+      "t": 78.5,
+      "dur": 2.4,
+      "text": "(SYNTAX... VALID)",
+      "style": "normal"
+    },
+    {
+      "t": 83.2,
+      "dur": 2.5,
+      "text": "G - O - F - A - I !",
+      "style": "chorus"
+    },
+    {
+      "t": 88.0,
+      "dur": 2.1,
+      "text": "ZERO ERROR \u00b7 ZERO O-O-M!",
+      "style": "chorus"
+    },
+    {
+      "t": 90.2,
+      "dur": 1.7,
+      "text": "G - O - F - A - I !",
+      "style": "chorus"
+    },
+    {
+      "t": 92.0,
+      "dur": 2.8,
+      "text": "NO BLACK BOX \u00b7 JUST DEDUCTION!",
+      "style": "chorus"
+    },
+    {
+      "t": 104.0,
+      "dur": 3.2,
+      "text": "[ 8-BIT OVERCLOCK SOLO ]",
+      "style": "chorus"
+    },
+    {
+      "t": 129.0,
+      "dur": 2.6,
+      "text": "G - O - F - A - I !",
+      "style": "chorus"
+    },
+    {
+      "t": 134.2,
+      "dur": 2.3,
+      "text": "ZERO ERROR \u00b7 ZERO O-O-M!",
+      "style": "chorus"
+    },
+    {
+      "t": 136.8,
+      "dur": 2.0,
+      "text": "G - O - F - A - I !",
+      "style": "chorus"
+    },
+    {
+      "t": 141.5,
+      "dur": 3.0,
+      "text": "NO BLACK BOX \u00b7 JUST DEDUCTION!",
+      "style": "chorus"
+    },
+    {
+      "t": 150.0,
+      "dur": 3.5,
+      "text": "END OF THE LOOP.",
+      "style": "outro"
+    },
+    {
+      "t": 165.5,
+      "dur": 3.5,
+      "text": "END OF THE LOOP.",
+      "style": "outro"
+    },
+    {
+      "t": 170.5,
+      "dur": 4.5,
+      "text": "( GAME OVER )",
+      "style": "outro"
+    }
+  ]
+}

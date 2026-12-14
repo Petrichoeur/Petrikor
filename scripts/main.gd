@@ -7,6 +7,9 @@ const ForgeViewScript = preload("res://scripts/ui/forge_view.gd")
 var run: RunState = null
 var combat: CombatState = null
 var _last_enemy_data: Dictionary = {}
+## La clôture de l'acte I (Mara au refuge) ne joue qu'une fois par run,
+## juste avant la route des tours.
+var _act1_closing_shown := false
 var _shop_offers: Array = []
 var _settings: Dictionary = {}
 var _story: Dictionary = {}
@@ -20,13 +23,16 @@ func _ready() -> void:
 	if not card_errors.is_empty():
 		push_error("Cartes invalides: %s" % str(card_errors))
 	ContentDB.load_enemies("res://data/enemies.json")
+	ContentDB.load_decision_trees("res://data/decision_trees.json")
 	ContentDB.load_events("res://data/events.json")
 	_story = ContentDB.load_story("res://data/story.json")
 	_settings = SaveManager.load_settings()
 	var muted := bool(_settings.get("audio_muted", false))
 	Music.set_muted(muted)
 	Sfx.set_muted(muted)
-	if OS.get_cmdline_user_args().has("--test-moe") or OS.get_cmdline_user_args().has("--moe"):
+	if OS.get_cmdline_user_args().has("--test-gofai") or OS.get_cmdline_user_args().has("--gofai"):
+		_show_gofai_test()
+	elif OS.get_cmdline_user_args().has("--test-moe") or OS.get_cmdline_user_args().has("--moe"):
 		_show_moe_test()
 	elif get_tree().current_scene == self:
 		_show_launch_cinematic()
@@ -72,7 +78,7 @@ func _handle_back_request() -> void:
 		current.skip()
 	elif current is MenuView:
 		get_tree().quit()
-	elif current is ArchetypeView or current is MotoTransitionView or current is MoeRhythmView:
+	elif current is ArchetypeView or current is MotoTransitionView or current is MoeRhythmView or current is GofaiLethalBeat:
 		_show_menu()
 	elif current is CombatView:
 		if current.has_method("handle_back_request") and current.call("handle_back_request"):
@@ -155,7 +161,19 @@ func _show_menu() -> void:
 	view.rules_requested.connect(_show_tutorial)
 	view.moto_test_requested.connect(_show_moto_test)
 	view.moe_test_requested.connect(_show_moe_test)
+	view.gofai_test_requested.connect(_show_gofai_test)
 	view.quit_requested.connect(func(): get_tree().quit())
+	_set_screen(view)
+
+func _show_gofai_test() -> void:
+	Music.stop(0.0)
+	var scene := load("res://gofai/scenes/GofaiLethalBeat.tscn") as PackedScene
+	if scene == null:
+		push_error("Main: could not load res://gofai/scenes/GofaiLethalBeat.tscn")
+		return
+	var view := scene.instantiate()
+	if view.has_signal("back_requested"):
+		view.back_requested.connect(_show_menu)
 	_set_screen(view)
 
 func _show_moto_test() -> void:
@@ -211,6 +229,7 @@ func _start_run(family: String) -> void:
 	var seed_value := int(Time.get_unix_time_from_system()) ^ int(Time.get_ticks_msec())
 	run.start_run(family, seed_value)
 	SaveManager.save_run(run)
+	_act1_closing_shown = false
 	# Every new run gets the short combat tutorial, even after a previous run.
 	_settings["tutorial_v2_done"] = false
 	SaveManager.save_settings(_settings)
@@ -258,6 +277,18 @@ func _show_map() -> void:
 		return
 	if run.awaiting_final_choice:
 		_show_final_choice()
+		return
+	# Jalons invariants : quel que soit l'embranchement, ces beats
+	# s'affichent aux couches fixes de la remontée.
+	var beat: Dictionary = run.pending_milestone(_story)
+	if not beat.is_empty():
+		var floor_target := int(beat.get("floor", 0))
+		run.mark_milestone_shown(floor_target)
+		SaveManager.save_run(run)
+		var lines: Array = beat.get("lines", [])
+		var title := str(beat.get("title", ""))
+		Music.play("story", 1.2, -11.0)
+		_play_story(lines, func(): _show_map(), title)
 		return
 	Music.play("map", 1.4, -12.0)
 	var view := MapView.new()
@@ -358,10 +389,10 @@ func _start_combat(tier: String) -> void:
 	_maybe_tutorial(view)
 
 ## L'acte I est LE deckbuilder : la tension monte couche par couche sur toute
-## la carte. Les actes II-III (contenu dormant en attendant d'autres systèmes
-## de jeu) utilisent les données brutes.
-const ACT1_EARLY_POOL := ["drone_federation", "moderateur", "ver_donnees", "debranchee"]
-const ACT1_LATE_POOL := ["agent_autonome", "benchmarkeur"]
+## la carte (vingt couches). Les actes II-III (contenu dormant en attendant
+## d'autres systèmes de jeu) utilisent les données brutes.
+const ACT1_EARLY_POOL := ["drone_federation", "moderateur", "ver_donnees", "debranchee", "rongeuse", "collecteur"]
+const ACT1_LATE_POOL := ["agent_autonome", "benchmarkeur", "representant"]
 const ACT1_SOFT_HP := { 2: 12, 3: 20, 4: 25, 5: 34, 6: 39 }
 const ACT1_SOFT_DAMAGE := { 2: 0.75, 3: 0.85, 4: 0.95, 5: 1.0, 6: 1.05 }
 
@@ -383,17 +414,17 @@ func _act1_enemy(source: Dictionary, tier: String) -> Dictionary:
 		enemy_data["hp"] = int(ACT1_SOFT_HP[layer])
 		_scale_damage(enemy_data.get("actions", []), float(ACT1_SOFT_DAMAGE[layer]))
 		return enemy_data
-	# Couches 7-9 : le pool des quartiers, pleine puissance. Les exécuteurs
+	# Couches 7-10 : le pool des quartiers, pleine puissance. Les exécuteurs
 	# délégués n'apparaissent qu'ensuite.
-	if run.floor_index <= 9 and ACT1_LATE_POOL.has(enemy_id):
+	if run.floor_index <= 10 and ACT1_LATE_POOL.has(enemy_id):
 		var pick: String = ACT1_EARLY_POOL[run.rng.range_int(0, ACT1_EARLY_POOL.size() - 1)]
 		var early := ContentDB.enemy(pick)
 		if not early.is_empty():
 			return _act1_enemy(early, tier)
 		return enemy_data
-	# Couches 13-14 : la pression avant le boss. PV et dégâts +10 %, annoncés
-	# honnêtement dans les textes d'actions.
-	if run.floor_index >= 13:
+	# Couches 17-18 : la pression avant le boss. PV et dégâts +10 %,
+	# annoncés honnêtement dans les textes d'actions.
+	if run.floor_index >= 17:
 		enemy_data["hp"] = int(roundf(float(enemy_data["hp"]) * 1.10))
 		_scale_damage(enemy_data.get("actions", []), 1.10)
 	return enemy_data
@@ -541,6 +572,18 @@ func _show_act_transition(prev_act: int = 0) -> void:
 			return
 		Music.play("story", 1.2, -11.0)
 		_play_story(lines, func(): _show_map(), act_title)
+
+	# La clôture de l'acte I : Mara ouvre la porte du refuge et remet la
+	# liste des quarante et un, avant que la route des tours prenne le
+	# relais.
+	if prev_act == 1 and not _act1_closing_shown:
+		_act1_closing_shown = true
+		var closing: Dictionary = _story.get("acts", {}).get("1_closing", {})
+		var closing_lines: Array = closing.get("lines", [])
+		if not closing_lines.is_empty():
+			Music.play("story", 1.2, -11.0)
+			_play_story(closing_lines, func(): _show_act_transition(1), str(closing.get("title", "")))
+			return
 
 	# Strictly between Act I and Act II: playable rhythm motorcycle ride synced to "Chromes and Bones".
 	if (prev_act == 1 or prev_act == 0) and run.act == 2:

@@ -1,0 +1,2426 @@
+{
+  "player_hammer_std": {
+    "path": "res://gofai/sliced/planche_1/player_hammer_std.png",
+    "w": 371,
+    "h": 354,
+    "sheet": "planche_1",
+    "row": 0,
+    "col": 0
+  },
+  "player_hammer_wide": {
+    "path": "res://gofai/sliced/planche_1/player_hammer_wide.png",
+    "w": 442,
+    "h": 359,
+    "sheet": "planche_1",
+    "row": 0,
+    "col": 1
+  },
+  "player_hammer_compact": {
+    "path": "res://gofai/sliced/planche_1/player_hammer_compact.png",
+    "w": 303,
+    "h": 308,
+    "sheet": "planche_1",
+    "row": 0,
+    "col": 2
+  },
+  "player_hammer_defensive": {
+    "path": "res://gofai/sliced/planche_1/player_hammer_defensive.png",
+    "w": 186,
+    "h": 270,
+    "sheet": "planche_1",
+    "row": 0,
+    "col": 3
+  },
+  "player_swing_0": {
+    "path": "res://gofai/sliced/planche_1/player_swing_0.png",
+    "w": 344,
+    "h": 335,
+    "sheet": "planche_1",
+    "row": 1,
+    "col": 0
+  },
+  "player_swing_1": {
+    "path": "res://gofai/sliced/planche_1/player_swing_1.png",
+    "w": 369,
+    "h": 370,
+    "sheet": "planche_1",
+    "row": 1,
+    "col": 1
+  },
+  "player_swing_2": {
+    "path": "res://gofai/sliced/planche_1/player_swing_2.png",
+    "w": 416,
+    "h": 387,
+    "sheet": "planche_1",
+    "row": 1,
+    "col": 2
+  },
+  "player_swing_3": {
+    "path": "res://gofai/sliced/planche_1/player_swing_3.png",
+    "w": 429,
+    "h": 363,
+    "sheet": "planche_1",
+    "row": 1,
+    "col": 3
+  },
+  "player_dash_0": {
+    "path": "res://gofai/sliced/planche_1/player_dash_0.png",
+    "w": 411,
+    "h": 256,
+    "sheet": "planche_1",
+    "row": 2,
+    "col": 0
+  },
+  "player_dash_1": {
+    "path": "res://gofai/sliced/planche_1/player_dash_1.png",
+    "w": 452,
+    "h": 342,
+    "sheet": "planche_1",
+    "row": 2,
+    "col": 1
+  },
+  "player_overclock_0": {
+    "path": "res://gofai/sliced/planche_1/player_overclock_0.png",
+    "w": 385,
+    "h": 385,
+    "sheet": "planche_1",
+    "row": 2,
+    "col": 2
+  },
+  "player_overclock_1": {
+    "path": "res://gofai/sliced/planche_1/player_overclock_1.png",
+    "w": 360,
+    "h": 366,
+    "sheet": "planche_1",
+    "row": 2,
+    "col": 3
+  },
+  "player_shield": {
+    "path": "res://gofai/sliced/planche_1/player_shield.png",
+    "w": 402,
+    "h": 379,
+    "sheet": "planche_1",
+    "row": 3,
+    "col": 0
+  },
+  "player_parry": {
+    "path": "res://gofai/sliced/planche_1/player_parry.png",
+    "w": 443,
+    "h": 370,
+    "sheet": "planche_1",
+    "row": 3,
+    "col": 1
+  },
+  "player_miss": {
+    "path": "res://gofai/sliced/planche_1/player_miss.png",
+    "w": 443,
+    "h": 351,
+    "sheet": "planche_1",
+    "row": 3,
+    "col": 2
+  },
+  "player_idle": {
+    "path": "res://gofai/sliced/planche_1/player_idle.png",
+    "w": 376,
+    "h": 353,
+    "sheet": "planche_1",
+    "row": 3,
+    "col": 3
+  },
+  "ball_t1_0": {
+    "path": "res://gofai/sliced/planche_2/ball_t1_0.png",
+    "w": 422,
+    "h": 428,
+    "sheet": "planche_2",
+    "row": 0,
+    "col": 0
+  },
+  "ball_t1_1": {
+    "path": "res://gofai/sliced/planche_2/ball_t1_1.png",
+    "w": 433,
+    "h": 430,
+    "sheet": "planche_2",
+    "row": 0,
+    "col": 1
+  },
+  "ball_t1_2": {
+    "path": "res://gofai/sliced/planche_2/ball_t1_2.png",
+    "w": 433,
+    "h": 434,
+    "sheet": "planche_2",
+    "row": 0,
+    "col": 2
+  },
+  "ball_t1_3": {
+    "path": "res://gofai/sliced/planche_2/ball_t1_3.png",
+    "w": 436,
+    "h": 430,
+    "sheet": "planche_2",
+    "row": 0,
+    "col": 3
+  },
+  "ball_t2_0": {
+    "path": "res://gofai/sliced/planche_2/ball_t2_0.png",
+    "w": 386,
+    "h": 393,
+    "sheet": "planche_2",
+    "row": 1,
+    "col": 0
+  },
+  "ball_t2_1": {
+    "path": "res://gofai/sliced/planche_2/ball_t2_1.png",
+    "w": 434,
+    "h": 433,
+    "sheet": "planche_2",
+    "row": 1,
+    "col": 1
+  },
+  "ball_t2_2": {
+    "path": "res://gofai/sliced/planche_2/ball_t2_2.png",
+    "w": 489,
+    "h": 435,
+    "sheet": "planche_2",
+    "row": 1,
+    "col": 2
+  },
+  "ball_t2_3": {
+    "path": "res://gofai/sliced/planche_2/ball_t2_3.png",
+    "w": 494,
+    "h": 496,
+    "sheet": "planche_2",
+    "row": 1,
+    "col": 3
+  },
+  "ball_t3_0": {
+    "path": "res://gofai/sliced/planche_2/ball_t3_0.png",
+    "w": 431,
+    "h": 434,
+    "sheet": "planche_2",
+    "row": 2,
+    "col": 0
+  },
+  "ball_t3_1": {
+    "path": "res://gofai/sliced/planche_2/ball_t3_1.png",
+    "w": 438,
+    "h": 441,
+    "sheet": "planche_2",
+    "row": 2,
+    "col": 1
+  },
+  "ball_t3_2": {
+    "path": "res://gofai/sliced/planche_2/ball_t3_2.png",
+    "w": 473,
+    "h": 486,
+    "sheet": "planche_2",
+    "row": 2,
+    "col": 2
+  },
+  "ball_t3_3": {
+    "path": "res://gofai/sliced/planche_2/ball_t3_3.png",
+    "w": 510,
+    "h": 517,
+    "sheet": "planche_2",
+    "row": 2,
+    "col": 3
+  },
+  "ball_t4_0": {
+    "path": "res://gofai/sliced/planche_2/ball_t4_0.png",
+    "w": 461,
+    "h": 405,
+    "sheet": "planche_2",
+    "row": 3,
+    "col": 0
+  },
+  "ball_t4_1": {
+    "path": "res://gofai/sliced/planche_2/ball_t4_1.png",
+    "w": 520,
+    "h": 406,
+    "sheet": "planche_2",
+    "row": 3,
+    "col": 1
+  },
+  "ball_t4_2": {
+    "path": "res://gofai/sliced/planche_2/ball_t4_2.png",
+    "w": 520,
+    "h": 423,
+    "sheet": "planche_2",
+    "row": 3,
+    "col": 2
+  },
+  "ball_t4_3": {
+    "path": "res://gofai/sliced/planche_2/ball_t4_3.png",
+    "w": 495,
+    "h": 467,
+    "sheet": "planche_2",
+    "row": 3,
+    "col": 3
+  },
+  "target_gate_and": {
+    "path": "res://gofai/sliced/planche_4/target_gate_and.png",
+    "w": 376,
+    "h": 377,
+    "sheet": "planche_4",
+    "row": 0,
+    "col": 0
+  },
+  "target_gate_or": {
+    "path": "res://gofai/sliced/planche_4/target_gate_or.png",
+    "w": 376,
+    "h": 377,
+    "sheet": "planche_4",
+    "row": 0,
+    "col": 1
+  },
+  "target_gate_xor": {
+    "path": "res://gofai/sliced/planche_4/target_gate_xor.png",
+    "w": 377,
+    "h": 377,
+    "sheet": "planche_4",
+    "row": 0,
+    "col": 2
+  },
+  "target_gate_not": {
+    "path": "res://gofai/sliced/planche_4/target_gate_not.png",
+    "w": 377,
+    "h": 377,
+    "sheet": "planche_4",
+    "row": 0,
+    "col": 3
+  },
+  "target_card_0": {
+    "path": "res://gofai/sliced/planche_4/target_card_0.png",
+    "w": 382,
+    "h": 268,
+    "sheet": "planche_4",
+    "row": 1,
+    "col": 0
+  },
+  "target_card_1": {
+    "path": "res://gofai/sliced/planche_4/target_card_1.png",
+    "w": 383,
+    "h": 375,
+    "sheet": "planche_4",
+    "row": 1,
+    "col": 1
+  },
+  "target_card_2": {
+    "path": "res://gofai/sliced/planche_4/target_card_2.png",
+    "w": 410,
+    "h": 355,
+    "sheet": "planche_4",
+    "row": 1,
+    "col": 2
+  },
+  "target_card_3": {
+    "path": "res://gofai/sliced/planche_4/target_card_3.png",
+    "w": 432,
+    "h": 414,
+    "sheet": "planche_4",
+    "row": 1,
+    "col": 3
+  },
+  "target_tree_0": {
+    "path": "res://gofai/sliced/planche_4/target_tree_0.png",
+    "w": 426,
+    "h": 428,
+    "sheet": "planche_4",
+    "row": 2,
+    "col": 0
+  },
+  "target_tree_1": {
+    "path": "res://gofai/sliced/planche_4/target_tree_1.png",
+    "w": 423,
+    "h": 427,
+    "sheet": "planche_4",
+    "row": 2,
+    "col": 1
+  },
+  "target_tree_2": {
+    "path": "res://gofai/sliced/planche_4/target_tree_2.png",
+    "w": 422,
+    "h": 423,
+    "sheet": "planche_4",
+    "row": 2,
+    "col": 2
+  },
+  "target_tree_3": {
+    "path": "res://gofai/sliced/planche_4/target_tree_3.png",
+    "w": 421,
+    "h": 420,
+    "sheet": "planche_4",
+    "row": 2,
+    "col": 3
+  },
+  "target_cube_0": {
+    "path": "res://gofai/sliced/planche_4/target_cube_0.png",
+    "w": 387,
+    "h": 382,
+    "sheet": "planche_4",
+    "row": 3,
+    "col": 0
+  },
+  "target_cube_1": {
+    "path": "res://gofai/sliced/planche_4/target_cube_1.png",
+    "w": 391,
+    "h": 405,
+    "sheet": "planche_4",
+    "row": 3,
+    "col": 1
+  },
+  "target_cube_2": {
+    "path": "res://gofai/sliced/planche_4/target_cube_2.png",
+    "w": 438,
+    "h": 451,
+    "sheet": "planche_4",
+    "row": 3,
+    "col": 2
+  },
+  "target_bumper_tape": {
+    "path": "res://gofai/sliced/planche_4/target_bumper_tape.png",
+    "w": 385,
+    "h": 373,
+    "sheet": "planche_4",
+    "row": 3,
+    "col": 3
+  },
+  "vfx_hit_green": {
+    "path": "res://gofai/sliced/planche_6/vfx_hit_green.png",
+    "w": 401,
+    "h": 413,
+    "sheet": "planche_6",
+    "row": 0,
+    "col": 0
+  },
+  "vfx_hit_amber": {
+    "path": "res://gofai/sliced/planche_6/vfx_hit_amber.png",
+    "w": 415,
+    "h": 412,
+    "sheet": "planche_6",
+    "row": 0,
+    "col": 1
+  },
+  "vfx_hit_red": {
+    "path": "res://gofai/sliced/planche_6/vfx_hit_red.png",
+    "w": 402,
+    "h": 401,
+    "sheet": "planche_6",
+    "row": 0,
+    "col": 2
+  },
+  "vfx_hit_crit": {
+    "path": "res://gofai/sliced/planche_6/vfx_hit_crit.png",
+    "w": 411,
+    "h": 412,
+    "sheet": "planche_6",
+    "row": 0,
+    "col": 3
+  },
+  "vfx_wave_0": {
+    "path": "res://gofai/sliced/planche_6/vfx_wave_0.png",
+    "w": 259,
+    "h": 262,
+    "sheet": "planche_6",
+    "row": 1,
+    "col": 0
+  },
+  "vfx_wave_1": {
+    "path": "res://gofai/sliced/planche_6/vfx_wave_1.png",
+    "w": 360,
+    "h": 359,
+    "sheet": "planche_6",
+    "row": 1,
+    "col": 1
+  },
+  "vfx_wave_2": {
+    "path": "res://gofai/sliced/planche_6/vfx_wave_2.png",
+    "w": 479,
+    "h": 477,
+    "sheet": "planche_6",
+    "row": 1,
+    "col": 2
+  },
+  "vfx_wave_3": {
+    "path": "res://gofai/sliced/planche_6/vfx_wave_3.png",
+    "w": 502,
+    "h": 503,
+    "sheet": "planche_6",
+    "row": 1,
+    "col": 3
+  },
+  "vfx_arc_0": {
+    "path": "res://gofai/sliced/planche_6/vfx_arc_0.png",
+    "w": 427,
+    "h": 426,
+    "sheet": "planche_6",
+    "row": 2,
+    "col": 0
+  },
+  "vfx_arc_1": {
+    "path": "res://gofai/sliced/planche_6/vfx_arc_1.png",
+    "w": 481,
+    "h": 284,
+    "sheet": "planche_6",
+    "row": 2,
+    "col": 1
+  },
+  "vfx_arc_2": {
+    "path": "res://gofai/sliced/planche_6/vfx_arc_2.png",
+    "w": 481,
+    "h": 388,
+    "sheet": "planche_6",
+    "row": 2,
+    "col": 2
+  },
+  "vfx_arc_3": {
+    "path": "res://gofai/sliced/planche_6/vfx_arc_3.png",
+    "w": 443,
+    "h": 442,
+    "sheet": "planche_6",
+    "row": 2,
+    "col": 3
+  },
+  "vfx_debris": {
+    "path": "res://gofai/sliced/planche_3/vfx_debris.png",
+    "w": 195,
+    "h": 188,
+    "sheet": "planche_3",
+    "row": 7,
+    "col": 5,
+    "bbox": [
+      1309,
+      1825,
+      1504,
+      2013
+    ]
+  },
+  "vfx_card_shards": {
+    "path": "res://gofai/sliced/planche_6/vfx_card_shards.png",
+    "w": 402,
+    "h": 386,
+    "sheet": "planche_6",
+    "row": 3,
+    "col": 1
+  },
+  "vfx_parry_stars": {
+    "path": "res://gofai/sliced/planche_6/vfx_parry_stars.png",
+    "w": 416,
+    "h": 420,
+    "sheet": "planche_6",
+    "row": 3,
+    "col": 2
+  },
+  "vfx_glitch_wave": {
+    "path": "res://gofai/sliced/planche_6/vfx_glitch_wave.png",
+    "w": 417,
+    "h": 418,
+    "sheet": "planche_6",
+    "row": 3,
+    "col": 3
+  },
+  "pup_gold_card": {
+    "path": "res://gofai/sliced/planche_7/pup_gold_card.png",
+    "w": 441,
+    "h": 449,
+    "sheet": "planche_7",
+    "row": 0,
+    "col": 0
+  },
+  "pup_vacuum_tube": {
+    "path": "res://gofai/sliced/planche_7/pup_vacuum_tube.png",
+    "w": 268,
+    "h": 416,
+    "sheet": "planche_7",
+    "row": 0,
+    "col": 1
+  },
+  "pup_chip_shield": {
+    "path": "res://gofai/sliced/planche_7/pup_chip_shield.png",
+    "w": 346,
+    "h": 401,
+    "sheet": "planche_7",
+    "row": 0,
+    "col": 2
+  },
+  "pup_decision_tree": {
+    "path": "res://gofai/sliced/planche_7/pup_decision_tree.png",
+    "w": 421,
+    "h": 441,
+    "sheet": "planche_7",
+    "row": 0,
+    "col": 3
+  },
+  "pup_tape_magnet": {
+    "path": "res://gofai/sliced/planche_7/pup_tape_magnet.png",
+    "w": 419,
+    "h": 309,
+    "sheet": "planche_7",
+    "row": 1,
+    "col": 0
+  },
+  "pup_quartz_slow": {
+    "path": "res://gofai/sliced/planche_7/pup_quartz_slow.png",
+    "w": 431,
+    "h": 397,
+    "sheet": "planche_7",
+    "row": 1,
+    "col": 1
+  },
+  "pup_floppy_heal": {
+    "path": "res://gofai/sliced/planche_7/pup_floppy_heal.png",
+    "w": 384,
+    "h": 382,
+    "sheet": "planche_7",
+    "row": 1,
+    "col": 2
+  },
+  "pup_logic_key": {
+    "path": "res://gofai/sliced/planche_7/pup_logic_key.png",
+    "w": 368,
+    "h": 382,
+    "sheet": "planche_7",
+    "row": 1,
+    "col": 3
+  },
+  "pup_battery": {
+    "path": "res://gofai/sliced/planche_7/pup_battery.png",
+    "w": 236,
+    "h": 403,
+    "sheet": "planche_7",
+    "row": 2,
+    "col": 0
+  },
+  "pup_bug_malus": {
+    "path": "res://gofai/sliced/planche_7/pup_bug_malus.png",
+    "w": 400,
+    "h": 402,
+    "sheet": "planche_7",
+    "row": 2,
+    "col": 1
+  },
+  "pup_lambda_gear": {
+    "path": "res://gofai/sliced/planche_7/pup_lambda_gear.png",
+    "w": 386,
+    "h": 386,
+    "sheet": "planche_7",
+    "row": 2,
+    "col": 2
+  },
+  "pup_card_stack": {
+    "path": "res://gofai/sliced/planche_7/pup_card_stack.png",
+    "w": 416,
+    "h": 381,
+    "sheet": "planche_7",
+    "row": 2,
+    "col": 3
+  },
+  "pup_ifthen_chip": {
+    "path": "res://gofai/sliced/planche_7/pup_ifthen_chip.png",
+    "w": 384,
+    "h": 343,
+    "sheet": "planche_7",
+    "row": 3,
+    "col": 0
+  },
+  "pup_nixie_tube": {
+    "path": "res://gofai/sliced/planche_7/pup_nixie_tube.png",
+    "w": 278,
+    "h": 425,
+    "sheet": "planche_7",
+    "row": 3,
+    "col": 1
+  },
+  "pup_dip_chip": {
+    "path": "res://gofai/sliced/planche_7/pup_dip_chip.png",
+    "w": 414,
+    "h": 347,
+    "sheet": "planche_7",
+    "row": 3,
+    "col": 2
+  },
+  "pup_mini_crt": {
+    "path": "res://gofai/sliced/planche_7/pup_mini_crt.png",
+    "w": 374,
+    "h": 367,
+    "sheet": "planche_7",
+    "row": 3,
+    "col": 3
+  },
+  "boss_crt_calm": {
+    "path": "res://gofai/sliced/planche_3/boss_crt_calm.png",
+    "w": 456,
+    "h": 446,
+    "sheet": "planche_3",
+    "row": 0,
+    "col": 0,
+    "bbox": [
+      28,
+      32,
+      484,
+      478
+    ]
+  },
+  "boss_crt_calc": {
+    "path": "res://gofai/sliced/planche_3/boss_crt_calc.png",
+    "w": 456,
+    "h": 446,
+    "sheet": "planche_3",
+    "row": 0,
+    "col": 1,
+    "bbox": [
+      540,
+      32,
+      996,
+      478
+    ]
+  },
+  "boss_crt_angry": {
+    "path": "res://gofai/sliced/planche_3/boss_crt_angry.png",
+    "w": 457,
+    "h": 446,
+    "sheet": "planche_3",
+    "row": 0,
+    "col": 2,
+    "bbox": [
+      1051,
+      32,
+      1508,
+      478
+    ]
+  },
+  "boss_crt_destroyed": {
+    "path": "res://gofai/sliced/planche_3/boss_crt_destroyed.png",
+    "w": 471,
+    "h": 451,
+    "sheet": "planche_3",
+    "row": 0,
+    "col": 3,
+    "bbox": [
+      1556,
+      36,
+      2027,
+      487
+    ]
+  },
+  "boss_arm_left": {
+    "path": "res://gofai/sliced/planche_3/boss_arm_left.png",
+    "w": 134,
+    "h": 215,
+    "sheet": "planche_3",
+    "row": 1,
+    "col": 0,
+    "bbox": [
+      18,
+      539,
+      152,
+      754
+    ]
+  },
+  "boss_arm_right": {
+    "path": "res://gofai/sliced/planche_3/boss_arm_right.png",
+    "w": 133,
+    "h": 215,
+    "sheet": "planche_3",
+    "row": 1,
+    "col": 1,
+    "bbox": [
+      190,
+      539,
+      323,
+      754
+    ]
+  },
+  "boss_arm_guard": {
+    "path": "res://gofai/sliced/planche_3/boss_arm_guard.png",
+    "w": 300,
+    "h": 212,
+    "sheet": "planche_3",
+    "row": 1,
+    "col": 2,
+    "bbox": [
+      362,
+      538,
+      662,
+      750
+    ]
+  },
+  "boss_arm_parry": {
+    "path": "res://gofai/sliced/planche_3/boss_arm_parry.png",
+    "w": 255,
+    "h": 216,
+    "sheet": "planche_3",
+    "row": 1,
+    "col": 3,
+    "bbox": [
+      727,
+      539,
+      982,
+      755
+    ]
+  },
+  "boss_arm_shock": {
+    "path": "res://gofai/sliced/planche_3/boss_arm_shock.png",
+    "w": 310,
+    "h": 234,
+    "sheet": "planche_3",
+    "row": 1,
+    "col": 4,
+    "bbox": [
+      1055,
+      539,
+      1365,
+      773
+    ]
+  },
+  "boss_arm_dmg1": {
+    "path": "res://gofai/sliced/planche_3/boss_arm_dmg1.png",
+    "w": 300,
+    "h": 206,
+    "sheet": "planche_3",
+    "row": 1,
+    "col": 5,
+    "bbox": [
+      1386,
+      546,
+      1686,
+      752
+    ]
+  },
+  "boss_arm_dmg2": {
+    "path": "res://gofai/sliced/planche_3/boss_arm_dmg2.png",
+    "w": 297,
+    "h": 199,
+    "sheet": "planche_3",
+    "row": 1,
+    "col": 6,
+    "bbox": [
+      1730,
+      559,
+      2027,
+      758
+    ]
+  },
+  "drone_idle": {
+    "path": "res://gofai/sliced/planche_3/drone_idle.png",
+    "w": 204,
+    "h": 187,
+    "sheet": "planche_3",
+    "row": 2,
+    "col": 0,
+    "bbox": [
+      26,
+      811,
+      230,
+      998
+    ]
+  },
+  "drone_spin1": {
+    "path": "res://gofai/sliced/planche_3/drone_spin1.png",
+    "w": 210,
+    "h": 217,
+    "sheet": "planche_3",
+    "row": 2,
+    "col": 1,
+    "bbox": [
+      279,
+      795,
+      489,
+      1012
+    ]
+  },
+  "drone_spin2": {
+    "path": "res://gofai/sliced/planche_3/drone_spin2.png",
+    "w": 212,
+    "h": 189,
+    "sheet": "planche_3",
+    "row": 2,
+    "col": 2,
+    "bbox": [
+      534,
+      809,
+      746,
+      998
+    ]
+  },
+  "drone_spin3": {
+    "path": "res://gofai/sliced/planche_3/drone_spin3.png",
+    "w": 208,
+    "h": 197,
+    "sheet": "planche_3",
+    "row": 2,
+    "col": 3,
+    "bbox": [
+      792,
+      805,
+      1000,
+      1002
+    ]
+  },
+  "drone_shield": {
+    "path": "res://gofai/sliced/planche_3/drone_shield.png",
+    "w": 206,
+    "h": 207,
+    "sheet": "planche_3",
+    "row": 2,
+    "col": 4,
+    "bbox": [
+      1049,
+      799,
+      1255,
+      1006
+    ]
+  },
+  "drone_fire": {
+    "path": "res://gofai/sliced/planche_3/drone_fire.png",
+    "w": 235,
+    "h": 187,
+    "sheet": "planche_3",
+    "row": 2,
+    "col": 5,
+    "bbox": [
+      1306,
+      811,
+      1541,
+      998
+    ]
+  },
+  "drone_hit": {
+    "path": "res://gofai/sliced/planche_3/drone_hit.png",
+    "w": 236,
+    "h": 187,
+    "sheet": "planche_3",
+    "row": 2,
+    "col": 6,
+    "bbox": [
+      1562,
+      811,
+      1798,
+      998
+    ]
+  },
+  "drone_explode": {
+    "path": "res://gofai/sliced/planche_3/drone_explode.png",
+    "w": 201,
+    "h": 190,
+    "sheet": "planche_3",
+    "row": 2,
+    "col": 7,
+    "bbox": [
+      1819,
+      808,
+      2020,
+      998
+    ]
+  },
+  "turret_idle": {
+    "path": "res://gofai/sliced/planche_3/turret_idle.png",
+    "w": 152,
+    "h": 199,
+    "sheet": "planche_3",
+    "row": 3,
+    "col": 0,
+    "bbox": [
+      52,
+      1038,
+      204,
+      1237
+    ]
+  },
+  "turret_active": {
+    "path": "res://gofai/sliced/planche_3/turret_active.png",
+    "w": 152,
+    "h": 201,
+    "sheet": "planche_3",
+    "row": 3,
+    "col": 1,
+    "bbox": [
+      308,
+      1036,
+      460,
+      1237
+    ]
+  },
+  "turret_overload": {
+    "path": "res://gofai/sliced/planche_3/turret_overload.png",
+    "w": 191,
+    "h": 202,
+    "sheet": "planche_3",
+    "row": 3,
+    "col": 2,
+    "bbox": [
+      545,
+      1035,
+      736,
+      1237
+    ]
+  },
+  "turret_beam_pair": {
+    "path": "res://gofai/sliced/planche_3/turret_beam_pair.png",
+    "w": 470,
+    "h": 169,
+    "sheet": "planche_3",
+    "row": 3,
+    "col": 3,
+    "bbox": [
+      789,
+      1061,
+      1259,
+      1230
+    ]
+  },
+  "turret_cracked": {
+    "path": "res://gofai/sliced/planche_3/turret_cracked.png",
+    "w": 152,
+    "h": 197,
+    "sheet": "planche_3",
+    "row": 3,
+    "col": 4,
+    "bbox": [
+      1332,
+      1040,
+      1484,
+      1237
+    ]
+  },
+  "turret_broken": {
+    "path": "res://gofai/sliced/planche_3/turret_broken.png",
+    "w": 152,
+    "h": 204,
+    "sheet": "planche_3",
+    "row": 3,
+    "col": 5,
+    "bbox": [
+      1588,
+      1033,
+      1740,
+      1237
+    ]
+  },
+  "turret_rubble": {
+    "path": "res://gofai/sliced/planche_3/turret_rubble.png",
+    "w": 203,
+    "h": 223,
+    "sheet": "planche_3",
+    "row": 3,
+    "col": 6,
+    "bbox": [
+      1813,
+      1023,
+      2016,
+      1246
+    ]
+  },
+  "proj_green": {
+    "path": "res://gofai/sliced/planche_3/proj_green.png",
+    "w": 135,
+    "h": 135,
+    "sheet": "planche_3",
+    "row": 4,
+    "col": 0,
+    "bbox": [
+      61,
+      1270,
+      196,
+      1405
+    ]
+  },
+  "proj_amber": {
+    "path": "res://gofai/sliced/planche_3/proj_amber.png",
+    "w": 137,
+    "h": 137,
+    "sheet": "planche_3",
+    "row": 4,
+    "col": 1,
+    "bbox": [
+      316,
+      1269,
+      453,
+      1406
+    ]
+  },
+  "proj_fireball": {
+    "path": "res://gofai/sliced/planche_3/proj_fireball.png",
+    "w": 252,
+    "h": 155,
+    "sheet": "planche_3",
+    "row": 4,
+    "col": 2,
+    "bbox": [
+      515,
+      1260,
+      767,
+      1415
+    ]
+  },
+  "proj_ember": {
+    "path": "res://gofai/sliced/planche_3/proj_ember.png",
+    "w": 203,
+    "h": 97,
+    "sheet": "planche_3",
+    "row": 4,
+    "col": 3,
+    "bbox": [
+      803,
+      1288,
+      1006,
+      1385
+    ]
+  },
+  "proj_spark_sm": {
+    "path": "res://gofai/sliced/planche_3/proj_spark_sm.png",
+    "w": 102,
+    "h": 105,
+    "sheet": "planche_3",
+    "row": 4,
+    "col": 4,
+    "bbox": [
+      1102,
+      1284,
+      1204,
+      1389
+    ]
+  },
+  "proj_spark_lg": {
+    "path": "res://gofai/sliced/planche_3/proj_spark_lg.png",
+    "w": 148,
+    "h": 151,
+    "sheet": "planche_3",
+    "row": 4,
+    "col": 5,
+    "bbox": [
+      1335,
+      1262,
+      1483,
+      1413
+    ]
+  },
+  "proj_ring_green": {
+    "path": "res://gofai/sliced/planche_3/proj_ring_green.png",
+    "w": 161,
+    "h": 118,
+    "sheet": "planche_3",
+    "row": 4,
+    "col": 6,
+    "bbox": [
+      1584,
+      1279,
+      1745,
+      1397
+    ]
+  },
+  "proj_ring_amber": {
+    "path": "res://gofai/sliced/planche_3/proj_ring_amber.png",
+    "w": 199,
+    "h": 140,
+    "sheet": "planche_3",
+    "row": 4,
+    "col": 7,
+    "bbox": [
+      1821,
+      1267,
+      2020,
+      1407
+    ]
+  },
+  "enemy_paddle_and": {
+    "path": "res://gofai/sliced/planche_3/enemy_paddle_and.png",
+    "w": 281,
+    "h": 103,
+    "sheet": "planche_3",
+    "row": 5,
+    "col": 0,
+    "bbox": [
+      32,
+      1457,
+      313,
+      1560
+    ]
+  },
+  "enemy_paddle_or": {
+    "path": "res://gofai/sliced/planche_3/enemy_paddle_or.png",
+    "w": 282,
+    "h": 103,
+    "sheet": "planche_3",
+    "row": 5,
+    "col": 1,
+    "bbox": [
+      372,
+      1457,
+      654,
+      1560
+    ]
+  },
+  "enemy_paddle_mag": {
+    "path": "res://gofai/sliced/planche_3/enemy_paddle_mag.png",
+    "w": 281,
+    "h": 103,
+    "sheet": "planche_3",
+    "row": 5,
+    "col": 2,
+    "bbox": [
+      713,
+      1457,
+      994,
+      1560
+    ]
+  },
+  "enemy_paddle_fire": {
+    "path": "res://gofai/sliced/planche_3/enemy_paddle_fire.png",
+    "w": 309,
+    "h": 158,
+    "sheet": "planche_3",
+    "row": 5,
+    "col": 3,
+    "bbox": [
+      1054,
+      1428,
+      1363,
+      1586
+    ]
+  },
+  "enemy_paddle_shield": {
+    "path": "res://gofai/sliced/planche_3/enemy_paddle_shield.png",
+    "w": 288,
+    "h": 160,
+    "sheet": "planche_3",
+    "row": 5,
+    "col": 4,
+    "bbox": [
+      1390,
+      1427,
+      1678,
+      1587
+    ]
+  },
+  "enemy_paddle_tilt": {
+    "path": "res://gofai/sliced/planche_3/enemy_paddle_tilt.png",
+    "w": 288,
+    "h": 148,
+    "sheet": "planche_3",
+    "row": 5,
+    "col": 5,
+    "bbox": [
+      1729,
+      1431,
+      2017,
+      1579
+    ]
+  },
+  "mod_ifthen": {
+    "path": "res://gofai/sliced/planche_3/mod_ifthen.png",
+    "w": 189,
+    "h": 109,
+    "sheet": "planche_3",
+    "row": 6,
+    "col": 0,
+    "bbox": [
+      34,
+      1647,
+      223,
+      1756
+    ]
+  },
+  "mod_tree": {
+    "path": "res://gofai/sliced/planche_3/mod_tree.png",
+    "w": 180,
+    "h": 169,
+    "sheet": "planche_3",
+    "row": 6,
+    "col": 1,
+    "bbox": [
+      294,
+      1606,
+      474,
+      1775
+    ]
+  },
+  "mod_circuit": {
+    "path": "res://gofai/sliced/planche_3/mod_circuit.png",
+    "w": 182,
+    "h": 142,
+    "sheet": "planche_3",
+    "row": 6,
+    "col": 2,
+    "bbox": [
+      549,
+      1622,
+      731,
+      1764
+    ]
+  },
+  "mod_beacon_green": {
+    "path": "res://gofai/sliced/planche_3/mod_beacon_green.png",
+    "w": 163,
+    "h": 157,
+    "sheet": "planche_3",
+    "row": 6,
+    "col": 3,
+    "bbox": [
+      814,
+      1604,
+      977,
+      1761
+    ]
+  },
+  "mod_beacon_amber": {
+    "path": "res://gofai/sliced/planche_3/mod_beacon_amber.png",
+    "w": 136,
+    "h": 144,
+    "sheet": "planche_3",
+    "row": 6,
+    "col": 4,
+    "bbox": [
+      1084,
+      1617,
+      1220,
+      1761
+    ]
+  },
+  "mod_tape": {
+    "path": "res://gofai/sliced/planche_3/mod_tape.png",
+    "w": 203,
+    "h": 104,
+    "sheet": "planche_3",
+    "row": 6,
+    "col": 5,
+    "bbox": [
+      1307,
+      1640,
+      1510,
+      1744
+    ]
+  },
+  "mod_cap_green": {
+    "path": "res://gofai/sliced/planche_3/mod_cap_green.png",
+    "w": 188,
+    "h": 103,
+    "sheet": "planche_3",
+    "row": 6,
+    "col": 6,
+    "bbox": [
+      1570,
+      1640,
+      1758,
+      1743
+    ]
+  },
+  "mod_cap_amber": {
+    "path": "res://gofai/sliced/planche_3/mod_cap_amber.png",
+    "w": 188,
+    "h": 103,
+    "sheet": "planche_3",
+    "row": 6,
+    "col": 7,
+    "bbox": [
+      1826,
+      1640,
+      2014,
+      1743
+    ]
+  },
+  "vfx_bolt_line": {
+    "path": "res://gofai/sliced/planche_3/vfx_bolt_line.png",
+    "w": 261,
+    "h": 129,
+    "sheet": "planche_3",
+    "row": 7,
+    "col": 0,
+    "bbox": [
+      0,
+      1855,
+      261,
+      1984
+    ]
+  },
+  "vfx_bolt_ring": {
+    "path": "res://gofai/sliced/planche_3/vfx_bolt_ring.png",
+    "w": 198,
+    "h": 192,
+    "sheet": "planche_3",
+    "row": 7,
+    "col": 1,
+    "bbox": [
+      282,
+      1827,
+      480,
+      2019
+    ]
+  },
+  "vfx_target_green": {
+    "path": "res://gofai/sliced/planche_3/vfx_target_green.png",
+    "w": 221,
+    "h": 221,
+    "sheet": "planche_3",
+    "row": 7,
+    "col": 2,
+    "bbox": [
+      529,
+      1810,
+      750,
+      2031
+    ]
+  },
+  "vfx_target_amber": {
+    "path": "res://gofai/sliced/planche_3/vfx_target_amber.png",
+    "w": 221,
+    "h": 221,
+    "sheet": "planche_3",
+    "row": 7,
+    "col": 3,
+    "bbox": [
+      785,
+      1810,
+      1006,
+      2031
+    ]
+  },
+  "vfx_burst": {
+    "path": "res://gofai/sliced/planche_3/vfx_burst.png",
+    "w": 190,
+    "h": 182,
+    "sheet": "planche_3",
+    "row": 7,
+    "col": 4,
+    "bbox": [
+      1059,
+      1830,
+      1249,
+      2012
+    ]
+  },
+  "vfx_explosion": {
+    "path": "res://gofai/sliced/planche_3/vfx_explosion.png",
+    "w": 225,
+    "h": 208,
+    "sheet": "planche_3",
+    "row": 7,
+    "col": 6,
+    "bbox": [
+      1551,
+      1816,
+      1776,
+      2024
+    ]
+  },
+  "vfx_scatter": {
+    "path": "res://gofai/sliced/planche_3/vfx_scatter.png",
+    "w": 201,
+    "h": 198,
+    "sheet": "planche_3",
+    "row": 7,
+    "col": 7,
+    "bbox": [
+      1819,
+      1823,
+      2020,
+      2021
+    ]
+  },
+  "obs_wall_and": {
+    "path": "res://gofai/sliced/planche_5/obs_wall_and.png",
+    "w": 162,
+    "h": 424,
+    "sheet": "planche_5",
+    "bbox": [
+      47,
+      47,
+      209,
+      471
+    ]
+  },
+  "obs_wall_or": {
+    "path": "res://gofai/sliced/planche_5/obs_wall_or.png",
+    "w": 259,
+    "h": 424,
+    "sheet": "planche_5",
+    "bbox": [
+      367,
+      47,
+      626,
+      471
+    ]
+  },
+  "obs_wall_not": {
+    "path": "res://gofai/sliced/planche_5/obs_wall_not.png",
+    "w": 259,
+    "h": 424,
+    "sheet": "planche_5",
+    "bbox": [
+      751,
+      47,
+      1010,
+      471
+    ]
+  },
+  "obs_wall_xor_barrier": {
+    "path": "res://gofai/sliced/planche_5/obs_wall_xor_barrier.png",
+    "w": 342,
+    "h": 424,
+    "sheet": "planche_5",
+    "bbox": [
+      1107,
+      47,
+      1449,
+      471
+    ]
+  },
+  "obs_orb_tube_amber": {
+    "path": "res://gofai/sliced/planche_5/obs_orb_tube_amber.png",
+    "w": 186,
+    "h": 186,
+    "sheet": "planche_5",
+    "bbox": [
+      1571,
+      35,
+      1757,
+      221
+    ]
+  },
+  "obs_orb_node_green": {
+    "path": "res://gofai/sliced/planche_5/obs_orb_node_green.png",
+    "w": 186,
+    "h": 186,
+    "sheet": "planche_5",
+    "bbox": [
+      1827,
+      35,
+      2013,
+      221
+    ]
+  },
+  "obs_orb_wave_amber": {
+    "path": "res://gofai/sliced/planche_5/obs_orb_wave_amber.png",
+    "w": 244,
+    "h": 241,
+    "sheet": "planche_5",
+    "bbox": [
+      1542,
+      264,
+      1786,
+      505
+    ]
+  },
+  "obs_orb_plasma_green": {
+    "path": "res://gofai/sliced/planche_5/obs_orb_plasma_green.png",
+    "w": 244,
+    "h": 239,
+    "sheet": "planche_5",
+    "bbox": [
+      1796,
+      264,
+      2040,
+      503
+    ]
+  },
+  "obs_tube_v_off": {
+    "path": "res://gofai/sliced/planche_5/obs_tube_v_off.png",
+    "w": 98,
+    "h": 235,
+    "sheet": "planche_5",
+    "bbox": [
+      79,
+      523,
+      177,
+      758
+    ]
+  },
+  "obs_tube_h_off": {
+    "path": "res://gofai/sliced/planche_5/obs_tube_h_off.png",
+    "w": 234,
+    "h": 98,
+    "sheet": "planche_5",
+    "bbox": [
+      267,
+      591,
+      501,
+      689
+    ]
+  },
+  "obs_tube_l_off": {
+    "path": "res://gofai/sliced/planche_5/obs_tube_l_off.png",
+    "w": 205,
+    "h": 199,
+    "sheet": "planche_5",
+    "bbox": [
+      536,
+      559,
+      741,
+      758
+    ]
+  },
+  "obs_tube_t_off": {
+    "path": "res://gofai/sliced/planche_5/obs_tube_t_off.png",
+    "w": 234,
+    "h": 198,
+    "sheet": "planche_5",
+    "bbox": [
+      779,
+      560,
+      1013,
+      758
+    ]
+  },
+  "obs_bumper_if_green": {
+    "path": "res://gofai/sliced/planche_5/obs_bumper_if_green.png",
+    "w": 224,
+    "h": 206,
+    "sheet": "planche_5",
+    "bbox": [
+      1040,
+      539,
+      1264,
+      745
+    ]
+  },
+  "obs_bumper_then_green": {
+    "path": "res://gofai/sliced/planche_5/obs_bumper_then_green.png",
+    "w": 223,
+    "h": 231,
+    "sheet": "planche_5",
+    "bbox": [
+      1297,
+      525,
+      1520,
+      756
+    ]
+  },
+  "obs_bumper_and_green": {
+    "path": "res://gofai/sliced/planche_5/obs_bumper_and_green.png",
+    "w": 202,
+    "h": 218,
+    "sheet": "planche_5",
+    "bbox": [
+      1563,
+      535,
+      1765,
+      753
+    ]
+  },
+  "obs_bumper_xor_green": {
+    "path": "res://gofai/sliced/planche_5/obs_bumper_xor_green.png",
+    "w": 202,
+    "h": 218,
+    "sheet": "planche_5",
+    "bbox": [
+      1819,
+      535,
+      2021,
+      753
+    ]
+  },
+  "obs_tube_v_on": {
+    "path": "res://gofai/sliced/planche_5/obs_tube_v_on.png",
+    "w": 129,
+    "h": 235,
+    "sheet": "planche_5",
+    "bbox": [
+      65,
+      779,
+      194,
+      1014
+    ]
+  },
+  "obs_tube_h_on": {
+    "path": "res://gofai/sliced/planche_5/obs_tube_h_on.png",
+    "w": 234,
+    "h": 131,
+    "sheet": "planche_5",
+    "bbox": [
+      267,
+      831,
+      501,
+      962
+    ]
+  },
+  "obs_tube_l_on": {
+    "path": "res://gofai/sliced/planche_5/obs_tube_l_on.png",
+    "w": 189,
+    "h": 240,
+    "sheet": "planche_5",
+    "bbox": [
+      523,
+      774,
+      712,
+      1014
+    ]
+  },
+  "obs_tube_t_on": {
+    "path": "res://gofai/sliced/planche_5/obs_tube_t_on.png",
+    "w": 241,
+    "h": 191,
+    "sheet": "planche_5",
+    "bbox": [
+      779,
+      822,
+      1020,
+      1013
+    ]
+  },
+  "obs_bumper_and_amber": {
+    "path": "res://gofai/sliced/planche_5/obs_bumper_and_amber.png",
+    "w": 224,
+    "h": 206,
+    "sheet": "planche_5",
+    "bbox": [
+      1040,
+      795,
+      1264,
+      1001
+    ]
+  },
+  "obs_bumper_then_amber": {
+    "path": "res://gofai/sliced/planche_5/obs_bumper_then_amber.png",
+    "w": 224,
+    "h": 216,
+    "sheet": "planche_5",
+    "bbox": [
+      1296,
+      795,
+      1520,
+      1011
+    ]
+  },
+  "obs_bumper_gate_amber": {
+    "path": "res://gofai/sliced/planche_5/obs_bumper_gate_amber.png",
+    "w": 202,
+    "h": 217,
+    "sheet": "planche_5",
+    "bbox": [
+      1563,
+      791,
+      1765,
+      1008
+    ]
+  },
+  "obs_bumper_xor_amber": {
+    "path": "res://gofai/sliced/planche_5/obs_bumper_xor_amber.png",
+    "w": 202,
+    "h": 217,
+    "sheet": "planche_5",
+    "bbox": [
+      1819,
+      791,
+      2021,
+      1008
+    ]
+  },
+  "obs_deflector_ur": {
+    "path": "res://gofai/sliced/planche_5/obs_deflector_ur.png",
+    "w": 210,
+    "h": 214,
+    "sheet": "planche_5",
+    "bbox": [
+      23,
+      1047,
+      233,
+      1261
+    ]
+  },
+  "obs_deflector_ur2": {
+    "path": "res://gofai/sliced/planche_5/obs_deflector_ur2.png",
+    "w": 210,
+    "h": 214,
+    "sheet": "planche_5",
+    "bbox": [
+      279,
+      1047,
+      489,
+      1261
+    ]
+  },
+  "obs_deflector_ul": {
+    "path": "res://gofai/sliced/planche_5/obs_deflector_ul.png",
+    "w": 210,
+    "h": 214,
+    "sheet": "planche_5",
+    "bbox": [
+      535,
+      1047,
+      745,
+      1261
+    ]
+  },
+  "obs_deflector_ul2": {
+    "path": "res://gofai/sliced/planche_5/obs_deflector_ul2.png",
+    "w": 210,
+    "h": 214,
+    "sheet": "planche_5",
+    "bbox": [
+      791,
+      1047,
+      1001,
+      1261
+    ]
+  },
+  "obs_gear_green_0": {
+    "path": "res://gofai/sliced/planche_5/obs_gear_green_0.png",
+    "w": 209,
+    "h": 208,
+    "sheet": "planche_5",
+    "bbox": [
+      1048,
+      1049,
+      1257,
+      1257
+    ]
+  },
+  "obs_gear_amber_0": {
+    "path": "res://gofai/sliced/planche_5/obs_gear_amber_0.png",
+    "w": 220,
+    "h": 218,
+    "sheet": "planche_5",
+    "bbox": [
+      1298,
+      1045,
+      1518,
+      1263
+    ]
+  },
+  "obs_gear_off_0": {
+    "path": "res://gofai/sliced/planche_5/obs_gear_off_0.png",
+    "w": 208,
+    "h": 216,
+    "sheet": "planche_5",
+    "bbox": [
+      1560,
+      1045,
+      1768,
+      1261
+    ]
+  },
+  "obs_gear_amber_1": {
+    "path": "res://gofai/sliced/planche_5/obs_gear_amber_1.png",
+    "w": 234,
+    "h": 235,
+    "sheet": "planche_5",
+    "bbox": [
+      1802,
+      1036,
+      2036,
+      1271
+    ]
+  },
+  "obs_deflector_dr": {
+    "path": "res://gofai/sliced/planche_5/obs_deflector_dr.png",
+    "w": 210,
+    "h": 214,
+    "sheet": "planche_5",
+    "bbox": [
+      23,
+      1303,
+      233,
+      1517
+    ]
+  },
+  "obs_deflector_dr2": {
+    "path": "res://gofai/sliced/planche_5/obs_deflector_dr2.png",
+    "w": 210,
+    "h": 214,
+    "sheet": "planche_5",
+    "bbox": [
+      279,
+      1303,
+      489,
+      1517
+    ]
+  },
+  "obs_deflector_dl": {
+    "path": "res://gofai/sliced/planche_5/obs_deflector_dl.png",
+    "w": 210,
+    "h": 214,
+    "sheet": "planche_5",
+    "bbox": [
+      535,
+      1303,
+      745,
+      1517
+    ]
+  },
+  "obs_deflector_dl2": {
+    "path": "res://gofai/sliced/planche_5/obs_deflector_dl2.png",
+    "w": 210,
+    "h": 214,
+    "sheet": "planche_5",
+    "bbox": [
+      791,
+      1303,
+      1001,
+      1517
+    ]
+  },
+  "obs_gear_green_1": {
+    "path": "res://gofai/sliced/planche_5/obs_gear_green_1.png",
+    "w": 210,
+    "h": 207,
+    "sheet": "planche_5",
+    "bbox": [
+      1047,
+      1306,
+      1257,
+      1513
+    ]
+  },
+  "obs_gear_amber_2": {
+    "path": "res://gofai/sliced/planche_5/obs_gear_amber_2.png",
+    "w": 218,
+    "h": 215,
+    "sheet": "planche_5",
+    "bbox": [
+      1298,
+      1305,
+      1516,
+      1520
+    ]
+  },
+  "obs_gear_green_2": {
+    "path": "res://gofai/sliced/planche_5/obs_gear_green_2.png",
+    "w": 230,
+    "h": 232,
+    "sheet": "planche_5",
+    "bbox": [
+      1549,
+      1294,
+      1779,
+      1526
+    ]
+  },
+  "obs_gear_amber_3": {
+    "path": "res://gofai/sliced/planche_5/obs_gear_amber_3.png",
+    "w": 233,
+    "h": 236,
+    "sheet": "planche_5",
+    "bbox": [
+      1803,
+      1292,
+      2036,
+      1528
+    ]
+  },
+  "obs_laser_emitter_green_r": {
+    "path": "res://gofai/sliced/planche_5/obs_laser_emitter_green_r.png",
+    "w": 129,
+    "h": 217,
+    "sheet": "planche_5",
+    "bbox": [
+      64,
+      1560,
+      193,
+      1777
+    ]
+  },
+  "obs_laser_beam_h_green": {
+    "path": "res://gofai/sliced/planche_5/obs_laser_beam_h_green.png",
+    "w": 250,
+    "h": 106,
+    "sheet": "planche_5",
+    "bbox": [
+      259,
+      1611,
+      509,
+      1717
+    ]
+  },
+  "obs_laser_beam_v_green": {
+    "path": "res://gofai/sliced/planche_5/obs_laser_beam_v_green.png",
+    "w": 106,
+    "h": 249,
+    "sheet": "planche_5",
+    "bbox": [
+      587,
+      1540,
+      693,
+      1789
+    ]
+  },
+  "obs_laser_emitter_green_l": {
+    "path": "res://gofai/sliced/planche_5/obs_laser_emitter_green_l.png",
+    "w": 129,
+    "h": 217,
+    "sheet": "planche_5",
+    "bbox": [
+      831,
+      1560,
+      960,
+      1777
+    ]
+  },
+  "obs_floor_idle": {
+    "path": "res://gofai/sliced/planche_5/obs_floor_idle.png",
+    "w": 250,
+    "h": 250,
+    "sheet": "planche_5",
+    "bbox": [
+      1027,
+      1539,
+      1277,
+      1789
+    ]
+  },
+  "obs_floor_alert": {
+    "path": "res://gofai/sliced/planche_5/obs_floor_alert.png",
+    "w": 250,
+    "h": 250,
+    "sheet": "planche_5",
+    "bbox": [
+      1283,
+      1539,
+      1533,
+      1789
+    ]
+  },
+  "obs_teleporter_idle": {
+    "path": "res://gofai/sliced/planche_5/obs_teleporter_idle.png",
+    "w": 218,
+    "h": 218,
+    "sheet": "planche_5",
+    "bbox": [
+      1555,
+      1555,
+      1773,
+      1773
+    ]
+  },
+  "obs_teleporter_green": {
+    "path": "res://gofai/sliced/planche_5/obs_teleporter_green.png",
+    "w": 217,
+    "h": 218,
+    "sheet": "planche_5",
+    "bbox": [
+      1812,
+      1555,
+      2029,
+      1773
+    ]
+  },
+  "obs_laser_emitter_amber_r": {
+    "path": "res://gofai/sliced/planche_5/obs_laser_emitter_amber_r.png",
+    "w": 150,
+    "h": 217,
+    "sheet": "planche_5",
+    "bbox": [
+      64,
+      1816,
+      214,
+      2033
+    ]
+  },
+  "obs_laser_beam_h_amber": {
+    "path": "res://gofai/sliced/planche_5/obs_laser_beam_h_amber.png",
+    "w": 250,
+    "h": 106,
+    "sheet": "planche_5",
+    "bbox": [
+      259,
+      1867,
+      509,
+      1973
+    ]
+  },
+  "obs_laser_beam_v_amber": {
+    "path": "res://gofai/sliced/planche_5/obs_laser_beam_v_amber.png",
+    "w": 106,
+    "h": 250,
+    "sheet": "planche_5",
+    "bbox": [
+      587,
+      1795,
+      693,
+      2045
+    ]
+  },
+  "obs_laser_emitter_amber_l": {
+    "path": "res://gofai/sliced/planche_5/obs_laser_emitter_amber_l.png",
+    "w": 152,
+    "h": 217,
+    "sheet": "planche_5",
+    "bbox": [
+      808,
+      1816,
+      960,
+      2033
+    ]
+  },
+  "obs_floor_active_0": {
+    "path": "res://gofai/sliced/planche_5/obs_floor_active_0.png",
+    "w": 250,
+    "h": 250,
+    "sheet": "planche_5",
+    "bbox": [
+      1027,
+      1795,
+      1277,
+      2045
+    ]
+  },
+  "obs_floor_active_1": {
+    "path": "res://gofai/sliced/planche_5/obs_floor_active_1.png",
+    "w": 250,
+    "h": 250,
+    "sheet": "planche_5",
+    "bbox": [
+      1283,
+      1795,
+      1533,
+      2045
+    ]
+  },
+  "obs_teleporter_green2": {
+    "path": "res://gofai/sliced/planche_5/obs_teleporter_green2.png",
+    "w": 218,
+    "h": 218,
+    "sheet": "planche_5",
+    "bbox": [
+      1555,
+      1811,
+      1773,
+      2029
+    ]
+  },
+  "obs_teleporter_amber": {
+    "path": "res://gofai/sliced/planche_5/obs_teleporter_amber.png",
+    "w": 226,
+    "h": 228,
+    "sheet": "planche_5",
+    "bbox": [
+      1806,
+      1808,
+      2032,
+      2036
+    ]
+  },
+  "hud_hp_bar": {
+    "path": "res://gofai/sliced/planche_8/hud_hp_bar.png",
+    "w": 1203,
+    "h": 243,
+    "sheet": "planche_8",
+    "row": 0,
+    "col": 0,
+    "bbox": [
+      98,
+      98,
+      1301,
+      341
+    ]
+  },
+  "hud_score_frame": {
+    "path": "res://gofai/sliced/planche_8/hud_score_frame.png",
+    "w": 589,
+    "h": 259,
+    "sheet": "planche_8",
+    "row": 0,
+    "col": 1,
+    "bbox": [
+      1362,
+      82,
+      1951,
+      341
+    ]
+  },
+  "hud_overdrive_bar": {
+    "path": "res://gofai/sliced/planche_8/hud_overdrive_bar.png",
+    "w": 1203,
+    "h": 243,
+    "sheet": "planche_8",
+    "row": 1,
+    "col": 0,
+    "bbox": [
+      98,
+      403,
+      1301,
+      646
+    ]
+  },
+  "hud_combo_frame": {
+    "path": "res://gofai/sliced/planche_8/hud_combo_frame.png",
+    "w": 589,
+    "h": 259,
+    "sheet": "planche_8",
+    "row": 1,
+    "col": 1,
+    "bbox": [
+      1362,
+      386,
+      1951,
+      645
+    ]
+  },
+  "hud_metronome_track": {
+    "path": "res://gofai/sliced/planche_8/hud_metronome_track.png",
+    "w": 1854,
+    "h": 391,
+    "sheet": "planche_8",
+    "row": 2,
+    "col": 0,
+    "bbox": [
+      97,
+      657,
+      1951,
+      1048
+    ]
+  },
+  "hud_frame_wide": {
+    "path": "res://gofai/sliced/planche_8/hud_frame_wide.png",
+    "w": 884,
+    "h": 259,
+    "sheet": "planche_8",
+    "row": 3,
+    "col": 0,
+    "bbox": [
+      97,
+      1067,
+      981,
+      1326
+    ]
+  },
+  "hud_frame_med1": {
+    "path": "res://gofai/sliced/planche_8/hud_frame_med1.png",
+    "w": 419,
+    "h": 259,
+    "sheet": "planche_8",
+    "row": 3,
+    "col": 1,
+    "bbox": [
+      1067,
+      1067,
+      1486,
+      1326
+    ]
+  },
+  "hud_frame_med2": {
+    "path": "res://gofai/sliced/planche_8/hud_frame_med2.png",
+    "w": 398,
+    "h": 259,
+    "sheet": "planche_8",
+    "row": 3,
+    "col": 2,
+    "bbox": [
+      1553,
+      1067,
+      1951,
+      1326
+    ]
+  },
+  "hud_led_green": {
+    "path": "res://gofai/sliced/planche_8/hud_led_green.png",
+    "w": 180,
+    "h": 180,
+    "sheet": "planche_8",
+    "row": 4,
+    "col": 0,
+    "bbox": [
+      97,
+      1372,
+      277,
+      1552
+    ]
+  },
+  "hud_led_red": {
+    "path": "res://gofai/sliced/planche_8/hud_led_red.png",
+    "w": 179,
+    "h": 180,
+    "sheet": "planche_8",
+    "row": 4,
+    "col": 1,
+    "bbox": [
+      307,
+      1372,
+      486,
+      1552
+    ]
+  },
+  "hud_heart_green": {
+    "path": "res://gofai/sliced/planche_8/hud_heart_green.png",
+    "w": 152,
+    "h": 135,
+    "sheet": "planche_8",
+    "row": 4,
+    "col": 2,
+    "bbox": [
+      564,
+      1395,
+      716,
+      1530
+    ]
+  },
+  "hud_battery_seg": {
+    "path": "res://gofai/sliced/planche_8/hud_battery_seg.png",
+    "w": 240,
+    "h": 132,
+    "sheet": "planche_8",
+    "row": 4,
+    "col": 3,
+    "bbox": [
+      752,
+      1395,
+      992,
+      1527
+    ]
+  },
+  "hud_led_green2": {
+    "path": "res://gofai/sliced/planche_8/hud_led_green2.png",
+    "w": 179,
+    "h": 180,
+    "sheet": "planche_8",
+    "row": 4,
+    "col": 4,
+    "bbox": [
+      1055,
+      1372,
+      1234,
+      1552
+    ]
+  },
+  "hud_led_red2": {
+    "path": "res://gofai/sliced/planche_8/hud_led_red2.png",
+    "w": 179,
+    "h": 180,
+    "sheet": "planche_8",
+    "row": 4,
+    "col": 5,
+    "bbox": [
+      1265,
+      1372,
+      1444,
+      1552
+    ]
+  },
+  "hud_heart_red": {
+    "path": "res://gofai/sliced/planche_8/hud_heart_red.png",
+    "w": 152,
+    "h": 135,
+    "sheet": "planche_8",
+    "row": 4,
+    "col": 6,
+    "bbox": [
+      1522,
+      1395,
+      1674,
+      1530
+    ]
+  },
+  "hud_battery_fill": {
+    "path": "res://gofai/sliced/planche_8/hud_battery_fill.png",
+    "w": 240,
+    "h": 132,
+    "sheet": "planche_8",
+    "row": 4,
+    "col": 7,
+    "bbox": [
+      1711,
+      1395,
+      1951,
+      1527
+    ]
+  },
+  "hud_mini_bar": {
+    "path": "res://gofai/sliced/planche_8/hud_mini_bar.png",
+    "w": 525,
+    "h": 122,
+    "sheet": "planche_8",
+    "row": 5,
+    "col": 0,
+    "bbox": [
+      97,
+      1604,
+      622,
+      1726
+    ]
+  },
+  "hud_speaker": {
+    "path": "res://gofai/sliced/planche_8/hud_speaker.png",
+    "w": 224,
+    "h": 113,
+    "sheet": "planche_8",
+    "row": 5,
+    "col": 1,
+    "bbox": [
+      647,
+      1611,
+      871,
+      1724
+    ]
+  },
+  "badge_perfect": {
+    "path": "res://gofai/sliced/planche_8/badge_perfect.png",
+    "w": 614,
+    "h": 164,
+    "sheet": "planche_8",
+    "row": 5,
+    "col": 2,
+    "bbox": [
+      905,
+      1595,
+      1519,
+      1759
+    ]
+  },
+  "badge_sync": {
+    "path": "res://gofai/sliced/planche_8/badge_sync.png",
+    "w": 397,
+    "h": 164,
+    "sheet": "planche_8",
+    "row": 5,
+    "col": 3,
+    "bbox": [
+      1554,
+      1595,
+      1951,
+      1759
+    ]
+  },
+  "badge_miss": {
+    "path": "res://gofai/sliced/planche_8/badge_miss.png",
+    "w": 381,
+    "h": 164,
+    "sheet": "planche_8",
+    "row": 6,
+    "col": 0,
+    "bbox": [
+      97,
+      1797,
+      478,
+      1961
+    ]
+  },
+  "hud_signal_bars": {
+    "path": "res://gofai/sliced/planche_8/hud_signal_bars.png",
+    "w": 266,
+    "h": 155,
+    "sheet": "planche_8",
+    "row": 6,
+    "col": 1,
+    "bbox": [
+      532,
+      1797,
+      798,
+      1952
+    ]
+  },
+  "badge_overclock": {
+    "path": "res://gofai/sliced/planche_8/badge_overclock.png",
+    "w": 760,
+    "h": 164,
+    "sheet": "planche_8",
+    "row": 6,
+    "col": 2,
+    "bbox": [
+      842,
+      1797,
+      1602,
+      1961
+    ]
+  },
+  "badge_bpm": {
+    "path": "res://gofai/sliced/planche_8/badge_bpm.png",
+    "w": 317,
+    "h": 163,
+    "sheet": "planche_8",
+    "row": 6,
+    "col": 3,
+    "bbox": [
+      1634,
+      1797,
+      1951,
+      1960
+    ]
+  }
+}
