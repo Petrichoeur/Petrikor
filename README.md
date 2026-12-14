@@ -60,7 +60,7 @@ note avec `Q S D F` / `← →` / clic ; le tir part automatiquement. Presser
 plus franc et un tir doré. Les params de synchro, de difficulté et les paroles
 sont décrits dans `docs/MOE_RHYTHM.md`.
 
-Dernier bilan : 1 687 vérifications moteur, 200 cartes jouables, run complète
+Dernier bilan : 2 316 vérifications moteur, 200 cartes jouables, run complète
 terminée en STABILITY, audit propre sur 18 vues d’écrans, 0 erreur de texte. Détails
 dans `docs/TEST_REPORT.md`. Captures et planche-contact dans `docs/captures/`.
 
